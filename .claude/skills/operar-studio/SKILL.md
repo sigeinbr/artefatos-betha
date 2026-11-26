@@ -47,10 +47,45 @@ No detalhe, clique em EDITAR e siga os passos 3–6 de `criar_script`.
 4. Releia a aba EXECUÇÕES a cada 10 s, por até 3 min, até a primeira linha sair de "em andamento".
 5. Devolva o status, a versão e a entidade de contexto. Se houver ⚠ **ERRO**, clique nele e devolva o texto completo da mensagem.
 6. Fontes dinâmicas não rodam como rascunho na Custom: publique primeiro e execute pelo detalhe.
-7. Para inspecionar valores sem relatório, use uma versão temporária com `suspender("debug: ${valor}")`. A mensagem aparece no ERRO da execução. *(Técnica ainda não testada: confirme na primeira vez e atualize esta linha.)*
+7. Para inspecionar valores sem relatório, use `suspender("debug: ${valor}")`. A mensagem aparece no ERRO da execução (validado em 2026-11-26, `conhecimento/_geral/licoes/2026-11-26-conferencia-via-suspender.md`).
+8. O interruptor de contexto se liga com mais segurança por JS: `[...modal.querySelectorAll('input[type=checkbox]')][0].click()`. Ligue **antes** de escolher a Entidade, porque a lista de entidades muda conforme o contexto.
 
-### `criar_relatorio(nome, script_id, jrxml, mapa_parametros)`
-Ainda não ensaiado: o fluxo de criação de relatório na tela "+ RELATÓRIO" vai ser documentado na primeira demanda real. Os passos esperados são: criar com origem Dinâmica v2 apontando para o script `[AGENTE]`, fazer upload do .jrxml em RELATÓRIO, mapear os parâmetros em FONTE DINÂMICA e PUBLICAR. Registre aqui o caminho real quando fizer.
+### Helper para listas select2 (use em todos os diálogos)
+A busca digitada no select2 não funciona. Abra a lista com um clique e escolha a opção por JS:
+
+```js
+window.__sel=(t,re)=>{const e=[...document.querySelectorAll('.select2-drop .select2-result-label')].find(e=>e.offsetParent&&(re?new RegExp(t).test(e.textContent):e.textContent.trim()===t)); if(!e) return 'nao achou '+t; const li=e.closest('li'); ['mousemove','mousedown','mouseup','click'].forEach(ev=>li.dispatchEvent(new MouseEvent(ev,{bubbles:true}))); return 'ok '+t}
+```
+
+**Nunca tecle Escape para fechar uma lista**: isso fecha o diálogo inteiro e perde o que foi preenchido. Para fechar a lista, clique no título do diálogo.
+
+### `definir_parametros(lista)`: o mesmo diálogo no script (botão "Editar parâmetros" do editor) e no relatório (aba PARÂMETROS do editor)
+"+ PARÂMETRO" abre "Adicionando parâmetro". Para cada parâmetro:
+1. Clique em Nome e digite o nome. A Descrição se preenche sozinha ao sair do campo: dê três cliques nela e digite a descrição.
+2. Tipo do dado (`__sel`): Arquivo, Caracter, Data, Data e hora, Inteiro, Lista múltipla, Lista simples, Mês/Ano, Senha, Valor.
+3. **Entidade** = Lista simples → Opções da lista "Dinâmica" → Categoria da fonte "Entidades" → Fonte "Listagem de entidades da Suíte" → Valor `id` → Descrição `nome`. No script, ela é lida como `parametros.entidade.selecionado.valor`.
+4. **Lista estática** (por exemplo, "Agrupar por"): Opções da lista "Estática". Na grade, clique na célula Valor e digite, clique na célula Descrição e digite, marque Padrão na primeira linha e use "+ OPÇÃO" para a próxima. No script: `parametros.x.selecionado?.valor`.
+5. Obrigatório (`__sel('Sim')`), quando for o caso.
+6. Clique em "SALVAR E ADICIONAR NOVO" (ou "SALVAR" no último) por JS, pelo texto do botão. Feche com FECHAR.
+
+Na mesma tela, os campos ficam sempre nas mesmas coordenadas (viewport 1536×735): Nome (508,124), Descrição (896,124), Tipo (636,291), Opções da lista (766,291), Obrigatório (1026,291), Categoria (766,409), Fonte (766,475), Valor (766,605), Descrição das colunas (766,672). Confirme com um screenshot na primeira vez.
+
+### `criar_relatorio(nome, script_id, jrxml, parametros)` (validado em 2026-11-26)
+1. Na lista de relatórios, clique no botão "Relatório" (abre `.../sistemas/<id>/novo`). Passo 1: Origem `Dinâmica v2` (`__sel`) → Script de fonte dinâmica: clique, digite `AGENTE` e escolha o script → CONTINUAR.
+2. Passo 2: Título `[AGENTE] ...`, Descrição e SALVAR. O relatório é criado na versão 1, e o id aparece na URL.
+3. EDITAR (cria um rascunho, permitido em `[AGENTE]`) → **RELATÓRIO**: localize o `input type=file` com `find` e use `file_upload` com o caminho do .jrxml (não clique no botão de upload) → SALVAR.
+4. **PARÂMETROS**: crie os parâmetros do relatório com `definir_parametros` (os mesmos nomes e tipos do script).
+5. Botão **FONTE DINÂMICA** do cartão: para cada parâmetro do script, escolha o parâmetro do relatório correspondente (`__sel` pela descrição) → SALVAR.
+6. **PUBLICAR** ("Relatório publicado com sucesso"). Confira que "Permite acesso externo" continua em Não.
+
+### Preencher datas no diálogo de execução
+Clique no campo de texto da data (à direita do "Data específica"), digite `dd/mm/aaaa` e tecle **Tab**. Sem o Tab, a data seguinte às vezes não é aceita.
+
+### Ler o resultado de um relatório
+Na aba EXECUÇÕES, ABRIR abre o PDF numa aba nova (S3). Leia com screenshot e role a página. Feche a aba depois e **não baixe** o PDF.
+
+### Ler o erro de uma execução
+Clique no botão ⚠ ERRO da linha e leia `document.body.innerText.split('Erro ao executar').slice(-1)[0]`. A aba lateral "Execuções recentes" do diálogo não guarda os parâmetros entre execuções: preencha tudo de novo.
 
 ### `copiar(artefato, novo_nome)`
 No detalhe, clique em **COPIAR** e dê o nome `[AGENTE] <nome> (ajuste)`.

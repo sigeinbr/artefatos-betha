@@ -23,7 +23,7 @@ description: Escreve e itera um script BFC (fonte dinâmica de relatório ou scr
 - Grave o código em `demandas/<pasta>/fonte.groovy`.
 
 ## 3. Testar no Studio (skill `operar-studio`)
-1. Primeira vez: `criar_script("[AGENTE] Fonte - <título> - <cliente>", "Fonte dinâmica", codigo)`. Depois disso: `atualizar_script`.
+1. Primeira vez: `criar_script("[AGENTE] Fonte - <título> - <cliente>", "Fonte dinâmica", codigo)` e, no editor, `definir_parametros` (botão "Editar parâmetros") com os mesmos nomes lidos no código. Depois disso: `atualizar_script`. Para uma mudança pequena, troque só o trecho com `cm.getValue().replace(...)` em vez de colar tudo.
 2. Erro de compilação no console → corrija e publique de novo.
 3. `executar(script, entidade_cliente, parametros_de_teste)`, com período e filtros que tragam dados (pergunte ao técnico um período com movimento, se não souber).
 4. ⚠ ERRO → leia a mensagem, corrija, publique e execute de novo. Anote `erro → causa → correção`.

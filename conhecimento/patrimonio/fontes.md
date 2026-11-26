@@ -15,10 +15,10 @@
 | `bemValores(vlDepreciado, vlLiquidoContabil, vlUltimaReavaliacao)` | valores contábeis | baixa-de-bens-patrimoniais |
 | `fornecedor(id, pessoa(nome, cpfCnpj))` | fornecedor da aquisição. **Na doação, é o doador** | entradas-por-docfiscal, relacao-de-bens-rj |
 | `numeroAnoEmpenho` | empenho como texto `"numero/ano"` (ver `padroes.md`) | entradas-por-docfiscal, relacao-de-bens-rj |
-| `numeroAnoProcesso` | processo como texto `"numero/ano"` | entradas-por-docfiscal, relacao-de-bens-rj |
+| `numeroAnoProcesso` | processo como texto `"numero/ano"` | entradas-por-docfiscal, relacao-de-bens-rj, demanda 2026-11-26-porto-real |
 | `numeroComprovante` | número do comprovante (**nota fiscal**, inclusive a de doação) | entradas-por-docfiscal, listagem-de-bens-em-desuso |
-| `tipoComprovante(id, descricao)` | tipo do comprovante (nota fiscal, termo...) | exportacao-de-dados-do-patrimonio-para-bens-em-edicao |
-| `tipoAquisicao(id, descricao, classificacao)` | forma de aquisição (compra, **doação**...) | transparencia-2-gerar-arquivos |
+| `tipoComprovante(id, descricao)` | tipo do comprovante (ex.: "Nota Fiscal") | demanda 2026-11-26-porto-real, exportacao-de-dados-do-patrimonio-para-bens-em-edicao |
+| `tipoAquisicao(id, descricao, classificacao)` | forma de aquisição (ex.: "Compra"; doação não vista ainda) | demanda 2026-11-26-porto-real, transparencia-2-gerar-arquivos |
 | `organograma(numero, descricao)` | unidade/órgão (ver `padroes.md`) | [TESTE] Porto Real |
 | `camposAdicionais.BensDoados.processoNumAno` | campo adicional de uma entidade (não é padrão do sistema) | controle-de-bens-por-organograma-paisagem-rj |
 | `entidade.id` | filtro obrigatório por entidade | todos |
@@ -34,3 +34,7 @@
 ## Outros temas
 
 Baixas (`baixas`, `baixaBens`, `tiposBaixas`), depreciação (`depreciacoes`, `depreciacaoBens`), reavaliação, inventário, cessão e seguros: veja os campos em `fontes-observadas.md` e os exemplos citados lá.
+
+## Entidades (parâmetro)
+
+O parâmetro "Entidade" é uma lista dinâmica da fonte "Listagem de entidades da Suíte" (valor `id`, descrição `nome`). O id é o mesmo de `bens.entidade.id`. Exemplo: FUNDO MUNICIPAL DE EDUCACAO PORTO REAL = 12101 (contexto: PREFEITURA MUNICIPAL DE PORTO REAL, que tem 10 entidades na mesma base).

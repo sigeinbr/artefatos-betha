@@ -1,12 +1,14 @@
 ---
 data: '2026-11-18'
 sistema: patrimonio
-status: validada
+status: nao_validada
 origem: teste-relatorio-por-fornecedor-e-por-empenho-rj
 tags: [soma, agrupamento, mapa, valor-incorporado]
 ---
 
-# Soma duplicada ao agrupar valores num mapa
+# Soma duplicada ao agrupar valores num mapa (suspeita NÃO confirmada)
+
+> **Atualização 2026-11-26:** o relatório refeito pelo agente (`demandas/2026-11-26-porto-real-fornecedor-empenho`) e a consulta independente deram **exatamente** os totais da imagem do relatório `[TESTE]` (9 registros, 421.315,86). Então a saída do `[TESTE]` **não** duplicou valores, apesar do padrão do código. Ou a imagem é de outra versão, ou a BFC avalia `se(!x?:false)` de forma diferente da esperada. Continue usando o acumulador iniciado em zero, que é seguro nos dois casos, mas não trate isto como bug comprovado.
 
 **Onde:** o script da fonte do `[TESTE] Relatório por fornecedor e por empenho - RJ` (Prefeitura de Porto Real), versão 19.
 
@@ -17,7 +19,7 @@ se(!mapaFornecOrg[chave]?:false){mapaFornecOrg[chave]=itemBens.bemValores.vlAqui
 mapaFornecOrg[chave] += itemBens.bemValores.vlAquisicao
 ```
 
-Com isso, o primeiro bem de cada grupo era somado duas vezes. O relatório executava "Concluído" e mostrava um total maior que o real, e nada no Studio acusava o problema.
+Pela leitura do código, o primeiro bem de cada grupo seria somado duas vezes. (Não confirmado na saída: ver a atualização acima.)
 
 **Correção:**
 

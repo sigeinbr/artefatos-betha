@@ -84,6 +84,35 @@ def test_registrar_ignorado_e_ja_visto(tmp_path):
     assert validar(tmp_path) == []
 
 
+def test_redigir_segredos():
+    from ficha import redigir_segredos
+
+    codigo = (
+        'delete = Http.servico(url).cabecalho("Authorization","bearer d4596295-25bd-41e5-bf74-a43b8bb85d53")\n'
+        "authorization = 'Bearer 73dffa7f-23b4-4cfa-9875-29c621040f82'\n"
+        "requisicao.cabecalho('user-access', 'sY3Xgf9oQiM=');\n"
+        "requisicao.cabecalho('Authorization', 'Bearer ' + token)\n"
+    )
+    r = redigir_segredos(codigo)
+    assert "d4596295" not in r and "73dffa7f" not in r and "sY3Xgf9oQiM" not in r
+    assert r.count("<REDIGIDO>") == 3
+    assert "'Bearer ' + token" in r
+
+
+def test_gravar_extracao_redige_segredos(tmp_path):
+    pasta = gravar_extracao(tmp_path, META, 'x.cabecalho("Authorization","Bearer eb06e56a-4915-48a9-a71b-b393f892a824")\n')
+    assert "eb06e56a" not in (pasta / "fonte.groovy").read_text(encoding="utf-8")
+
+
+def test_gravar_extracao_colisao_de_pasta(tmp_path):
+    p1 = gravar_extracao(tmp_path, META, CODIGO)
+    outro = dict(META, tipo="script", identificador_publico="outro-id")
+    p2 = gravar_extracao(tmp_path, outro, CODIGO)
+    assert p1 != p2
+    assert p2.name == "controle-de-bens-rj-script"
+    assert validar(tmp_path) == []
+
+
 def test_gravar_extracao_recusa_invalido(tmp_path):
     import pytest
 

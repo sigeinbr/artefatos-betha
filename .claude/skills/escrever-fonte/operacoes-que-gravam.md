@@ -8,7 +8,8 @@ Use esta lista para classificar um script como **"grava dados"**. Se o código (
 | `....atualiza(...)` | altera registro | idem (Operação de atualização) |
 | `....exclui(...)` | exclui registro | idem (Operação de exclusão) |
 | Qualquer outra operação de tema que não seja `busca` (por exemplo, operações de cálculo ou processamento próprias do tema) | pode alterar dados; confira a descrição no catálogo **Explorar fontes de dados** | idem ("A disponibilidade de cada operação depende do ativo e tema") |
-| `Http.servico(url)` com `.post`, `.put`, `.patch` ou `.delete` | envia dados a outro sistema (inclusive Service Layer/APIs da Betha) | `referencia/bfc-scripts/api-http.md` |
+| `Http.servico(url)...POST(...)`, `.PUT(...)`, `.PATCH(...)` ou `.DELETE(...)` (os métodos vêm em **maiúsculas**; procure sem diferenciar caixa) | envia ou altera dados em outro sistema, inclusive no Service Layer da própria Betha (`https://services.<sistema>.betha.cloud/...`). Os exemplos da Custom excluem bens assim: `Http.servico(url).chaveIntegracao(chave).DELETE()` | `referencia/bfc-scripts/api-http.md`; `exemplos/patrimonio/exclusao-de-bens-patrimoniais-em-lote/` |
+| `.chaveIntegracao(...)` ou o cabeçalho `Authorization`/`User-Access` | sinal de chamada autenticada ao Service Layer; trate como "grava" até provar que só usa `.GET()` | exemplos de Patrimônio |
 | `Soap.servico(...)` | chama serviço externo | `referencia/bfc-scripts/api-soap.md` |
 | `Email.novo(...)...enviar()` | envia e-mail | `referencia/bfc-scripts/api-email.md` |
 | `Notificacao.nova(...)...enviar()` | envia notificação a usuários | `referencia/bfc-scripts/api-notificacoes.md` |
@@ -17,7 +18,7 @@ Use esta lista para classificar um script como **"grava dados"**. Se o código (
 
 Não gravam (podem ser executados): `....busca(...)`, `Dados.dinamico.v2.novo`/`inserirLinha`, `Arquivo.novo`/`Arquivo.ler` (o arquivo fica só no resultado da execução), `Resultado.arquivo(...)`, `Cache.*`, `imprimir`, `suspender`.
 
-`Http.servico(...).get(...)` só lê, mas manda a requisição para fora. Só é permitido se a URL for da própria Betha e se o pedido exigir.
+`Http.servico(...).GET(...)` só lê, mas manda a requisição para fora. Só é permitido se a URL for da própria Betha e se o pedido exigir.
 
 ## Versão de simulação
 

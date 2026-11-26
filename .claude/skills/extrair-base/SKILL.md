@@ -45,8 +45,20 @@ Para cada artefato, leia o detalhe:
 7. **Checkpoint.** A cada 10 artefatos, rode `python ferramentas/validar_repo.py .`. O controle já fica gravado a cada chamada do `ficha.py`, então dá para retomar a qualquer momento.
 8. **Fim.** Rode o validador de novo e mostre um resumo: quantos foram extraídos e quantos ignorados, por motivo.
 
-## Dicas
+9. **Segredos e catálogo.** Rode `python ferramentas/ficha.py redigir`. O `gravar` já mascara, mas confira. Depois rode `python ferramentas/catalogo_fontes.py <sistema>` para regenerar `conhecimento/<sistema>/fontes-observadas.md`.
 
+## Detalhes práticos (observados na extração de Patrimônio, 2026-11-26)
+
+- **Link da fonte no relatório:** "Dinâmica v2" não é `<a href>` (usa `ng-click` e abre aba nova). Para pegar o id do script sem abrir aba, intercepte: `let u; const o=window.open; window.open=(x)=>{u=x; return null}; link.click(); window.open=o; u`.
+- **Visualizar:** o botão tem o texto "Visualizar". O CodeMirror abre num modal, e o modal fecha com `.modal-header button.close`.
+- **Saída longa:** o `javascript_tool` corta o retorno em cerca de 1000 caracteres, e o `get_page_text` tira a indentação. Para trazer o código inteiro:
+  1. por JS, coloque `btoa(unescape(encodeURIComponent(codigo)))` num `<article>` novo na página;
+  2. leia com `get_page_text` (pode fazer vários num `browser_batch`);
+  3. decodifique o base64 em Python (`base64.b64decode(...).decode('utf-8')`);
+  4. confira o tamanho com `codigo.length`.
+- **Não** suba um servidor local (127.0.0.1) para receber o código: o Chrome mostra ao usuário um aviso de permissão de rede local.
+- A descrição dos scripts vem com " edit" no fim (texto do ícone de lápis). Remova.
+- Dois artefatos podem ter o mesmo Identificador público (aconteceu com "Modelo 26 - RJ" e "Modelo 26 - RJ 2024"). O `ficha.py` resolve a pasta, mas o controle guarda só um. Registre o caso no fim do resumo.
+- Pastas com o mesmo nome (um relatório e um script com o mesmo título) ganham o sufixo `-<tipo>` automaticamente.
 - Agrupe navegar + esperar 6–8 s + JS num único `browser_batch` por tela.
-- O código pode ser longo. Grave direto em arquivo e não o repita na conversa.
 - Nunca grave dados de execução (PDF, planilhas), só código e metadados.

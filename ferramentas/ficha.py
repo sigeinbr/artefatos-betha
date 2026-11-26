@@ -4,6 +4,7 @@ Uso pela skill extrair-base:
   python ferramentas/ficha.py gravar <meta.json> <arquivo_codigo>
   python ferramentas/ficha.py ignorar <sistema> <identificador_publico> "<motivo>"
   python ferramentas/ficha.py visto <sistema> <identificador_publico>   # imprime sim/nao
+  python ferramentas/ficha.py redigir   # mascara tokens/user-access literais em exemplos/ e conhecimento/
 
 meta.json: {tipo, nome, sistema, identificador_publico, flexibilizado_por, origem_url,
             extraido_em, descricao?, natureza?, versao?, fonte_nome?}
@@ -19,7 +20,14 @@ from pathlib import Path
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from validar_repo import eh_valido  # noqa: E402
+from validar_repo import SEGREDOS, eh_valido, ler_frontmatter  # noqa: E402
+
+
+def redigir_segredos(codigo: str) -> str:
+    """Troca tokens Bearer e valores de user-access literais por <REDIGIDO>."""
+    for padrao, troca in SEGREDOS:
+        codigo = padrao.sub(troca, codigo)
+    return codigo
 
 
 def slug(nome: str) -> str:
@@ -101,11 +109,27 @@ def registrar_ignorado(raiz: Path, sistema: str, ident: str, motivo: str) -> Non
     _gravar_controle(raiz, sistema, c)
 
 
+def _slug_livre(raiz: Path, meta: dict) -> str:
+    """Slug do nome; se a pasta já pertence a outro artefato, acrescenta -<tipo> e depois -2, -3..."""
+    base = raiz / "exemplos" / meta["sistema"]
+    candidatos = [slug(meta["nome"]), f"{slug(meta['nome'])}-{meta['tipo']}"]
+    candidatos += [f"{candidatos[1]}-{n}" for n in range(2, 50)]
+    for c in candidatos:
+        ficha = base / c / "ficha.md"
+        if not ficha.exists():
+            return c
+        dados = ler_frontmatter(ficha) or {}
+        if dados.get("identificador_publico") == meta["identificador_publico"] and dados.get("tipo") == meta["tipo"]:
+            return c
+    raise ValueError(f"sem pasta livre para {meta['nome']!r}")
+
+
 def gravar_extracao(raiz: Path, meta: dict, codigo: str) -> Path:
     if not eh_valido(meta["nome"], meta.get("flexibilizado_por")):
         raise ValueError(f"artefato não é válido: {meta['nome']!r} / {meta.get('flexibilizado_por')!r}")
     raiz = Path(raiz)
-    s = slug(meta["nome"])
+    codigo = redigir_segredos(codigo)
+    s = _slug_livre(raiz, meta)
     pasta = raiz / "exemplos" / meta["sistema"] / s
     pasta.mkdir(parents=True, exist_ok=True)
     (pasta / "ficha.md").write_text(montar_ficha(meta, codigo), encoding="utf-8")
@@ -129,6 +153,14 @@ def main(argv: list[str]) -> int:
         return 0
     if cmd == "ignorar":
         registrar_ignorado(raiz, argv[2], argv[3], argv[4])
+        return 0
+    if cmd == "redigir":
+        for p in sorted(list(raiz.glob("exemplos/**/*.groovy")) + list(raiz.glob("conhecimento/**/*.md"))):
+            texto = p.read_text(encoding="utf-8")
+            novo = redigir_segredos(texto)
+            if novo != texto:
+                p.write_text(novo, encoding="utf-8")
+                print(f"redigido: {p.as_posix()}")
         return 0
     if cmd == "visto":
         print("sim" if ja_visto(raiz, argv[2], argv[3]) else "nao")

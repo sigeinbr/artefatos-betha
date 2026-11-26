@@ -27,6 +27,20 @@ CAMPOS_LICAO = ("data", "sistema", "status", "origem", "tags")
 CAMPOS_REFERENCIA = ("origem", "baixado_em")
 CAMPOS_PEDIDO = ("cliente", "entidade", "sistema", "tipo", "recebido_em")
 
+REDIGIDO = "<REDIGIDO>"
+# (padrão, substituição) — usados para achar e para mascarar credenciais literais em código
+SEGREDOS = (
+    (re.compile(r"(?i)(bearer\s+)(?!<REDIGIDO>)[A-Za-z0-9._\-]{16,}"), r"\1" + REDIGIDO),
+    (re.compile(r"(?i)(user-access['\"]\s*,\s*['\"])(?!<REDIGIDO>)[^'\"]+(['\"])"), r"\1" + REDIGIDO + r"\2"),
+    (re.compile(r"(?i)(\b\w*user_?access\w*\s*=\s*['\"])(?!<REDIGIDO>)[^'\"]{6,}(['\"])"), r"\1" + REDIGIDO + r"\2"),
+)
+EXT_TEXTO = {".md", ".groovy", ".jrxml", ".yml", ".yaml", ".txt"}
+
+
+def achar_segredos(texto: str) -> list[str]:
+    return [m.group(0) for padrao, _ in SEGREDOS for m in padrao.finditer(texto)]
+
+
 NOME_LICAO = re.compile(r"^\d{4}-\d{2}-\d{2}-[a-z0-9-]+\.md$")
 IGNORAR = {".git", ".superpowers", ".venv", "__pycache__", ".pytest_cache", "node_modules"}
 
@@ -72,6 +86,9 @@ def _checar_extensoes(raiz: Path, erros: list[str]) -> None:
         proibidas = PROIBIDAS_DADOS if rel.parts[0] in ("exemplos", "demandas") else PROIBIDAS_GERAL
         if p.suffix.lower() in proibidas:
             erros.append(f"{rel.as_posix()}: arquivo de dados/saída não pode ser commitado")
+        elif p.suffix.lower() in EXT_TEXTO and rel.parts[0] not in ("tests", "referencia"):
+            if achar_segredos(p.read_text(encoding="utf-8", errors="ignore")):
+                erros.append(f"{rel.as_posix()}: contém segredo literal (token/user-access); rode ficha.py redigir")
 
 
 def _checar_conhecimento(raiz: Path, erros: list[str]) -> None:

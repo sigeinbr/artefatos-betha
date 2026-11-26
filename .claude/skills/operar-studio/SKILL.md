@@ -21,7 +21,7 @@ Leia `mapa-studio.md` (nesta pasta) para URLs, ids e detalhes de cada tela.
 Navegue para a URL da lista (mapa), espere e use `get_page_text`. Para fontes dinâmicas, use `visao=fontes-dinamicas`. Para achar os `[AGENTE]`, digite `AGENTE` em "Pesquisar" e tecle Enter. Para pegar o id de cada item, rode por JS: `[...document.querySelectorAll('a[href*="/script/"]')]` (ou `/relatorio/`) e leia o `href`.
 
 ### `ler_script(id)`
-Abra o detalhe do script, clique em **VISUALIZAR** e leia `document.querySelector('.CodeMirror').CodeMirror.getValue()`. Feche no ×. Isso não cria rascunho.
+Abra o detalhe do script, clique em **Visualizar** e leia `document.querySelector('.CodeMirror').CodeMirror.getValue()`. Feche com `.modal-header button.close`. Isso não cria rascunho. O retorno do `javascript_tool` é cortado em cerca de 1000 caracteres: para código longo, use a técnica base64 + `<article>` + `get_page_text` descrita em `.claude/skills/extrair-base/SKILL.md`.
 
 ### `ler_detalhe(artefato)`
 Use `get_page_text` no detalhe e extraia: nome, Origem da fonte (e o link do script dela), Natureza, Versão atual, Criado/Atualizado por, **Flexibilizado por** (se existir), Identificador público e a lista de execuções com status e versão.

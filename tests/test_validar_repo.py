@@ -165,6 +165,49 @@ def test_pedido_sem_campo_falha(tmp_path):
     assert any("entidade" in e for e in validar(raiz))
 
 
+def test_token_bearer_no_codigo_falha(tmp_path):
+    raiz = repo_ok(tmp_path)
+    escrever(
+        raiz,
+        "exemplos/patrimonio/balancete-com-detalhamento/fonte.groovy",
+        'h.cabecalho("Authorization","bearer d4596295-25bd-41e5-bf74-a43b8bb85d53")\n',
+    )
+    assert any("segredo" in e for e in validar(raiz))
+
+
+def test_user_access_literal_falha(tmp_path):
+    raiz = repo_ok(tmp_path)
+    escrever(raiz, "conhecimento/_geral/x.md", "requisicao.cabecalho('user-access', 'sY3Xgf9oQiM=')\n")
+    assert any("segredo" in e for e in validar(raiz))
+
+
+def test_user_access_em_variavel_falha(tmp_path):
+    raiz = repo_ok(tmp_path)
+    escrever(raiz, "exemplos/patrimonio/balancete-com-detalhamento/fonte.groovy", 'P_user_access = "6eb5v1qAm-k="\n')
+    assert any("segredo" in e for e in validar(raiz))
+
+
+def test_referencia_publica_nao_e_checada_para_segredo(tmp_path):
+    raiz = repo_ok(tmp_path)
+    escrever(
+        raiz,
+        "referencia/bfc-scripts/api-soap.md",
+        "---\norigem: x\nbaixado_em: '2026-11-26'\n---\nBearer 239e3d8e-1e93-4f2b-beff-c430103b9287\n",
+    )
+    assert validar(raiz) == []
+
+
+def test_token_vindo_de_parametro_passa(tmp_path):
+    raiz = repo_ok(tmp_path)
+    escrever(
+        raiz,
+        "exemplos/patrimonio/balancete-com-detalhamento/fonte.groovy",
+        "requisicao.cabecalho('Authorization', 'Bearer ' + token)\nr.cabecalho('user-access', userAccess)\n"
+        'h.cabecalho("Authorization","Bearer <REDIGIDO>")\n',
+    )
+    assert validar(raiz) == []
+
+
 def test_controle_sem_duplicata(tmp_path):
     raiz = repo_ok(tmp_path)
     escrever(

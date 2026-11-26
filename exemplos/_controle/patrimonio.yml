@@ -1,0 +1,110 @@
+extraidos:
+  00164bcb-b109-4e52-86f0-95955ade1389: bens-em-inventario
+  03dd1fbf-9e28-402a-8984-c646fbc9505d: depreciacao-exaustao-amortizacao-de-bens-grupo-ativos
+  07e07c67-b130-4f98-95e0-d022814fbd94: balancete-de-verificacao-sintetico
+  1d37e344-2eca-4b09-b8ed-aa21ac69ef68: balancete-de-verificacao-sintetico-rj
+  2238d837-92d9-407f-b3c9-1f1231b2c7eb: balancete-de-verificacao-analitico
+  22654415-19a2-4d11-82d9-22d57cb38319: depreciacao-exaustao-amortizacao-de-bens-acumulado
+  2555225f-dbad-4597-a015-d3cace71a636: listagem-dos-responsaveis-rj
+  27099ca1-92cc-4569-b8cd-9d9e11b1af91: enviar-itens-em-uma-saida-para-ajustar-saldo-fisico-financeiro
+  2764d666-67b8-492a-b555-1461db6c4ddb: exclusao-reavaliacao
+  2bd2c3ce-1ddc-4797-8ea2-12fbf7344622: deliberacao-tce-rj-285-18-modelo-10
+  2ca6d9f7-6e06-4af5-b618-1d6b1fbb7736: custom-criar-grupos-de-permissoes-patrimonio
+  2cb0b71b-74a4-4e22-a319-71bdc4778d0c: etiqueta-de-bens
+  32e9a52a-a8e4-4229-a0e0-def0073a1712: exclusao-transferencia
+  3841b0e5-d1ef-4767-bd80-74100cb6ced6: controle-de-bens-paisagem-rj
+  38506d2c-b9c3-4ce1-9961-66181834347c: reavaliacao-de-bens-rj
+  3c4b9a4c-67c0-4c05-bcdd-0e2b714a5133: listagem-dos-organogramas-rj
+  3cb96e98-9043-486f-a964-2b66c0daded6: tce-rj-deliberacao-277-modelo-26-demonstrativo-da-movimentacao-dos-bens-patrimoniais-no-exercicio-rj-2024
+  3fe37cff-eb13-4bd7-95a9-d6f352eec861: transparencia-cloud-enviar
+  4179aa93-1e0f-4774-ad4a-b5c8f8e60f84: deliberacao-tcerj-285-18-modelo-10-csv
+  4249f1a2-f558-4a94-ab18-108ad8bc3334: depreciacao-exaustao-amortizacao-de-bens-grupo
+  4ae6e1f9-1ef1-4380-868f-8025d3bc5738: listagem-de-bens-em-desuso
+  4b31bbd1-7b5e-498e-9dcf-908ed2fe0063: termo-de-responsabilidade-rj
+  4c21a70d-c244-4a05-8118-ba11f9141d0a: movimentacao-dos-bens-patrimoniais
+  5281cd9f-554d-41c2-8edb-58a3b339d3cd: tce-rj-deliberacao-277-modelo-19-termo-de-transferencia-de-responsabilidade-bens-patrimoniais-rj
+  55c01abe-66b4-4bc8-a895-1345541eb0ac: transparencia-1-enviar-arquivos
+  599626e9-b886-428a-8272-862cc1ecb842: exclusao-de-bens-patrimoniais-em-lote
+  59c5306a-ba86-419e-99c0-09000aef0937: relatorio-de-permissoes-patrimonio
+  5d8b8ba2-25a2-4206-939f-9035796c99e6: valores-da-depreciacao
+  60901f34-e5cc-4766-9a53-c22624d0680e: relatorio-analitico-de-bens-e-valores
+  755bfda8-182e-4c15-8a5f-53bb01b5c8e6: conferencia-de-patrimonio-x-contabilidade
+  79071c5e-f87d-46a4-8475-c9f543afff43: rest-script-migracao-patrimonio
+  7ab17f85-334a-4a33-8a7e-fb43401844ec: acompanhamento-de-seguros
+  7bf63f0b-6fb8-4289-9104-ba9c46ce4a9a: listagem-de-bens-em-manutencao
+  811b1345-4568-45d1-a589-41f0976212c1: listagem-de-bens-em-desuso-rj
+  855db6e2-4083-45a9-82ad-68c1a2af4fac: controle-de-bens-rj
+  88bcd5e7-b524-4668-9d9a-33de6d163603: baixa-de-bens-rj
+  8bc46d68-feda-440b-b6ea-2a7c6a46b93f: relatorio-para-contabilizacao-script
+  91ac243b-d1de-422a-85e6-ae4b015ccd8f: balancete-de-verificacao-sintetico-rj-com-depreciacao-separada
+  94b2dddc-e0f4-411f-bf54-1b4b78d81e88: deliberacao-tcerj-285-18-modelo-10-pmi
+  951d7f52-6921-4c66-98ae-3be602a740a0: baixa-de-bens
+  9907dc60-e639-4684-86f8-4ac83b4a013c: portal-do-gestor-enviar-dados
+  996e6cb3-d4d7-48e5-b30e-fe7c26304c78: termo-de-responsabilidade
+  9caf74ef-09f3-4e9e-8cdd-0cfd62a01bc8: baixa-de-bens-patrimoniais
+  a0c3a044-e854-4d86-a4c4-1f56e8e6d1b5: listagem-de-bens-em-cessao
+  a17ab06b-db5b-4db2-965f-ae72f8af31d8: exportacao-de-dados-do-patrimonio-para-bens-em-edicao
+  a6b4447e-0867-4254-b565-60f8bca3d1a0: depreciacao-metodo-linear-2
+  a950bdbc-7d8b-476b-b253-5b7a81176e25: exclusao-depreciacao
+  af119278-4737-4b92-9d37-6cf3c3e98eb8: listagem-dos-fornecedores-rj
+  b16702ec-e2ab-48ab-829c-5b0ad2b62f16: depreciacao-metodo-linear-por-periodo
+  b629db4e-5f6f-46d0-87aa-a6f034c97433: relacao-de-bens-rj-antigo
+  b748803f-54e6-4795-889b-a810cd0359c4: com-transf-de-ent-e-grupo-tce-rj-deliberacao-277-modelo-26-demonstrativo-da-movimentacao-dos-bens-patrimoniais-no-exercicio-rj-descontinuado
+  b8bf24e7-d166-4940-b7c8-1db071449e39: relatorio-de-historicos-de-alteracao-de-placas-de-bens
+  bab82978-cedd-4428-bc87-3ef163ce19df: reavaliacao-de-bens
+  bc6e4058-c508-49df-9320-df789993371e: transferencias-de-bens
+  bcd0fecc-3531-4b90-8215-d8a06636cc63: relatorio-de-conferencia-de-bens-por-organograma
+  bfe49e6d-4fd9-4136-a5b9-650195e3af37: tce-rj-deliberacao-277-modelo-28-termo-de-baixa-definitiva-de-bens-patrimoniais-rj
+  c0b691cc-d038-494f-aa5c-4197edeb8b0f: depreciacao-metodo-linear
+  c14c6950-5f88-4fe8-b505-04612e2d2078: cmm-depreciacao-metodo-linear-proporcional
+  c3d9f3da-6ae1-478f-af59-8013e2e15f1d: reavaliacao-de-bens-service-layer
+  c50119f7-94f0-46ab-94eb-89b0181502dd: controle-de-bens
+  c51db2f8-d583-43cb-a76a-ad7ef594c96b: exportacao-de-dados-do-patrimonio
+  c7a2c2c3-5d55-4d5a-bb3c-db9ae747ccb5: relatorio-para-contabilizacao
+  c88e5a7e-d6be-4391-adf2-5854cfc2b07b: balancete-com-detalhamento
+  c93faa85-2a77-4945-8bf6-e6afac500465: relacao-de-bens-rj
+  ca849f77-2465-4a03-a9cc-9798ee29fe3e: tce-rj-deliberacao-277-modelo-23-arrolamento-dos-bens-moveis-rj
+  cfd73348-9ecd-4bfb-8462-c02b0b7943d9: relacao-de-materiais-e-servicos-excel
+  d27ee2d2-95d1-478c-b8b3-cca00893991a: movimentacao-dos-bens-patrimoniais-rj-v2
+  d43190a3-9c90-49c9-b7eb-374bbc6dbabb: exportardados
+  d46497ff-8776-4258-b316-083a882f303a: exclusao-bens
+  d6b9eed7-f6ff-4046-887c-b55bd7fd1175: transparencia-2-gerar-arquivos
+  d980607d-a745-497c-860f-126a2acc0b76: criacao-de-id-tabela-de-bens-migracao
+  da99cab2-812a-4aa7-af88-8eeadfa8f9c0: depreciacao-exaustao-amortizacao-de-bens
+  e0060061-f252-44ec-b669-1084db772d05: relatorio-grafico-de-estado-de-conservacao-dos-bens
+  e04dbec6-9ed5-42f6-9be1-dc80f21d654e: controle-de-bens-por-organograma-paisagem-rj
+  e17b148a-76cb-437e-9320-e5084f5ea25d: tce-rj-deliberacao-277-modelo-25-demostrativos-de-imoveis-e-intangiveis-nao-inventariados-rj
+  e1a9a61f-7cf0-4672-8c00-3cbff050753f: depreciacao-metodo-linear-unico
+  e33ef548-c914-4d08-bd0c-7bcb8e67d958: csv-controle-migracao-cloud-patrimonio
+  e851762b-ab0d-49d6-8bf5-415d8e706776: planilha-depreciacao-custom
+  ef81c4a3-33c6-4790-ba1e-14d2f5ff4265: balancete-de-verificacao-analitico-rj
+  f03b0b04-d5c4-4d86-8dbd-051ade9dd0c0: custom-bens-com-ano-de-aquisicao-diferente-do-ano-de-tombamento
+  f401feec-a8c5-4b02-a4ed-bcaefaf4ebde: movimentacao-dos-bens-patrimoniais-rj
+  f5c15e4a-4dd8-4b5e-8ebf-1c3de4f4ac41: entradas-por-docfiscal
+  f9fafb40-41fd-4360-b681-6d74764fac09: relatorio-cadastral
+  fd6ae536-d600-4145-8a3e-c157b7c4cb4f: tce-rj-deliberacao-277-modelo-24-arrolamento-dos-bens-imoveis-rj
+  feba40f1-d9a3-4336-b97f-4d0062237c7c: excluirmigracao
+  ff0a38a9-7832-411c-8915-88d2d625be9b: exclusao-baixa
+ignorados:
+  021bbad8-2a5f-413f-a093-41cb06602fae: origem Padrão
+  0429ea17-2102-494b-be27-e8b3567f0414: origem Padrão
+  15516822-807a-4a2c-ae72-2fa85763c25c: nome com 'teste'
+  1eb8b594-b4ae-41bd-a20c-a416ccbc64d6: origem Padrão
+  3618da6c-1c1c-40a8-833c-7a8dd80e37fe: origem Padrão
+  379c2694-1453-4bfd-a318-986f88f35b9a: origem Padrão
+  390bb36a-dd1e-4812-9c44-7265fbaf6de7: origem Padrão
+  3c15d9ca-b04c-4498-b784-a0060c0e3304: nome com 'teste'
+  3c443656-0856-4709-95de-85d85d750c9c: '[Apenas para os técnicos]'
+  3d91edef-a295-48d6-8f70-b8aa1268b3df: origem Padrão
+  4245ce0f-ecd5-4c22-a334-4dd54905143b: origem Padrão
+  4561c135-0f18-4659-b8f8-aa9e7051ae8e: origem Padrão
+  6d6a0d2e-d339-499b-b7d8-442d021743f9: origem Padrão
+  778f756d-1164-4c0a-9d0a-df6d835d0e30: origem Padrão
+  a6672b23-44d8-4268-bad5-09b9665c99e9: origem Padrão
+  e2a14226-69eb-4c4b-981c-a312ab046b67: origem Padrão
+  e6ff5e7d-b2db-484d-9c7d-89c597c7e199: nome com 'teste'
+  e7ee4bd8-bc2c-4154-a839-2d1bd7320428: origem Padrão
+  ee9746ed-526a-499c-b949-cf94c86aa00b: nome com 'teste'
+  f9ae4360-e96c-4297-b164-5cf48332e335: fonte com 'teste' no nome
+  fed70f00-aef6-4d49-8021-bcf5c756cfe2: nome com 'teste'
+ultima_execucao: '2026-11-26'

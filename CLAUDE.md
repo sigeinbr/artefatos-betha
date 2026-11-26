@@ -11,7 +11,9 @@ Design: `docs/superpowers/specs/2026-11-26-agente-artefatos-betha-design.md`.
 - Nunca flexibilizar, publicar para o cliente nem ligar "Permite acesso externo".
 - Nunca executar no contexto do cliente um script que grava dados. Na dúvida, o script é tratado como "grava dados".
 - Nunca commitar `.pdf`, `.xls`, `.xlsx`, `.csv`, `.json` de execução ou linhas de dados do cliente. A conferência guarda só totais e contagens.
-- Exemplo válido = "Flexibilizado por" BETHA SISTEMAS ou CUSTOM **e** sem "teste" no nome (sem diferenciar maiúsculas).
+- Exemplo válido = "Flexibilizado por" BETHA SISTEMAS ou CUSTOM **e** sem "teste" no nome (sem diferenciar maiúsculas). Na entidade Custom, os artefatos próprios da Custom não mostram o campo "Flexibilizado por". Eles contam como padrão Custom (a ficha registra `flexibilizado_por: "CUSTOM INFORMATICA LTDA (própria)"`), menos os que têm `[AGENTE]` no nome ou "[Apenas para os técnicos]".
+- Em artefatos `[AGENTE]`, o agente pode Editar, Salvar, Publicar (gera uma nova versão dentro da Custom; não é liberar para o cliente) e Descartar.
+- O .jrxml só sai pelo editor, que cria rascunho. Por isso, o agente só baixa .jrxml de relatórios `[AGENTE]`.
 - Um arquivo por lição: `conhecimento/<sistema>/licoes/AAAA-MM-DD-<slug>.md`. Um branch e um PR por demanda: `demanda/<slug>`.
 - Rascunhos criados pelo agente e não usados são descartados por ele.
 - Sistemas (pastas): `contabil`, `compras`, `patrimonio`, `folha`, `tributos`, `procuradoria`, `educacao`, `saude`, mais `_geral`. Patrimônio = id 32 na URL do Studio.

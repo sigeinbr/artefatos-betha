@@ -1,0 +1,8 @@
+*.pdf
+*.xlsx
+*.xls
+*.csv
+.venv/
+__pycache__/
+.pytest_cache/
+.superpowers/

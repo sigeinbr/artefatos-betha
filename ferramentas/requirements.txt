@@ -1,2 +1,4 @@
 pytest
 pyyaml
+beautifulsoup4
+markdownify

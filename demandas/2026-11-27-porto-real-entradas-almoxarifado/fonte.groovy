@@ -1,4 +1,4 @@
-// [AGENTE] Fonte - Entradas do almoxarifado - Porto Real
+// [AGENTE] Fonte - Entradas do almoxarifado
 // Uma linha por entrada FINALIZADA no período, agrupada por "Entidade - Almoxarifado".
 esquema = [
   grupo: Esquema.caracter,

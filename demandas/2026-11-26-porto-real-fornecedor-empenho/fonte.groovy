@@ -1,4 +1,4 @@
-// [AGENTE] Fonte - Bens incorporados por fornecedor ou empenho - Porto Real
+// [AGENTE] Fonte - Bens incorporados por fornecedor ou empenho
 // Uma linha por fornecedor + processo + empenho + nota fiscal + tipo de aquisição, somando o valor de aquisição (valor incorporado).
 esquema = [
   grupo: Esquema.caracter,
@@ -71,3 +71,4 @@ totais.each { k, v ->
 }
 
 retornar fonte
+// 2026-11-26  

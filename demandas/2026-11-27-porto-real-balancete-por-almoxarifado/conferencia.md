@@ -47,9 +47,10 @@ Consulta independente: `[AGENTE] Conferência - almoxarifado` (script 9390402), 
 
 ## Execuções
 
-- Fonte `[AGENTE] Fonte - Balancete por almoxarifado - Porto Real` (script 9390479), versão 2: Concluído (4,6 s).
-- Relatório `[AGENTE] Balancete por almoxarifado - Porto Real` (relatório 3192182), versão 2: Concluído sem filtros (1 página) e com filtros (1 página).
+- Fonte `[AGENTE] Fonte - Balancete por almoxarifado` (script 9390479), versão 2: Concluído (4,6 s).
+- Relatório `[AGENTE] Balancete por almoxarifado` (relatório 3192182), versão 2: Concluído sem filtros (1 página) e com filtros (1 página).
 - Com a entidade escolhida, a lista de almoxarifados mostrou só os 7 da Prefeitura.
+- 2026-11-27: títulos sem o município. Fonte na versão 3 (só a 1ª linha de comentário trocada) e relatório na versão 3 (só o título trocado).
 
 ## Observações para o técnico
 

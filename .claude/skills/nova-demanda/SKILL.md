@@ -32,7 +32,7 @@ A classificação pelo pedido é a primeira; a palavra final é do **código**. 
 ### Relatório
 1. Skill `escrever-fonte` → `fonte.groovy` publicado e "Concluído".
 2. Skill `montar-jrxml` → `relatorio.jrxml`.
-3. `operar-studio.criar_relatorio("[AGENTE] <título> - <cliente>", fonte, jrxml, mapa_parametros)` e `executar` no contexto do cliente.
+3. `operar-studio.criar_relatorio("[AGENTE] <título>", fonte, jrxml, mapa_parametros)` e `executar` no contexto do cliente.
 4. Skill `conferir`. **Reprovado** → volte ao passo 1 ou 2. São no máximo 3 voltas; depois disso, mostre ao técnico o que falta.
 
 ### Script só leitura

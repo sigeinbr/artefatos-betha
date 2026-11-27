@@ -45,9 +45,10 @@ Consulta independente: script `[AGENTE] Conferência - patrimonio` (id 9390361),
 
 ## Execuções
 
-- Fonte `[AGENTE] Fonte - Bens incorporados por fornecedor ou empenho - Porto Real` (script 9390360), versão 3: Concluído. As versões 1 e 2 deram erro (ver lições de 2026-11-26).
-- Relatório `[AGENTE] Bens incorporados por fornecedor ou empenho - Porto Real` (relatório 3192141), versão 2: Concluído duas vezes (Fornecedor e Empenho).
+- Fonte `[AGENTE] Fonte - Bens incorporados por fornecedor ou empenho` (script 9390360), versão 3: Concluído. As versões 1 e 2 deram erro (ver lições de 2026-11-26).
+- Relatório `[AGENTE] Bens incorporados por fornecedor ou empenho` (relatório 3192141), versão 2: Concluído duas vezes (Fornecedor e Empenho).
   https://relatorios.plataforma.betha.cloud/#/entidades/ZGF0YWJhc2U6NyxlbnRpdHk6MTU=/sistemas/32/relatorio/3192141
+- 2026-11-27: títulos sem o município (`[AGENTE] Fonte - Bens incorporados por fornecedor ou empenho`, `[AGENTE] Bens incorporados por fornecedor ou empenho`). Fonte republicada na versão 4 só com a 1ª linha de comentário trocada; relatório na versão 3 só com o título trocado. `fonte.groovy` ganhou a linha final `// 2026-11-26` que já estava no Studio.
 
 ## Observações para o técnico
 

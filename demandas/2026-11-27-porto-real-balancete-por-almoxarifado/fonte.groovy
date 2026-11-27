@@ -1,4 +1,4 @@
-// [AGENTE] Fonte - Balancete por almoxarifado - Porto Real
+// [AGENTE] Fonte - Balancete por almoxarifado
 // Uma linha por almoxarifado: saldo anterior, entradas, saídas e saldo atual (R$), agrupada por entidade.
 esquema = [
   entidade: Esquema.caracter,

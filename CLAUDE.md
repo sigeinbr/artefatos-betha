@@ -7,7 +7,7 @@ Design: `docs/superpowers/specs/2026-11-26-agente-artefatos-betha-design.md`.
 ## Regras de segurança (inegociáveis)
 
 - Trabalhar só na entidade **CUSTOM INFORMATICA LTDA**. O cliente aparece apenas em "Executar no contexto de outra entidade".
-- Todo artefato criado pelo agente tem o nome começando com `[AGENTE] `. Em artefatos sem esse prefixo, só são permitidos Visualizar, download e Copiar.
+- Todo artefato criado pelo agente tem o nome começando com `[AGENTE] `. O título não leva o nome do cliente, do município nem da entidade: `[AGENTE] Fonte - <título>` e `[AGENTE] <título>`. Em artefatos sem esse prefixo, só são permitidos Visualizar, download e Copiar.
 - Nunca flexibilizar, publicar para o cliente nem ligar "Permite acesso externo".
 - Nunca executar no contexto do cliente um script que grava dados. Na dúvida, o script é tratado como "grava dados".
 - Nunca commitar `.pdf`, `.xls`, `.xlsx`, `.csv`, `.json` de execução ou linhas de dados do cliente. A conferência guarda só totais e contagens.

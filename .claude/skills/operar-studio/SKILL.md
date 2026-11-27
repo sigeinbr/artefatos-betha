@@ -58,13 +58,20 @@ A busca digitada no select2 não funciona. Abra a lista com um clique e escolha 
 window.__sel=(t,re)=>{const e=[...document.querySelectorAll('.select2-drop .select2-result-label')].find(e=>e.offsetParent&&(re?new RegExp(t).test(e.textContent):e.textContent.trim()===t)); if(!e) return 'nao achou '+t; const li=e.closest('li'); ['mousemove','mousedown','mouseup','click'].forEach(ev=>li.dispatchEvent(new MouseEvent(ev,{bubbles:true}))); return 'ok '+t}
 ```
 
+**Listas com busca no servidor** (Fonte do parâmetro, Script de fonte dinâmica): digitar com `type` não filtra, mas dá para buscar pondo o texto no campo de busca por JS: `inp=[...document.querySelectorAll('.select2-drop input.select2-input, .select2-search input')].find(i=>i.offsetParent); inp.value='almox'; inp.dispatchEvent(new Event('input',{bubbles:true})); inp.dispatchEvent(new KeyboardEvent('keyup',{bubbles:true,key:'x'}))`, esperar 2–3 s e usar `__sel(...)`. As opções de coluna (Valor/Descrição) vêm com o sufixo " (opcional)": use `__sel('^\s*descricao', true)`.
+
+Os botões têm o texto em maiúsculas só por CSS: compare sem diferenciar caixa (`textContent.trim().toLowerCase()`). Quando há diálogos empilhados, o "Salvar" do diálogo de cima é o último visível no DOM.
+
+As coordenadas abaixo valem para a janela de 1536×735. Se o screenshot vier com outro tamanho (por exemplo 1366×543), tire um screenshot e recalcule antes de clicar.
+
 **Nunca tecle Escape para fechar uma lista**: isso fecha o diálogo inteiro e perde o que foi preenchido. Para fechar a lista, clique no título do diálogo.
 
 ### `definir_parametros(lista)`: o mesmo diálogo no script (botão "Editar parâmetros" do editor) e no relatório (aba PARÂMETROS do editor)
 "+ PARÂMETRO" abre "Adicionando parâmetro". Para cada parâmetro:
 1. Clique em Nome e digite o nome. A Descrição se preenche sozinha ao sair do campo: dê três cliques nela e digite a descrição.
 2. Tipo do dado (`__sel`): Arquivo, Caracter, Data, Data e hora, Inteiro, Lista múltipla, Lista simples, Mês/Ano, Senha, Valor.
-3. **Entidade** = Lista simples → Opções da lista "Dinâmica" → Categoria da fonte "Entidades" → Fonte "Listagem de entidades da Suíte" → Valor `id` → Descrição `nome`. No script, ela é lida como `parametros.entidade.selecionado.valor`.
+3. **Entidade** = Lista simples → Opções da lista "Dinâmica" → Categoria da fonte "Entidades" → Fonte "Listagem de entidades da Suíte" → Valor `id` → Descrição `nome`. No script, ela é lida como `parametros.entidade.selecionado.valor`. Sem entidade escolhida, as fontes trazem todas as entidades do banco do contexto.
+   - **Lista que depende de outro parâmetro** (ex.: almoxarifados da entidade escolhida): FILTROS AVANÇADOS do parâmetro, ver `conhecimento/_geral/licoes/2026-11-27-lista-dependente-de-outro-parametro.md`. No editor de **script** esse filtro é um `textarea`; não use `querySelectorAll('.CodeMirror')` nele, porque pega o editor principal.
 4. **Lista estática** (por exemplo, "Agrupar por"): Opções da lista "Estática". Na grade, clique na célula Valor e digite, clique na célula Descrição e digite, marque Padrão na primeira linha e use "+ OPÇÃO" para a próxima. No script: `parametros.x.selecionado?.valor`.
 5. Obrigatório (`__sel('Sim')`), quando for o caso.
 6. Clique em "SALVAR E ADICIONAR NOVO" (ou "SALVAR" no último) por JS, pelo texto do botão. Feche com FECHAR.

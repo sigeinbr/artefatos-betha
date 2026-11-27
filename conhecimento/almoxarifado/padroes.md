@@ -35,6 +35,10 @@ se ((m.tipoMovimento == 'ENTRADA' && m.entradaMaterial.situacaoEntrada != 'FINAL
 
 Visto em: `demonstrativo-mensal-das-operacoes`, `balancete-anual-de-entrada-e-saida`, `relacao-de-entradas-rj`.
 
+## Relatório de entradas por período (validado)
+
+`demandas/2026-11-27-porto-real-entradas-almoxarifado/fonte.groovy`: busca em `entradaMaterial` com `situacaoEntrada = 'FINALIZADA'` e `dataEntrada` entre `'yyyy-MM-dd'T'00:00:00'` e `'...23:59:59'` (sem aspas no critério-texto, como em `relacao-de-entradas-rj`), entidade e almoxarifado opcionais, grupo "Entidade - Almoxarifado" e ordenação feita na fonte (o .jrxml não tem `sortField`, porque a data vai como texto `dd/MM/yyyy`).
+
 ## Parâmetros comuns
 
 - `p_almoxarifado`: lista múltipla, quase sempre obrigatória (`parametros.p_almoxarifado.selecionados.valor`, usada com `in (...)`).

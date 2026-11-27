@@ -43,6 +43,13 @@ Outros sistemas usados nas fontes do Almoxarifado: `Dados.contratos.v1.empenhos`
 | `naturezaMovimentacao(descricao)` | natureza (compra, doação, transferência...) | nota-de-entrada |
 | `organograma(numero, descricao)`, `almoxarifado(id, descricao)` | destino | nota-de-entrada |
 
+**Confirmado na demanda 2026-11-27-porto-real-entradas-almoxarifado** (execução Concluído, totais conferidos):
+- `numeroComprovante` = "Número do comprovante/NF" e `valorEntrada` = "Valor do comprovante/NF" (descrições do Explorar fontes de dados).
+- **Não existe data da NF** em `entradaMaterial`. Os campos de data são `dataEntrada` e `dataCadastro`.
+- `entidade(id, nome)` funciona direto na busca de entradas; `estornada` (Boolean) e `serie` também existem.
+- `valorEntrada` pode diferir de `valorTotalItens` (106 de 3311 entradas em 2025, numa prefeitura).
+- Sem filtro de entidade, a busca traz as entradas de **todas as entidades do banco** do contexto (prefeitura, câmara, fundos).
+
 **Exemplo de referência para "entradas por fornecedor/processo/nota":** `exemplos/almoxarifado/relacao-de-entradas-rj/` e `exemplos/almoxarifado/nota-de-entrada-rj/`.
 
 ## Dados.almoxarifado.v1.saidaMaterial
@@ -54,6 +61,10 @@ Outros sistemas usados nas fontes do Almoxarifado: `Dados.contratos.v1.empenhos`
 | `organograma(id, numero, descricao)`, `localEntrega(descricao)` | quem recebeu | relatorio-de-saidas-por-centro-de-custo |
 | `responsavel(matricula, pessoa(nome), cargo(nome))`, `responsavelRetirada(...)` | responsáveis | nota-de-saida-rj |
 | `naturezaMovimentacao(id, descricao, classificacao)` | natureza (consumo, transferência...) | nota-de-saida-rj |
+
+## Dados.almoxarifado.v1.almoxarifados
+
+`id`, `descricao`, `entidade(id, ...)`. É a fonte "Listagem dos almoxarifados" (categoria Geral) para parâmetros de lista; filtre pela entidade escolhida com o filtro avançado de `conhecimento/_geral/licoes/2026-11-27-lista-dependente-de-outro-parametro.md`.
 
 ## Dados.almoxarifado.v1.posicaoEstoque
 

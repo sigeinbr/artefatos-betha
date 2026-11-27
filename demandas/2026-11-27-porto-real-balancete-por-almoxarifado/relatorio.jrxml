@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="BalancetePorAlmoxarifado" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" whenResourceMissingType="Key">
+	<parameter name="RELATORIO_TITULO" class="java.lang.String"/>
+	<parameter name="RELATORIO_PARAMETROS" class="java.lang.String"/>
+	<parameter name="RELATORIO_PROTOCOLO_EXECUCAO" class="java.lang.String"/>
+	<parameter name="RELATORIO_VERSAO_NUM" class="java.lang.String"/>
+	<parameter name="RELATORIO_VERSAO_DATA" class="java.lang.String"/>
+	<parameter name="ENTIDADE_NOME" class="java.lang.String"/>
+	<parameter name="ENTIDADE_BRASAO" class="java.awt.Image"/>
+	<parameter name="BTH_ENTIDADE_ESTADO" class="java.lang.String"/>
+	<parameter name="USUARIO_ID" class="java.lang.String"/>
+	<parameter name="SISTEMA_NOME" class="java.lang.String"/>
+	<parameter name="DESENVOLVEDOR_NOME" class="java.lang.String"/>
+	<field name="entidade" class="java.lang.String"/>
+	<field name="almoxarifado" class="java.lang.String"/>
+	<field name="saldoAnterior" class="java.math.BigDecimal"/>
+	<field name="entradas" class="java.math.BigDecimal"/>
+	<field name="saidas" class="java.math.BigDecimal"/>
+	<field name="saldoAtual" class="java.math.BigDecimal"/>
+	<variable name="saldoAnterior_r" class="java.math.BigDecimal" calculation="Sum"><variableExpression><![CDATA[$F{saldoAnterior}]]></variableExpression></variable>
+	<variable name="entradas_r" class="java.math.BigDecimal" calculation="Sum"><variableExpression><![CDATA[$F{entradas}]]></variableExpression></variable>
+	<variable name="saidas_r" class="java.math.BigDecimal" calculation="Sum"><variableExpression><![CDATA[$F{saidas}]]></variableExpression></variable>
+	<variable name="saldoAtual_r" class="java.math.BigDecimal" calculation="Sum"><variableExpression><![CDATA[$F{saldoAtual}]]></variableExpression></variable>
+	<variable name="saldoAnterior_g" class="java.math.BigDecimal" resetType="Group" resetGroup="Entidade" calculation="Sum"><variableExpression><![CDATA[$F{saldoAnterior}]]></variableExpression></variable>
+	<variable name="entradas_g" class="java.math.BigDecimal" resetType="Group" resetGroup="Entidade" calculation="Sum"><variableExpression><![CDATA[$F{entradas}]]></variableExpression></variable>
+	<variable name="saidas_g" class="java.math.BigDecimal" resetType="Group" resetGroup="Entidade" calculation="Sum"><variableExpression><![CDATA[$F{saidas}]]></variableExpression></variable>
+	<variable name="saldoAtual_g" class="java.math.BigDecimal" resetType="Group" resetGroup="Entidade" calculation="Sum"><variableExpression><![CDATA[$F{saldoAtual}]]></variableExpression></variable>
+	<group name="Entidade" isReprintHeaderOnEachPage="true">
+		<groupExpression><![CDATA[$F{entidade}]]></groupExpression>
+		<groupHeader>
+			<band height="18">
+				<textField isStretchWithOverflow="true">
+					<reportElement x="0" y="2" width="555" height="15"/>
+					<textElement verticalAlignment="Bottom" markup="html"><font fontName="Arial" size="10"/></textElement>
+					<textFieldExpression><![CDATA["<b>Entidade: </b>" + $F{entidade}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="20">
+				<textField>
+					<reportElement x="0" y="0" width="235" height="15"/>
+					<box leftPadding="2" rightPadding="2"><topPen lineWidth="0.5"/></box>
+					<textElement verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
+					<textFieldExpression><![CDATA["Total da entidade (" + $V{Entidade_COUNT} + " almoxarifados)"]]></textFieldExpression>
+				</textField>
+				<textField pattern="#,##0.00;-#,##0.00">
+					<reportElement x="235" y="0" width="80" height="15"/>
+					<box leftPadding="2" rightPadding="2"><topPen lineWidth="0.5"/></box>
+					<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
+					<textFieldExpression><![CDATA[$V{saldoAnterior_g}]]></textFieldExpression>
+				</textField>
+				<textField pattern="#,##0.00;-#,##0.00">
+					<reportElement x="315" y="0" width="80" height="15"/>
+					<box leftPadding="2" rightPadding="2"><topPen lineWidth="0.5"/></box>
+					<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
+					<textFieldExpression><![CDATA[$V{entradas_g}]]></textFieldExpression>
+				</textField>
+				<textField pattern="#,##0.00;-#,##0.00">
+					<reportElement x="395" y="0" width="80" height="15"/>
+					<box leftPadding="2" rightPadding="2"><topPen lineWidth="0.5"/></box>
+					<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
+					<textFieldExpression><![CDATA[$V{saidas_g}]]></textFieldExpression>
+				</textField>
+				<textField pattern="#,##0.00;-#,##0.00">
+					<reportElement x="475" y="0" width="80" height="15"/>
+					<box leftPadding="2" rightPadding="2"><topPen lineWidth="0.5"/></box>
+					<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
+					<textFieldExpression><![CDATA[$V{saldoAtual_g}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupFooter>
+	</group>
+	<pageHeader>
+		<band height="76" splitType="Stretch">
+			<image>
+				<reportElement x="4" y="5" width="50" height="50"/>
+				<imageExpression><![CDATA[$P{ENTIDADE_BRASAO}]]></imageExpression>
+			</image>
+			<textField>
+				<reportElement x="60" y="0" width="370" height="17"/>
+				<textElement><font fontName="Arial" size="14"/></textElement>
+				<textFieldExpression><![CDATA[$P{BTH_ENTIDADE_ESTADO}.toUpperCase()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="60" y="22" width="370" height="15"/>
+				<textElement><font fontName="Arial" size="12"/></textElement>
+				<textFieldExpression><![CDATA[$P{ENTIDADE_NOME}.toUpperCase()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="60" y="43" width="370" height="15"/>
+				<textElement><font fontName="Arial" size="10" isBold="true"/></textElement>
+				<textFieldExpression><![CDATA[$P{RELATORIO_TITULO}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="472" y="0" width="33" height="12"/>
+				<textElement><font fontName="Arial" size="9"/></textElement>
+				<text><![CDATA[Página:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="505" y="0" width="22" height="12"/>
+				<textElement textAlignment="Right"><font fontName="Arial" size="9"/></textElement>
+				<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="527" y="0" width="10" height="12"/>
+				<textElement textAlignment="Center"><font fontName="Arial" size="9"/></textElement>
+				<text><![CDATA[/]]></text>
+			</staticText>
+			<textField evaluationTime="Report">
+				<reportElement x="533" y="0" width="22" height="12"/>
+				<textElement textAlignment="Right"><font fontName="Arial" size="9"/></textElement>
+				<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="472" y="14" width="22" height="12"/>
+				<textElement><font fontName="Arial" size="9"/></textElement>
+				<text><![CDATA[Data:]]></text>
+			</staticText>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="494" y="14" width="61" height="12"/>
+				<textElement textAlignment="Right"><font fontName="Arial" size="9"/></textElement>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="60" y="64" width="50" height="12">
+					<printWhenExpression><![CDATA[!$P{RELATORIO_PARAMETROS}.isEmpty()]]></printWhenExpression>
+				</reportElement>
+				<textElement><font fontName="Arial" size="9"/></textElement>
+				<text><![CDATA[Filtros:]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="113" y="64" width="442" height="12"/>
+				<textElement><font fontName="Arial" size="9"/></textElement>
+				<textFieldExpression><![CDATA[$P{RELATORIO_PARAMETROS}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="15">
+			<staticText>
+				<reportElement x="0" y="0" width="235" height="15"/>
+				<box leftPadding="2" rightPadding="2"><bottomPen lineWidth="0.5"/></box>
+				<textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
+				<text><![CDATA[Almoxarifado]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="235" y="0" width="80" height="15"/>
+				<box leftPadding="2" rightPadding="2"><bottomPen lineWidth="0.5"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
+				<text><![CDATA[Saldo anterior]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="315" y="0" width="80" height="15"/>
+				<box leftPadding="2" rightPadding="2"><bottomPen lineWidth="0.5"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
+				<text><![CDATA[Entradas]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="395" y="0" width="80" height="15"/>
+				<box leftPadding="2" rightPadding="2"><bottomPen lineWidth="0.5"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
+				<text><![CDATA[Saídas]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="475" y="0" width="80" height="15"/>
+				<box leftPadding="2" rightPadding="2"><bottomPen lineWidth="0.5"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
+				<text><![CDATA[Saldo atual]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="13" splitType="Prevent">
+			<textField isStretchWithOverflow="true">
+				<reportElement stretchType="RelativeToTallestObject" x="0" y="0" width="235" height="13"/>
+				<box topPadding="1" leftPadding="2" bottomPadding="1" rightPadding="2"/>
+				<textElement textAlignment="Left"><font fontName="Arial" size="8"/></textElement>
+				<textFieldExpression><![CDATA[$F{almoxarifado}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" pattern="#,##0.00;-#,##0.00">
+				<reportElement stretchType="RelativeToTallestObject" x="235" y="0" width="80" height="13"/>
+				<box topPadding="1" leftPadding="2" bottomPadding="1" rightPadding="2"/>
+				<textElement textAlignment="Right"><font fontName="Arial" size="8"/></textElement>
+				<textFieldExpression><![CDATA[$F{saldoAnterior}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" pattern="#,##0.00;-#,##0.00">
+				<reportElement stretchType="RelativeToTallestObject" x="315" y="0" width="80" height="13"/>
+				<box topPadding="1" leftPadding="2" bottomPadding="1" rightPadding="2"/>
+				<textElement textAlignment="Right"><font fontName="Arial" size="8"/></textElement>
+				<textFieldExpression><![CDATA[$F{entradas}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" pattern="#,##0.00;-#,##0.00">
+				<reportElement stretchType="RelativeToTallestObject" x="395" y="0" width="80" height="13"/>
+				<box topPadding="1" leftPadding="2" bottomPadding="1" rightPadding="2"/>
+				<textElement textAlignment="Right"><font fontName="Arial" size="8"/></textElement>
+				<textFieldExpression><![CDATA[$F{saidas}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" pattern="#,##0.00;-#,##0.00">
+				<reportElement stretchType="RelativeToTallestObject" x="475" y="0" width="80" height="13"/>
+				<box topPadding="1" leftPadding="2" bottomPadding="1" rightPadding="2"/>
+				<textElement textAlignment="Right"><font fontName="Arial" size="8"/></textElement>
+				<textFieldExpression><![CDATA[$F{saldoAtual}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="24">
+			<textField>
+				<reportElement x="40" y="0" width="515" height="12"/>
+				<textElement textAlignment="Right"><font fontName="Arial" size="9"/></textElement>
+				<textFieldExpression><![CDATA["Protocolo: " + $P{RELATORIO_PROTOCOLO_EXECUCAO} + "    Usuário: " + $P{USUARIO_ID} + "    Versão: " + $P{RELATORIO_VERSAO_NUM} + " de " + $P{RELATORIO_VERSAO_DATA}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="40" y="12" width="515" height="12"/>
+				<textElement textAlignment="Right"><font fontName="Arial" size="9"/></textElement>
+				<textFieldExpression><![CDATA["Desenvolvedor: " + $P{DESENVOLVEDOR_NOME} + "    Sistema: " + $P{SISTEMA_NOME}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="20">
+			<textField>
+				<reportElement x="0" y="0" width="235" height="15"/>
+				<box leftPadding="2" rightPadding="2"><topPen lineWidth="0.5"/></box>
+				<textElement verticalAlignment="Middle"><font fontName="Arial" size="9" isBold="true"/></textElement>
+				<textFieldExpression><![CDATA["Total geral (" + $V{REPORT_COUNT} + " almoxarifados)"]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00;-#,##0.00">
+				<reportElement x="235" y="0" width="80" height="15"/>
+				<box leftPadding="2" rightPadding="2"><topPen lineWidth="0.5"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="9" isBold="true"/></textElement>
+				<textFieldExpression><![CDATA[$V{saldoAnterior_r}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00;-#,##0.00">
+				<reportElement x="315" y="0" width="80" height="15"/>
+				<box leftPadding="2" rightPadding="2"><topPen lineWidth="0.5"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="9" isBold="true"/></textElement>
+				<textFieldExpression><![CDATA[$V{entradas_r}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00;-#,##0.00">
+				<reportElement x="395" y="0" width="80" height="15"/>
+				<box leftPadding="2" rightPadding="2"><topPen lineWidth="0.5"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="9" isBold="true"/></textElement>
+				<textFieldExpression><![CDATA[$V{saidas_r}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00;-#,##0.00">
+				<reportElement x="475" y="0" width="80" height="15"/>
+				<box leftPadding="2" rightPadding="2"><topPen lineWidth="0.5"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="9" isBold="true"/></textElement>
+				<textFieldExpression><![CDATA[$V{saldoAtual_r}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

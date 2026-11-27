@@ -32,6 +32,11 @@ Outros sistemas usados nas fontes do Almoxarifado: `Dados.contratos.v1.empenhos`
 | `entradaMaterial(situacaoEntrada, numeroEntrada, dataEntrada, fornecedor(pessoa(nome)), numeroComprovante, naturezaMovimentacao(descricao))` | dados da entrada que gerou o movimento | demonstrativo-mensal-das-operacoes |
 | `saidaMaterial(situacaoSaida, numeroSaida, dataSaida, naturezaMovimentacao(descricao), organograma(...))` | dados da saída que gerou o movimento | demonstrativo-mensal-das-operacoes |
 
+**Confirmado na demanda 2026-11-27-porto-real-balancete-por-almoxarifado** (totais conferidos contra as notas):
+- `entidade(id, nome)` e `almoxarifado(id, descricao)` funcionam direto na busca do movimento; o critério aceita `entidade.id = X` e `almoxarifado.id in (...)`.
+- `entradaMaterial(situacaoEntrada)` e `saidaMaterial(situacaoSaida)` vêm no próprio movimento. Numa prefeitura, até 31/12/2025, nenhum movimento tinha nota não finalizada.
+- A soma de `valorTotalMovimento` por almoxarifado é igual à soma de `valorTotalItens` das notas de entrada e de saída `FINALIZADA`.
+
 ## Dados.almoxarifado.v1.entradaMaterial
 
 | Campo | Significado | Visto em |
@@ -62,9 +67,11 @@ Outros sistemas usados nas fontes do Almoxarifado: `Dados.contratos.v1.empenhos`
 | `responsavel(matricula, pessoa(nome), cargo(nome))`, `responsavelRetirada(...)` | responsáveis | nota-de-saida-rj |
 | `naturezaMovimentacao(id, descricao, classificacao)` | natureza (consumo, transferência...) | nota-de-saida-rj |
 
+**Confirmado na demanda 2026-11-27-porto-real-balancete-por-almoxarifado:** `dataSaida`, `situacaoSaida`, `valorTotalItens`, `entidade(id)` e `almoxarifado(id)` na mesma busca; `dataSaida` aceita o critério-texto sem aspas (`dataSaida <= 2025-12-31T23:59:59`).
+
 ## Dados.almoxarifado.v1.almoxarifados
 
-`id`, `descricao`, `entidade(id, ...)`. É a fonte "Listagem dos almoxarifados" (categoria Geral) para parâmetros de lista; filtre pela entidade escolhida com o filtro avançado de `conhecimento/_geral/licoes/2026-11-27-lista-dependente-de-outro-parametro.md`.
+`id`, `descricao`, `entidade(id, ...)`. No diálogo do parâmetro, a Descrição é a coluna `descricao` (vem como "descricao (opcional)"). É a fonte "Listagem dos almoxarifados" (categoria Geral) para parâmetros de lista; filtre pela entidade escolhida com o filtro avançado de `conhecimento/_geral/licoes/2026-11-27-lista-dependente-de-outro-parametro.md`.
 
 ## Dados.almoxarifado.v1.posicaoEstoque
 

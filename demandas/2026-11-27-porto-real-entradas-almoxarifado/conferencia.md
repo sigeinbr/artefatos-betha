@@ -22,6 +22,7 @@ entidade_contexto: PREFEITURA MUNICIPAL DE PORTO REAL
 | 9 | Parâmetro Almoxarifado (opcional, só da entidade selecionada) | `p_almoxarifado`, filtro avançado por `entidade.id` | sim |
 | 10 | Data início e data fim (obrigatórias) | `p_dataInicial`, `p_dataFinal` | sim |
 | 11 | Agrupador por entidade e almoxarifado (mesmo grupo) | grupo "Entidade - Almoxarifado" | sim |
+| 12 | Grupo repetido em todas as páginas | `isReprintHeaderOnEachPage="true"` no grupo | sim |
 
 ## Totais
 
@@ -46,7 +47,7 @@ Consulta independente: `[AGENTE] Conferência - almoxarifado` (script 9390402), 
 ## Execuções
 
 - Fonte `[AGENTE] Fonte - Entradas do almoxarifado - Porto Real` (script 9390399), versão 1: Concluído (3,8 s). Versão 2 só corrige o filtro da lista de almoxarifados. Versão 3 troca R$ Entrada para a soma dos itens.
-- Relatório `[AGENTE] Entradas do almoxarifado - Porto Real` (relatório 3192148): versão 2 Concluído (65 páginas), versão 3 Concluído (9 páginas, com filtros). Com a fonte v3 (soma dos itens), sem filtros: Concluído (65 páginas), 3311 registros e 17.301.529,94.
+- Relatório `[AGENTE] Entradas do almoxarifado - Porto Real` (relatório 3192148): versão 2 Concluído (65 páginas), versão 3 Concluído (9 páginas, com filtros). Com a fonte v3 (soma dos itens), sem filtros: Concluído (65 páginas), 3311 registros e 17.301.529,94. Versão 4 (cabeçalho do grupo repetido em cada página, `isReprintHeaderOnEachPage`): Concluído (67 páginas), mesmos 3311 registros e 17.301.529,94; conferido nas páginas 2 e 67, que abrem com "Entidade - Almoxarifado".
 
 ## Observações para o técnico
 

@@ -28,6 +28,7 @@ tecnico: elieltf
 | 9 | Entidade + almoxarifado | grupo | um único grupo "Entidade - Almoxarifado" |
 | 10 | Data de entrada, depois id | ordenação | |
 | 11 | Soma de R$ Entrada | total | por grupo e geral |
+| 12 | Grupo repetido em todas as páginas | layout | pedido do técnico depois da entrega; `isReprintHeaderOnEachPage` |
 
 ## Decisões sobre ambiguidades
 

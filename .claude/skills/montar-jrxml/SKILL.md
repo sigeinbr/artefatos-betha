@@ -18,7 +18,7 @@ description: Gera o layout .jrxml (JasperReports) de um relatório Betha a parti
    Os parâmetros não aparecem em lugar nenhum além de `$P{RELATORIO_PARAMETROS}` (linha "Filtros"), que a plataforma monta sozinha.
 4. **CAMPOS:** um `<field name="<campo do esquema>" class="...">` por campo. Tipos: `caracter→java.lang.String`, `inteiro→java.lang.Long`, `numero→java.math.BigDecimal`, `data→java.util.Date`. O nome tem que ser **idêntico** ao do esquema.
 5. **ORDENACAO:** `<sortField>` pelos campos de agrupamento e depois pela ordem pedida.
-6. **TOTAIS / GRUPOS:** para cada total, crie uma variável `Sum`, uma geral e uma por grupo, se houver grupos. O grupo tem cabeçalho `"<b>Rótulo: </b>" + $F{campo}` (markup html) e rodapé com "Total de registros do grupo: " + `$V{<Grupo>_COUNT}` e os totais.
+6. **TOTAIS / GRUPOS:** para cada total, crie uma variável `Sum`, uma geral e uma por grupo, se houver grupos. O grupo tem cabeçalho `"<b>Rótulo: </b>" + $F{campo}` (markup html) e rodapé com "Total de registros do grupo: " + `$V{<Grupo>_COUNT}` e os totais. Para o grupo aparecer no topo de cada página quando atravessa páginas, use `<group name="..." isReprintHeaderOnEachPage="true">` (pedido do técnico em 2026-11-27; validado no relatório de entradas do Almoxarifado).
 7. **COLUNAS / DETALHE:**
    - as larguras somam 555 px;
    - texto à esquerda, números à direita;

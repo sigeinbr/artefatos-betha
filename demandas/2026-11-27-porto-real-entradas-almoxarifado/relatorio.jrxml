@@ -20,7 +20,7 @@
 	<field name="valorEntrada" class="java.math.BigDecimal"/>
 	<variable name="totalGeral" class="java.math.BigDecimal" calculation="Sum"><variableExpression><![CDATA[$F{valorEntrada}]]></variableExpression></variable>
 	<variable name="totalGrupo" class="java.math.BigDecimal" resetType="Group" resetGroup="Grupo" calculation="Sum"><variableExpression><![CDATA[$F{valorEntrada}]]></variableExpression></variable>
-	<group name="Grupo">
+	<group name="Grupo" isReprintHeaderOnEachPage="true">
 		<groupExpression><![CDATA[$F{grupo}]]></groupExpression>
 		<groupHeader>
 			<band height="18">

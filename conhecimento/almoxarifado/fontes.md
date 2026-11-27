@@ -47,7 +47,7 @@ Outros sistemas usados nas fontes do Almoxarifado: `Dados.contratos.v1.empenhos`
 - `numeroComprovante` = "Número do comprovante/NF" e `valorEntrada` = "Valor do comprovante/NF" (descrições do Explorar fontes de dados).
 - **Não existe data da NF** em `entradaMaterial`. Os campos de data são `dataEntrada` e `dataCadastro`.
 - `entidade(id, nome)` funciona direto na busca de entradas; `estornada` (Boolean) e `serie` também existem.
-- `valorEntrada` pode diferir de `valorTotalItens` (106 de 3311 entradas em 2025, numa prefeitura).
+- `valorEntrada` (valor da NF) pode diferir de `valorTotalItens` (soma dos itens): 106 de 3311 entradas em 2025, numa prefeitura, com diferença total de R$ 1.522,00. Quando o pedido diz "valor da entrada", pergunte qual dos dois; nessa demanda o técnico escolheu a soma dos itens.
 - Sem filtro de entidade, a busca traz as entradas de **todas as entidades do banco** do contexto (prefeitura, câmara, fundos).
 
 **Exemplo de referência para "entradas por fornecedor/processo/nota":** `exemplos/almoxarifado/relacao-de-entradas-rj/` e `exemplos/almoxarifado/nota-de-entrada-rj/`.

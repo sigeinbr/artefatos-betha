@@ -21,7 +21,7 @@ tecnico: elieltf
 | 2 | Número NF | coluna | `entradaMaterial.numeroComprovante` |
 | 3 | Data NF | coluna | campo a localizar; nenhum exemplo usa |
 | 4 | Fornecedor | coluna | `fornecedor.pessoa.nome` |
-| 5 | R$ Entrada | coluna | `valorEntrada` (a confirmar contra `valorTotalItens`) |
+| 5 | R$ Entrada | coluna | `valorTotalItens` (soma dos itens), por decisão do técnico |
 | 6 | Data início e data fim | filtro obrigatório | sobre `dataEntrada` |
 | 7 | Entidade | filtro opcional | |
 | 8 | Almoxarifado | filtro opcional | a lista mostra só os almoxarifados da entidade escolhida |
@@ -34,3 +34,4 @@ tecnico: elieltf
 - Entidade e período de teste → PREFEITURA MUNICIPAL DE PORTO REAL, 2025.
 - Se não existir campo de data da NF → coluna em branco e limitação registrada.
 - Situação da entrada → só entradas FINALIZADA, como nos exemplos do sistema (decisão do agente).
+- R$ Entrada → **soma dos itens** (`valorTotalItens`), e não o valor do comprovante/NF (`valorEntrada`). Pedido do técnico depois da primeira entrega (2026-11-27).

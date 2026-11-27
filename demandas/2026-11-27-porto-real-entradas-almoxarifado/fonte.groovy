@@ -35,7 +35,8 @@ se (p_almoxarifado ?: falso) {
   criterio += " and almoxarifado.id = $p_almoxarifado"
 }
 
-campos = "id, dataEntrada, numeroComprovante, valorEntrada, fornecedor(pessoa(nome)), almoxarifado(id, descricao), entidade(id, nome)"
+// R$ Entrada = soma dos itens (valorTotalItens), pedido do técnico em 2026-11-27
+campos = "id, dataEntrada, numeroComprovante, valorTotalItens, fornecedor(pessoa(nome)), almoxarifado(id, descricao), entidade(id, nome)"
 entradas = Dados.almoxarifado.v1.entradaMaterial.busca(criterio: criterio, campos: campos)
 
 texto = { v -> v ? ("" + v).trim() : "" }
@@ -48,7 +49,7 @@ percorrer (entradas) { e ->
     data: e.dataEntrada,
     numeroNF: texto(e.numeroComprovante),
     fornecedor: texto(e.fornecedor?.pessoa?.nome) ?: "Não informado",
-    valorEntrada: e.valorEntrada ?: 0
+    valorEntrada: e.valorTotalItens ?: 0
   ]
 }
 

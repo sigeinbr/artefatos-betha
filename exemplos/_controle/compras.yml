@@ -1,0 +1,254 @@
+extraidos:
+  008aa50c-b558-41f8-970a-993b3997e08e: modelo-de-preenchimento-para-cotacao-rj
+  00b011bc-c065-44c9-be7a-a336af5a0e91: atos-juridicos-3-1-6-cotacoes-dos-participantes-itens
+  019d11fd-7624-4c37-b0ee-dbcf39693c74: ata-de-registro-de-preco-por-fornecedor
+  02f7377c-eb5d-46ce-b75a-1ab9f8a5b949: bbmnet-importacao-mudanca-de-parametros
+  04ba1a18-1f0b-4c63-bd4f-7dd377c79011: detalhamento-dos-itens-do-processo-por-despesa
+  05498dac-91c4-4a6f-a21e-6ae0c77d3f8f: relatorio-para-publicacao-na-imprensa-oficial-processos-homologados
+  06c51dee-1b69-43c5-b551-085edda0cfc0: quadro-comparativo-de-preco-por-lote-pmr
+  07b87b3e-c086-4821-820f-7680981e767d: ata-de-registro-de-preco-rj
+  0a09290a-83a9-4efc-9fc9-9813a4daa447: relacao-dos-documentos-dos-fornecedores
+  0aea5880-a896-4b82-82ea-62370c003f01: relacao-dos-itens-dos-processos-rj
+  0bd10d25-2c21-4d64-a1ba-33ff79638182: autorizacao-de-abertura-de-processo-rj
+  0c1ea55f-177b-4dc2-862b-31d4f9b9882e: nota-de-solicitacao-de-compra-novo-dfd
+  0d2d796b-5585-44b8-a6a2-660f0c75896f: listagem-de-itens-das-atas-de-registro-de-preco
+  0efa2e27-d1ee-4f45-8516-010fbcc015b7: quadro-comparativo-de-precos-por-organograma
+  0fff5e56-0bd0-4dec-9b85-9dcb73d18d57: relatorio-temporal-de-periodo-entre-licitacao-homologacao-e-contrato-rj
+  117b299f-6649-4c23-82c9-c1edf1c1b95f: migracao-de-grupos-e-classes
+  12cb1ab5-16ca-4732-bb53-f60be6b63f61: relacao-dos-processos-por-data-e-hora-de-julgamento
+  163666aa-d654-4ae2-8e79-341b9a9f9faa: ata-de-registro-de-precos-pmr
+  164d8464-93ed-4fea-a106-4537d649c46b: relatorio-de-fornecedores
+  177ae129-6a08-42b6-b218-ab17089a8bc7: classificacao-automatica-classificado-para-lance
+  19af336f-3951-437e-a198-e308dcf12cb3: itens-desertos-rj
+  1a3e0233-9a20-44ce-b236-1fbfcb922a8c: nota-de-solicitacao-de-compra-novo
+  1bf89d9b-c7f3-41a3-88b3-987a1d408c8d: relatorio-de-permissoes-de-acessos-por-usuario
+  1cb5891b-1152-42ce-88a8-08bfa28d9fa8: bbmnet-exportacao-resumido-por-processo-rj
+  1d028c03-a61d-494a-90a5-2177b22620f3: processos-homologados-por-periodo-rj
+  20ad307a-bfdf-40f5-91d0-919f093649a1: nota-de-bloqueio
+  2132f987-c2c3-4504-acfc-40e290e1596e: relacao-das-compras-efetuadas-no-mes
+  221f11e6-9f1a-4639-a9d1-0a4810d6beef: relacao-dos-materiais-servicos-por-periodo
+  251d8335-ea1b-46ca-88dd-d4555cc1ef52: quadro-comparativo-de-precos-itens-por-lote-rj
+  2581ce14-0bdb-4b6e-9e76-6e89647dec3e: alterar-exige-registro-da-anvisa
+  25a0b398-a249-40d4-80f2-a59952e645ee: autorizacao-de-abertura-de-processo
+  25a413e2-fe6b-427a-9b2a-d720335f4c39: ata-de-registro-de-preco-pmrf
+  26bca32d-ed42-4696-8dd5-5466e10ca0cd: importacao-de-dados-de-dfd-layout-plano-de-compras-rj
+  281f2e30-3ade-4445-a62e-8f9847eb8852: nota-de-solicitacao-de-compra-com-desdobramento-da-despesa
+  2916074b-810b-4732-a737-151e3a9b3576: custom-ativar-itens-do-catalogo-de-materiais-e-servicos
+  2b424ca9-b50c-42f2-b046-3c243a07dc79: ata-de-reuniao-de-julgamento-de-propostas-com-assinante
+  2c8cacf5-f398-4e0f-81f5-68c8af683b3c: relatorio-de-desagio-do-processo
+  2eeb64b3-403a-4b27-8c76-ad6823d1bb8b: exportacao-de-dados-de-dfd-layout-pca-analitico-rj
+  2ef10a27-4e1c-4113-94c3-9994cd9d5c81: bbmnet-exportacao-completo-por-processo
+  2f44010e-917a-47a5-82d6-6d3bee6324f0: custom-lancar-materiais-em-solicitacao
+  31398f5b-20e3-4712-a196-8a2a7fb7786b: relatorio-de-materiais-servicos-inconsistentes-do-pca
+  330b239b-3675-44e8-a480-2a0025093025: nota-de-solicitacao-de-compra-rj
+  33878c14-a04d-47b0-b9e4-280eb15384b2: transparencia-cloud-envio-de-dados-protocolo
+  353d3585-e31f-4d48-a68b-c49bc1879603: ata-da-sessao-publica-do-pregao-presencial-unificado
+  353f2f80-2dd1-453f-ae90-b35f4fefbaed: importacao-autocotacao-cot
+  36095e72-1fe2-421f-a235-6b034db5de97: atos-juridicos-3-1-5-participantes
+  365f08c6-1504-4fd5-b4d2-845ed2d45f88: bbmnet-exportacao-resumido-por-processo
+  36b408a9-9b8e-48b5-a3cb-dfda508ae79e: daniel-esboco-fiscais-de-contratos
+  383d2880-ca23-4cf0-b7c6-3692e042319b: relatorio-de-cadastro-de-documento-de-formalizacao-de-demanda-dfd-rj
+  3941486f-69cb-4562-aae6-dc2b70f4d077: integracao-pregao-eletronico-licitanet
+  3ac104a6-69c4-4565-bcc7-eabd69f90cac: original-popular-dados-do-pca-no-cadastro-de-materiais
+  3d76a2df-f4a8-462f-9e22-8f1c069e2cfb: bbmnet-exportacao-completo-por-lote
+  4411b3d2-2d64-478d-8e30-532fb796fa2b: exportacaodadosprocessos
+  463d478d-0c70-46d8-8c96-fb063db77540: alterar-tipo-da-cota-dos-itens-em-lote-rj
+  47f70c86-4063-4e08-9556-fad3df32e8f5: gerar-itens-para-ata-de-reuniao-de-julgamento-de-propostas
+  4983b04b-1e48-4944-800a-68f2a3e4a511: relatorio-de-permissoes-compras
+  4cfc02f5-235a-446e-a466-9e454334a5f1: quadro-de-detalhamento-de-despesa-qdd-rj
+  5011a672-3653-4e14-b761-ced07a92939f: envio-do-pca-ao-pncp
+  50e46db3-a0a3-47e9-8e17-24f5d0c3419f: termo-de-homologacao-e-adjudicacao-unificado
+  523ac1bf-f489-4bfc-83e5-4bda9efb9826: pos-cotacao-quadro-comparativo-cotacao-de-preco-por-material-rj
+  540ff48c-ea9f-4c3e-acf1-69c2cfb2a3ff: inativar-itens-do-catalogo-de-materiais-e-servicos
+  55666dd9-5a4f-498a-ad00-c77ddb99883f: quadro-comparativo-cotacao-de-preco-por-fornecedor-rj
+  567911c4-1578-4381-827b-60e8b85f52dd: saldo-de-contratacoes-por-processo-administrativo
+  56b15c4e-ee1d-4070-be3f-6237c7a7393b: reestimula-processo-adm
+  5abdc0b5-37dc-4416-bbfa-3bb648734750: termo-de-homologacao-e-adjudicacao-licitacao-deserta-e-fracassada
+  5bcd7652-2fe4-4cff-a53b-247505fe5491: atos-juridicos-3-1-4-importacao-itens-lotes
+  5bdebb35-9f7c-47f5-b112-a3d47ff1987f: termo-de-homologacao-e-adjudicacao-rj
+  5fc9d108-3e45-4a81-ad66-6600eac3a803: bbmnet-exportacao-completo-por-processo-rj
+  612a39ca-bccd-4415-bb10-8c57b14de40f: bbmnet-exportacao-completo-por-lote-rj
+  61d0d1ae-f2a7-4550-80d1-53a242d336c8: listagem-de-itens-vencedores-do-processo-administrativo
+  62c2cbbc-0f3b-4964-a193-b71cbba35201: quadro-comparativo-cotacao-de-preco-por-material-rj-v2
+  63328491-a6d6-401e-b8ab-55757c3a6b1f: reestimula-contratos
+  636a6b8f-248d-415f-bbb4-4c8be58b8103: integracao-portal-de-compras-publicas
+  640094a4-4afe-4c56-ac49-79815e208804: relacao-de-materiais-pereciveis
+  6742ff60-b259-440c-a876-fbda72a46d87: quadro-comparativo-de-precos-itens-licitados-dinamico-rj
+  678e1b6f-706b-4e74-8b9c-d69458171331: bbmnet-exportacao-resumido-por-lote
+  67e23399-1960-4516-aa44-d587cb7b9196: ata-de-credenciamento-modelo-ii
+  680a64f0-4512-4803-8924-dbfdc5f2e6c9: agenda-de-licitacoes-pmr
+  693d263c-0008-46af-b3ed-8b02e5c85c06: integracao-pregao-eletronico-bll
+  69915b65-50e0-4ac0-9e48-13654385b630: ata-de-recebimento-e-abertura-de-documentacao
+  6a411f62-b861-4acf-877e-3e30010f4275: gerar-itens-para-ata-de-registro-de-precos
+  6ac1d69a-e22c-4707-83ef-385672000adc: geracao-de-dfds-por-historico-de-contratacao
+  6afb1d6e-e65e-41ca-96b7-94afa062bdcc: certificado-de-registro-cadastral-crc-novo
+  6ca93e14-d0c0-4d66-b36b-0d500a109a3e: pedro-c-aprovador-de-solicitacoes-em-massa-para-migracao
+  6cef3d7d-fea3-49a8-b6ff-5195799d206d: tce-rj-sigfis-gerar-informes-mensais
+  6e86ff8d-05a7-4804-a42c-fe8b3b4a65cc: ata-de-reuniao-de-julgamento-de-propostas-unificado-rj
+  6f02b091-2c77-475f-9847-04b01e6d5d78: relatorio-de-proposta-comercial-definitiva
+  71a7292a-4fa0-4697-bc91-6ec8b096959a: relatorio-de-proposta-comercial-definitiva-rj
+  728a6f22-7af1-4997-891a-5db4772ef314: relacao-de-itens-desertos-fracassados-e-cancelados-do-processo-administrativo-rj
+  7325ecff-c0f8-4a1d-bcfa-7d3f35892a1c: relacao-de-processos-administrativos-por-modalidade
+  7572ff28-b2e9-46d9-8ef6-c529749583e7: relacao-de-vencedores
+  785bc9af-8564-4912-a814-e2b380b4addb: portal-do-gestor-licitacoes
+  79a30a83-e9f2-4099-b18d-f504fabdffbd: nota-de-solicitacao-de-compra-samae
+  79d6d664-d213-41d5-a65d-67dc2019ff35: ata-de-reuniao-de-julgamento-de-propostas-unificado
+  7a159fa6-41de-465d-8a3a-c313df7e1d66: cidades-gerar-arquivos-mensais
+  7b31275c-6890-4470-9311-c81c6fc7561d: relatorio-de-cadastro-de-documento-de-formalizacao-de-demanda-dfd
+  7d159276-c4da-48b8-86bf-ad78a52fb662: relacao-de-vencedores-da-licitacao
+  82ae79d3-73a8-4276-9f5f-34b34884b894: relacao-de-processos-administrativos-por-modalidade-rj
+  82cbf538-fd65-479c-b91e-dfb44165cc38: auditoria-tcerj-relacao-de-processos-licitatorios-na-lei-14-133-2021
+  84b256c3-1f81-4180-9920-a0d19fd628e4: integracao-pregao-eletronico-bnc-bll-comprabr-pmr
+  89194241-6da3-4ab2-bf09-d8dd35725420: bbmnet-importacao-rj
+  89360b41-c135-4025-8361-efa3cffa6534: ata-oficial-de-registro-de-precos-pm-resende
+  89c16a3f-b51e-43bb-946a-22324024d437: pncp-limpeza-fonte-de-controle-excluir-numero-ano-de-compra
+  8d18e0a6-442d-4b32-9130-9debc9f57d9a: saldo-da-ata-de-registro-de-preco-por-organograma-rj
+  8ffda534-d39f-4383-80e2-39c5f3b483c2: ata-de-registro-de-preco-pmrf-14-133-21
+  925b9edd-31d3-47ec-8de4-b964a39a077f: historico-de-lances-do-pregao
+  97dde4d3-b8cb-4543-a905-5e2b2109e0a2: termo-de-homologacao-e-adjudicacao-com-itens
+  9876be43-810f-427d-87c9-f40845a09406: transparencia-cloud-envio-de-dados-pmr
+  9989e214-7c13-45d9-a2e6-f98beaa6b772: integracao-pregao-eletronico-bnc-bll-comprabr
+  9ac23b77-de21-49d2-9c33-8dd98411c432: inserir-manualmente-dados-do-pncp-na-fonte
+  9b6d9c56-007d-4a15-94d4-ba3b13733d06: materiais-especificacao-dos-processos-administrativos-sem-a-informacao-do-catmat-catser
+  9b8ad8c8-79c2-4db9-bf5e-bd9adac82e62: nota-de-solicitacao-de-compra
+  a05e3f8a-8171-4590-8f45-e3a0a622ca37: saldo-da-ata-de-registro-de-preco-rj
+  a36f1590-fccc-4985-9164-47f198fc2130: ata-de-registro-de-precos
+  a543e675-feb2-403b-a6ef-2708585157f1: relacao-de-materiais-e-servicos-excel
+  a60e9b34-9b00-4754-988c-8fad99e4cada: custom-importar-materiais-por-csv
+  a678b27e-a787-4fdd-badc-6de02e256c7b: relacao-dos-itens-do-processo-licitatorio-para-cotacao-rj
+  a6dd0142-5895-49ed-93c8-fe3aa43e84b5: deletar-dfd-em-massa
+  a808d283-84d6-44c3-a734-549a4102633e: custom-ata-de-registro-de-precos
+  a93d3eb4-3ae1-4f34-95d8-fdd29fcdb464: ata-de-registro-de-preco-compra-por-fornecedor-modelo-ii
+  aa506dd6-cf2e-4f1a-afff-3fcaf7418eb1: demonstrativo-de-economicidade
+  ab1fb66d-116e-427b-bb09-d8cca2cbb005: gerador-do-arquivo-do-bps-fmsr
+  ab34ca6a-c954-4c07-a922-2636ba8a7fef: pcp-validador-de-caracteres-unicode-ascii-acentuacao
+  ad663303-d3dd-480d-b0bb-67312e835458: atos-juridicos-3-1-6-cotacoes-dos-participantes-lotes
+  ae2770f3-189f-4cee-b0bc-17253cc887e9: ata-de-registro-de-precos-periodo-de-vigencia
+  af2a9a9e-b794-47da-8ae1-948d183752a2: quadro-comparativo-cotacao-de-preco-por-material
+  b149576b-d3c4-42b8-aa89-18ad96575686: custom-adicionar-numero-do-processo-no-objeto
+  b3ae6674-c0a0-4105-9d15-460bc3a9f08a: importacao-de-csv-em-dfd
+  b7a7b900-f5e6-476d-807b-b76ef97f8670: envio-de-dados-ao-portal-da-transparencia
+  b8e84210-a8d3-4edd-90da-dd39cf89ce8c: transparencia-cloud-envio-de-dados
+  baba1e3d-fb09-438a-9ab6-3496312e62db: relacao-dos-processos-administrativos
+  bb30e960-c0a0-44e0-be3e-f1ddb548d7a3: integracao-licitar-digital
+  bc0a5c09-c721-471b-b3ba-660561b4f20a: edital-dos-processos-administrativos
+  bc2df447-c843-427e-a67d-202e83e0fb13: controle-de-saldos-do-registro-de-preco
+  bd079aba-4264-4d34-b773-e49f662309d7: bbmnet-importacao
+  bd27d00e-eaa1-4485-86b7-d6c869cbc4a8: custom-ativar-itens-do-catalogo-de-materiais-e-servicos-saldo-no-almoxarifado
+  c09ebb6f-413d-4f83-9ef3-56912c9a36a1: termo-de-homologacao-e-adjudicacao-itens-fracassados-desertos-rj
+  c3794cf5-1b69-4420-8ac1-a94e521327bd: relacao-de-coletas-de-precos-novo
+  c41b9bde-ae23-4d2b-9c31-1b9ae8b3beac: bbmnet-importacao-mudanca-de-parametros-rj
+  c46791fb-3c87-42e4-8a5a-ab435d97d452: daniel-media-saneada
+  c6ea4733-4274-4001-b900-edc3a33f6a55: orcamento-estimado
+  c8010b07-aab2-4d6e-b26a-2eb0aa9876d6: termo-de-ratificacao-rj
+  c8abdfa9-e741-45df-80d8-1e4475bb31fa: integracao-pregao-eletronico-bnc-bll-comprabr-rj
+  cabc3913-3164-4fe0-ac02-ddc7607e569e: controle-de-itens-licitados
+  cb27dbae-2a7a-4a89-a508-4aa17f76b04b: exportar-itens-do-processo-excel
+  cb6a5dde-0def-471e-be65-2534957c4c2a: ata-de-sessao-de-amostras-do-processo-administrativo
+  ccc5bb52-577a-427f-9698-b30a83ea2569: importar-lista-de-objetos-de-licitacao
+  cf25a5eb-6970-4a81-88de-baf507af3fc5: integracao-pregao-eletronico-bll-script
+  cf2f7acb-ea49-4b1b-a772-02b7e085402d: pmr-quadro-comparativo-cotacao-de-preco-por-material-rj
+  d0b6e9db-70b4-41a1-9fea-61774e280b01: integracao-com-o-pncp
+  d2090ce3-0df9-4586-bc3f-ef54d23941e7: certificado-de-registro-cadastral-crc-modelo-ii
+  d33f50c0-aec2-4294-a2a5-990ebfeb964d: custom-mover-processo-ata-contrato-do-fundo-de-saude-ou-assistencia-para-a-prefeitura
+  d4eff443-4792-4b8a-9f6e-8e44e7e3bcfc: nota-de-solicitacao-de-compra-novo-com-especificacao
+  d780127a-6058-4a68-84ce-7a405a06622a: quadro-comparativo-de-precos-fornecedores-vencedores
+  d8b74c53-2248-411f-bb5a-f8ef58c3c179: importacao-autocotacao-2-0-27-ou-superior-cot
+  dbdfa6ed-133f-463b-be61-3f0a290ac37b: atos-juridicos-4-1-2-itens-da-dispensa
+  dea0b992-a6ef-4350-894c-a0fd21274c66: relacao-de-coletas-de-precos-atual
+  df4de685-c1a5-4339-a0ce-ae686bdff03d: agenda-de-licitacoes
+  e1b375a4-5c4d-4a3f-8fd6-76acb093f191: relatorio-para-o-cadastro-de-plano-de-contratacoes-anual-pca
+  e28554be-c0ff-4b80-805c-2b7d7d38f8ac: ata-de-sessao-publica-licitacao-fracassada
+  e2a0d01a-354d-4572-9673-8df23e662c4a: custom-criar-grupos-de-permissoes-compras
+  e86bc528-9e37-42c4-a24d-840f03115546: bbmnet-exportacao-resumido-por-lote-rj
+  ead1e4fc-012c-47a6-b345-78531edc0821: rotina-para-insercao-de-itens-nao-cotados
+  eb9beeb3-d654-46da-b0ba-840af97d96a3: termo-de-referencia
+  ec8a3827-a8d5-4979-b5a2-73ffbe067e6f: relatorio-de-logs-da-integracao-com-o-pncp
+  ed0ff95c-25b9-4302-89e5-a834b4847488: quadro-comparativo-de-precos-itens-licitados
+  ef4f798d-1de9-45ec-8751-0ec6a73bee52: ata-de-recebimento-e-abertura-de-documentacao-rj
+  f0b8c9a3-239d-4539-b9d3-fe407253f51f: relatorio-de-aquisicao-de-materiais
+  f11136b1-66e3-4ae4-982d-04c569e929b8: relacao-de-itens-desertos-fracassados-e-cancelados-do-processo-administrativo
+  f11436a4-0a3a-408e-b33d-58689ec50c14: relacao-de-atas-vigentes-rj
+  f119c9e4-fc3d-491d-8bb2-ea118b65eb6a: custom-popular-dados-do-pca-no-cadastro-de-materiais
+  f4c662b0-7b58-4468-9ee6-47309dcdc806: ata-de-registro-de-preco-pmrf-14-133-21-dev
+  f8c01f86-6559-49b3-8eed-df0e16a04bb7: quadro-comparativo-cotacao-de-preco-por-material-rj
+  f8f38fc4-f356-4d9f-a63f-d407a04fc9fc: protocolo-de-recebimento-das-propostas
+  f9311e6b-7297-43f4-9386-44050cdff90b: custom-itens-de-proposta-do-processo-administrativo-que-precisam-de-registro-da-anvisa
+  f979762d-f24a-4da6-a156-0245f27a0614: integracao-pregao-eletronico-bnc-bll-comprabr-pmi
+  fbd4c753-d71c-4b98-baa1-8d6ee830f635: ata-de-registro-de-preco-v2
+  fd269fa5-e66e-40e3-b800-1e0a2bc80a62: nota-de-solicitacao-de-compra-com-dfd
+  fda45795-3699-426a-9091-ad25d5267668: notificar-ausencia-de-vinculo-em-materiais-dfd
+ignorados:
+  0010c08e-de98-4329-a84b-b1a1e414db64: origem Padrão
+  0165c5c4-96a3-4d3b-bf76-3f6c9d0ba8e0: origem Padrão
+  029500cf-5ceb-40b5-aa55-3fa13a993497: origem Padrão
+  06acdb5e-ccb7-41f6-931c-238e0630eb0e: origem Padrão
+  09827394-f43a-4800-8885-b7237a9a65ff: origem Padrão
+  13c40f10-4688-4bda-9b33-30650ccb83ca: origem Padrão
+  147dcc6e-4d41-411c-b453-5956061e81b4: origem Padrão
+  1821ea52-8664-4f20-a2b7-a5fe3b79be5f: origem Padrão
+  18f25493-5c1d-497f-92f6-3982349b7689: origem Padrão
+  19016fac-d224-43ba-bba8-815341388f83: origem Padrão
+  1a3f6c98-515e-4bfb-9170-45ab829bd141: origem Padrão
+  27eecf0e-8048-4ce9-8244-cfc65df409e4: origem Padrão
+  32724188-5ea8-4136-9581-5446f8db41be: origem Padrão
+  33bf38c4-2f42-4f01-a4b2-50059a6a8d77: sem fonte de dados (origem Nenhuma)
+  37c5d018-0472-4300-8d9e-6fdbacde3060: origem Padrão
+  39e95abd-f4ea-4121-9308-556e70424c07: origem Padrão
+  3addb4f8-cf4e-4308-b545-25227ff9a367: origem Padrão
+  3c7b8ac8-1c60-4055-a45f-d32333e77139: origem Padrão
+  3cd19744-77f9-43cf-870d-4adedc45821a: origem Padrão
+  3e0ddb14-c2a9-4a7d-86cf-5733fa00d9be: origem Padrão
+  4116d225-4dee-4c46-9441-82d2c0e93c16: origem Padrão
+  42b30617-74cd-44e8-8f5f-c999c24898ab: sem fonte de dados (origem Nenhuma)
+  48129d08-022d-48da-bc57-73d7ee211b7a: origem Padrão
+  4c0a3602-987c-4da3-8ebd-78a137f9b02a: origem Padrão
+  4db3e6a0-467e-4ec2-9f00-35fe1a1d3d68: origem Padrão
+  509d4135-4b9c-40c9-b821-2e3ed8189181: origem Padrão
+  510664d4-4c93-46bc-b78e-1f53811f0cdf: origem Padrão
+  53e2da82-dbd7-4821-9faa-0c568daa5f5f: origem Padrão
+  593bf358-539d-43b3-baa9-b930427af5c2: origem Padrão
+  5f0ba302-1e25-42c2-88b7-2f1efb7e4070: origem Padrão
+  5feb721f-f70f-417d-a4f9-ddb4b1c281ae: origem Padrão
+  6390b2fd-5c86-4723-b8ba-0eaedfa7720c: origem Padrão
+  669f4a8b-cd54-4eb7-b170-8bbd241e5010: origem Padrão
+  69fdd476-09da-4e31-b409-4ed0826256bb: origem Padrão
+  6c17239a-25f6-45e4-af39-fef573244038: nome contém teste
+  773e70fd-bef3-4666-b7d0-c7e24d7bc695: sem fonte de dados (origem Nenhuma)
+  7845a452-0e9c-4a96-a7c2-9f2820feb2e4: origem Padrão
+  791309f8-5d04-4679-8e9b-14aea9874070: sem fonte de dados (origem Nenhuma)
+  799fda0d-6eec-461b-bd25-bb25b9976395: sem fonte de dados (origem Nenhuma)
+  7b439655-188d-4502-a34d-73a2dc393ee6: origem Padrão
+  819e1994-eff2-4429-ab41-94ed928be0cf: origem Padrão
+  86660f45-cdc1-4af3-9a41-02e0c750411a: origem Padrão
+  91adc793-4473-4631-9f31-e2a938bd71bd: sem fonte de dados (origem Nenhuma)
+  91d49369-ea27-4274-ad4f-6a8d21b39c6e: código protegido (Visualizar desabilitado)
+  99bb0f23-3242-42df-a818-d1360a41aaec: origem Padrão
+  9ea71253-da84-47e6-9a04-73d8c211c9d5: origem Padrão
+  9f821a02-655d-4988-a225-9ff1fc1c506a: origem Padrão
+  a0d24599-86d1-4b6a-bce6-0d371ae17b3f: origem Padrão
+  a5284816-cbe0-437f-b668-2a79e5abb0af: origem Padrão
+  a6bb6177-eb75-4697-a61a-00b76394a225: origem Padrão
+  a88726c4-75da-4cd2-96b9-66ec78ab1a6f: origem Padrão
+  a9516375-1430-45ae-ab7f-1ac7f473a4fa: código protegido (Visualizar desabilitado)
+  b7b08769-69f2-433c-a396-511c8affe25f: sem fonte de dados (origem Nenhuma)
+  b9b3de5e-ab08-41d0-9597-d0902851bb0e: origem Padrão
+  c0652c74-6b6f-4713-9484-bed313b5ded2: origem Padrão
+  c92c57a3-6e2a-4e8f-8af0-1c2bc303e86e: nome contém teste
+  c977c0f1-c713-4224-aeac-52b9b10d8cc1: origem Padrão
+  cd4ee777-b79f-472b-8d04-c29c99a32186: sem fonte de dados (origem Nenhuma)
+  cf24b849-2184-4b43-b6d5-42aeaeb28812: origem Padrão
+  d4be56ca-c205-457c-ac9d-9954c138ab17: origem Padrão
+  d751f11e-2104-4346-a503-2d00aa314cab: origem Padrão
+  d7ed0395-a1ae-4e5b-ad6f-2cb4ec833979: nome contém teste
+  d9ff3b5d-1190-4c6c-88af-acb0357dc60b: origem Padrão
+  dadd5c05-86f4-4846-8af7-cee43c92eb52: origem Padrão
+  dddbd838-77ce-4378-8b99-d88071951119: origem Padrão
+  de1eef9d-31f0-49c3-96c6-90efd363495f: origem Padrão
+  e10ac891-7192-4da2-82aa-a312e5021625: código protegido (Visualizar desabilitado)
+  e47f06d2-7c0f-4ba9-a260-d0745ac71377: origem Padrão
+  f008c565-34ff-40a9-bc17-c575a478bc2b: origem Padrão
+  f1977491-7ba4-472f-a243-23c6c59f6e5b: origem Padrão
+  f49a0e88-ed82-43e3-b3f4-49284498666c: origem Padrão
+  f72ca0b9-274b-481b-a657-88c98c32ef37: origem Padrão
+ultima_execucao: '2026-11-27'

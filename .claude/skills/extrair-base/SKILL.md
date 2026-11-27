@@ -48,6 +48,19 @@ Para cada artefato, leia o detalhe:
 
 9. **Segredos e catálogo.** Rode `python ferramentas/ficha.py redigir`. O `gravar` já mascara, mas confira. Depois rode `python ferramentas/catalogo_fontes.py <sistema>` para regenerar `conhecimento/<sistema>/fontes-observadas.md`.
 
+## Caminho rápido pela API (validado na extração do Compras, 2026-11-27)
+
+Em vez de abrir artefato por artefato, leia tudo pelas APIs que o próprio Studio usa, só com GET, de dentro de uma aba do Studio no sistema certo. O `$http` do Angular já manda a autenticação: `$http=angular.element(document.body).injector().get('$http')`.
+
+1. **Listas:** `GET https://plataforma-extensoes.betha.cloud/api/extensao?filter=tipo = 'RELATORIO'&offset=0&limit=100` (codifique o filtro com `encodeURIComponent`; repita com `offset` até vir menos de 100). Faça o mesmo com `tipo = 'SCRIPT'`. O sistema vem do contexto da aba (`contexto.sistema`).
+2. **Campos de cada item:** `titulo`, `descricao`, `referencia {id, revisao, versao}`, `flexibilizacao` (null = própria da Custom; senão `flexibilizacao.entidade` é o id da organização) e `propriedades` (lista chave/valor): `identificadorPublico`, `origemFonteDados` (`DINAMICA_V2`, `PADRAO`, `NENHUMA`), `identificadorScript` (no relatório: o `identificador` da fonte) e `tipoScript` (`JOB` = Script, `FONTE_DINAMICA`, `COMPONENTE`, `CRITICA`).
+3. **Nome da organização que flexibilizou:** `GET https://plataforma-licencas.betha.cloud/licenses/v0.1/api/entities?id=<entidade>`. Aplique a regra de validade com esse nome.
+4. **Código:** `GET https://plataforma-scripts.betha.cloud/scripts/v1/api/scripts/<referencia.id>/revisoes/<referencia.revisao>` → `codigoFonte`. No relatório, use a referência da fonte (o script cujo `identificador` é o `identificadorScript` do relatório). Erro 422 = código protegido pela Betha (EDITAR e VISUALIZAR desabilitados no detalhe): ignore com o motivo `código protegido (Visualizar desabilitado)`.
+5. **Trazer para o disco:** monte na página uma lista com o `meta` de cada artefato (o mesmo do `ficha.py gravar`) mais `codigo`. Peça ao técnico autorização para o download e baixe como JSON por um link `blob:`. Depois mova o arquivo para o scratchpad, chame `ficha.gravar_extracao` para cada item e apague o arquivo baixado. Não commite o JSON.
+6. **Ignorados:** gere na página a lista `identificador<TAB>motivo` e grave com `ficha.registrar_ignorado`. O `javascript_tool` corta o retorno em cerca de 1000 caracteres: leia em blocos de 15 linhas.
+
+O campo `natureza` vem `null` na API mesmo quando a tela mostra "Geral". Nesse caso a ficha fica sem natureza.
+
 ## Detalhes práticos (observados na extração de Patrimônio, 2026-11-26)
 
 - **Link da fonte no relatório:** "Dinâmica v2" não é `<a href>` (usa `ng-click` e abre aba nova). Para pegar o id do script sem abrir aba, intercepte: `let u; const o=window.open; window.open=(x)=>{u=x; return null}; link.click(); window.open=o; u`.

@@ -160,6 +160,7 @@ Uma tarefa baixa as páginas de BFC-Scripts, Jaspersoft e Studio para `referenci
 - O agente opera o Chrome e faz tudo, menos flexibilizar (ver 5.2, passo 7).
 - Testes na base da Custom, executando no contexto da entidade do cliente.
 - Validade = flexibilizado por Betha ou Custom; "teste" no nome = inválido.
+- Artefatos próprios da Custom (sem o campo "Flexibilizado por") também são padrão Custom, menos os com "teste", `[AGENTE]` ou "[Apenas para os técnicos]" no nome (confirmado em 2026-11-26).
 - Vários técnicos consomem o repositório pelo git.
 - Abordagem A.
 - Scripts entram no escopo.

@@ -1,0 +1,88 @@
+extraidos:
+  01e717cc-d9c6-4945-9001-b3014e7d6113: etiquetas-de-prateleiras-para-identificacao-dos-materiais-em-estoque
+  02552585-b764-4290-8abb-11e04b5ad261: balancete-anual-de-entrada-e-saida
+  02b3b7ba-59e0-477a-bde9-93b82815511a: relacao-de-materiais-e-servicos-excel
+  069b84e6-d63c-4acd-b996-54b792e524a7: inventario-fisico
+  0863cbb6-f776-4dfe-bbe2-746e25a6f8aa: demonstrativo-da-curva-abc-dos-materiais-em-estoque
+  0916f9d6-56a1-4e62-b5c4-4cf42b4bd943: demonstrativo-mensal-das-operacoes
+  0aed1894-fda6-4a17-a443-a8d9dadd059c: relatorio-de-entradas-por-produto
+  1444ca22-e7ed-4c02-b156-6d80edb06231: emissao-do-codigo-de-barras-pelo-identificador-da-especificacao
+  15afd02e-6f19-4f4b-87d0-b74fb02116c9: etiquetas-de-prateleiras-para-identificacao-dos-materiais-em-estoque-rj
+  1b0d4d87-910b-4cba-8444-7e2929ded7c8: nota-de-saida-rj
+  1b91db8c-ff6d-4d73-bca4-129919585e53: relatorio-de-saidas-por-centro-de-custo-pmr
+  1d619ce3-d0ec-449e-8412-fbb15d3a5dfb: relatorio-de-movimentacao-financeira-por-grupo
+  1d9dff8a-6446-4edd-b08a-d266a9cad615: relatorio-de-permissoes-almoxarifado
+  1e56b081-a6d6-4f1a-8710-eed9771d8a97: script-migracao-put
+  2721a8e5-912b-407a-94d4-435613387727: listagem-de-materiais-rj
+  295b3547-7f1a-4c66-ab41-daab4b1d4f83: extrato-de-material
+  2a2b1954-61c1-4af9-be28-f1aa81f81582: envio-de-dados-ao-portal-do-gestor
+  2f2ade44-a6e3-46f6-8cd4-ed864874c3d9: transparencia-cloud-enviar-com-organograma
+  32f2c569-7627-452b-b3f2-3fe027ceb9c5: controle-migracao-cloud-csv
+  34b07fb4-9a94-4e1c-8e9f-2f07eea47193: lotes-de-materiais-vencidos-e-a-vencer
+  38cb4a9b-48b2-4420-90be-de9cbc7fe6b2: relatorio-de-materiais-da-custom
+  3d6b5a39-5254-458b-8318-abff79723538: relacao-de-saidas-rj
+  3de99b96-ad52-467f-a9a7-edf4fb6a9719: listagem-de-materiais
+  4148ac04-96fa-4b33-b150-fda0a82876d1: script-migracao-delete
+  43f44105-6a55-4f55-955e-8c09e3b90da1: custom-cacador-de-saidas-que-estejam-processando
+  4a87a2d9-9f5c-4066-aa6a-c9799eb3f5cd: ficha-de-controle-de-estoque-detalhado
+  4eaa5a0b-c5c6-458e-b997-d521d82be404: nota-de-entrada
+  5bb3b291-70ef-412b-8d6c-72aa8e1dd5ca: posicao-do-estoque
+  5c64cb09-96f6-46e6-bdf2-fd1526028665: relacao-de-entradas-rj
+  5e5a8816-eb92-4044-9815-cf54dc548bc2: migracao-csv-de-saldo-para-validar-migracao
+  5f9cb642-8ed1-42f6-a6de-d341854b383f: alterar-a-classificacao-do-material-por-grupo-classe
+  638c1628-4d8b-4d15-87e0-39ea16b60364: limite-de-saldos-de-materiais
+  69d1cc81-e456-4a0a-86f4-7faa969546b4: nota-de-saida
+  6b7d6ec2-eb36-40a5-a270-2536039bf4c7: pm-resende-nota-de-entrada
+  6fb11114-7bc0-490c-8a40-debebe76e637: demonstrativo-das-operacoes-por-periodo-rj
+  74c195a5-0997-4efb-ae17-0458b193ef48: tce-rj-deliberacao-277-modelo-20-termo-de-transferencia-de-responsabilidade
+  77015c6a-3538-47aa-b19d-e02f76ad7426: custom-criar-grupos-de-permissoes-almoxarifado
+  7b439b63-8228-4da6-b8ad-931998978ac9: consumo-medio-por-periodo-rj
+  80f127b0-4b61-461c-8752-6b4c5de8ad70: verificar-se-ha-saidas-diferente-de-finalizadas
+  8a61ee03-3e65-431a-85bb-b6894f22ffc9: saldo-de-estoque-por-item
+  92136f95-84a8-4794-b460-ef7060a2ef19: tce-rj-deliberacao-277-modelo-27-demonstrativo-da-movimentacao-dos-bens-em-almoxarifado-rj
+  9ba76352-b21a-4673-bae6-9b0c599e4969: custom-finalizador-de-saida
+  9cb02f4a-54d8-43a0-8725-c5b597f3a767: tce-rj-deliberacao-277-modelo-27-demonstrativo-da-movimentacao-dos-bens-em-almoxarifado-rj-antigo
+  adb43c25-b4ca-4866-97a3-2fc53e8d83d1: sanear-tce-rj-deliberacao-277-modelo-27-demonstrativo-da-movimentacao-dos-bens-em-almoxarifado-rj
+  b23ce448-f37d-4a9e-ba34-09588efec4f5: migracao-consulta-lote
+  b267b090-ea04-44cd-89d6-2bce0c988976: relatorio-de-saldo-do-estoque
+  b47441b1-f0a5-469e-8086-38044066e7f2: consumo-material-rj
+  baeb7761-5e83-4bd9-84e7-e3a65014a02a: nota-de-entrada-rj
+  bc329166-c3ea-4355-939a-53cff9d31d39: nota-de-entrada-pmpr
+  c5e5e307-2db2-4249-86c0-fc91b658045c: materiais-ociosos
+  c9651590-87fb-49c8-b6cf-f10beb72aa25: transparencia-cloud-enviar
+  c99aa778-cdf7-4100-8ffb-8d90bc6e7fe0: leitura-de-arquivo-do-coletor-inventario
+  c9eb6462-d3de-4e28-8bbd-a1dd06a729f5: demonstrativo-das-operacoes-por-periodo
+  ca4cd1a4-da81-498d-82ce-b9a9661e2090: relatorio-de-saldo-do-estoque-rj
+  cb88e4cb-7bee-4c01-a369-2607a7168942: balancete-por-codigo-contabil
+  d1680b9c-03f7-47b4-8980-09400a119acf: ficha-de-movimento
+  d362061f-70fb-4246-86fb-19924e0e9dbd: migracao-envio-fornecedores-csv
+  d45a9c01-9d79-4857-b8db-b85b09da57e9: nota-de-saida-rj-com-especificacao
+  d7e62251-c3f8-4075-8f31-4da9972426cb: custom-enviar-saidas-com-erro-para-o-e-mail
+  d9170c0e-59e2-4712-b2b8-867d4b7f7590: saida-por-centro-de-custo-e-tipo-de-material
+  dad235a2-3c90-4838-b4a0-5dc9deb05612: relatorio-de-saidas-por-centro-de-custo
+  ddf89ba7-80f8-4375-888f-041a671340d8: script-para-envio-de-dados-ao-portal-da-transparencia-principal
+  de515a20-4d8a-459b-881e-1c13c9e4ce29: nota-de-entrada-rj-com-especificacao
+  ea242642-bd80-4ff2-86ef-b7bcfdf5c8cc: relacao-de-saldo-do-estoque-por-organograma
+  ebe79ccb-27f6-4cca-8f49-c6bb6dff2347: tce-rj-deliberacao-200-modelo-21-demonstrativo-mensal-das-operacoes
+  eef577d2-b208-4511-a3ec-fe3881bc84be: custom-verifica-saldo-negativo-e-ajusta
+  f8b4806f-0e60-49c1-8a38-df8d66895935: entradas-por-centro-de-custo
+ignorados:
+  13399e4e-1373-4280-a80b-920a915fa544: origem Padrão
+  421f1d98-4318-405e-8882-b02d00063d04: origem Padrão
+  640fec47-e6af-4354-aa60-37c7e00d2769: origem Padrão
+  7abc5cc2-9517-426b-922e-f53ce6fe68bf: nome com 'teste'
+  7c1e1e9a-58b6-436c-bc36-f69277b23a13: origem Padrão
+  8b16c271-093a-4670-bd1a-404f5b4261d5: fora de uso
+  8bb05fad-240b-4a20-8601-8f39ac789849: nome com 'teste'
+  96924757-67b0-4f8d-a857-2580660b0973: origem Padrão
+  9a969bda-156f-48bd-a3f4-a0e0964932a9: origem Padrão
+  b078f8ea-04c9-45a5-bb7b-c9bf700e39bb: nome com 'teste'
+  b6e39123-140a-4e2f-a236-630e54cc8ab5: origem Padrão
+  bb7e8ccc-b075-4f85-b5d7-e027017b4ffb: origem Padrão
+  c44b118a-f3e3-4556-8ca9-c2612e3cc025: fora de uso
+  c5371351-47b2-47d6-a61d-9ac2aa70f6ea: fora de uso
+  dcab5902-7637-4667-b3da-dab63ad6d017: origem Padrão
+  e1e5a8b6-84ac-46e7-b86a-f86d46249680: origem Padrão
+  f7d254e0-b0c6-4013-9aaa-995cc1da5fcc: origem Padrão
+  f80f0e84-f1a4-4a5c-b951-09303635a4a8: fora de uso
+ultima_execucao: '2026-11-27'

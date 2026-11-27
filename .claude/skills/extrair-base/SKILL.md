@@ -23,6 +23,7 @@ Para cada artefato, leia o detalhe:
 | Não tem o campo (artefato próprio da Custom) | válido | `CUSTOM INFORMATICA LTDA (própria)` |
 | Nome contém "teste" (qualquer caixa), `[AGENTE]` ou "[Apenas para os técnicos]" | **ignorar** | — |
 | Relatório com Origem `Padrão` (não tem script de fonte) | **ignorar** (motivo `origem Padrão`) | — |
+| Nome marcado como fora de uso: `[NÃO USAR]`, `NÃO UTILIZAR`, `(Descontinuado)` | **ignorar** (motivo `fora de uso`) | — |
 | Flexibilizado por outra organização | **ignorar** | — |
 
 ## Passo a passo

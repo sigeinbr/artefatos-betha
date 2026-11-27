@@ -19,6 +19,7 @@ Para conferir em qual entidade você está, olhe o primeiro botão do topo (abai
 | Patrimônio | `patrimonio` | 32 |
 | Almoxarifado | `almoxarifado` | 40 |
 | Compras | `compras` | 56 |
+| Contratos | `contratos` | 103 |
 
 Quando abrir outro sistema pela primeira vez (seletor de sistema no topo, ao lado da entidade), anote aqui o id que aparece na URL (`/sistemas/<id>/`).
 

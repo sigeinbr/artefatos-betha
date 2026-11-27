@@ -1,0 +1,114 @@
+extraidos:
+  02102446-ec9a-4df6-b1a7-7ad8d2a528b8: relacao-de-solicitacoes-de-fornecimento-empenhadas
+  03da030e-a303-4223-af9f-b3dcfe33f549: nota-de-recebimento
+  059540d4-11da-469f-9a29-6775221821e1: relacao-de-solicitacoes-de-fornecimento-empenhadas-rj
+  08ddb479-7ec3-4fbd-ab63-b173fbd6d795: saldo-da-contratacao-rj
+  09737b83-d5e3-4f7c-bf3c-56fcfb2e922d: interacao-contabil-em-liquidacao-com-comprovantes
+  102db06d-be99-4134-b839-d221599330f5: nota-de-recebimento-rj
+  103a8d74-105d-403c-a0e5-a942ec415f4e: relacao-das-contratacoes-contratos
+  18e37ea7-988c-42c1-8be0-1fea18795b3c: solicitacao-de-anulacao-rj
+  1dbd31fb-a4fb-41f6-9a45-ed0651a7d052: interacao-contabil-liquidacao-com-comprovantes
+  1de26879-c549-4155-86d5-04f66ef8e309: alimentar-recebimento-de-solicitacoes-de-fornecimento-conforme-saldo
+  2045a89e-1f89-47aa-8130-f0cc8ed15a5c: relacao-das-contratacoes-por-organograma
+  21d29d96-a6da-4fb0-b30a-9498987e5992: relatorio-de-saldos-das-contratacoes-por-organograma-pms
+  22a1c31d-22f0-44a5-a0f7-4b5f3134facb: relatorio-de-permissoes-contratos
+  22a46388-1148-4062-97f9-a36e752f5b60: relacao-de-contratos-rj
+  2d23acfe-bace-424e-8125-1641ef355d8d: interacao-contabil-em-liquidacao
+  2fdd02fb-1b94-43ba-8038-386fb687dc63: termo-de-apostilamento-do-contrato
+  31c81f19-a378-4682-a843-300faf6b0353: comprovante-de-contrato
+  352805e3-8521-4c03-b2aa-d785dc71db3c: interacao-contabil-empenho-sem-enviar-id-bloqueio
+  37513a89-2610-48ea-aec6-79fbd6158743: conferencia-contratado-x-financeiro
+  37ad71a2-0356-43d1-8b2c-7d44a5d57ae2: contratacoes-formais-com-saldo
+  4049c7d3-7a55-44e3-8cc9-079f10a7476b: nota-de-solicitacao-de-empenho-rj
+  4094f9c1-0ddf-4802-81b2-e7df4031da2a: relacao-de-aditivos-rj
+  414c5df2-5700-4922-8d0e-a6bddbf6206d: controle-de-vencimento-de-contratacoes
+  42cb12a7-c57b-4476-bb64-29f9e65f87d3: contratos-assinados-no-mes-lei-9-555-98-e-in-28-99-do-tcu
+  43f35feb-34c6-495e-ada1-a0525a0ebc93: integracao-contabil-rj
+  45da7fed-c065-4c22-9963-514169802486: acompanhamento-das-contratacoes-e-aditivos
+  4bb2e28c-a97a-404a-9eb8-5a2ca8192b8d: contratos-a-vencer
+  4f2050e9-c59f-472c-aa98-4a4f01424b3e: interacao-contabil-liquidacao
+  539c6610-0e1f-4655-afd9-86409982f070: interacao-contabil-anulacao-de-empenho-rj
+  57fa3d73-daef-4da3-8442-6dde188aea1b: interacao-contabil-anulacao-de-empenho
+  5d115697-d265-47bb-b1fe-29d066efcde7: solicitacao-de-empenho-antes-do-contrato
+  5ede23f3-0fdd-4c57-98d9-9ba1f8223020: relatorio-de-saldo-por-objeto-rj
+  5efd8691-6da6-4059-b657-dba073538e36: solicitacao-de-fornecimento-novo
+  5f02b584-1987-47cd-a637-b7a0b837b452: relatorio-de-saldos-das-contratacoes-por-organograma-e-solicitacao-rj
+  61497fad-c4c8-479b-8b63-d7064b382808: listagem-de-contratos-contendo-os-fiscais-de-contrato
+  64575af6-a98d-4929-8011-f9f184e5484a: relacao-das-contratacoes-rj
+  686a0745-7673-4edf-b578-24fdd84c8972: relacao-das-contratacoes-com-empenhos-contratos-x-contabil
+  6b69c028-d186-47cf-a4ea-f9d9113f049e: inserir-nf-e-originadas-do-monitor-df-e-selecao-de-entidades
+  6d08c3ab-0bcd-45f1-81a3-67b103f81192: relatorio-de-verificacao-de-inconsistencias
+  6f87d56a-90ea-495b-a110-f25ee6930a22: comunica-dom-sc
+  71a8619b-da16-44e0-8a65-98359542b7fb: interacao-com-o-patrimonio-cloud
+  734e0355-6b9c-49d4-be1e-11056a0eabd7: listagem-de-recebimentos-de-uma-solicitacao-de-fornecimento
+  74593ea2-8512-45a2-8ea1-86b7237efeed: relatorio-de-risco-de-fracionamento-de-despesas
+  775c85ea-b650-4f57-a92a-d40d23cbdec8: sancoes-administrativas
+  787e0031-ca97-477f-91e9-1518879ff682: acompanhamento-das-contratacoes
+  7882778e-e7e3-45e9-811b-d3c27be3c0a0: saldo-de-contratacoes-modelo-ii
+  78858bb9-b059-45ef-816b-984eeaa13865: listagem-de-contratos-contendo-os-fiscais-de-contrato-rj
+  85c5979b-2daa-44ea-bd87-579e876a1d0e: interacao-com-o-almoxarifado-cloud
+  89cb6278-1d95-417d-9849-febd31b279f9: inserir-nfs-e-originadas-do-monitor-df-e-selecao-de-entidades
+  8c1ebc1c-3647-46e1-8877-d324a30af664: controle-de-saldo-por-organograma
+  8faf6219-7ae4-42fb-b258-45ebc1ca0996: relacao-das-solicitacoes-de-fornecimento-e-empenhos
+  92fcd49a-8cf9-401e-915d-cb5be5363ef1: relacao-de-anulacao-de-solicitacoes-de-fornecimento
+  97d8dfa0-3472-426b-96a6-4b6145d173cf: acompanhamento-do-cronograma-contratual
+  97f828ca-65c2-48c4-b925-4410366913ff: rotina-para-fazer-a-copia-de-despesa-dos-contratos
+  9ea59c65-a539-4f96-a890-f576fde3850d: relatorio-de-saldos-das-contratacoes
+  9fcefae5-615d-40f3-a4d6-0db39e6bc2b8: custom-criar-grupos-de-permissoes-contratos
+  a14c769a-3e13-46e1-b9d4-31702dbf6fa0: solicitacao-de-empenho-por-contratacao-rj
+  a38a65e8-eba6-41ab-87dc-8eb1fbcc2d4d: interacao-contabil-empenho-compras-diretas
+  a3bb2d43-5304-4d74-8550-7b5ca14212b3: solicitacao-de-fornecimento-rj-v2
+  aa09785f-9a83-4939-8943-9febc7b53b9c: atestado-de-capacidade-tecnica
+  ae42dfec-bb5a-4e98-9f4c-923ba3a87459: relatorio-para-publicacao-na-imprensa-oficial-contratos
+  ba2ea510-07f6-42f2-9530-f73fe60b82b6: contratacoes-formais-com-saldo-rj
+  bf3f7221-d23e-4e42-aa10-7787a287e8de: relacao-das-compras-diretas
+  c0a72834-c3ca-4889-be19-7c62ec17c091: relacao-de-materiais-e-servicos-excel
+  d1f48b88-3dfb-427e-9cbf-e0bbd2c7d510: relacao-de-vencimentos-de-contratos
+  d24673a0-244e-4175-b29e-73d66badc3af: relacao-dos-itens-do-contrato-e-saldo-pendente-por-despesa-e-organograma
+  d2a4fd52-1d19-41ef-a2d0-3190c24ac489: listagem-das-sfs-nao-enviadas-para-interacao-contabil
+  d4ec8565-f2a3-42ca-9868-7e21b26eeef7: compras-efetuadas-no-mes-conforme-art-16-da-lei-8-666-93-lei-9-555-98-e-28-99-do-tcu
+  df1be158-a035-46ca-9650-3b0b298c4e45: interacoes-do-contrato
+  ecde22a1-c512-4ce6-9040-f360a9821cdc: interacao-contabil-empenho
+  ed4f803d-c624-4cae-bf44-c58ee9d8e463: interacao-com-o-almoxarifado-cloud-apenas-materiais-estocaveis
+  f0e347b1-1cab-4c02-b1bb-1e94592718da: lista-de-publicacoes-dom-sc
+  fa2242f1-9ebf-4a8a-8706-a246ff5d75a5: consumo-medio-de-materiais-contratados
+  fd1bbe7e-e894-4466-8633-85a46457b533: relacao-das-contratacoes
+  fd4fee1c-976c-4216-8b91-a53195d8d33d: cancelar-publicacao-agendada-dom-sc
+ignorados:
+  07822ef4-6b4a-4c0c-b537-fb482ffa0512: sem fonte de dados (origem Nenhuma)
+  0a80318f-66ee-4b0f-9849-f9c447680b8f: origem Padrão
+  0fd9ce86-2998-4d88-b607-bb8c638bbefe: origem Padrão
+  17128a71-e54a-4b52-b2b6-3b37e90f8b8a: origem Padrão
+  187a8612-ca04-434d-b4bd-9e2d3ee2e946: sem fonte de dados (origem Nenhuma)
+  1a0655aa-7f02-4566-aaab-5face98f0379: origem Padrão
+  23e7a890-fa2b-4f1c-8a3c-579a6b33e712: origem Padrão
+  26e30724-1a7d-447d-b530-dd51708f5693: origem Padrão
+  26f2c39d-dafa-4615-924c-5628064252a5: origem Padrão
+  31c47a61-ddf4-4c06-aabc-beb1e97cfd6b: código protegido (Visualizar desabilitado)
+  3d95d481-1f93-4b29-a5c0-5a2f9ae9cc93: código protegido (Visualizar desabilitado)
+  43dab8d6-4f66-4ff3-83c7-f94e4f62601d: origem Padrão
+  4511e9a8-b357-4b03-b5c0-1dcc696e10ba: nome contém teste
+  456e54a0-dc58-4fc5-a757-7f43065a983e: sem fonte de dados (origem Nenhuma)
+  48390369-42b8-4638-9946-76928d80ecc8: origem Padrão
+  76796afa-7622-41e5-b7e6-67dd6a9f92d7: sem fonte de dados (origem Nenhuma)
+  7750243d-9556-4df5-9efa-f81c867287d7: sem fonte de dados (origem Nenhuma)
+  7c4e1091-292f-41ae-9a43-bfbd16b24f91: sem fonte de dados (origem Nenhuma)
+  80caa3ea-d6b4-4b37-a821-5d16bf7f964a: código protegido (Visualizar desabilitado)
+  8d8f786a-77f5-4918-9e49-fa7b65b0c8e9: origem Padrão
+  9390e542-beb2-4c19-894b-f7ba1bd5a2f3: origem Padrão
+  9e711ce6-ee15-4063-801a-173a2dd0552a: origem Padrão
+  a0ee4bc3-a5a1-4e71-ab81-ad3283c28b73: origem Padrão
+  a3cc3265-bc7c-436f-a708-379b5a73472c: sem fonte de dados (origem Nenhuma)
+  a50409ff-4b9b-47a8-b5d5-6dbdada4d09c: origem Padrão
+  a98b1831-a7c4-43a5-a348-43c665dacaa8: origem Padrão
+  be922aec-0611-4968-8a3c-e0f8dc6591dd: origem Padrão
+  c37e45c3-406d-47c5-9a33-e011b805200f: origem Padrão
+  cd8d8eae-eb92-4d27-937c-df4da1cec072: origem Padrão
+  d767a1a9-a6a2-476b-ac04-9a8f5d5c2526: origem Padrão
+  dbdb614c-ae10-418e-84a0-aebdb9703d33: origem Padrão
+  e4c2e6d8-d8b0-45a8-90be-4d8853d8ee3e: origem Padrão
+  eb6c460a-931c-40a8-8b4e-99f0b0ae59cf: origem Padrão
+  ec5e929e-af28-40d8-b146-afae2de35f2d: origem Padrão
+  edf6f0da-d421-4bde-aba7-853c1a6954c5: origem Padrão
+  fede0264-2455-4982-b008-0432b3abf8fd: origem Padrão
+ultima_execucao: '2026-11-27'

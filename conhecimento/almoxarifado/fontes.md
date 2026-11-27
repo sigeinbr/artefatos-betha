@@ -37,6 +37,11 @@ Outros sistemas usados nas fontes do Almoxarifado: `Dados.contratos.v1.empenhos`
 - `entradaMaterial(situacaoEntrada)` e `saidaMaterial(situacaoSaida)` vêm no próprio movimento. Numa prefeitura, até 31/12/2025, nenhum movimento tinha nota não finalizada.
 - A soma de `valorTotalMovimento` por almoxarifado é igual à soma de `valorTotalItens` das notas de entrada e de saída `FINALIZADA`.
 
+**Confirmado na demanda 2026-11-27-porto-real-balancete-por-organograma:**
+- `organograma(id, numero, descricao)` vem em todos os movimentos de uma prefeitura (11.518 até 31/12/2025, nenhum sem organograma) e é sempre o mesmo da nota (`entradaMaterial.organograma` / `saidaMaterial.organograma`). O critério aceita `organograma.id in (...)`.
+- Numa base sem controle de estoque por organograma, a entrada leva o organograma de quem comprou (ex.: a própria prefeitura) e a saída o de quem recebeu: o saldo "por organograma" sai negativo nas secretarias. Avise o técnico quando o pedido for saldo por organograma.
+- Os ids de organograma são os da fonte `Dados.compras.v1.organogramas` (lista de parâmetro: `conhecimento/almoxarifado/licoes/2026-11-27-lista-de-organogramas-vem-do-compras.md`).
+
 ## Dados.almoxarifado.v1.entradaMaterial
 
 | Campo | Significado | Visto em |

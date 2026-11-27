@@ -43,6 +43,8 @@ Visto em: `demonstrativo-mensal-das-operacoes`, `balancete-anual-de-entrada-e-sa
 
 `demandas/2026-11-27-porto-real-balancete-por-almoxarifado/fonte.groovy`: uma busca só em `movimentoAlmoxarifado` até a data final (`dataHoraMovimento <= 'yyyy-MM-dd 23:59:59'`), com entidade e almoxarifados opcionais. No laço, pula as notas não finalizadas com `continuar()` e soma `valorTotalMovimento` por `entidade.id/almoxarifado.id`: antes da data inicial vai para o saldo anterior (entrada soma, saída subtrai), no período vai para entradas ou saídas. Saldo atual = anterior + entradas − saídas. Conferido contra a soma das notas (`entradaMaterial`/`saidaMaterial`, `valorTotalItens`): valores iguais em todos os almoxarifados. Para comparar períodos sem hora, use `dataHoraMovimento.formatar("yyyyMMdd") < inicio`.
 
+**Variante por organograma** (`demandas/2026-11-27-porto-real-balancete-por-organograma/`): a mesma fonte, com a chave `entidade.id/organograma.id`, o filtro opcional `organograma.id in (...)` e a linha "número - descrição" (sem organograma → "Sem organograma", no fim). A fonte foi criada por COPIAR da fonte do balancete por almoxarifado e o layout por troca do campo `almoxarifado` → `organograma` no .jrxml. Totais iguais aos do balancete por almoxarifado.
+
 O modelo "Balancete por Código Contábil" (`exemplos/almoxarifado/balancete-por-codigo-contabil/`) faz o mesmo por conta contábil, mas classifica a conta pela descrição da classe do material (expressões regulares) e não filtra a situação.
 
 ## Parâmetros comuns

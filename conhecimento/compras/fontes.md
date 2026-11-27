@@ -121,6 +121,21 @@ Julgamento GLOBAL: o vencedor está em `Dados.compras.v1.processosAdministrativo
 
 Os relatórios "processos homologados no período" partem daqui, não de `processosAdministrativos`.
 
+**Confirmado na demanda 2026-11-27-itatiaia-economicidade-licitacoes** (execuções Concluído, totais conferidos):
+- O critério `(tipoAto = 'HOMOLOGACAO_E_ADJUDICACAO' or tipoAto = 'HOMOLOGACAO_RATIFICACAO') and dhAto >= 'yyyy-MM-dd 00:00:00' and dhAto <= 'yyyy-MM-dd 23:59:59'` funciona, com a data entre aspas.
+- `processoAdministrativo(formaContratacao(numeroSequencial, anoSequencial, modalidade(id, descricao)), formaJulgamento(tipoJulgamento), valorTotalItens)` vem direto no ato.
+- Um processo pode ter mais de um ato de homologação: deduplique por `processoAdministrativo.id`.
+- `valorTotalItens` é a soma de `item.total` de todos os itens, inclusive os desertos e fracassados.
+- Há processos com `valorTotalItens` 0 (sem estimado) e outros com estimado digitado muito acima do homologado (bilhões). Mostre como vier e avise o técnico.
+- `processosAdministrativos.lotes.itens` existe. Critério: `id.processoAdministrativoLote.processoAdministrativo.id in (...)`. Campos: `id(processoAdministrativoLote(id), processoAdministrativoItem(id, total))`.
+- Proposta vencedora por julgamento: `conhecimento/compras/licoes/2026-11-27-vencedor-por-forma-de-julgamento.md`.
+
+## Lista de modalidades (parâmetro)
+
+Categoria "Geral" → Fonte "Listagem das modalidades de licitação (v1)" (`modalidadesLicitacao`, do Compras) → Valor `id`, Descrição `descricao`. Colunas: `id`, `descricao`, `sigla`, `modalidadeLegal`, `vlCompras`, `vlObras`.
+
+Filtrando por `formaContratacao.modalidade.id`, "Concorrência" e "Concorrência eletrônica" são opções diferentes (validado na demanda 2026-11-27-itatiaia-economicidade-licitacoes).
+
 ## Dados.compras.v1.processosAdministrativos.despesas
 
 `valorEstimado`, `despesa(numeroDespesa, descricao, mascara, organograma, entidade(nome), parametroExercicio(exercicio))`. **O critério usa `processoAdm.id`** (não `processoAdministrativo.id`). Visto em: autorizacao-de-abertura-de-processo, detalhamento-dos-itens-do-processo-por-despesa, termo-de-homologacao-e-adjudicacao-rj.

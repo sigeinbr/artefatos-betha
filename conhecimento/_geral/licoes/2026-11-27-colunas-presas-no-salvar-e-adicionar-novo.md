@@ -13,3 +13,5 @@ tags: [parametro, lista-dinamica, studio, dialogo]
 **Correção:** CANCELAR o parâmetro e criá-lo pelo botão **+ PARÂMETRO** do diálogo "Definindo parâmetros". Aí as colunas da fonte nova aparecem (`descricao (opcional)`, `id (opcional)`...).
 
 **Regra prática:** depois de uma lista dinâmica, crie o próximo parâmetro de lista dinâmica pelo + PARÂMETRO. Confira a lista de colunas antes de escolher: se vier coluna que não é da fonte, recomece o parâmetro.
+
+**Visto também em 2026-11-27-itatiaia-economicidade-licitacoes:** com **lista estática** acontece o mesmo. Depois de salvar "Valor previsto" (opções HOMOLOGADOS/TOTAL) com SALVAR E ADICIONAR NOVO, o parâmetro seguinte, "Agrupar por modalidade", já abriu com essas duas opções na grade. Bastou sobrescrever cada célula (clique, Ctrl+A, digitar). O parâmetro anterior não foi alterado, como mostrou o link "(Opções)" na lista de parâmetros. Confira a grade antes de salvar.

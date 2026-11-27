@@ -1,6 +1,6 @@
 # Padrões que funcionam: Compras
 
-Cada padrão cita onde foi visto (`exemplos/compras/<slug>`). Estes padrões vêm dos exemplos válidos e ainda não foram testados numa demanda do agente.
+Cada padrão cita onde foi visto (`exemplos/compras/<slug>`). Estes padrões vêm dos exemplos válidos; só os marcados como "validado" ou "confirmado" já foram testados numa demanda do agente.
 
 ## Esqueleto da fonte dinâmica
 
@@ -91,6 +91,13 @@ Visto em: `demonstrativo-de-economicidade`, `listagem-de-itens-vencedores-do-pro
 
 `CREDENCIADO` conta como vencedor (credenciamento/chamada pública). `relacao-de-vencedores` usa só `situacao = 'VENCEU'`.
 
+**Confirmado na demanda 2026-11-27-itatiaia-economicidade-licitacoes** (lição `conhecimento/compras/licoes/2026-11-27-vencedor-por-forma-de-julgamento.md`):
+- o filtro `participanteClassificacao.situacao` em `participantes.itens` só serve para ITEM;
+- no LOTE ele não traz nada;
+- no GLOBAL marca só uma linha do vencedor.
+
+Use os três caminhos acima.
+
 ## Valor ou percentual (`formaEspecial`)
 
 `valorUnitarioPercentual` guarda o valor unitário ou o percentual. Quando `formaJulgamento.formaEspecial` é de desconto/taxa, o relatório mostra o percentual (`percentualPropostoDecimal`) e usa `item.total` (estimado) como valor:
@@ -109,6 +116,14 @@ Visto em: `listagem-de-itens-vencedores-do-processo-administrativo`.
 ## Economicidade = estimado − proposta vencedora
 
 O valor estimado do item é `item.total` (do processo); o contratado é o `valorTotal` da proposta vencedora em `participantes.itens`. Visto em: `demonstrativo-de-economicidade`.
+
+**Economicidade por processo homologado (validado):** `demandas/2026-11-27-itatiaia-economicidade-licitacoes/fonte.groovy`.
+- Parte de `atosFinais` (`HOMOLOGACAO_E_ADJUDICACAO`/`HOMOLOGACAO_RATIFICACAO`, `dhAto` entre aspas). Fica uma linha por processo, com a data do último ato no período.
+- Separa os processos por `tipoJulgamento` e soma as propostas vencedoras pelos três caminhos.
+- O estimado de cada item conta uma vez (lição `2026-11-27-estimado-do-item-uma-vez-so.md`).
+- O previsto pode ser o dos itens homologados ou `valorTotalItens` do processo (parâmetro).
+- O % do subtotal e do total geral é calculado no .jrxml sobre as somas.
+- O agrupamento opcional usa um campo `grupo`, vazio quando não agrupa, e `printWhenExpression` no cabeçalho e no rodapé do grupo.
 
 ## Cotação: média, mediana e melhor preço já vêm prontos
 

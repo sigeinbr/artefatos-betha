@@ -40,6 +40,10 @@ Pegar o .jrxml exige abrir o editor, e isso cria rascunho. Por isso, só faça e
 ### `atualizar_script(id, codigo)`: só `[AGENTE]`
 No detalhe, clique em EDITAR e siga os passos 3–6 de `criar_script`.
 
+No detalhe do script, os botões são, da esquerda para a direita: **EXECUTAR**, EDITAR, VISUALIZAR e a engrenagem. O primeiro é EXECUTAR, não EDITAR: ache o botão pelo texto ou confira no screenshot antes de clicar (em 1568×698: EXECUTAR (148,276), EDITAR (192,276), VISUALIZAR (258,276)).
+
+Depois de salvar um parâmetro novo no editor, o botão Publicar pode ficar desabilitado e, mesmo assim, o script aparecer publicado numa versão nova (visto em 2026-11-27; a causa não está clara). Não clique de novo: feche o editor e confira a versão e o código pelo VISUALIZAR do detalhe.
+
 ### `executar(artefato, entidade_cliente, parametros)`
 0. **Pré-condição obrigatória, para qualquer tipo de artefato** (fonte, script, relatório, conferência e cópia de ajuste): o código que vai rodar, inclusive a fonte do relatório, precisa estar salvo num arquivo do repositório e passar em `python ferramentas/classificar.py <arquivo.groovy>` com saída `so_leitura`. Se sair `grava`, **não execute**: trate como script que grava (`nova-demanda`, seção "Script que grava").
 1. No detalhe, clique em **EXECUTAR** e ligue "Executar no contexto de outra entidade".
@@ -50,9 +54,10 @@ No detalhe, clique em EDITAR e siga os passos 3–6 de `criar_script`.
 6. Fontes dinâmicas não rodam como rascunho na Custom: publique primeiro e execute pelo detalhe.
 7. Para inspecionar valores sem relatório, use `suspender("debug: ${valor}")`. A mensagem aparece no ERRO da execução (validado em 2026-11-26, `conhecimento/_geral/licoes/2026-11-26-conferencia-via-suspender.md`).
 8. O interruptor de contexto se liga com mais segurança por JS: `[...modal.querySelectorAll('input[type=checkbox]')][0].click()`. Ligue **antes** de escolher a Entidade, porque a lista de entidades muda conforme o contexto.
+9. **Antes de clicar em EXECUTAR, tire um screenshot do diálogo inteiro** e confira cada parâmetro. Um clique fora do lugar pode marcar um valor numa lista que você não mexeu (aconteceu com Almoxarifados em 2026-11-27). Remova o valor indesejado pelo × dele. O botão EXECUTAR desce quando uma lista múltipla ocupa duas linhas.
 
 ### Helper para listas select2 (use em todos os diálogos)
-A busca digitada no select2 não funciona. Abra a lista com um clique e escolha a opção por JS:
+A busca digitada no select2 não funciona, nem nas listas de parâmetro do diálogo de execução (ex.: Organogramas). Abra a lista com um clique e escolha a opção por JS, com regex quando o texto tem número e descrição (`__sel('^0109000000', true)`):
 
 ```js
 window.__sel=(t,re)=>{const e=[...document.querySelectorAll('.select2-drop .select2-result-label')].find(e=>e.offsetParent&&(re?new RegExp(t).test(e.textContent):e.textContent.trim()===t)); if(!e) return 'nao achou '+t; const li=e.closest('li'); ['mousemove','mousedown','mouseup','click'].forEach(ev=>li.dispatchEvent(new MouseEvent(ev,{bubbles:true}))); return 'ok '+t}

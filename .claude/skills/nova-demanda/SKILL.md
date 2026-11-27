@@ -17,6 +17,8 @@ Antes de tudo, releia as **Regras de segurança** do `CLAUDE.md`.
 - **script_leitura**: exportação, consulta ou geração de arquivo sem alterar dados.
 - **script_grava**: altera, cria ou exclui dados, envia e-mail/notificação ou chama serviço externo. Use `.claude/skills/escrever-fonte/operacoes-que-gravam.md`. **Na dúvida, é script_grava.**
 
+A classificação pelo pedido é a primeira; a palavra final é do **código**. Antes de qualquer execução, `python ferramentas/classificar.py` precisa dar `so_leitura`, inclusive para a fonte de um relatório e para artefatos copiados num ajuste.
+
 ## 3. Entender o pedido
 - Preencha a tabela de requisitos do `pedido.md`: cada informação pedida, cada filtro, cada agrupamento, total e ordenação.
 - **Pergunte ao técnico, antes de construir**, quando houver:
@@ -56,7 +58,7 @@ Descarte os rascunhos `[AGENTE]` abertos que não forem usados.
 Skill `registrar-aprendizado`.
 
 ## Ajuste em artefato já entregue
-O artefato já foi renomeado, então não tem mais `[AGENTE]`. Use `operar-studio.copiar(artefato, "[AGENTE] <nome> (ajuste)")` e siga o fluxo acima na cópia. O técnico aplica a mudança no artefato do cliente.
+O artefato já foi renomeado, então não tem mais `[AGENTE]`. Use `operar-studio.copiar(artefato, "[AGENTE] <nome> (ajuste)")`, leia o código da cópia (`ler_script`), grave-o em `demandas/<pasta>/` e classifique com `ferramentas/classificar.py` **antes** de executar qualquer coisa. Depois siga o fluxo acima na cópia. O técnico aplica a mudança no artefato do cliente.
 
 ## Ao final de cada demanda
 Liste os artefatos `[AGENTE]` da Custom no sistema (busca `AGENTE`) que estão há mais de 30 dias sem uso e sugira ao técnico que os exclua. Não exclua você mesmo.

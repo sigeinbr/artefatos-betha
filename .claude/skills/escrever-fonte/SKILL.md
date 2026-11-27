@@ -34,5 +34,8 @@ description: Escreve e itera um script BFC (fonte dinâmica de relatório ou scr
 - Confira que `fonte.groovy` no repositório é igual ao código publicado (`ler_script` + diff).
 - Devolva a lista de lições candidatas para `registrar-aprendizado`.
 
+## Antes de toda execução (fonte de relatório ou script)
+Rode `python ferramentas/classificar.py demandas/<pasta>/<arquivo>.groovy`. Só execute se sair `so_leitura`. Se o código chamar `Scripts.*.executar`, classifique também o script chamado.
+
 ## Script só leitura
-O mesmo fluxo, com o Tipo `Script` e o arquivo `script.groovy`. Antes de executar, confira que nenhuma chamada de `operacoes-que-gravam.md` aparece no código, inclusive em scripts chamados por `Scripts.*.executar`.
+O mesmo fluxo, com o Tipo `Script` e o arquivo `script.groovy`.

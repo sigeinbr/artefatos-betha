@@ -41,6 +41,7 @@ Pegar o .jrxml exige abrir o editor, e isso cria rascunho. Por isso, só faça e
 No detalhe, clique em EDITAR e siga os passos 3–6 de `criar_script`.
 
 ### `executar(artefato, entidade_cliente, parametros)`
+0. **Pré-condição obrigatória, para qualquer tipo de artefato** (fonte, script, relatório, conferência e cópia de ajuste): o código que vai rodar, inclusive a fonte do relatório, precisa estar salvo num arquivo do repositório e passar em `python ferramentas/classificar.py <arquivo.groovy>` com saída `so_leitura`. Se sair `grava`, **não execute**: trate como script que grava (`nova-demanda`, seção "Script que grava").
 1. No detalhe, clique em **EXECUTAR** e ligue "Executar no contexto de outra entidade".
 2. Abra o select2 e escolha `entidade_cliente` pelo método do mapa (JS + coordenadas). Confira com um screenshot que o nome certo ficou selecionado.
 3. Preencha os parâmetros e clique em EXECUTAR.

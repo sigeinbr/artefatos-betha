@@ -1,5 +1,9 @@
 # Operações que gravam dados ou têm efeito fora do script
 
+**Verificação automática:** `python ferramentas/classificar.py <arquivo.groovy>` aplica esta lista (comentários e textos entre aspas são ignorados) e sai com `grava` ou `so_leitura`. Os testes estão em `tests/test_classificar.py`. Ao acrescentar uma linha nesta tabela, acrescente o padrão e um teste lá.
+
+Regra para operações de tema: qualquer chamada num tema `Dados.*` (ou numa variável que aponta para ele) que **não** seja `busca*` conta como "grava", **a não ser** que receba `campos:`/`criterio:` e não receba `conteudo:`. Exemplo real: `depreciacaoBensDados.atualizarDepreciacao(conteudo: lista)` em `exemplos/patrimonio/depreciacao-metodo-linear/`.
+
 Use esta lista para classificar um script como **"grava dados"**. Se o código (ou um script/componente que ele chama) usar qualquer item abaixo, ele **não pode ser executado pelo agente no contexto do cliente**. Na dúvida, trate como "grava".
 
 | Chamada | Efeito | Fonte |

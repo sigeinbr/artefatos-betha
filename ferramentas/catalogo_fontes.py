@@ -42,13 +42,35 @@ def achatar_campos(texto: str) -> list[str]:
     return [c for c in saida if c and re.match(r"^[\w.]+$", c)]
 
 
+def _argumentos(codigo: str, inicio: int) -> str:
+    """Texto entre o '(' já consumido em `inicio-1` e o ')' que o fecha, respeitando aninhamento e strings."""
+    nivel, i, aspas = 1, inicio, None
+    while i < len(codigo):
+        ch = codigo[i]
+        if aspas:
+            if ch == "\\":
+                i += 1
+            elif ch == aspas:
+                aspas = None
+        elif ch in "\"'":
+            aspas = ch
+        elif ch == "(":
+            nivel += 1
+        elif ch == ")":
+            nivel -= 1
+            if nivel == 0:
+                return codigo[inicio:i]
+        i += 1
+    return codigo[inicio:]
+
+
 def catalogar_codigo(codigo: str) -> dict[str, set[str]]:
     aliases = {m.group(1): m.group(2) for m in re.finditer(rf"\b(\w+)\s*=\s*({TEMA})\b", codigo)}
     strings = {m.group(1): (m.group(2) if m.group(2) is not None else m.group(3))
                for m in re.finditer(rf"\b(\w+)\s*=\s*{STR}", codigo)}
     resultado: dict[str, set[str]] = defaultdict(set)
-    for m in re.finditer(rf"({TEMA}|\b\w+)\s*\.busca\s*\(([^)]*(?:\([^)]*\)[^)]*)*)\)", codigo):
-        alvo, args = m.group(1), m.group(2)
+    for m in re.finditer(rf"({TEMA}|\b\w+)\s*\.busca\s*\(", codigo):
+        alvo, args = m.group(1), _argumentos(codigo, m.end())
         tema = alvo if alvo.startswith("Dados.") else aliases.get(alvo)
         if not tema:
             continue

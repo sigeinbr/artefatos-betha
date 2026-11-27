@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 import yaml
@@ -52,7 +53,9 @@ def eh_valido(nome: str, flexibilizado_por: str | None) -> bool:
     flex = flexibilizado_por.upper()
     if "BETHA SISTEMAS" not in flex and "CUSTOM" not in flex:
         return False
-    return "teste" not in nome.lower()
+    nome_norm = unicodedata.normalize("NFKD", nome).encode("ascii", "ignore").decode().lower()
+    proibidos = ("teste", "[agente]", "apenas para os tecnicos")
+    return not any(p in nome_norm for p in proibidos)
 
 
 def ler_frontmatter(caminho: Path) -> dict | None:

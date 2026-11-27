@@ -35,6 +35,18 @@ def test_catalogar_codigo_resolve_alias_e_variavel_de_campos():
     }
 
 
+def test_catalogar_campos_aninhados_inline():
+    codigo = 'x = Dados.patrimonio.v1.bens.busca(campos: "id, tipo(id), fornecedor(pessoa(nome))", criterio: "a = 1")'
+    assert catalogar_codigo(codigo) == {
+        "Dados.patrimonio.v1.bens": {"id", "tipo.id", "fornecedor.pessoa.nome"}
+    }
+
+
+def test_catalogar_parenteses_dentro_de_string_do_criterio():
+    codigo = "y = Dados.patrimonio.v1.bens.busca(criterio: \"x in (1,2)\", campos: 'placa, organograma(numero)')"
+    assert catalogar_codigo(codigo) == {"Dados.patrimonio.v1.bens": {"placa", "organograma.numero"}}
+
+
 def test_gerar_markdown_cita_exemplos():
     md = gerar_markdown("patrimonio", {"controle-de-bens": CODIGO, "outro": "z = Dados.patrimonio.v1.bens.busca(campos:'id')"})
     assert "## Dados.patrimonio.v1.bens" in md

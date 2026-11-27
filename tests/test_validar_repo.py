@@ -94,6 +94,12 @@ def test_eh_valido():
     assert eh_valido("Relatório Teste", "BETHA SISTEMAS") is False
 
 
+def test_eh_valido_exclui_agente_e_apenas_tecnicos():
+    assert eh_valido("[AGENTE] Bens por fornecedor", "CUSTOM INFORMATICA LTDA (própria)") is False
+    assert eh_valido("Balancete - Inconsistências [Apenas para os técnicos]", "CUSTOM INFORMATICA LTDA (própria)") is False
+    assert eh_valido("Relatório agente de compras", "CUSTOM INFORMATICA LTDA (própria)") is True
+
+
 def test_repo_valido_sem_erros(tmp_path):
     assert validar(repo_ok(tmp_path)) == []
 

@@ -14,7 +14,7 @@ import yaml
 
 SISTEMAS: tuple[str, ...] = (
     "contabil", "compras", "patrimonio", "folha",
-    "tributos", "procuradoria", "educacao", "saude", "almoxarifado", "contratos",
+    "tributos", "procuradoria", "educacao", "saude", "almoxarifado", "contratos", "tesouraria",
 )
 
 PROIBIDAS_GERAL = {".pdf", ".xls", ".xlsx", ".csv"}

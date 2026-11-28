@@ -59,6 +59,8 @@ Em vez de abrir artefato por artefato, leia tudo pelas APIs que o próprio Studi
 5. **Trazer para o disco:** monte na página uma lista com o `meta` de cada artefato (o mesmo do `ficha.py gravar`) mais `codigo`. Peça ao técnico autorização para o download e baixe como JSON por um link `blob:`. Depois mova o arquivo para o scratchpad, chame `ficha.gravar_extracao` para cada item e apague o arquivo baixado. Não commite o JSON.
 6. **Ignorados:** gere na página a lista `identificador<TAB>motivo` e grave com `ficha.registrar_ignorado`. O `javascript_tool` corta o retorno em cerca de 1000 caracteres: leia em blocos de 15 linhas.
 
+**Vínculo relatório → fonte (visto no Tesouraria, 2026-11-28):** o `identificadorScript` do relatório pode ser o `identificador` **ou** o `identificadorPublico` da fonte. Procure nos dois. Se não achar em nenhum, a fonte não está acessível para a Custom: no detalhe, "Dinâmica v2" aparece como texto sem link, e a API de scripts não a devolve. Ignore com o motivo `fonte inacessível (link da fonte desabilitado)`. No Tesouraria foram 44 dos 81 relatórios dinâmicos, entre eles os balancetes e boletins padrão da Betha.
+
 O campo `natureza` vem `null` na API mesmo quando a tela mostra "Geral". Nesse caso a ficha fica sem natureza.
 
 ## Detalhes práticos (observados na extração de Patrimônio, 2026-11-26)

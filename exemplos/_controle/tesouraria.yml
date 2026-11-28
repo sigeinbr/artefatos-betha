@@ -1,0 +1,112 @@
+extraidos:
+  06ec7593-af19-46f0-91ca-17ab44a5b264: 2-geracao-arquivo-para-transparencia
+  09feee86-b7bc-430e-81d9-2f60ce9acf79: nota-de-transferencia-bancaria
+  0c88b571-1c74-4a05-b6d5-ca5649006673: cnab-240-bb-pagto-fornecedores-individual-por-liquidacoes-multiplos-pacotes
+  10c64008-b5dd-453f-86f4-cae373a12546: custom-criar-grupos-de-permissoes-tesouraria
+  19275552-3952-4ffa-bf76-794a4a8738f3: obn-350-arquivo-retorno-de-remessa
+  1a2634cd-8831-4c56-8fac-68bb551c468e: nota-da-ordem-de-pagamento-com-numero-das-liquidacoes-1
+  1a7e479a-f186-4f2c-acbe-8ca7c4ddafae: nota-da-ordem-de-pagamento-rj
+  1cc016f7-cd8d-4c2d-bac1-3fb34884339b: demonstrativo-das-contas-banco-tc-02
+  1e563501-2aeb-4566-9b4e-07b9e5e9d0ea: tce-rj-deliberacao-277-modelo-2-quadro-auxiliar-das-disponibilidades-financeiras-quadro-1-debitos
+  1f217632-3ed1-4db7-a939-7ba42e7c8dc1: cnab-240-cef-pagto-fornecedores-vanpix
+  2a711dc7-fa81-4e00-a54e-49fcc573432a: nota-de-pagamento-de-despesa-extra-rj
+  35153499-7993-4699-a701-cc57a230d496: 3-servico-transparencia
+  3544cdcc-1e66-4196-8f07-e47ecba01183: custom-busca-por-pendencias-manuais-de-conciliacao
+  3ad6dde1-8122-404c-a49a-a73325f929c9: relatorio-de-transferencia-bancaria
+  40861f1a-d8eb-4a06-8a79-755bf17cc8f2: tce-rj-deliberacao-277-modelo-2-quadro-auxiliar-das-disponibilidades-financeiras-quadro-2-creditos
+  4621f46e-8ec2-4866-9edd-3a92b9cff47c: relacao-de-ordem-bancaria
+  47322fd4-73b8-4767-8673-c4784b173c07: razao-analitico-da-conciliacao-bancaria
+  48a19849-67b7-46a1-86a6-7c4e155a9419: tce-rj-deliberacao-277-modelo-2-quadro-auxiliar-das-disponibilidades-financeiras
+  4b7a15f9-5347-4316-8383-5294c714bf30: razao-para-conciliacao-bancaria-rj
+  4cc2ed4d-262e-4c7e-a9cd-d1780a9ec7dc: relacao-de-pagamentos-do-tesouraria-rj
+  4cdd7a7a-c9e0-485b-b321-3525776dd3fd: tce-rj-deliberacao-277-modelo-21-conciliacao-bancaria
+  51532068-85e1-4f50-96ba-e85d42a842d1: relatorio-de-ordens-bancarias-rj
+  540f7ca8-e056-4615-89ba-55e3dff0e164: nota-de-pagamento-da-tesouraria-rj
+  5b05edd1-be83-4120-9984-3fb8b7423118: cnab-240-bb-pagto-fornecedores
+  5b6bb35e-fea1-4477-a39c-ddf5106adf07: relacao-de-pagamento-do-tesouraria
+  5e23b66e-701a-41fe-b7ac-6efdf2b5fa5c: cnab-240-bb-pagto-fornecedores-multiplos-pacotes
+  616b55ce-0880-44b6-bf42-c7a08e7a6980: obn600-bb-pagto-fornecedores-multiplos-pacotes
+  6524d4c9-7bdd-4fd4-a85e-51c7dc674546: nota-da-ordem-de-pagamento-com-numero-das-liquidacoes
+  67b70a05-52e1-4363-930f-f00f8150826c: relacao-de-pagamentos-da-tesouraria-rj
+  690dcae2-ffa0-4e91-baf7-6facb777b4e8: relatorio-de-ordens-bancarias-pmr
+  69558d6e-a845-4bfa-bd13-b108ddb61d23: 1-enviar-dados-para-o-transparencia-fly
+  6febfb0d-dd8a-4fe0-99df-fc2f425b26d0: cnab-240-itau-pagto-fornecedores
+  700a6de8-f160-4093-b554-e03029507f1b: situacao-da-conciliacao-bancaria
+  7207cfed-5542-4b3c-9791-56aace85e4cf: cnab-240-itau-pagto-fornecedores-versao-2
+  73e5db72-9223-4cdd-8e83-74ad8355e63d: saldo-das-contas-bancarias
+  7b19f4d8-30fd-49c9-8793-4027fe156e3d: custom-analisador-de-regularizacoes
+  7da9de6d-107b-4ec2-a897-d03c5f6a61fa: relatorio-de-permissoes-tesouraria
+  83131811-3a81-45b2-976c-5d7bcc34fde8: cnab-240-cef-pagto-fornecedores
+  8c16e3e9-310c-47c4-b9b4-3f029b7b8894: situacoes-das-conciliacoes-rj
+  903bfcfe-98be-451c-acc2-c95eb813c638: obn600-bb-pagto-fornecedores
+  91f14aae-7170-4923-b722-97da6035f199: relacao-de-arrecadacoes-rj
+  9cded357-0c18-4280-b889-2e51dd349911: relacao-de-transferencia-bancaria
+  a2339c8d-f116-4553-a415-5afc23f6fc44: cnab-240-bb-pagto-fornecedores-individual-por-liquidacoes
+  a2a3cdbc-4509-4a9a-a669-01a4650ca416: relatorio-de-ordem-cronologica-de-empenhos-a-pagar-descontinuado
+  ac17a2af-fcb1-42fb-bea9-84c675d44812: nota-de-pagamento-de-empenho-rj
+  aed0ed07-585f-4e6a-89cb-73c6f1b577a3: iemr-ordem-cronologica-de-empenhos-a-pagar-descontinuado
+  b1680312-725f-4966-b829-e02c486c9bde: relacao-de-conta-bancaria
+  b416afe1-b328-4ed4-9cac-549fb051e41c: nota-de-transferencia-rj
+  b51c7dc6-0f76-40a9-bdde-95329bea2838: relacao-de-anulacao-de-pagamento-da-tesouraria-rj
+  cfed3d0a-69a0-4701-aa7e-674307274e70: tce-rj-deliberacao-277-modelo-21-conciliacao-bancaria-quadro-2-creditos
+  d3db5545-7f72-4871-b3b7-abf9b00ece22: tce-rj-deliberacao-277-modelo-21-conciliacao-bancaria-quadro-1-debitos
+  f5f902b4-be2e-4a84-92da-08341678a3b1: realizar-transferencias-entre-entidades-rj
+  fc094ece-8857-4953-adda-5eb05b653a50: relacao-de-anulacao-de-arrecadacoes-rj
+ignorados:
+  03409f8e-5566-4ad1-8955-d8b646aba6ce: fonte inacessível (link da fonte desabilitado)
+  0bd2b850-16af-48ad-8424-61560b784e12: fonte inacessível (link da fonte desabilitado)
+  0c1cdd74-cd4c-4724-98bd-d31ba67060c6: fonte inacessível (link da fonte desabilitado)
+  1221752a-c607-482a-894a-fbac973eeb11: origem Padrão
+  131ae7d3-303c-4812-89ec-8b7e046c48c2: fonte inacessível (link da fonte desabilitado)
+  205431a1-cea6-4c05-a77f-192a568f50fe: fonte inacessível (link da fonte desabilitado)
+  20f099fe-cd20-438f-858b-eeeb2ee7c080: fonte inacessível (link da fonte desabilitado)
+  21a53375-a2e3-43b5-ad29-9508bd8d5d99: fonte inacessível (link da fonte desabilitado)
+  21e80a34-c6f3-4db9-9909-04448355795a: fonte inacessível (link da fonte desabilitado)
+  332a1584-ac6b-445d-bfff-454456fc9bf8: fonte inacessível (link da fonte desabilitado)
+  33aef56c-1952-40ee-8eed-37e76b9a0b76: fonte inacessível (link da fonte desabilitado)
+  370c3547-30e4-47d7-b876-c8b562a7a4f6: fonte inacessível (link da fonte desabilitado)
+  393470aa-8781-4ea3-b5c3-61318c534a36: fonte inacessível (link da fonte desabilitado)
+  3d8f1657-ab51-4b64-bdd4-c9e278e79244: fonte inacessível (link da fonte desabilitado)
+  41824dca-b8fe-409b-978b-85acbe70a714: fonte inacessível (link da fonte desabilitado)
+  46193586-e050-4b91-8ec9-836a3b20d7a4: fonte inacessível (link da fonte desabilitado)
+  4b0ef279-367e-42a3-a808-69550e2331e3: fonte inacessível (link da fonte desabilitado)
+  5298c64c-0bf2-450f-a5ee-61defc4eeca0: fonte inacessível (link da fonte desabilitado)
+  5402a673-2304-477f-a2d1-f7bff474221f: fonte inacessível (link da fonte desabilitado)
+  594c7df1-913e-4cd3-a77c-01b1616397b3: fonte inacessível (link da fonte desabilitado)
+  5c4c2291-0482-469f-a0da-e69e288ef3e5: fonte inacessível (link da fonte desabilitado)
+  600cb2bc-75e4-4b8e-9276-0d94b1c6f1a8: origem Padrão
+  64c5241d-f361-4a18-8b39-15d44dcf8798: origem Padrão
+  65b3ef5e-9917-45a7-9f24-1b4eed25c793: fonte inacessível (link da fonte desabilitado)
+  688cdde5-45c7-4bc1-9e7a-764d71785d96: fonte inacessível (link da fonte desabilitado)
+  6eb6523d-0120-4819-abda-95cc7e2a6e1a: nome com teste
+  749e0121-c769-4085-ae48-2be641ae9f55: fonte inacessível (link da fonte desabilitado)
+  81bced10-2874-434c-b49b-e7c3ff4e4815: fonte inacessível (link da fonte desabilitado)
+  8260a971-0be4-47ea-8200-a59ea6b9d3e0: fonte inacessível (link da fonte desabilitado)
+  8d40abee-e069-4963-9569-7df2c624f31b: fonte inacessível (link da fonte desabilitado)
+  8ed527aa-f00c-49dc-829e-b74751bde420: fonte inacessível (link da fonte desabilitado)
+  8f1a4a80-5436-4d5d-af57-2edeae859fa4: origem Padrão
+  9309fa73-563b-412f-9254-ab4c443aa1b2: fonte inacessível (link da fonte desabilitado)
+  948feae7-ebf7-45f1-bc6d-2cab11f8efbc: origem Padrão
+  9690ef67-5a1b-45e4-bffa-c8dc78753bb3: fonte inacessível (link da fonte desabilitado)
+  97ff2caf-1196-4927-8aa3-3fdbdf8272ec: fonte inacessível (link da fonte desabilitado)
+  9af9d12c-a88c-464e-9e4d-e29429ffa6d9: fonte inacessível (link da fonte desabilitado)
+  9d398d4b-7849-47ee-b67d-9b1e4ffa6ada: fonte inacessível (link da fonte desabilitado)
+  9d542cd7-3494-4865-a464-9eece5bc4e17: fonte inacessível (link da fonte desabilitado)
+  ac0e79ff-532e-43af-a21e-1c0185bb9953: fonte inacessível (link da fonte desabilitado)
+  bdf04dcf-79aa-4a7a-8a94-b970ffafd455: fonte inacessível (link da fonte desabilitado)
+  c6766563-8bb9-40ee-8d5c-c46c608861a6: fora de uso
+  c7fca0af-6f83-4142-8ca3-2852f6ac3309: origem Padrão
+  ca0bb398-f0b2-467a-bb1a-adfa6de10238: fonte inacessível (link da fonte desabilitado)
+  cc267147-8398-47e4-9f4a-12456073911f: origem Padrão
+  dc4dfc9c-4277-4d84-95d6-7a768665838a: fonte inacessível (link da fonte desabilitado)
+  e250e416-927e-4212-a335-adde6f66ead2: fonte inacessível (link da fonte desabilitado)
+  ef677399-38bb-47f4-a902-f032119be394: origem Padrão
+  efc66619-7eb0-4400-86b9-2430c40fc106: origem Padrão
+  f19c1f2a-9725-4103-86eb-ae4e04ae828f: origem Padrão
+  f371c997-73d9-4f49-b8a0-9205500b9502: fonte inacessível (link da fonte desabilitado)
+  f43b4ba5-7d7f-4bcc-aa5d-b5648b202137: fonte inacessível (link da fonte desabilitado)
+  f55c1aac-f124-4b86-9e2e-86391f068842: fonte inacessível (link da fonte desabilitado)
+  f5b954f5-7e61-44bf-b0b6-1e81bb0d312b: fonte inacessível (link da fonte desabilitado)
+  f76648c5-01bd-4e5d-bf78-3e5293690dbd: fonte inacessível (link da fonte desabilitado)
+  fc461a1c-975e-40bb-b6b3-083e7e14b677: fonte inacessível (link da fonte desabilitado)
+ultima_execucao: '2026-11-28'

@@ -81,7 +81,7 @@ def repo_ok(raiz: Path) -> Path:
 def test_sistemas():
     assert SISTEMAS == (
         "contabil", "compras", "patrimonio", "folha",
-        "tributos", "procuradoria", "educacao", "saude", "almoxarifado", "contratos",
+        "tributos", "procuradoria", "educacao", "saude", "almoxarifado", "contratos", "tesouraria",
     )
 
 

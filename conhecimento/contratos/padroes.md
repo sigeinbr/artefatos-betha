@@ -67,7 +67,7 @@ Nos sub-recursos o caminho muda: `contratacao.id` (itens, aditivos, despesas, re
 
 - **Formal** (contrato com termo): `tipoInstrumento.exigeTermo = true`, com ou sem `tipoInstrumento.classificacao != 'ATA'` (`contratacoes-formais-com-saldo`, `relacao-das-contratacoes`). `conferencia-contratado-x-financeiro` lista as classificações: `in ('CONTRATO', 'CONTRATO_TERMO_INICIAL', 'CARTA_CONTRATO', 'COLABORACAO')`.
 - **Compra direta**: `tipoInstrumento.classificacao != 'ATA' and tipoInstrumento.exigeTermo = false and origem = 'SEM_PROCESSO'` (`relacao-das-compras-diretas`). `relatorio-de-risco-de-fracionamento-de-despesas` usa `tipoInstrumento.classificacao = 'SEM_TERMO'`.
-- Sem termo, `numeroTermo/ano` vem `0/0`. `relacao-de-vencimentos-de-contratos` mostra "Sem Termo"; `conferencia-contratado-x-financeiro` só procura empenho por contrato quando `numeroContratacao != 0`.
+- Sem termo, `numeroTermo/ano` vem `0/0` (confirmado: atas e adesões também vêm 0/0 em Itatiaia; a demanda 2026-11-27-itatiaia-saldo-por-contrato mostra o número da ata ou "Seq. <sequencial>"). Atas têm `tipoInstrumento.exigeTermo = false`: para "formais e atas" use `(tipoInstrumento.exigeTermo = true or tipoInstrumento.classificacao = 'ATA')`. `relacao-de-vencimentos-de-contratos` mostra "Sem Termo"; `conferencia-contratado-x-financeiro` só procura empenho por contrato quando `numeroContratacao != 0`.
 
 ## Vigência e situação
 
@@ -114,6 +114,8 @@ Visto em: `relacao-de-vencimentos-de-contratos`, `acompanhamento-das-contratacoe
 
 ## Saldo do contrato
 
+**Validado** em 2026-11-27-itatiaia-saldo-por-contrato (saldo por contrato na data final): não use `valorOriginal`/`valorAditivos`/`valorSolFornec` da contratação; some itens e movimentos. Ver `licoes/2026-11-27-totais-da-contratacao-nao-servem-para-saldo.md` e a fonte da demanda.
+
 Dois jeitos aparecem.
 
 **1. Campos já somados no item** (`contratacoes.itens`): `qtdAditivo`, `vlAditivo`, `qtdSolFornec`, `vlSolFornec`. O saldo sai direto. `tipoControleSaldo` diz se o item é controlado por quantidade (`Q`) ou valor (`V`):
@@ -147,7 +149,7 @@ fonteItens.busca(ordenacao: "aditivo.dataAditivo asc", criterio: criterioAditivo
 
 `saldo-da-contratacao-rj` monta um mapa por `[numeroContratacao: sequencial, numeroItem]` e soma separadamente contratado (itens + itens de aditivo), solicitado (itens da SF), anulado (`anulacao.itens`) e recebido (itens do recebimento).
 
-**Os exemplos não concordam sobre a supressão em `vlAditivo`.** `relatorio-de-saldos-das-contratacoes` subtrai a supressão de `vlAditivo`; `conferencia-contratado-x-financeiro` compara a soma de `vlAditivo` dos itens com (acréscimos − supressões) dos aditivos e marca "inconsistente" se diferir, ou seja, trata `vlAditivo` como já líquido. Numa demanda de saldo, confira com um contrato que tenha supressão antes de escolher.
+**Supressão e demais tipos de aditivo (confirmado em 2026-11-27-itatiaia-saldo-por-contrato):** `vlAditivo` do item é líquido da supressão (11 de 12 contratos batem com acréscimo − supressão), não conta reequilíbrio/reajuste, cessão nem prazo com supressão. A regra por tipo está em `licoes/2026-11-27-alteracoes-por-tipo-de-aditivo.md`.
 
 **Julgamento por desconto** (`contratacao.processoAdministrativo.formaEspecial`):
 - `MAIOR_DESCONTO_TABELA`: usa `valorUnitarioOriginal` e recalcula o solicitado somando os itens da SF da contratação (`contratacoes-formais-com-saldo`, `relatorio-de-saldos-das-contratacoes`).

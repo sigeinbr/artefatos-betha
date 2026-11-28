@@ -51,6 +51,8 @@ O lado do Compras já está em `conhecimento/compras/fontes.md` ("Dados.contrato
 
 ## Dados.contratos.v1.contratacoes
 
+Lista de contratações num parâmetro (confirmado em 2026-11-27-itatiaia-saldo-por-contrato): Lista múltipla → Dinâmica → categoria **Geral** → fonte "Listagem das contratações" (`contratacoes`), Valor `id`, Descrição `numeroTermo`, `ano`, `objetoContratacao`. A lista traz todas as entidades e anos do banco; atas e compras diretas (número 0) aparecem só com o objeto.
+
 | Campo | Significado | Visto em |
 |---|---|---|
 | `id` | id da contratação; é o `valor` da lista de contratações em `p_contratacoes` (`id in (...)`) | contratacoes-formais-com-saldo, acompanhamento-do-cronograma-contratual |
@@ -62,6 +64,7 @@ O lado do Compras já está em `conhecimento/compras/fontes.md` ("Dados.contrato
 | `dataInicioVigencia`, `dataFimVigencia` | vigência original; vazio vem com ano 1800 | contratos-assinados-no-mes-lei-9-555-98-e-in-28-99-do-tcu, controle-de-vencimento-de-contratacoes |
 | `dataNovaVigenciaFinal` | vigência prorrogada por aditivo; vale no lugar de `dataFimVigencia` quando o ano não é 1800 | controle-de-vencimento-de-contratacoes, relacao-das-contratacoes-contratos |
 | `valorOriginal`, `valorAditivos`, `valorSolFornec` | valor contratado, total dos aditivos, total já solicitado (SF) | relacao-das-contratacoes-com-empenhos-contratos-x-contabil, relacao-das-contratacoes-por-organograma |
+| ⚠ os três acima | **não confiáveis para saldo** (confirmado em 2026-11-27-itatiaia-saldo-por-contrato): `valorOriginal` 0 em adesões, `valorAditivos` dobrado; some pelos itens | `licoes/2026-11-27-totais-da-contratacao-nao-servem-para-saldo.md` |
 | `situacao` | `EXECUCAO`, `AGUARDANDO_ASSINATURA`, `AGUARDANDO_EXECUCAO`, `AGUARDANDO_TERMO`, `CANCELADO`, `RESCINDIDO` | conferencia-contratado-x-financeiro, acompanhamento-das-contratacoes, listagem-de-contratos-contendo-os-fiscais-de-contrato |
 | `tipoControleSaldo` | `Q` (quantidade) ou `V` (valor): diz qual saldo zera o item | contratacoes-formais-com-saldo, relatorio-de-saldos-das-contratacoes |
 | `origem` | `PROCESSO_ADMINISTRATIVO` ou `SEM_PROCESSO` | relacao-das-compras-diretas, relatorio-de-saldo-por-objeto-rj |

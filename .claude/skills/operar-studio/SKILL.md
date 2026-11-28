@@ -83,6 +83,10 @@ As coordenadas abaixo valem para a janela de 1536×735. Se o screenshot vier com
 5. Obrigatório (`__sel('Sim')`), quando for o caso.
 6. Clique em "SALVAR E ADICIONAR NOVO" (ou "SALVAR" no último) por JS, pelo texto do botão. Feche com FECHAR.
 
+**Achar a categoria de uma fonte de lista** (visto em 2026-11-27): a busca do campo Fonte só procura dentro da categoria escolhida. Para descobrir a categoria, consulte por JS `https://plataforma-dados.betha.cloud/dados/api/sistemas/@current/ativos?filter=descricao like '%<texto>%'` com o `$http` da página: cada item traz `categoria.description`, `tema` e `rotulo` (ex.: "Listagem das contratações" do Contratos fica em **Geral**).
+
+**Editor de script depois de publicar:** a barra mostra "Visualizar parâmetros". Clique em "Editar o script" (`[title="Editar o script"]`) para aparecer "Editar parâmetros".
+
 Na mesma tela, os campos ficam sempre nas mesmas coordenadas (viewport 1536×735): Nome (508,124), Descrição (896,124), Tipo (636,291), Opções da lista (766,291), Obrigatório (1026,291), Categoria (766,409), Fonte (766,475), Valor (766,605), Descrição das colunas (766,672). Confirme com um screenshot na primeira vez.
 
 ### `criar_relatorio(nome, script_id, jrxml, parametros)` (validado em 2026-11-26)

@@ -61,6 +61,10 @@ Em vez de abrir artefato por artefato, leia tudo pelas APIs que o próprio Studi
 
 **Vínculo relatório → fonte (visto no Tesouraria, 2026-11-28):** o `identificadorScript` do relatório pode ser o `identificador` **ou** o `identificadorPublico` da fonte. Procure nos dois. Se não achar em nenhum, a fonte não está acessível para a Custom: no detalhe, "Dinâmica v2" aparece como texto sem link, e a API de scripts não a devolve. Ignore com o motivo `fonte inacessível (link da fonte desabilitado)`. No Tesouraria foram 44 dos 81 relatórios dinâmicos, entre eles os balancetes e boletins padrão da Betha.
 
+**Contábil (2026-11-29):** sistema 68, a maior base até aqui. Foram 599 relatórios e 507 scripts executáveis (`JOB`); da lista de scripts da API, 1.960 são componentes e 566 são fontes. Só 6 relatórios tinham fonte inacessível. O código somou cerca de 25 MB, num único JSON baixado. Nomes muito longos ("PCG Deliberação 285 ...") estouravam o limite de caminho do Windows, e agora o `slug` corta em 100 caracteres, entre palavras.
+
+**Execuções pela API (passo 6):** use `GET https://plataforma-execucoes.betha.cloud/v1/api/execucoes?filter=(artefato.id='<referencia.id>' and artefato.tipo = 'SCRIPT' and artefato.emModoRascunho = false)&limit=50`, com `RELATORIO` no lugar de `SCRIPT` para relatórios e `true` para as execuções do rascunho. As execuções têm `visibilidade` PRIVADO: a API só devolve as do usuário logado. No Contábil, dos 17 artefatos de teste, só 1 execução apareceu, e era do próprio técnico. Então as lições do histórico só saem dos artefatos que o técnico executou.
+
 O campo `natureza` vem `null` na API mesmo quando a tela mostra "Geral". Nesse caso a ficha fica sem natureza.
 
 ## Detalhes práticos (observados na extração de Patrimônio, 2026-11-26)

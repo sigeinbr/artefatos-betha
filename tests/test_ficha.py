@@ -35,6 +35,14 @@ def test_slug():
     assert slug("  Balancete (sintético) - RJ  ") == "balancete-sintetico-rj"
 
 
+def test_slug_longo_corta_em_100_sem_quebrar_palavra():
+    nome = "PCG Deliberação 285 Modelo 04 - Quadro A.2 - Relação consolidada de todos os decretos de abertura de créditos adicionais suplementares, especiais e extraordinários"
+    s = slug(nome)
+    assert len(s) <= 100
+    assert s == "pcg-deliberacao-285-modelo-04-quadro-a-2-relacao-consolidada-de-todos-os-decretos-de-abertura-de"
+    assert not s.endswith("-")
+
+
 def test_fontes_dados_unicas_ordenadas_sem_dinamico():
     assert fontes_dados(CODIGO) == ["Dados.patrimonio.v1.bens", "Dados.patrimonio.v1.organogramas"]
 
@@ -118,3 +126,20 @@ def test_gravar_extracao_recusa_invalido(tmp_path):
 
     with pytest.raises(ValueError):
         gravar_extracao(tmp_path, dict(META, nome="[TESTE] x"), CODIGO)
+
+
+def test_redigir_segredos_em_comentario_e_webhook():
+    from ficha import redigir_segredos
+
+    codigo = (
+        "p_token_tela = parametros.p_token?.valor; //'11111111-2222-4333-8444-555555555555'\n"
+        "p_user_access = parametros.p_user_access?.valor; //'AbCdEfGh1234IjKlMn56=='\n"
+        '//tokenAux = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee"; // comentario\n'
+        "urlChat = 'https://chat.googleapis.com/v1/spaces/XXXX/messages?key=AIzaFAKEFAKEFAKEFAKEFAKEFAKEFAKE12345&token=FakeTokenFakeToken1234567890abcdefGHIJ%3D';\n"
+        'token = "token_nao_requisitado";\n'
+    )
+    r = redigir_segredos(codigo)
+    for s in ("11111111-2222", "AbCdEfGh1234", "aaaaaaaa-bbbb", "AIzaFAKE", "FakeTokenFake"):
+        assert s not in r, s
+    assert 'token = "token_nao_requisitado"' in r
+    assert "chat.googleapis.com/v1/spaces/XXXX/messages?key=" in r

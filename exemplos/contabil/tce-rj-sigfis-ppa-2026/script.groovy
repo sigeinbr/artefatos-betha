@@ -1,0 +1,59 @@
+//Importar Componentes
+arquivosSIGFIS = importar("util_sigfis_arquivos_2026")
+funcoesSIGFIS = importar("util_sigfis_funcoes_2026")
+
+//Definição dos Parametros
+loa = parametros.exercicio.selecionado.valor
+exercicio = Numeros.numero(parametros.exercicio.selecionado.descricao)
+entidadeId = Numeros.numero(parametros.entidade.selecionado.valor)
+arquivos = parametros.arquivos.selecionados.valor
+
+//Mapas e Variáveis
+listaValidacoes = []
+fonteEntidades = funcoesSIGFIS.getEntidadesById()[[id: entidadeId]]
+codigoUnidadeGestora = fonteEntidades?.unidade_tce?:""
+entidadeNome = fonteEntidades?.nome?:""
+se(codigoUnidadeGestora == ""){
+  listaValidacoes << [
+    tipoMsg: 'E',
+    msg: "Unidade TCE não preenchido para a entidade: $entidadeNome.",
+    sistema: entidadeId,
+    link: "",
+    solucao: "Acessar o cadastro de entidade (Administrando >> Entidades) e preencher o campo adicional 'Unidade TCE'"
+  ]
+}
+
+imprimir "---- PARÂMETROS -----"
+imprimir "loa: $loa"
+imprimir "exercicio: $exercicio"
+imprimir "entidade: $entidadeId"
+imprimir "codigoUnidadeGestora: $codigoUnidadeGestora"
+imprimir "arquivos: $arquivos"
+
+se(arquivos.contains("RemessaPPAPrograma")){
+  log = arquivosSIGFIS.getRemessaPPAPrograma(exercicio, entidadeId, codigoUnidadeGestora);
+  percorrer(log){listaValidacoes << item}
+}
+
+se(arquivos.contains("RemessaPPAProgramaIndicador")){
+  log = arquivosSIGFIS.getRemessaPPAProgramaIndicador(exercicio, entidadeId, codigoUnidadeGestora);
+  percorrer(log){listaValidacoes << item}
+}
+
+nomeArquivo = "SIGFIS_ORCAMENTO_ANUAL_" + codigoUnidadeGestora + "_" + exercicio + ".zip";
+if(listaValidacoes.size() > 0){
+  logHtml = importar "util.log";
+  assunto = "SIGFIS - Orçamento Anual"
+  parametrosHTML = [
+    Entidade: [nome: 'Entidade', valor: entidadeId],
+    Ano:      [nome: 'Exercício', valor: exercicio],
+    Assunto:  [nome: 'Assunto', valor: assunto]
+  ]
+
+  logHtml.insereLogHtml(entidadeId, assunto, listaValidacoes);
+  logHtml.montaLogHtml(assunto, parametrosHTML)
+  logHtml.salvarHtml(nomeArquivo)
+}
+Resultado.nome(nomeArquivo);
+imprimir "-------------------------------------------";
+imprimir "Execução Finalizada"

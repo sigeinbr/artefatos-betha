@@ -19,6 +19,7 @@ Para conferir em qual entidade você está, olhe o primeiro botão do topo (abai
 | Patrimônio | `patrimonio` | 32 |
 | Almoxarifado | `almoxarifado` | 40 |
 | Compras | `compras` | 56 |
+| Contábil | `contabil` | 68 |
 | Contratos | `contratos` | 103 |
 | Tesouraria | `tesouraria` | 67 |
 

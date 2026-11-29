@@ -34,6 +34,15 @@ SEGREDOS = (
     (re.compile(r"(?i)(bearer\s+)(?!<REDIGIDO>)[A-Za-z0-9._\-]{16,}"), r"\1" + REDIGIDO),
     (re.compile(r"(?i)(user-access['\"]\s*,\s*['\"])(?!<REDIGIDO>)[^'\"]+(['\"])"), r"\1" + REDIGIDO + r"\2"),
     (re.compile(r"(?i)(\b\w*user_?access\w*\s*=\s*['\"])(?!<REDIGIDO>)[^'\"]{6,}(['\"])"), r"\1" + REDIGIDO + r"\2"),
+    # token/user-access literal em variável, inclusive comentada (//tokenAux = "uuid"); exige dígito para poupar textos
+    (re.compile(r"(?i)(\b\w*(?:token|user_?access)\w*\s*=\s*['\"])(?!<REDIGIDO>)(?=[^'\"]*\d)[A-Za-z0-9+/=_.-]{16,}(['\"])"),
+     r"\1" + REDIGIDO + r"\2"),
+    # valor guardado em comentário na linha de um parâmetro de token/user-access: p_token = parametros...; //'uuid'
+    (re.compile(r"(?i)(\b\w*(?:token|user_?access)\w*\b[^\n]*//\s*['\"])(?!<REDIGIDO>)[A-Za-z0-9+/=_.-]{16,}(['\"])"),
+     r"\1" + REDIGIDO + r"\2"),
+    # chave de API do Google e key/token na URL (webhooks)
+    (re.compile(r"AIza[0-9A-Za-z_\-]{30,}"), REDIGIDO),
+    (re.compile(r"([?&](?:key|token)=)(?!<REDIGIDO>)[A-Za-z0-9_\-%.]{16,}"), r"\1" + REDIGIDO),
 )
 EXT_TEXTO = {".md", ".groovy", ".jrxml", ".yml", ".yaml", ".txt"}
 

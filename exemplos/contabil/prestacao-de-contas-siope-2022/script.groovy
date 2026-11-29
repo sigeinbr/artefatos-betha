@@ -1,0 +1,1930 @@
+/*
+* variaveis para depuração dos blocos do SIOPE - quando oficial todos devem ser 'true'
+*/
+def GERAR_RECEITA     = true
+def GERAR_DESPESA     = true
+def GERA_LRF          = true
+def GERA_REMUNERACAO  = true
+def LOG_TOTALIZADORES = true
+def LOG_REGISTROS     = true
+def GERAR_LOG         = true
+def MSG_DEBUG_LOG     = true
+def LOG_FUNCIONARIOS  = true
+
+listaEntidade = [];
+fonteEntidades = Dados.suite.licenciamento.v1.entidades
+camposEntidades = "id,municipio.estado.uf"
+percorrer(fonteEntidades.busca(campos: camposEntidades, criterio: "id > 0")){ e ->
+  listaEntidade << e.id
+  uf = e.municipio.estado.uf
+}
+
+/*
+* importação de componentes
+*/
+
+def relacionamentoNaturezasFederal = null
+tentar{
+  relacionamentoNaturezasFederal = importar "siope.relacionamento.natureza_2022"
+}
+def relacionamentoNaturezasEstadual = null // se para 2021 nós ainda utilizarmos algum de x para, vamos utilizar esse componete.
+tentar{
+  relacionamentoNaturezasEstadual = importar "siope.relacionado.natureza.estadual_2022"
+}
+def config = null // verifica se existe o componente de configurações estadual, essa configuração é feita por recurso, e desnecessita os marcadores nos cadastros (exceto: Creche, Pré escola, Transporte escolar)
+tentar{
+  config = importar "siope.configuracao.estadual_2022"
+}
+def AN8 = null
+tentar{
+  AN8 = importar "componente_rreo_anexo8_2022"
+}
+def NRValidacoes = null
+def NDValidacoes = null
+tentar{ // essa validação que estamos utilizando, é a mesma que a pré validação da MSC
+  validacao = importar "siope.validacoes_2022"
+  NRValidacoes = validacao.naturezaReceita
+  NDValidacoes = validacao.naturezaDespesa
+}tratar{
+  suspender("O componente 'vdc.siconfi.stn_2022' está faltando para esta entidade.\n Entre em contato com a Betha Sistemas!!")
+}
+def configPlanilha = null
+tentar{ // o componente vai retornar um map com todas as configurações do SIOPE, rateios por configuração, e nos trará também os códigos das linhas dentro do aplicativo.
+  siope = importar "siope.configuracao.aplicativo_2022"
+}tratar{
+  suspender("O componente 'siope.configuracao.aplicativo_2022' está faltando para esta entidade.\n Entre em contato com a Betha Sistemas!")
+}
+
+/*
+* parâmetros de execução do script
+*/
+def parametroExercicio = parametros.p_exercicio.valor;
+def parametroPeriodo = Integer.valueOf(String.valueOf(parametros.p_bimestre.selecionado.valor))
+def matriculasEducacaoInfantilCreche = parametros.matriculasEducacaoInfantilCreche.valor;
+def matriculasEducacaoInfantilPreEscola = parametros.matriculasEducacaoInfantilPreEscola.valor;
+def matriculasEnsinoFundamental = parametros.matriculasEnsinoFundamental.valor;
+def matriculasEnsinoMedio = parametros.matriculasEnsinoMedio.valor;
+def matriculasEnsinoProfissional = parametros.matriculasEnsinoProfissional.valor;
+def matriculasEnsinoSuperior = parametros.matriculasEnsinoSuperior.valor;
+def matriculasEducacaoJovensAdultos = parametros.matriculasEducacaoJovensAdultos.valor;
+def matriculasEducacaoEspecial = parametros.matriculasEducacaoEspecial.valor;
+def listNotClassif = [] // lista de registros não classificados, ou com problema na classificação, isso resultará em um log
+if(matriculasEducacaoInfantilCreche == 0 &&
+   matriculasEducacaoInfantilPreEscola == 0 &&
+   matriculasEnsinoFundamental == 0 &&
+   matriculasEnsinoMedio == 0 &&
+   matriculasEnsinoProfissional == 0 &&
+   matriculasEnsinoSuperior == 0 &&
+   matriculasEducacaoJovensAdultos == 0 &&
+   matriculasEducacaoEspecial == 0 ){
+  suspender("Pelo menos um dos argumentos 'Matriculas' deve ser maior que zero!");
+}
+def marcadores = siope.marcador( // buscando os marcadores para com percentuais de rateios e configuração dos códigos da aplanilha..
+  creche: matriculasEducacaoInfantilCreche,
+  preEscola: matriculasEducacaoInfantilPreEscola,
+  fundamental: matriculasEnsinoFundamental,
+  medio: matriculasEnsinoMedio,
+  profissional: matriculasEnsinoProfissional,
+  superior: matriculasEnsinoSuperior,
+  jovensAdultos: matriculasEducacaoJovensAdultos,
+  especial: matriculasEducacaoEspecial
+)
+
+/*
+* criação de arquivos 
+*/
+def parametrosCSV = [encoding: 'iso-8859-1', delimitador: ";", entreAspas: "N"]; //Esse é o padrão do programa do SIOPE
+def arquivoCSV    = Arquivo.novo("siope.csv", "csv", parametrosCSV);
+def arquivoLOG    = Arquivo.novo("log_siope.csv", "csv", parametrosCSV);
+def arquivoCSVInfoComplementar = Arquivo.novo("informacoesComplementares.csv", "csv", parametrosCSV);
+arquivoLOG.escrever("Tipo; Descrição; Informações;")
+arquivoLOG.novaLinha();
+
+/*
+* criando variveis
+*/
+
+def mesFim = (parametroPeriodo * 2);
+def listaDadosNãoClassificados = [];
+// VARIAVEIS AUXILIARES
+def mapaErroTradNatureza = [:];
+def mapaErroFuncionarios = [:];
+// def marcadores = [:];
+// gerar log de totalizadores
+newMapTotalDesp = [:]
+newMapTotalDespSegundaCamada = [:]
+
+
+/*
+* criando funções (closure)
+*/
+
+def escreverLog = { objValores -> // Declara o método de escrever valores no log de forma simplificada
+  for(t in objValores){
+    arquivoLOG.escrever(t);
+  }
+  arquivoLOG.novaLinha();
+}
+def escreverCSV = { a, b, c, d, e -> // FUNÇÃO QUE ESCREVE DENTRO DO ARQUIVO CSV
+  if(b != "-1" && c != "-1"){
+    arquivoCSV.escrever("V"); // Inicia a linha informando que é uma linha de valor
+    arquivoCSV.escrever(a); // Código da Instituição
+    arquivoCSV.escrever(b); // Código da Planilha
+    arquivoCSV.escrever(c); // Código da Natureza
+    arquivoCSV.escrever(d.replace('–','-').replace(BaseCodec.padrao64().decodifica('4oCT','UTF-8').texto(),'-' ));// Descrição
+    for(valor in e) { // Objeto Valores
+      valorFormatado = ("" + valor).substituir(".", ",");
+      arquivoCSV.escrever(valorFormatado);
+    }
+    arquivoCSV.novaLinha(); // Finaliza a linha
+  }
+}
+def escreverCSVDadosComplementares = { a ->
+  arquivoCSV.escrever(a); // Item + Descrição
+  arquivoCSV.novaLinha(); // Finaliza a linha
+  arquivoCSVInfoComplementar.escrever(a);// Item + Descrição
+  arquivoCSVInfoComplementar.novaLinha(); // Finaliza a linha
+}
+
+def escreverCSVdespesasCusteadasFundeb = { b ->
+  arquivoCSV.escrever(b); // Item + Descrição
+  arquivoCSV.novaLinha(); // Finaliza a linha
+}
+
+// FUNÇÃO QUE ESCREVE DENTRO DO ARQUIVO CSV
+def escreverCSVProfissionais = { a, b, c, d, e, f, g, h, i, j, l, m, n, o, p, q, r, s, t, u, v, qp1, qp2, qp3, qp4, qp5, qp70outros = "N", qp6, qp7, qp30outros ->
+  // Inicia a linha informando que é uma linha de valor
+  arquivoCSV.escrever("I");
+  arquivoCSV.escrever(a);
+  arquivoCSV.escrever(b);
+  arquivoCSV.escrever(c);
+  arquivoCSV.escrever(d);
+  arquivoCSV.escrever(e);
+  arquivoCSV.escrever(f);
+  arquivoCSV.escrever(g);
+  arquivoCSV.escrever(h);
+  arquivoCSV.escrever(i);
+  arquivoCSV.escrever(j);
+  arquivoCSV.escrever(l);
+  arquivoCSV.escrever(m);
+  arquivoCSV.escrever(n);
+  arquivoCSV.escrever(o);
+  arquivoCSV.escrever(p);
+  arquivoCSV.escrever(q);
+  for(valor in r) { // Objeto Valores
+    valorFormatado = ("" + valor).substituir(".", ",");
+    arquivoCSV.escrever(valorFormatado);
+  }
+  for(valor in s) { // Objeto Valores
+    valorFormatado = ("" + valor).substituir(".", ",");
+    arquivoCSV.escrever(valorFormatado);
+  }
+  for(valor in t) { // Objeto Valores
+    valorFormatado = ("" + valor).substituir(".", ",");
+    arquivoCSV.escrever(valorFormatado);
+  }
+  for(valor in u) { // Objeto Valores
+    valorFormatado = ("" + valor).substituir(".", ",");
+    arquivoCSV.escrever(valorFormatado);
+  }
+  
+  for(valor in v) { // Objeto Valores
+    valorFormatado = ("" + valor).substituir(".", ",");
+    arquivoCSV.escrever(valorFormatado);
+  }
+  
+  arquivoCSV.escrever(qp1);
+  arquivoCSV.escrever(qp2);
+  arquivoCSV.escrever(qp3);
+  arquivoCSV.escrever(qp4);
+  arquivoCSV.escrever(qp5);
+  arquivoCSV.escrever(qp70outros);
+  arquivoCSV.escrever(qp6);
+  arquivoCSV.escrever(qp7);
+  arquivoCSV.escrever(qp30outros);
+  
+  arquivoCSV.novaLinha(); // Finaliza a linha
+}
+
+def escreverMes = { objValores ->
+  for(t in objValores){
+    if(t == 1){ descricao = "Janeiro"}
+    if(t == 2){ descricao = "Fevereiro"}
+    if(t == 3){ descricao = "Março" }
+    if(t == 4){ descricao = "Abril"}
+    if(t == 5){ descricao = "Maio"}
+    if(t == 6){ descricao = "Junho"}
+    if(t == 7){ descricao = "Julho"}
+    if(t == 8){ descricao = "Agosto"}
+    if(t == 9){ descricao = "Setembro"}
+    if(t == 10){ descricao = "Outubro"}
+    if(t == 11){ descricao = "Novembro"}
+    if(t == 12){ descricao = "Dezembro"}
+  }
+  return descricao;
+}
+
+def getConsideraMarcador ={ param -> // verifica as condições relacionadas ao uso dos marcadores na terceira camada de configurações..
+  //retorno = false
+  ret1 = false
+  ret2 = false
+  // considera marcador
+  if(param.configMarcador.considera == nulo){
+    ret1 = true
+  }else{
+    for(i in param.configMarcador.considera.dividir(~/,/)){
+      ret1 = param.regMarcador.expressao(~/$i/).encontrouPadrao()
+      if(!ret1){break}
+    }
+  }
+  // não considera marcador
+  if(param.configMarcador.naoConsidera == nulo){
+    ret2 = true
+  }else{
+    for(i in param.configMarcador.naoConsidera.dividir(~/,/)){
+      ret2 = (param.regMarcador.expressao(~/$i/).encontrouPadrao() == true) ? false : true
+      if(!ret2){break}
+    }
+  }
+  //imprimir ((ret1 && ret2) ? true : false)
+  return ((ret1 && ret2) ? true : false)
+}
+def escreveNumero = { desc ->
+  descricao = String.valueOf(Numeros.arredonda(BigDecimal.valueOf(desc), 2) + 0.00).replace('.',',')
+  pulo = 6
+  for(def i = 0; i < descricao.length(); i++){
+    if(descricao.length() - pulo > 0){
+      esquerda = descricao.esquerda(descricao.length() - pulo)
+      direita = descricao.direita(pulo)
+      descricao = esquerda + '.' + direita
+      pulo += 4
+    }
+  }
+  descricao = descricao.replace('-.','-').replace(BaseCodec.padrao64().decodifica('4oCT', 'UTF-8').texto(), '-' )
+  return descricao
+}
+
+if(LOG_REGISTROS){ // gerar log de registros
+  arqReg = Arquivo.novo("LOG_REGISTRO.csv",'csv')
+  arqReg.escrever("chavePrimeiraCamada,chaveSegundaCamada,marcadores,natureza,valorDotacao,valorEmpenhado,valorLiquidado,valorPago,dadosEmpemho")
+  arqReg.novaLinha()
+}
+
+
+def setMarcadorFirst = { param ->
+  desc = ""
+  switch(param) {
+    case { it -> it.expressao(~/MDE: Impostos e transferências destinados MDE/).encontrouPadrao() == true }: desc = "MDE: Impostos e transferências destinados MDE"; break;
+    case { it -> it.expressao(~/MDE: Royalties/).encontrouPadrao() == true }: desc = "MDE: Royalties"; break;
+    case { it -> it.expressao(~/MDE: Transferências FNDE/).encontrouPadrao() == true }: desc = "MDE: Transferências FNDE"; break;
+    case { it -> it.expressao(~/MDE: Operações de crédito/).encontrouPadrao() == true }: desc = "MDE: Operações de crédito"; break;
+    case { it -> it.expressao(~/MDE: Salário-educação/).encontrouPadrao() == true }: desc = "MDE: Salário-educação"; break;
+    case { it -> it.expressao(~/MDE: Convênios Estaduais/).encontrouPadrao() == true }: desc = "MDE: Convênios Estaduais"; break;
+    case { it -> it.expressao(~/MDE: Convênios Federais/).encontrouPadrao() == true }: desc = "MDE: Convênios Federais"; break;
+    case { it -> it.expressao(~/MDE: Convênios/).encontrouPadrao() == true }: desc = "MDE: Convênios"; break;
+    case { it -> it.expressao(~/MDE: FUNDEB Complementação VAAT/).encontrouPadrao() == true }: desc = "MDE: FUNDEB Complementação VAAT"; break;
+    case { it -> it.expressao(~/MDE: FUNDEB Complementação VAAF/).encontrouPadrao() == true }: desc = "MDE: FUNDEB Complementação VAAF"; break;
+    case { it -> it.expressao(~/MDE: FUNDEB 30%/).encontrouPadrao() == true }: desc = "MDE: FUNDEB 30%"; break;
+    case { it -> it.expressao(~/MDE: FUNDEB 70%/).encontrouPadrao() == true }: desc = "MDE: FUNDEB 70%"; break;
+    case { it -> it.expressao(~/MDE: FUNDEB 40%/).encontrouPadrao() == true }: desc = "MDE: FUNDEB 40%"; break;
+    case { it -> it.expressao(~/MDE: FUNDEB 60%/).encontrouPadrao() == true }: desc = "MDE: FUNDEB 60%"; break;
+    case { it -> it.expressao(~/MDE: PNATE/).encontrouPadrao() == true }: desc = "MDE: PNATE"; break;
+    case { it -> it.expressao(~/MDE: PNAE/).encontrouPadrao() == true }: desc = "MDE: PNAE"; break;
+    case { it -> it.expressao(~/MDE: PDDE/).encontrouPadrao() == true }: desc = "MDE: PDDE"; break;
+    case { it -> it.expressao(~/MDE: Ação Judicial FUNDEF - Precatórios/).encontrouPadrao() == true }: desc = "MDE: Ação Judicial FUNDEF - Precatórios"; break;
+    case { it -> it.expressao(~/MDE: Transporte escolar/).encontrouPadrao() == true }: desc = "MDE: Transporte escolar"; break;
+  }
+  return desc
+}
+
+def getMarcadorFirst = { param ->
+  desc = ""
+  switch(param) {
+    case { it -> it.expressao(~/MDE: Impostos e transferências destinados MDE/).encontrouPadrao() == true }: desc = param; break;
+    case { it -> it.expressao(~/MDE: Royalties/).encontrouPadrao() == true }: desc = param; break;
+    case { it -> it.expressao(~/MDE: Transferências FNDE/).encontrouPadrao() == true }: desc = param; break;
+    case { it -> it.expressao(~/MDE: Operações de crédito/).encontrouPadrao() == true }: desc = param; break;
+    case { it -> it.expressao(~/MDE: Salário-educação/).encontrouPadrao() == true }: desc = param; break;
+    case { it -> it.expressao(~/MDE: Convênios Federais/).encontrouPadrao() == true }: desc = param; break;
+    case { it -> it.expressao(~/MDE: Convênios Estaduais/).encontrouPadrao() == true }: desc = param; break;
+    case { it -> it.expressao(~/MDE: Convênios/).encontrouPadrao() == true }: desc = param; break;
+    case { it -> it.expressao(~/MDE: FUNDEB Complementação VAAT/).encontrouPadrao() == true }: desc = param; break;
+    case { it -> it.expressao(~/MDE: FUNDEB Complementação VAAF/).encontrouPadrao() == true }: desc = param; break;
+    case { it -> it.expressao(~/MDE: FUNDEB 70%/).encontrouPadrao() == true }: desc = param; break;
+    case { it -> it.expressao(~/MDE: FUNDEB 30%/).encontrouPadrao() == true }: desc = param; break;
+    case { it -> it.expressao(~/MDE: FUNDEB 60%/).encontrouPadrao() == true }: desc = param; break;
+    case { it -> it.expressao(~/MDE: FUNDEB 40%/).encontrouPadrao() == true }: desc = param; break;
+    case { it -> it.expressao(~/MDE: PNATE/).encontrouPadrao() == true }: desc = param; break;
+    case { it -> it.expressao(~/MDE: PNAE/).encontrouPadrao() == true }: desc = param; break;
+    case { it -> it.expressao(~/MDE: PDDE/).encontrouPadrao() == true }: desc = param; break;
+    case { it -> it.expressao(~/MDE: Ação Judicial FUNDEF - Precatórios/).encontrouPadrao() == true }: desc = param; break;
+    case { it -> it.expressao(~/MDE: Transporte escolar/).encontrouPadrao() == true }: desc = param; break;
+  }
+  return desc
+}
+
+// função que alimenta os dados do mapa da despesa
+def inputDadoSiope = { param -> 
+  //imprimir param
+  mapa = param.mapaDespesas
+  valorDotacao = ((param.movimento.valorDotacao != 0) ? ((param.movimento.valorDotacao * param.percentual)/100) : 0.00);
+  valorEmpenhado = ((param.movimento.valorEmpenhado != 0) ? ((param.movimento.valorEmpenhado * param.percentual)/100) : 0.00);
+  valorLiquidado = ((param.movimento.valorLiquidado != 0) ? ((param.movimento.valorLiquidado * param.percentual)/100) : 0.00);
+  valorPago = ((param.movimento.valorPago != 0) ? ((param.movimento.valorPago * param.percentual)/100) : 0.00);
+  // valorOrcadoAnoSeguinte = ((param.movimento.valorOrcadoAnoSeguinte != 0) ? ((param.movimento.valorOrcadoAnoSeguinte * param.percentual)/100) : 0.00);
+  if(param?.checkDif?:null){
+    if(param.isIndexFinal == true){
+      valorDotacao = (param.movimento.valorDotacao - param.checkDif.valorDotacao)
+      valorEmpenhado = (param.movimento.valorEmpenhado - param.checkDif.valorEmpenhado)
+      valorLiquidado = (param.movimento.valorLiquidado - param.checkDif.valorLiquidado)
+      valorPago = (param.movimento.valorPago - param.checkDif.valorPago)
+      // valorOrcadoAnoSeguinte = (param.movimento.valorOrcadoAnoSeguinte - param.checkDif.valorOrcadoAnoSeguinte)
+    }else{
+      param.checkDif['valorDotacao'] += valorDotacao
+      param.checkDif['valorEmpenhado'] += valorEmpenhado
+      param.checkDif['valorLiquidado'] += valorLiquidado
+      param.checkDif['valorPago'] += valorPago
+      // param.checkDif['valorOrcadoAnoSeguinte'] += valorOrcadoAnoSeguinte
+    }
+  } 
+  
+  if(mapa[param.grupo]){
+    mapa[param.grupo] << [
+      descNatureza: param.natureza.descNatureza,
+      dotacaoAtualizada: mapaDespesas[grupo].dotacaoAtualizada + valorDotacao,
+      despesasEmpenhadas: mapaDespesas[grupo].despesasEmpenhadas + valorEmpenhado,
+      despesasLiquidadas: mapaDespesas[grupo].despesasLiquidadas + valorLiquidado,
+      despesasPagas: mapaDespesas[grupo].despesasPagas + valorPago
+      // ,despOrcadaAnoSeguinte: mapaDespesas[grupo].despOrcadaAnoSeguinte + valorOrcadoAnoSeguinte
+    ];
+  }else{
+    mapa[param.grupo] = [
+      descNatureza: param.natureza.descNatureza, 
+      dotacaoAtualizada: valorDotacao,
+      despesasEmpenhadas: valorEmpenhado,
+      despesasLiquidadas: valorLiquidado,
+      despesasPagas: valorPago
+      // ,despOrcadaAnoSeguinte: valorOrcadoAnoSeguinte
+    ];
+  }
+  return mapa
+}
+
+
+
+/*
+* GERAÇÃO DAS RECEITAS
+*/
+
+// Verifica se o script está configurado para gerar as linhas relacionadas à receita
+//se(GERAR_RECEITA){
+
+def buscaBalanceteReceita = {
+  // Cria o mapa que ficarão salvos os dados a serem inseridos
+  def mapaReceitas = [:];
+  // Configuração dos filtros da busca 
+  def criteriosReceitas = "exercicio.ano = $parametroExercicio" 
+  // criteriosReceitas += " and receita.id = 166802"
+  // Lista os campos necessários no retorno da busca
+  camposReceitas = "receita.natureza(numero, descricao, tipo, nivel), valorPrevisto, valorAlteracao, valorRealizado,deducaoExercicio(id,deducaoReceita(id,descricao,tipo)), recurso(numero, descricao), mes, entidade(id, nome), naturezaNivel1(id, numero, descricao, tipo), naturezaNivel2(id, numero, descricao, tipo), naturezaNivel3(id, numero, descricao, tipo), naturezaNivel4(id, numero, descricao, tipo), naturezaNivel5(id, numero, descricao, tipo), naturezaNivel6(id, numero, descricao, tipo), naturezaNivel7(id, numero, descricao, tipo), naturezaNivel8(id, numero, descricao, tipo), naturezaNivel9(id, numero, descricao, tipo), naturezaNivel10(id, numero, descricao, tipo), recurso.marcadores, receita.marcadores,recurso.marcadores";
+  ordenacaoReceitas = "receita.natureza.numero asc, deducaoExercicio.id desc, recurso.id asc";// Faz a ordenação do resultado da busca
+  // Faz a busca propriamente dita
+  
+  def codInstituicao = 1;
+  def codPlanilha = 1;
+  // Loop com os dados retornados pela busca
+  // range = periodo == 6 ? exercio..(exericio+1) : exercicio..exercicio
+  // for(ano in range){}
+  //  rangeMes = (ano == exericio) ? 1..mesFim : 1..1
+  for(mes in 1..mesFim){
+    def newCriterio = criteriosReceitas.concat(" and mes = $mes")
+    def bReceitas = Dados.contabilidade.v1.movimentacaoBalanceteMensalReceita.busca(
+      criterio: newCriterio,
+      campos: camposReceitas,
+      ordenacao: ordenacaoReceitas)
+    for(bR in bReceitas){ 
+      def nivelMaxReceita = bR.receita.natureza.nivel;
+      def descNatureza = ""
+      switch(nivelMaxReceita){
+        case 10:
+        numeroNatureza = bR.naturezaNivel10.numero
+        descNatureza   = bR.naturezaNivel10.descricao
+        break;
+        case 9:
+        numeroNatureza = bR.naturezaNivel9.numero
+        descNatureza   = bR.naturezaNivel9.descricao
+        break;
+        case 8:
+        numeroNatureza = bR.naturezaNivel8.numero
+        descNatureza   = bR.naturezaNivel8.descricao
+        break;
+        case 7:
+        numeroNatureza = bR.naturezaNivel7.numero
+        descNatureza   = bR.naturezaNivel7.descricao
+        break;
+        case 6:
+        numeroNatureza = bR.naturezaNivel6.numero
+        descNatureza   = bR.naturezaNivel6.descricao
+        break;
+        case 5:
+        numeroNatureza = bR.naturezaNivel5.numero
+        descNatureza   = bR.naturezaNivel5.descricao
+        break;
+        case 4:
+        numeroNatureza = bR.naturezaNivel4.numero
+        descNatureza   = bR.naturezaNivel4.descricao
+        break;
+        case 3:
+        numeroNatureza = bR.naturezaNivel3.numero
+        descNatureza   = bR.naturezaNivel3.descricao
+        break;
+        case 2:
+        numeroNatureza = bR.naturezaNivel2.numero
+        descNatureza   = bR.naturezaNivel2.descricao
+        break;
+        case 1:
+        numeroNatureza = bR.naturezaNivel1.numero
+        descNatureza   = bR.naturezaNivel1.descricao
+        break;
+      }
+      def NR6D = numeroNatureza.take(6);
+      def NRSiope = numeroNatureza.take(8)
+      def NRnv = numeroNatureza.take(1);
+      NRSiope = (NRnv == '7') ?
+        "1".concat(NRSiope.subTexto(1,(NRSiope.tamanho()-1))) : 
+      (NRnv == '8') ?
+        "2".concat(NRSiope.subTexto(1,(NRSiope.tamanho()-1))) : 
+      NRSiope;
+      // TODO importar dados da MSC 
+      if(!(NRValidacoes.find{it == NRSiope}?:null)){
+        if(relacionamentoNaturezasEstadual){
+          result = relacionamentoNaturezasEstadual.traduzirNatureza(NRSiope,"",arquivoLOG,"","R")
+          NRSiope = (result.numeroNatureza == "-1") ? NRSiope : result.numeroNatureza
+          descNatureza = (result.numeroNatureza == "-1") ? descNatureza : result.descNatureza
+          if(!(NRValidacoes.find{it == NRSiope})){
+            if(relacionamentoNaturezasFederal){ 
+              result = relacionamentoNaturezasFederal.traduzirNatureza(NRSiope,"",arquivoLOG,"","R")
+              //imprimir "Resultado Componente: ${result}"
+              NRSiope = (result.numeroNatureza == "-1") ? NRSiope : result.numeroNatureza
+              descNatureza = (result.numeroNatureza == "-1") ? descNatureza : result.descNatureza
+              if(!(NRValidacoes.find{it == NRSiope})){
+                g = [numeroNatureza: NRSiope, descNatureza: descNatureza.replace(BaseCodec.padrao64().decodifica('4oCT','UTF-8').texto(),'-' ).replace('–','-').replace(BaseCodec.padrao64().decodifica('4oCT','UTF-8').texto(),'-').replace(BaseCodec.padrao64().decodifica('w6LigqzFkw==', 'UTF-8').texto(),'"').replace('“','"').replace(BaseCodec.padrao64().decodifica('w6Ligqw=', 'UTF-8').texto(),'"').replace('”','"')];
+                mapaErroTradNatureza[g] = [];
+                continue; // se tiver um erro de de x para ele não gerar o valor dentro do siope... visto que ele da um continuar...
+              }
+            }
+          }
+        }else{
+          if(relacionamentoNaturezasFederal){
+            result = relacionamentoNaturezasFederal.traduzirNatureza(NRSiope,"",arquivoLOG,"","R")
+            //imprimir "Resultado Componente: ${result}"
+            NRSiope = (result.numeroNatureza == "-1") ? NRSiope : result.numeroNatureza
+            descNatureza = (result.numeroNatureza == "-1") ? descNatureza : result.descNatureza
+            if(!(NRValidacoes.find{it == NRSiope})){
+              g = [numeroNatureza: NRSiope, descNatureza: descNatureza.replace(BaseCodec.padrao64().decodifica('4oCT','UTF-8').texto(),'-' ).replace('–','-').replace(BaseCodec.padrao64().decodifica('4oCT','UTF-8').texto(),'-').replace(BaseCodec.padrao64().decodifica('w6LigqzFkw==', 'UTF-8').texto(),'"').replace('“','"').replace(BaseCodec.padrao64().decodifica('w6Ligqw=', 'UTF-8').texto(),'"').replace('”','"')];
+              mapaErroTradNatureza[g] = [];
+              continue; // se tiver um erro de de x para ele não gerar o valor dentro do siope... visto que ele da um continuar...
+            }
+          }
+        }
+      }
+      descNatureza = descNatureza.replace(BaseCodec.padrao64().decodifica('4oCT','UTF-8').texto(),'-').replace('–','-').replace(BaseCodec.padrao64().decodifica('4oCT','UTF-8').texto(),'-').replace(BaseCodec.padrao64().decodifica('w6LigqzFkw==', 'UTF-8').texto(),'"').replace('“','"').replace(BaseCodec.padrao64().decodifica('w6Ligqw=', 'UTF-8').texto(),'"').replace('”','"')
+      // def valorAnoSeguinte = 0
+      def vlPrevisaoAtualizada = (NR6D in ['171806','771806'] || bR.deducaoExercicio.deducaoReceita.tipo != "FUNDEB" ? bR.valorPrevisto : 0.00) + bR.valorAlteracao
+      def vlRecRealizada = (NRnv in ['1','2'] && bR.deducaoExercicio.id == 0) ? bR.valorRealizado : 0.00
+      def vlDedFUNDEB = (NRnv in ['1','2'] && bR.deducaoExercicio.id != 0 && bR.deducaoExercicio.deducaoReceita.tipo == "FUNDEB") ? bR.valorRealizado.abs() : 0.00
+      def vlOutrasDeducoes = (NRnv in ['1','2'] && bR.deducaoExercicio.id != 0 && bR.deducaoExercicio.deducaoReceita.tipo != "FUNDEB") ? bR.valorRealizado.abs() : 0.00
+      def vlIntraOrcamentaria = (NRnv in ['7','8']) ? bR.valorRealizado : 0.00
+      
+      def grupo = [ // Cria o agrupador do mapa
+        instituicao: codInstituicao,
+        planilha: codPlanilha,
+        numeroNatureza: NRSiope
+      ];
+      // Trata os valores do grupo, esperando primeira ocorrência
+      if(mapaReceitas[grupo]) {
+        mapaReceitas[grupo] = [
+          descNatureza: descNatureza,
+          vlPrevisaoAtualizada: mapaReceitas[grupo].vlPrevisaoAtualizada + vlPrevisaoAtualizada,
+          vlRecRealizada: mapaReceitas[grupo].vlRecRealizada + vlRecRealizada,
+          vlDedFUNDEB: mapaReceitas[grupo].vlDedFUNDEB + vlDedFUNDEB,
+          vlOutrasDeducoes: mapaReceitas[grupo].vlOutrasDeducoes + vlOutrasDeducoes,
+          vlIntraOrcamentaria: mapaReceitas[grupo].vlIntraOrcamentaria + vlIntraOrcamentaria
+        ];
+      } else {
+        mapaReceitas[grupo] = [
+          descNatureza: descNatureza,
+          vlPrevisaoAtualizada: vlPrevisaoAtualizada,
+          vlRecRealizada: vlRecRealizada,
+          vlDedFUNDEB: vlDedFUNDEB,
+          vlOutrasDeducoes: vlOutrasDeducoes,
+          vlIntraOrcamentaria: vlIntraOrcamentaria
+        ];
+      }
+    }
+  }
+  
+  // Escreve os valores deduzidos no .csv
+  mapaReceitas.each{ k, v ->
+    escreverCSV(
+      k.instituicao,
+      k.planilha,
+      k.numeroNatureza,
+      v.descNatureza,
+      [
+        v.vlPrevisaoAtualizada,
+        v.vlRecRealizada,
+        v.vlDedFUNDEB,
+        v.vlOutrasDeducoes,
+        v.vlIntraOrcamentaria,
+      ]
+    ); 
+  }
+  
+  // Adiciona os dados do mapa de erros no arquivo de forma simplificada (sem repetição)
+  mapaErroTradNatureza.each { k, v ->
+    escreverLog([
+      "ERRO",
+      "Traduzir Natureza",
+      "Não foi encontrada uma tradução DE-PARA para a natureza $k.numeroNatureza - ${k.descNatureza.replace('–','-').replace(BaseCodec.padrao64().decodifica('4oCT','UTF-8').texto(),'-' ).replace('–','-').replace(BaseCodec.padrao64().decodifica('4oCT','UTF-8').texto(),'-').replace(BaseCodec.padrao64().decodifica('w6LigqzFkw==', 'UTF-8').texto(),'"').replace('“','"').replace(BaseCodec.padrao64().decodifica('w6Ligqw=', 'UTF-8').texto(),'"').replace('”','"')}"
+    ]);
+  }
+}
+
+/*
+* GERAR DADOS DA DESPESA
+*/
+
+def mapEmpenhos = [:]
+def buscaBalanceteDespesa = {
+  
+  // Cria o mapa que ficarão salvos os dados a serem inseridos
+  mapaDespesas = [:];
+  // Configuração dos filtros da busca 
+  
+  def camposBalDespesa = "despesa(marcadores,numero,organograma(numero,descricao),funcao(numero,descricao),subfuncao(numero, descricao),programa(numero, descricao),acao(numero, descricao),natureza(numero, descricao,nivel)),"
+  camposBalDespesa += "entidade(nome),empenho(numeroCadastro(numero),marcadores,natureza(numero,nivel,descricao),entidade(nome),exercicio(ano),data, valor, numero),"
+  camposBalDespesa += "recurso(id,numero,descricao,marcadores), valorPrevisto,valorAlteracao,valorBloqueado,valorEmpenhado,valorEmLiquidado,valorLiquidado,valorPago,mes,tipoRegistro,"
+  camposBalDespesa += "empenho.recursoVinculo.recurso(id,numero,descricao,marcadores), empenho.recursoVinculoDetalhamento.recurso(id,numero,descricao,marcadores)"
+  // camposBalDespesa += ",naturezaNivel3(numero, nivel, descricao),"
+  // camposBalDespesa += "naturezaNivel4(numero, nivel, descricao),"
+  // camposBalDespesa += "naturezaNivel5(numero, nivel, descricao),"
+  // camposBalDespesa += "naturezaNivel6(numero, nivel, descricao),"
+  // camposBalDespesa += "naturezaNivel7(numero, nivel, descricao),"
+  // camposBalDespesa += "naturezaNivel8(numero, nivel, descricao),"
+  // camposBalDespesa += "naturezaNivel9(numero, nivel, descricao),"
+  // camposBalDespesa += "naturezaNivel10(numero, nivel, descricao)"
+  
+  // TODO: Paginar a batida da fonte (conforme no bloco da receita)
+  
+  
+  def criteriosDespesas = ""
+  if(String.valueOf(contextoExecucao.idEntidade) == "2934"){
+    criteriosDespesas = "exercicio.ano = $parametroExercicio" + 
+      " and ((despesa.funcao.numero = 12) or (despesa.funcao.numero = 4 and despesa.subfuncao.numero = 306))"+ 
+      " and despesa.natureza.numero not like '__71%' and despesa.natureza.numero not like '__73%' and despesa.natureza.numero not like '__74%'" + 
+      " and entidade.id in (${Dados.contabilidade.v1.entidades.busca(campos: "id").collect{it.id}.join(',')})"; 
+  }else{
+    criteriosDespesas = "exercicio.ano = $parametroExercicio" + 
+      " and despesa.funcao.numero = 12" + 
+      " and despesa.natureza.numero not like '__71%' and despesa.natureza.numero not like '__73%' and despesa.natureza.numero not like '__74%'" + 
+      " and entidade.id in (${Dados.contabilidade.v1.entidades.busca(campos: "id").collect{it.id}.join(',')})";  
+  }
+  //   criteriosDespesas += " and despesa.id in (174170)"
+  def ordenacaoBalDespesa = "despesa.natureza.numero" // Cria variável organizando a ordenação da busca na fonte de balancete de despesa
+  // imprimir "Campos Despesa: ${camposBalDespesa}"
+  // FILTROS DEBUG
+  // criteriosDespesas += " and empenho.numeroCadastro.numero in (6571,6570)"
+  // criteriosDespesas += " and empenho.natureza.numero like '33903919%'"
+  // Campos que serão lidos do balancete de despesas
+  
+  // Objeto de busca na fonte de balancetes de despesa
+  for(newMes in 1..mesFim){
+    def newCriterio = criteriosDespesas.concat(" and mes = $newMes")
+    // imprimir "Criterio Despesa: ${newCriterio}"
+    def movimentacaoDespesa = Dados.contabilidade
+    .v1
+    .movimentacaoBalanceteMensalDespesa
+    .busca(criterio: newCriterio, 
+           campos: camposBalDespesa,
+           ordenacao: ordenacaoBalDespesa);
+    
+    final NAO_CONTEM_MARCADOR ="NAO_CONTEM_MARCADOR" // constante com o 'marcador' NAO_CONTEM_MARCADOR
+    for(mD in movimentacaoDespesa){
+      def dadosEmpenho = [
+        entidade: mD.empenho.entidade.nome?:"",
+        exercicio: mD.empenho.exercicio.ano?:"",
+        numero: mD.empenho.numeroCadastro.numero?:"",
+        data: mD.empenho.data.formatar("dd/MM/yyyy"),
+        valor: mD.empenho.valor?:""
+      ];
+      /*
+* 1 - Sempre vamos verificar os marcadores, porque os marcadores são a configuração 'padrão' do SIOPE, e ele tem que prevalecer sobre qualquer coisa configuração, 
+* isso porque se o cliente quiser fazer uma configuração especifica, ele vai colocar o marcador e ai anula para aquele registro uma configuração estadual da betha.
+* 2 - Busca de marcadores tem a seguinte ordem: primeiro verificar se o empenho é desdobrado por recurso, depois verifica se o recurso tem marcador, caso não tenha ele busca os marcadores da despesa. 
+* 3 - Após tentar aplicar uma configuração por marcador e essa tentativa for frustrada, nosso código vai tentar configurar por meio da configuração estadual, 
+* para aquelas clientes que tiverem essa configuração (SC e PR são padrões da Betha)
+* 4 - Para as configurações estaduais sempre recomendamos o cliente a não utilizar marcadores nem na despesa nem no recurso, para que a configuração estadual sempre prevaleça  
+* 5 - O marcador do empenho sempre será verificado separadamente devido a ele ser utilizado para uma terceira camada do SIOPE
+* 6 - Regra para geração do transporte escolar foi alterado, agora não é mais necessário o marcador e sim a subfuncao 792;
+*/
+      // @CON-32612
+      def MARCADOR_DESPESA = ""
+      if(uf == 'RS'){
+        MARCADOR_DESPESA = getMarcadorFirst(mD?.empenho?.recursoVinculoDetalhamento?.recurso?.marcadores?: mD?.recurso?.marcadores?: mD?.despesa?.marcadores?: "") // verificar se existe um marcador de primeira Camada do SIOPE
+        MARCADOR_DESPESA = setMarcadorFirst(mD?.empenho?.recursoVinculoDetalhamento?.recurso?.marcadores?: mD.recurso.marcadores?: mD.despesa.marcadores?: "") // depois de feita essa verificação, seta o marcador primario de acordo com a nossa ordem que implementamos na função SET
+        def MARCADOR_EMPENHO = mD.empenho.marcadores?:"" 
+        // configuração estadual, sempre prevalece a configuração dos marcadores do recurso, em caso de não haver marcadores no recurso ele busca a camada estadual
+        if(MARCADOR_DESPESA == ""){
+          MARCADOR_DESPESA = getMarcadorFirst(MARCADOR_DESPESA); // se o marcador despesa tiver apenas marcadores secundarios, sem ser da camada principal, limpamos a variavel para entrar novamente nos if's de classificação 
+          if(config){ 
+            MARCADOR_DESPESA = config.congifSiopeEstadual(mD?.empenho?.recursoVinculoDetalhamento?.recurso?.numero?: mD.recurso.numero);
+            if(MARCADOR_DESPESA == ""){ // caso não tenha configuração estatual para o recurso, vamos absorver por meio do marcador do recurso a configuração desejada pelo cliente, isso torna mais flexivel a nossa geração..
+              MARCADOR_DESPESA = (mD?.empenho?.recursoVinculoDetalhamento?.recurso?.marcadores?: mD.recurso.marcadores?:"")
+            }
+          }
+        }
+      }else{
+        def MARCADOR_EMPENHO = mD.empenho.marcadores?:"" 
+        // configuração estadual, sempre prevalece a configuração dos marcadores do recurso, em caso de não haver marcadores no recurso ele busca a camada estadual
+        MARCADOR_DESPESA = ""
+        if(config){ 
+          MARCADOR_DESPESA = config.congifSiopeEstadual(mD?.empenho?.recursoVinculoDetalhamento?.recurso?.numero?: mD.recurso.numero);
+          if(MARCADOR_DESPESA == ""){ // caso não tenha configuração estatual para o recurso, vamos absorver por meio do marcador do recurso a configuração desejada pelo cliente, isso torna mais flexivel a nossa geração..
+            MARCADOR_DESPESA = getMarcadorFirst(mD?.empenho?.recursoVinculoDetalhamento?.recurso?.marcadores?: mD?.recurso?.marcadores?: mD?.despesa?.marcadores?: "") // verificar se existe um marcador de primeira Camada do SIOPE
+            MARCADOR_DESPESA = setMarcadorFirst(mD?.empenho?.recursoVinculoDetalhamento?.recurso?.marcadores?: mD.recurso.marcadores?: mD.despesa.marcadores?: "") // depois de feita essa verificação, seta o marcador primario de acordo com a nossa ordem que implementamos na função SET
+          }
+        }else{
+          if(MARCADOR_DESPESA == ""){
+            MARCADOR_DESPESA = getMarcadorFirst(mD?.empenho?.recursoVinculoDetalhamento?.recurso?.marcadores?: mD?.recurso?.marcadores?: mD?.despesa?.marcadores?: mD?.empenho?.marcadores?:"") // verificar se existe um marcador de primeira Camada do SIOPE
+            MARCADOR_DESPESA = setMarcadorFirst(mD?.empenho?.recursoVinculoDetalhamento?.recurso?.marcadores?: mD.recurso.marcadores?: mD.despesa.marcadores?: mD?.empenho?.marcadores?:"") // depois de feita essa verificação, seta o marcador primario de acordo com a nossa ordem que implementamos na função SET;
+          }
+        }        
+      }
+      /*
+* Descobre o nível mais analitico das naturezas possíveis
+* Feito dessa maneira para possibilitar gerar os níveis sintéticos para analise.
+* Temos que retirar isso, o acesso a esses níveis deixa o uso da fonte de dados ainda mais lenta.
+*/
+      // def nivelAnalitico = 3; 
+      // if(mD.naturezaNivel4.numero != ""){ nivelAnalitico = 4; }
+      // if(mD.naturezaNivel5.numero != ""){ nivelAnalitico = 5; }
+      // if(mD.naturezaNivel6.numero != ""){ nivelAnalitico = 6; }
+      // if(mD.naturezaNivel7.numero != ""){ nivelAnalitico = 7; }
+      // if(mD.naturezaNivel8.numero != ""){ nivelAnalitico = 8; }
+      // if(mD.naturezaNivel9.numero != ""){ nivelAnalitico = 9; }
+      // if(mD.naturezaNivel10.numero != ""){ nivelAnalitico = 10; }
+      // for(i in nivelAnalitico..nivelAnalitico) {
+      //   if(i == 3) { numeroNatureza = mD.naturezaNivel3.numero; descNatureza = mD.naturezaNivel3.descricao; }
+      //   if(i == 4) { numeroNatureza = mD.naturezaNivel4.numero; descNatureza = mD.naturezaNivel4.descricao; } 
+      //   if(i == 5) { numeroNatureza = mD.naturezaNivel5.numero; descNatureza = mD.naturezaNivel5.descricao; }
+      //   if(i == 6) { numeroNatureza = mD.naturezaNivel6.numero; descNatureza = mD.naturezaNivel6.descricao; }
+      //   if(i == 7) { numeroNatureza = mD.naturezaNivel7.numero; descNatureza = mD.naturezaNivel7.descricao; }
+      //   if(i == 8) { numeroNatureza = mD.naturezaNivel8.numero; descNatureza = mD.naturezaNivel8.descricao; }
+      //   if(i == 9) { numeroNatureza = mD.naturezaNivel9.numero; descNatureza = mD.naturezaNivel9.descricao; } 
+      //   if(i == 10) { numeroNatureza = mD.naturezaNivel10.numero; descNatureza = mD.naturezaNivel10.descricao; }
+      // }
+      
+      def numeroNatureza = mD?.empenho?.natureza?.numero?:mD?.despesa?.natureza?.numero?:"00000000"
+      def descNatureza = mD?.empenho?.natureza?.descricao?:mD?.despesa?.natureza?.descricao?:"00000000"
+      def NDSiope = numeroNatureza.take(8)
+      descNatureza = descNatureza.replace(BaseCodec.padrao64().decodifica('4oCT','UTF-8').texto(),'-')
+      // Atribui o valor das informações que serão escritas no CSV
+      def numeroSubfuncao = String.valueOf(mD.despesa.subfuncao.numero); // precisamos que ela seja string para comparação dentro do mapa
+      def valores = [
+        valorDotacao: (mD.valorPrevisto + mD.valorAlteracao)?:0.00,
+        valorEmpenhado: mD.valorEmpenhado?:0.00,
+        valorLiquidado: mD.valorLiquidado?:0.00,
+        valorPago: mD.valorPago?:0.00,
+        valorOrcadoAnoSeguinte: 0.00
+      ];
+      
+      /*
+* Valida a natureza da despesa, conforme o ementário disponíbilizado pelo aplicativo do SIOPE
+* Caso ele não encontre dentro no nosso 'validador' tenta fazer um relacionamento que os analistas de negócio implementaram (conceito do play)
+* Se mesmo assim ele não encontrar uma natureza a relacionar é gerado um log de erro para o usuário conseguir identificar
+*/
+      if(!(NDValidacoes.find{it == NDSiope})){
+        if(relacionamentoNaturezasEstadual){
+          result = relacionamentoNaturezasEstadual.traduzirNatureza(numeroNatureza,descNatureza,arquivoLOG,"","D")
+          NDSiope = result.numeroNatureza
+          descNatureza = (result.numeroNatureza == "-1") ? descNatureza : result.descNatureza
+          if(!(NDValidacoes.find{it == NDSiope})){
+            if(relacionamentoNaturezasFederal){
+              result = relacionamentoNaturezasFederal.traduzirNatureza(numeroNatureza,descNatureza,arquivoLOG,"","D")
+              // imprimir "Resultado Componente: ${result}"
+              NDSiope = result.numeroNatureza
+              descNatureza = (result.numeroNatureza == "-1") ? descNatureza : result.descNatureza
+              if(!(NDValidacoes.find{it == NDSiope})){
+                g = [numeroNatureza: numeroNatureza, descNatureza: descNatureza.replace(BaseCodec.padrao64().decodifica('4oCT','UTF-8').texto(),'-' )];
+                mapaErroTradNatureza[g] = [];
+                continue; // se tiver um erro de de x para ele não gerar o valor dentro do siope... visto que ele da um continuar...
+              }
+            }
+          }
+        }else{
+          if(relacionamentoNaturezasFederal){
+            result = relacionamentoNaturezasFederal.traduzirNatureza(numeroNatureza,descNatureza,arquivoLOG,"","D")
+            // imprimir "Resultado Componente: ${result}"
+            NDSiope = result.numeroNatureza
+            descNatureza = (result.numeroNatureza == "-1") ? descNatureza : result.descNatureza
+            if(!(NDValidacoes.find{it == NDSiope})){
+              g = [numeroNatureza: numeroNatureza, descNatureza: descNatureza.replace(BaseCodec.padrao64().decodifica('4oCT','UTF-8').texto(),'-' )];
+              mapaErroTradNatureza[g] = [];
+              continue; // se tiver um erro de de x para ele não gerar o valor dentro do siope... visto que ele da um continuar...
+            }
+          }
+        }
+      }
+      
+      /*
+* Processo de classificação do registro para geração do SIOPE
+* Dúvidas referentes a classificação feita abaixo, conferir o arquivo de log que foi gerado para identificar o empenho que possui duvida e onde ele caiu por meio do idPlanilha
+*/
+      def isMarcador = ((MARCADOR_DESPESA != "") ? true : false) // verificar se existe marcador 
+      /*imprimir "isMarcador: $isMarcador"*/
+      isMultiplyMarcadores = false
+      listMarcadores = []
+      listSegundaCamadaMarcadores = []
+      isCamada1 = false
+      isCamada2 = false 
+      chavePrimeiraCamada = ""
+      chaveSegundaCamada = ""
+      if(isMarcador){ // se existir marcadores, vamos verificar se existe mais de um marcador
+        isMultiplyMarcadores = ((MARCADOR_DESPESA.dividir(~/,/).size() > 1) ? true : false) // verifica se existe mais de um marcador
+        /*imprimir "isMultiplyMarcadores: $isMultiplyMarcadores"*/
+        if(isMultiplyMarcadores){// se existir mais de um marcador eu jogo dentro do array de marcadores
+          // cria um array de marcadores para a segunda camada, depois tentarei achar o marcador da primeira camada e excluir ele da lista da segunda camada, para ficar apenas os marcadores que não usei ainda
+          listSegundaCamadaMarcadores = MARCADOR_DESPESA.dividir(~/,/) // cria a lista de marcadores quando existe mais de um marcador
+        }
+        listMarcadores = MARCADOR_DESPESA.dividir(~/,/) // cria a lista de marcadores para verificar se existe marcador na primeira camada.
+      }else{ // caso não contenha marcador, classifica como não contendo marcadores
+        MARCADOR_DESPESA = NAO_CONTEM_MARCADOR
+        listMarcadores = MARCADOR_DESPESA.dividir(~/,/)
+      }
+      // classificando o registro na primeira camada do siope 
+      for(marc in listMarcadores){ // verifica se algum dos marcadores é valido para a primeira camada do siope
+        if(marcadores[marc]){
+          chavePrimeiraCamada = marc
+          //imprimir marc
+          isCamada1 = true 
+          break; // o primeiro que cair entra... e será a verdade do marcador
+        }
+      }
+      if(!isCamada1){ // se ainda não tivermos a primeira camada do siope fixada o registro caira nos registros sem marcadores
+        isCamada1 = true 
+        chavePrimeiraCamada = NAO_CONTEM_MARCADOR
+      }
+      // classificando a segunda camada do siope, prioriza sempre o marcador, e depois a subfunção
+      listMarcadores = listMarcadores.collect{it}
+      if(listMarcadores.indexOf(chavePrimeiraCamada) != -1){
+        listMarcadores.remove(listMarcadores.indexOf(chavePrimeiraCamada))
+      }
+      if(listMarcadores.size() > 0){ // se a lista de marcadores for maior que um, ai entra aqui porque o segundo marcador pode existir dentro da chave
+        for(i in listMarcadores){
+          if(marcadores[chavePrimeiraCamada][i]){ // verifica se algum dos outros marcadores que existe no empenho, recurso ou despesa compoem a chave da segunda camada.
+            chaveSegundaCamada = i
+            isCamada2 = true
+            break;
+          }
+        }
+      }
+      /*}else{*/
+      if(!isCamada2){
+        if(marcadores[chavePrimeiraCamada][numeroSubfuncao]){ // se cair aqui é porque a subfunção atendeu a chave
+          chaveSegundaCamada = numeroSubfuncao;
+          isCamada2 = true
+        }
+      }
+      if(!isCamada2){ // caso a segunda camada ainda não tenha sido classificada tentamos achar com a chave 'NAO_CONTEM_MARCADOR'.
+        //imprimir 'ainda não estou classificado!!'
+        if(marcadores[chavePrimeiraCamada][NAO_CONTEM_MARCADOR]){
+          isCamada2 = true
+          chaveSegundaCamada = NAO_CONTEM_MARCADOR
+          //imprimir "$NAO_CONTEM_MARCADOR"
+        }else{ // esse cara vai entrar na lista de registros não classificador, temos que armazenar ele para gerar um log depois
+          listNotClassif << [tipoLog: "ERRO", chavesCamadas: "SEM CHAVES", marcadoresRegistro: MARCADOR_DESPESA, dadosRegistro: String.valueOf(dadosEmpenho), dadosClassificacao: "Não Classificado"]
+          continue; // o continue vai fazer eu não ter que me preocupar com as condições ou classificação ao sair desse if visto que já vamos passar para o próximo registro
+        }
+      }
+      
+      
+      //verificação bosca os dados do mapa de configurações de marcadores para geração dos arquivos
+      getRegGeracao = marcadores[chavePrimeiraCamada][chaveSegundaCamada]
+      /*imprimir "getRegGeracao: $getRegGeracao"*/
+      isMultyList = ((getRegGeracao.size() > 1) ? true : false ) // variavel que mostra se possui quebra de proporção ou não para o registro
+      
+      if(isMultyList){
+        isGerouRegistro = false
+        def difResult = [valorDotacao: 0.00, valorEmpenhado: 0.00, valorLiquidado: 0.00, valorPago: 0.00, valorOrcadoAnoSeguinte: 0.00 ]
+        def max = getRegGeracao.size()
+        def min = 0
+        
+        for(reg in getRegGeracao){
+          // falta fazer o controle do marcador e não considerar marcador que está na lista, como por exemplo o 365..
+          // olhar o codigo oficial do SIOPE para analisar se estou compreedendo todos os cenários....
+          // imprimir "reg > $reg"
+          considera = getConsideraMarcador([regMarcador: MARCADOR_DESPESA, configMarcador: [considera: reg.marcadores?:reg.marcador?:null, naoConsidera: reg.naoConsideraMarcadores?:null ]])
+          // imprimir "Classificação da linha"
+          // imprimir "Classif. Marcador: ${MARCADOR_DESPESA}"
+          // imprimir "Natureza Cloud: ${numeroNatureza} | Natureza SIOPE: ${NDSiope}"
+          // imprimir "Subfunção: ${numeroSubfuncao}"
+          // imprimir "Primeira Camada: ${chavePrimeiraCamada}"
+          // imprimir "Segunda Camada: ${chaveSegundaCamada}"
+          // imprimir "Registro: ${reg}"
+          // imprimir "---------------------------"
+          // suspender('FALHA >> ERROR')
+          min++
+            if(considera){
+              isGerouRegistro = true
+              grupo = [instituicao: "1",planilha: reg.planilha,numeroNatureza: NDSiope]
+              mapaDespesas = inputDadoSiope([
+                natureza: [numeroNatureza: NDSiope, descNatureza: descNatureza],
+                grupo: grupo,
+                movimento: valores,
+                percentual: Numeros.arredonda(reg.percentual,2),
+                mapaDespesas: mapaDespesas,
+                checkDif: difResult,
+                isIndexFinal: ((max == min) ? true : false)
+              ])
+              if(LOG_REGISTROS){ // geração de log's
+                arqReg.escrever("PrimeiraCamada: ".concat(chavePrimeiraCamada));
+                arqReg.escrever("SegundaCamada: ".concat(chaveSegundaCamada));
+                arqReg.escrever("Marcadores: ".concat("{$MARCADOR_DESPESA}"));
+                arqReg.escrever("Natureza: ".concat(String.valueOf([numeroNatureza: NDSiope, descNatureza: descNatureza])));
+                arqReg.escrever(String.valueOf(((valores.valorDotacao != 0) ? ((valores.valorDotacao * reg.percentual)/100) : 0.00)));
+                arqReg.escrever(String.valueOf(((valores.valorEmpenhado != 0) ? ((valores.valorEmpenhado * reg.percentual)/100) : 0.00)));
+                arqReg.escrever(String.valueOf(((valores.valorLiquidado != 0) ? ((valores.valorLiquidado * reg.percentual)/100) : 0.00)));
+                arqReg.escrever(String.valueOf(((valores.valorPago != 0) ? ((valores.valorPago * reg.percentual)/100) : 0.00)));
+                arqReg.escrever("DadosEmpenho: ".concat(String.valueOf(dadosEmpenho)));
+                arqReg.escrever("DadosDespesa: ".concat(String.valueOf("{numero: $mD.despesa.numero, natureza: $mD.despesa.natureza.numero }")));
+                arqReg.escrever("idPlanilha: ".concat(String.valueOf(reg.planilha)));
+                arqReg.novaLinha();
+              }
+              if(LOG_TOTALIZADORES){
+                if(newMapTotalDesp[chavePrimeiraCamada]){ // agrupamento de totalizadores pega segunda camada
+                  newMapTotalDesp[chavePrimeiraCamada] << [valorEmpenhado: newMapTotalDesp[chavePrimeiraCamada].valorEmpenhado + ((valores.valorEmpenhado != 0) ? ((valores.valorEmpenhado * reg.percentual)/100) : 0.00)]
+                }else{
+                  newMapTotalDesp[chavePrimeiraCamada] = [valorEmpenhado: ((valores.valorEmpenhado != 0) ? ((valores.valorEmpenhado * reg.percentual)/100) : 0.00)]
+                }
+                if(newMapTotalDespSegundaCamada[chaveSegundaCamada]){ // agrupamento de totalizadores pela primeira camada 
+                  newMapTotalDespSegundaCamada[chaveSegundaCamada] << [valorEmpenhado: newMapTotalDespSegundaCamada[chaveSegundaCamada].valorEmpenhado + ((valores.valorEmpenhado != 0) ? ((valores.valorEmpenhado * reg.percentual)/100) : 0.00)]
+                }else{
+                  newMapTotalDespSegundaCamada[chaveSegundaCamada] = [valorEmpenhado: ((valores.valorEmpenhado != 0) ? ((valores.valorEmpenhado * reg.percentual)/100) : 0.00)] 
+                }
+              } // fim dos log's
+            }
+        }
+        // depois de interar sobre todas as configurações, caso nenhum registro tenha sido gerado, gerar um registro no log para aquele empenho
+        if(!isGerouRegistro && valores.valorEmpenhado != 0.00){
+          listNotClassif << [tipoLog: "ERRO", chavesCamadas: "$chavePrimeiraCamada - $chaveSegundaCamada", marcadoresRegistro: listSegundaCamadaMarcadores.join(","), dadosRegistro: String.valueOf(dadosEmpenho), dadosClassificacao: String.valueOf(reg)]
+        }
+      }else{
+        // imprimir getRegGeracao[0]
+        if(!getRegGeracao[0].marcadores && !getRegGeracao[0].naoConsideraMarcadores){ // caso os dois campos do mapa de configuração forem nulos posso gerar o registro no arquivo sem mais verificações
+          grupo = [instituicao: "1", planilha: getRegGeracao[0].planilha, numeroNatureza: NDSiope]
+          mapaDespesas = inputDadoSiope([
+            natureza: [numeroNatureza: NDSiope, descNatureza: descNatureza],
+            grupo: grupo,
+            movimento: valores,
+            percentual: getRegGeracao[0].percentual,
+            mapaDespesas: mapaDespesas
+          ])
+          if(LOG_REGISTROS){ // geração de log's
+            arqReg.escrever("PrimeiraCamada: ".concat(chavePrimeiraCamada));
+            arqReg.escrever("SegundaCamada: ".concat(chaveSegundaCamada));
+            arqReg.escrever("Marcadores: ".concat("{$MARCADOR_DESPESA}"));
+            arqReg.escrever("Natureza: ".concat(String.valueOf([numeroNatureza: NDSiope, descNatureza: descNatureza])));
+            arqReg.escrever(String.valueOf(((valores.valorDotacao != 0) ? ((valores.valorDotacao * getRegGeracao[0].percentual)/100) : 0.00)));
+            arqReg.escrever(String.valueOf(((valores.valorEmpenhado != 0) ? ((valores.valorEmpenhado * getRegGeracao[0].percentual)/100) : 0.00)));
+            arqReg.escrever(String.valueOf(((valores.valorLiquidado != 0) ? ((valores.valorLiquidado * getRegGeracao[0].percentual)/100) : 0.00)));
+            arqReg.escrever(String.valueOf(((valores.valorPago != 0) ? ((valores.valorPago * getRegGeracao[0].percentual)/100) : 0.00)));
+            arqReg.escrever("DadosEmpenho: ".concat(String.valueOf(dadosEmpenho)));
+            arqReg.escrever("DadosDespesa: ".concat(String.valueOf("{numero: $mD.despesa.numero, natureza: $mD.despesa.natureza.numero }")));
+            arqReg.escrever("idPlanilha: ".concat(String.valueOf(getRegGeracao[0].planilha)));
+            arqReg.novaLinha();
+          }
+          if(LOG_TOTALIZADORES){
+            if(newMapTotalDesp[chavePrimeiraCamada]){
+              newMapTotalDesp[chavePrimeiraCamada] << [valorEmpenhado: newMapTotalDesp[chavePrimeiraCamada].valorEmpenhado + ((valores.valorEmpenhado != 0) ? ((valores.valorEmpenhado * getRegGeracao[0].percentual)/100) : 0.00)]
+            }else{
+              newMapTotalDesp[chavePrimeiraCamada] = [valorEmpenhado: ((valores.valorEmpenhado != 0) ? ((valores.valorEmpenhado * getRegGeracao[0].percentual)/100) : 0.00)]
+            }
+            if(newMapTotalDespSegundaCamada[chaveSegundaCamada]){ // agrupamento de totalizadores pela primeira camada 
+              newMapTotalDespSegundaCamada[chaveSegundaCamada] << [valorEmpenhado: newMapTotalDespSegundaCamada[chaveSegundaCamada].valorEmpenhado + ((valores.valorEmpenhado != 0) ? ((valores.valorEmpenhado * getRegGeracao[0].percentual)/100) : 0.00)]
+            }else{
+              newMapTotalDespSegundaCamada[chaveSegundaCamada] = [valorEmpenhado: ((valores.valorEmpenhado != 0) ? ((valores.valorEmpenhado * getRegGeracao[0].percentual)/100) : 0.00)]
+            }
+          } // fim dos log's
+        }else{ // caso os campos 'marcadores' ou 'naoConsideraMarcadores' for diferente de nulo temos que fazer verificações antes de gerar
+          considera = getConsideraMarcador([regMarcador: MARCADOR_DESPESA, configMarcador: [considera: getRegGeracao[0].marcadores?:getRegGeracao[0].marcador, naoConsidera : getRegGeracao[0].naoConsideraMarcadores ]])
+          // imprimir "considera >> $considera"
+          // imprimir "naoConsidera >> $naoConsidera"
+          if(considera){
+            grupo = [instituicao: "1", planilha: getRegGeracao[0].planilha, numeroNatureza: NDSiope]
+            mapaDespesas = inputDadoSiope([
+              natureza: [numeroNatureza: NDSiope, descNatureza: descNatureza],
+              grupo: grupo,
+              movimento: valores,
+              percentual: getRegGeracao[0].percentual,
+              mapaDespesas: mapaDespesas
+            ])
+            if(LOG_REGISTROS){
+              arqReg.escrever("PrimeiraCamada: ".concat(chavePrimeiraCamada));
+              arqReg.escrever("SegundaCamada: ".concat(chaveSegundaCamada));
+              arqReg.escrever("Marcadores: ".concat("{$MARCADOR_DESPESA}"));
+              arqReg.escrever("Natureza: ".concat(String.valueOf([numeroNatureza: NDSiope, descNatureza: descNatureza])));
+              arqReg.escrever(String.valueOf(((valores.valorDotacao != 0) ? ((valores.valorDotacao * getRegGeracao[0].percentual)/100) : 0.00)));
+              arqReg.escrever(String.valueOf(((valores.valorEmpenhado != 0) ? ((valores.valorEmpenhado * getRegGeracao[0].percentual)/100) : 0.00)));
+              arqReg.escrever(String.valueOf(((valores.valorLiquidado != 0) ? ((valores.valorLiquidado * getRegGeracao[0].percentual)/100) : 0.00)));
+              arqReg.escrever(String.valueOf(((valores.valorPago != 0) ? ((valores.valorPago * getRegGeracao[0].percentual)/100) : 0.00)));  
+              arqReg.escrever("DadosEmpenho: ".concat(String.valueOf(dadosEmpenho)));
+              arqReg.escrever("DadosDespesa: ".concat(String.valueOf("{numero: $mD.despesa.numero, natureza: $mD.despesa.natureza.numero }")));
+              arqReg.escrever("idPlanilha: ".concat(String.valueOf(getRegGeracao[0].planilha)));
+              arqReg.novaLinha();
+            }
+            if(LOG_TOTALIZADORES){
+              if(newMapTotalDesp[chavePrimeiraCamada]){
+                newMapTotalDesp[chavePrimeiraCamada] << [valorEmpenhado: newMapTotalDesp[chavePrimeiraCamada].valorEmpenhado + ((valores.valorEmpenhado != 0) ? ((valores.valorEmpenhado * getRegGeracao[0].percentual)/100) : 0.00)]
+              }else{
+                newMapTotalDesp[chavePrimeiraCamada] = [valorEmpenhado: ((valores.valorEmpenhado != 0) ? ((valores.valorEmpenhado * getRegGeracao[0].percentual)/100) : 0.00)] 
+              }
+              if(newMapTotalDespSegundaCamada[chaveSegundaCamada]){ // agrupamento de totalizadores pela primeira camada
+                newMapTotalDespSegundaCamada[chaveSegundaCamada] << [valorEmpenhado: newMapTotalDespSegundaCamada[chaveSegundaCamada].valorEmpenhado + ((valores.valorEmpenhado != 0) ? ((valores.valorEmpenhado * getRegGeracao[0].percentual)/100) : 0.00)]
+              }else{
+                newMapTotalDespSegundaCamada[chaveSegundaCamada] = [valorEmpenhado: ((valores.valorEmpenhado != 0) ? ((valores.valorEmpenhado * getRegGeracao[0].percentual)/100) : 0.00)]
+              }
+            } // fim dos log's
+          }else{
+            // registro não será gerado por alguma configuração adicional não atendida, gerar log...
+            if(valores.valorEmpenhado != 0.00){
+              listNotClassif << [tipoLog: "ALERTA", chavesCamadas: "$chavePrimeiraCamada - $chaveSegundaCamada", marcadoresRegistro: listSegundaCamadaMarcadores.join(","), dadosRegistro: String.valueOf(dadosEmpenho), dadosClassificacao: String.valueOf(getRegGeracao[0])]
+            }
+          }
+        }
+      }
+    }
+  }
+  
+  // Percorre os dados gerados e adiciona-os ao CSV
+  mapaDespesas.each{ k, v ->
+    if (v.dotacaoAtualizada != 0 || v.despesasEmpenhadas != 0 || v.despesasLiquidadas != 0 || v.despesasPagas != 0 /*|| v.despOrcadaAnoSeguinte != 0*/){
+      escreverCSV(
+        k.instituicao,
+        k.planilha,
+        k.numeroNatureza,
+        v.descNatureza,
+        [
+          Numeros.arredonda(v.dotacaoAtualizada,2),
+          Numeros.arredonda(v.despesasEmpenhadas,2),
+          Numeros.arredonda(v.despesasLiquidadas,2),
+          Numeros.arredonda(v.despesasPagas,2)
+          // ,Numeros.arredonda(v.despOrcadaAnoSeguinte,2)
+        ]);
+    }
+  }
+  
+  // Adiciona os erros de tradução de natureza ao log de forma simplificada
+  mapaErroTradNatureza.each { k, v -> 
+    escreverLog([
+      "ERRO",
+      "Traduzir Natureza",
+      "Não foi encontrada uma tradução DE-PARA para a natureza $k.numeroNatureza - ${k.descNatureza.replace('–','-').replace(BaseCodec.padrao64().decodifica('4oCT','UTF-8').texto(),'-' )}"
+    ]);
+  }
+  
+  // gerando log de classficação dos registros..
+  if(listNotClassif.size() > 0){ // verificar se existe algo para gerar de log..
+    arqLogClassificao = Arquivo.novo("LOG_SIOPE_CLASSIFICACAO_REGISTRO.csv",'csv')
+    arqLogClassificao.escrever("tipoLog,chavesCamadas,marcadoresRegistro,dadosRegistro,dadosClassificacao")
+    arqLogClassificao.novaLinha()
+    for(log in listNotClassif){
+      arqLogClassificao.escrever(log.tipoLog)
+      arqLogClassificao.escrever(log.chavesCamadas)
+      arqLogClassificao.escrever(log.marcadoresRegistro)
+      arqLogClassificao.escrever(log.dadosRegistro)
+      arqLogClassificao.escrever(log.dadosClassificacao)
+      arqLogClassificao.novaLinha()
+    }
+    Resultado.arquivo(arqLogClassificao)
+  }
+  // gerar log de totalizadores
+  if(LOG_TOTALIZADORES){
+    imprimir "****************************************************************"
+    imprimir "          TOTALIZADORES POR MARCADOR            "
+    imprimir "****************************************************************"
+    totalEmpenhado = 0.00
+    newMapTotalDesp.each{k,v -> 
+      totalEmpenhado += v.valorEmpenhado
+      imprimir "$k -> ${escreveNumero(v.valorEmpenhado)}"
+    }
+    imprimir "****************************************************************"
+    imprimir "Total geral: ${escreveNumero(totalEmpenhado)}"
+    imprimir "****************************************************************"
+    imprimir "          TOTALIZADORES POR SUBFUNCAO            "
+    imprimir "****************************************************************"
+    totalEmpenhado = 0.00
+    newMapTotalDespSegundaCamada.each{k,v -> 
+      totalEmpenhado += v.valorEmpenhado
+      imprimir "$k -> ${escreveNumero(v.valorEmpenhado)}"
+    }
+    imprimir "****************************************************************"
+    imprimir "Total geral: ${escreveNumero(totalEmpenhado)}"
+    imprimir "****************************************************************"
+  }
+} // fim da closure que gera os dados para o SIOPE;
+
+/*****************
+* GERAR RECEITAS *
+*****************/
+if(GERAR_RECEITA){
+  buscaBalanceteReceita();
+}
+
+/*****************
+* GERAR DESPESAS *
+*****************/
+if(GERAR_DESPESA){
+  buscaBalanceteDespesa();
+}
+
+// gerando log's para despesa 
+if(LOG_REGISTROS){
+  Resultado.arquivo(arqReg)
+}
+
+/*
+* DADOS DOS PROFISSIONAIS DO MAGISTÉRIO
+*/
+if(GERA_REMUNERACAO){
+  // TODO: CODIGO DA GERAÇÃO DAS REMUNERAÇÕES DOS PROFISSIONAIS DA EDUCAÇÃO 2020
+  // TODO: TROCAR A FONTE DE DADOS, PARA A NOVA FONTE QUE O CÁSSIO ESTÁ IMPLEMENTANDO
+  
+  //parametroPeriodo = Numeros.numero(parametroPeriodo)
+  //parametroExercicio = Numeros.numero(parametroExercicio)
+  def mapaRemuneracao = [:]
+  def listIdEmpenho = [] 
+  def listIdFuncionario = []
+  // Gera a vigência do filtro do bimestre
+  dataInicio = Datas.data(parametroExercicio,(parametroPeriodo * 2 - 1),1);
+  mesInicial = parametroPeriodo * 2 - 1
+  mesFinal = parametroPeriodo * 2
+  se(parametroPeriodo != 6) {
+    dataFim = Datas.data(parametroExercicio,(parametroPeriodo * 2 + 1),1);
+  } senao {
+    dataFim = Datas.data((parametroExercicio + 1),1,1);
+  }
+  dataFim = dataFim.format("yyyy-MM-dd")
+  dataInicio = dataInicio.format("yyyy-MM-dd")
+  // Identifica os empenhos brutos dos funcionários 
+  criteriosRemuneracao = "empenho.exercicio.ano = $parametroExercicio and empenho.estadoCadastro.prontoOuEmConversao = true" + 
+    " and empenho.data >= $dataInicio and empenho.data < $dataFim and empenho.despesa.funcao.numero = 12"
+  //   criteriosRemuneracao += " and empenho.id in (2991998) and funcionario.id = 8147"
+  ordenacaoRemuneracao = "empenho.data"
+  camposRemuneracao = "empenho(id,data,marcadores,exercicio(ano),despesa(marcadores,subfuncao(numero)),recursoVinculo(recurso(numero,marcadores)))," +
+    "id, valor, funcionario(matricula,cpf,nome,id),empenho.numeroCadastro.numero"
+  movimentacaoRemuneracao = Dados.contabilidade
+  .v1
+  .funcionarioEmpenhoContabil
+  .lista(criterio: criteriosRemuneracao,
+         campos: camposRemuneracao,
+         ordenacao: ordenacaoRemuneracao);
+  for(mR in movimentacaoRemuneracao){
+    // listIdEmpenho.add(mR.empenho.id)
+    listIdFuncionario.add(mR.funcionario.id)
+    
+    valorSalario = 0.00
+    pago60Fundeb = 0.00
+    pago40Fundeb = 0.00
+    pagoOutros = 0.00
+    pago60FundebDesconto = 0.00
+    pago40FundebDesconto = 0.00
+    pagoOutrosDesconto = 0.00
+    matricula = mR.funcionario.matricula
+    cpf = mR.funcionario.cpf
+    nome = mR.funcionario.nome
+    mes = Datas.mes(mR.empenho.data).toString()
+    exercicio = mR.empenho.exercicio.ano.toString()
+    valorSalario = ""
+    local = ""
+    descricaoLocal = ""
+    cargaHoraria = ""
+    tipo = ""
+    descricaoTipo = ""
+    categoria = ""
+    descricaoCategoria = ""
+    situacao = ""
+    descricaoSituacao = ""
+    descricaoSegmentoAtuacao = ""
+    ehValido = false
+    idEmpenho = mR.empenho.id
+    nroEmpenho = mR.empenho.numeroCadastro.numero
+    
+    if (config){
+      MARCADOR_EMPENHO =config.congifSiopeEstadual(mR.empenho.recursoVinculo.recurso.numero)
+      if (MARCADOR_EMPENHO.expressao(~/MDE: FUNDEB 60%/).encontrouPadrao() == true ||
+          MARCADOR_EMPENHO.expressao(~/MDE: FUNDEB 70%/).encontrouPadrao() == true){
+        pago60Fundeb = mR.valor
+        
+      }  else {
+        if (MARCADOR_EMPENHO.expressao(~/MDE: FUNDEB 40%/).encontrouPadrao() == true ||
+            MARCADOR_EMPENHO.expressao(~/MDE: FUNDEB 30%/).encontrouPadrao() == true){
+          pago40Fundeb = mR.valor
+          
+        } else {
+          pagoOutros = mR.valor
+        }
+      }
+    }else{
+      MARCADOR_EMPENHO = mR.empenho.marcadores?: mR.empenho.recursoVinculo.recurso.marcadores?: mR.empenho.despesa.marcadores?:"";
+      if (MARCADOR_EMPENHO.expressao(~/MDE: FUNDEB 60%/).encontrouPadrao() == true ||
+          MARCADOR_EMPENHO.expressao(~/MDE: FUNDEB 70%/).encontrouPadrao() == true){
+        pago60Fundeb = mR.valor
+      }  else {
+        if (MARCADOR_EMPENHO.expressao(~/MDE: FUNDEB 40%/).encontrouPadrao() == true ||
+            MARCADOR_EMPENHO.expressao(~/MDE: FUNDEB 30%/).encontrouPadrao() == true){
+          pago40Fundeb = mR.valor
+        } else {
+          pagoOutros = mR.valor
+        }
+      }
+    } 
+    
+    ehPago = Dados.contabilidade.v1.pagamentosEmpenhos.busca(criterio: "empenho.id = "+ idEmpenho + " and exercicio.ano in " + (mes == "12" ? "($parametroExercicio,${parametroExercicio + 1})" : "($parametroExercicio)"),
+                                                             campos: "id", primeiro:true).id;
+    if(ehPago){ ehPago = true} else {ehPago = false}
+    
+    //Segmento Atuação (Coluna Nova 2021)
+    marcadorEmpenho = mR.empenho.marcadores
+    subfuncao = mR.empenho.despesa.subfuncao.numero
+    switch(subfuncao) {
+      case 365:
+      if (marcadorEmpenho.expressao(~/MDE: Pré-escola/).encontrouPadrao() == true){
+        codigoSegmentoAtuacao = 2
+        descricaoSegmentoAtuacao = "Pre-escola"
+      }else{
+        codigoSegmentoAtuacao = 1
+        descricaoSegmentoAtuacao = "Creche"
+      }
+      break
+      
+      case 361:
+      codigoSegmentoAtuacao = 3
+      descricaoSegmentoAtuacao = "Fundamental 1"
+      break
+      
+      case 362:
+      codigoSegmentoAtuacao = 5
+      descricaoSegmentoAtuacao = "Medio"
+      break
+      
+      case 363:
+      codigoSegmentoAtuacao = 6
+      descricaoSegmentoAtuacao = "Profissional"
+      break
+      
+      default:
+        codigoSegmentoAtuacao = 7
+      descricaoSegmentoAtuacao: "Administrativo"
+      break
+    }
+    
+    
+    grupo = [
+      exercicio: exercicio,
+      mes: mes,
+      matricula: matricula,
+      cpf: cpf,
+      nome: nome,
+      idEmpenho: idEmpenho
+    ];
+    
+    if(mapaRemuneracao[grupo]) {
+      mapaRemuneracao[grupo] = [
+        pago60Fundeb: mapaRemuneracao[grupo].pago60Fundeb + pago60Fundeb,
+        pago40Fundeb: mapaRemuneracao[grupo].pago40Fundeb + pago40Fundeb,
+        pagoOutros: mapaRemuneracao[grupo].pagoOutros + pagoOutros,
+        ehValido:ehValido,
+        ehPago: ehPago
+      ];
+    } else {
+      mapaRemuneracao[grupo] = [
+        local: local,
+        descricaoLocal: descricaoLocal,
+        cargaHoraria: cargaHoraria,
+        tipo: tipo,
+        descricaoTipo: descricaoTipo,
+        categoria: categoria,
+        descricaoCategoria: descricaoCategoria,
+        situacao: situacao,
+        descricaoSituacao: descricaoSituacao,
+        valorSalario: valorSalario,
+        pago60Fundeb: pago60Fundeb,
+        pago40Fundeb: pago40Fundeb,
+        pagoOutros: pagoOutros,
+        pago60FundebDesconto: pago60FundebDesconto,
+        pago40FundebDesconto: pago40FundebDesconto,
+        pagoOutrosDesconto: pagoOutrosDesconto,
+        ehValido: ehValido,
+        ehPago: ehPago,
+        subFuncaodescricaoSegmentoAtuacao: descricaoSegmentoAtuacao,
+        subFuncaocodigoSegmentoAtuacao: codigoSegmentoAtuacao,
+        numeroEmpenho: nroEmpenho
+      ];
+    }
+  }
+  //imprimir mapaRemuneracao
+  //imprimir aaa
+  // Identifica os descontos dos empenhos dos funcionários
+  //criteriosDescontos = "retencaoEmpenho.empenho.exercicio.ano = $parametroExercicio"
+  
+  // for(pagina in listIdEmpenho.collate(100)){
+  if(listIdFuncionario.size() > 0){
+    for(pagina in listIdFuncionario.collate(100)){
+      ordenacaoDescontos = "id"
+      camposDescontos = "retencaoEmpenho(empenho(id, exercicio(ano))), funcionario(matricula, cpf, nome), valor, " +
+        "retencaoEmpenho.empenho.despesa.funcao.numero, retencaoEmpenho.empenho.data,retencaoEmpenho.empenho.recursoVinculo.recurso.numero," +
+        "retencaoEmpenho.empenho.marcadores,retencaoEmpenho.empenho.numeroCadastro.numero,retencaoEmpenho.empenho.despesa.marcadores,retencaoEmpenho.retencaoVinculo.retencaoExercicio.retencao.pagamentoAntecipado"
+      movimentacaoDescontos = Dados.contabilidade
+      .v1
+      .funcionarioRetencaoContabil
+      .lista(campos: camposDescontos,
+             ordenacao: ordenacaoDescontos,
+             criterio: "funcionario.id in (${pagina.join(',')})");
+      for(mD in movimentacaoDescontos){
+        pago60FundebDesconto = 0.00
+        pago40FundebDesconto = 0.00
+        pagoOutrosDesconto = 0.00
+        
+        if (mD.retencaoEmpenho.empenho.data.format("yyyy-MM-dd") >= dataInicio && mD.retencaoEmpenho.empenho.data.format("yyyy-MM-dd") < dataFim && mD.retencaoEmpenho.empenho.despesa.funcao.numero == 12 && mD.retencaoEmpenho.retencaoVinculo.retencaoExercicio.retencao.pagamentoAntecipado != true) {
+        } else {
+          continue
+        }
+        exercicio = parametroExercicio.toString()
+        mes = Datas.mes(mD.retencaoEmpenho.empenho.data).toString()
+        matricula = mD.funcionario.matricula
+        cpf = mD.funcionario.cpf
+        nome = mD.funcionario.nome
+        idEmpenho = mD.retencaoEmpenho.empenho.id
+        nroEmpenho = mD.retencaoEmpenho.empenho.numeroCadastro.numero
+        
+        if (config){
+          MARCADOR_EMPENHO =config.congifSiopeEstadual(mD.retencaoEmpenho.empenho.recursoVinculo.recurso.numero)
+          if (MARCADOR_EMPENHO.expressao(~/MDE: FUNDEB 60%/).encontrouPadrao() == true || 
+              MARCADOR_EMPENHO.expressao(~/MDE: FUNDEB 70%/).encontrouPadrao() == true){
+            pago60FundebDesconto = mD.valor
+          }  else {
+            if (MARCADOR_EMPENHO.expressao(~/MDE: FUNDEB 40%/).encontrouPadrao() == true || 
+                MARCADOR_EMPENHO.expressao(~/MDE: FUNDEB 30%/).encontrouPadrao() == true){
+              pago40FundebDesconto = mD.valor
+              
+            } else {
+              pagoOutrosDesconto = mD.valor
+            }
+          }
+        }else{
+          MARCADOR_EMPENHO = mD.retencaoEmpenho.empenho.marcadores ? mD.retencaoEmpenho.empenho.recursoVinculo.recurso.marcadores : mD.retencaoEmpenho.empenho.despesa.marcadores ?:"" 
+          if (MARCADOR_EMPENHO.expressao(~/MDE: FUNDEB 60%/).encontrouPadrao() == true ||
+              MARCADOR_EMPENHO.expressao(~/MDE: FUNDEB 70%/).encontrouPadrao() == true){
+            pago60FundebDesconto = mD.valor
+          }  else {
+            if (MARCADOR_EMPENHO.expressao(~/MDE: FUNDEB 40%/).encontrouPadrao() == true ||
+                MARCADOR_EMPENHO.expressao(~/MDE: FUNDEB 30%/).encontrouPadrao() == true){
+              pago40FundebDesconto = mD.valor
+            } else {
+              pagoOutrosDesconto = mD.valor
+            }
+          }
+        }
+        grupo = [
+          exercicio: exercicio,
+          mes: mes,
+          matricula: matricula,
+          cpf: cpf,
+          nome: nome,
+          idEmpenho: idEmpenho
+        ];
+        
+        if(mapaRemuneracao[grupo]) {
+          mapaRemuneracao[grupo] << [
+            pago60FundebDesconto: mapaRemuneracao[grupo].pago60FundebDesconto + pago60FundebDesconto,
+            pago40FundebDesconto: mapaRemuneracao[grupo].pago40FundebDesconto + pago40FundebDesconto,
+            pagoOutrosDesconto: mapaRemuneracao[grupo].pagoOutrosDesconto + pagoOutrosDesconto
+          ];
+        }
+      }
+    }
+  }
+  // // Unifica os empenhos e os descontos
+  def  mapaFuncionario = [:]
+  for (mT in mapaRemuneracao){
+    if (mT.value.ehPago) {
+      grupo = [
+        exercicio: mT.key.exercicio,
+        mes: mT.key.mes,
+        matricula: mT.key.matricula,
+        cpf: mT.key.cpf,
+        nome: mT.key.nome,
+      ];
+      
+      if(mapaFuncionario[grupo]) {
+        mapaFuncionario[grupo] = [
+          pago60Fundeb: mapaFuncionario[grupo].pago60Fundeb + mT.value.pago60Fundeb,
+          pago40Fundeb: mapaFuncionario[grupo].pago40Fundeb + mT.value.pago40Fundeb,
+          pagoOutros: mapaFuncionario[grupo].pagoOutros + mT.value.pagoOutros,
+          pago60FundebDesconto: mapaFuncionario[grupo].pago60FundebDesconto + mT.value.pago60FundebDesconto,
+          pago40FundebDesconto: mapaFuncionario[grupo].pago40FundebDesconto + mT.value.pago40FundebDesconto,
+          pagoOutrosDesconto: mapaFuncionario[grupo].pagoOutrosDesconto + mT.value.pagoOutrosDesconto,
+          ehValido:mT.value.ehValido,
+          numeroEmpenho: mapaFuncionario[grupo].numeroEmpenho + "," + mT.value.numeroEmpenho
+        ];
+      } else {
+        mapaFuncionario[grupo] = [
+          pago60Fundeb: mT.value.pago60Fundeb,
+          pago40Fundeb: mT.value.pago40Fundeb,
+          pagoOutros: mT.value.pagoOutros,
+          pago60FundebDesconto: mT.value.pago60FundebDesconto,
+          pago40FundebDesconto: mT.value.pago40FundebDesconto,
+          pagoOutrosDesconto: mT.value.pagoOutrosDesconto,
+          ehValido:mT.value.ehValido,
+          numeroEmpenho: mT.value.numeroEmpenho
+        ];
+      }
+      
+    } else {
+      g = [tipo: "AVISO", erro: "O empenho número ${mT.value.numeroEmpenho}, vinculado ao funcionário ${mT.key.nome}(${mT.key.cpf}), ou não possui pagamento ou foi retido em sua totalidade no mês "+ mT.key.mes, nome:"", id:"" ];
+      // g = [erro: "Não serão gerados os dados dos funcionários de empenhos em aberto do mês "+ mT.key.mes, nome:mT.key.nome, id:mT.key.cpf ];
+      mapaErroFuncionarios[g] = [];
+      continue
+    }
+  }
+  // Adicionando os dados complementares dos funcionarios
+  for (i in mesInicial..mesFinal){
+    
+    ehFuncionarioFolhaSiope2021 = Dados.contabilidade.v1.funcionarioFolhaSiope2021.busca(campos: "cpf", parametros: ["exercicio": parametroExercicio,"mes": i], primeiro: true).cpf?:null;
+    
+    // @CON-53778: ADICIONA CONDICAO PARA FONTE DE 2021
+    if(ehFuncionarioFolhaSiope2021){
+      
+      fonteFuncionario = Dados.contabilidade.v1.funcionarioFolhaSiope2021;
+      
+      camposFuncionario  = "cpf, nome, matricula, exercicioReferencia, mesReferencia, cnpjEntidadeOrigem, nomeEntidadeOrigem, valor, cargaHorariaSemanal, tipoCategoria, "
+      camposFuncionario += "descricaoTipoCategoria, codigoSituacaoProfissional, descricaoSituacaoProfissional, codigoCategoriaProfissional, descricaoCategoriaProfissional, "
+      camposFuncionario += "codigoLocalExercicio, descricaoLocalExercicio, codigoSegmentoAtuacao, descricaoSegmentoAtuacao, professorNivelMedioSuperior, trabalhadorEducacaoDiplomaPedagogia, "
+      camposFuncionario += "trabalhadorEducacaoDiplomaCursoTecnico, profissionalNotorioSaberEnsino, graduadoComplementacaoPedagogica, prestacaoServicoPsicologia, prestacaoServicoServicoSocial"
+      
+    }else{
+      
+      fonteFuncionario = Dados.contabilidade.v1.funcionarioFolhaSiope;
+      
+      camposFuncionario  = "cpf, nome, matricula, exercicioReferencia, mesReferencia, cnpjEntidadeOrigem, nomeEntidadeOrigem, valor, cargaHorariaSemanal, tipoCategoria, "
+      camposFuncionario += "descricaoTipoCategoria, codigoSituacaoProfissional, descricaoSituacaoProfissional, codigoCategoriaProfissional, descricaoCategoriaProfissional, "
+      camposFuncionario += "codigoLocalExercicio, descricaoLocalExercicio, codigoSegmentoAtuacao, descricaoSegmentoAtuacao"
+      
+    }
+    
+    
+    movimentacaoFuncionario = fonteFuncionario.busca(campos: camposFuncionario,
+                                                     parametros:["exercicio":parametroExercicio,"mes":i]);
+    
+    if (movimentacaoFuncionario.size() > 0) {
+      for(mF in movimentacaoFuncionario){
+        exercicio = parametroExercicio.toString()
+        mes = mF.mesReferencia.toString()
+        matricula = mF.matricula?:""
+        cpf = mF.cpf?:""
+        nome = mF.nome?:""
+        local = mF.codigoLocalExercicio?:""
+        descricaoLocal = mF.descricaoLocalExercicio?:""
+        cargaHoraria = mF.cargaHorariaSemanal?:""
+        tipo = mF.tipoCategoria?:""
+        descricaoTipo = mF.descricaoTipoCategoria?:""
+        categoria = mF.codigoCategoriaProfissional?:""
+        descricaoCategoria = mF.descricaoCategoriaProfissional?:""
+        situacao = mF.codigoSituacaoProfissional?:""
+        descricaoSituacao = mF.descricaoSituacaoProfissional?:""
+        valorSalario = Numeros.numero(mF.valor)?:0.00
+        ehValido = true
+        codigoSegmentoAtuacao = mF.codigoSegmentoAtuacao?:""
+        descricaoSegmentoAtuacao = mF.descricaoSegmentoAtuacao?:""
+        qp70outros = "N"
+        qp30outros = "N"
+        if(ehFuncionarioFolhaSiope2021) {
+          qp1 = (mF?.professorNivelMedioSuperior == "true" ? "S" : "N");
+          qp2 = (mF?.trabalhadorEducacaoDiplomaPedagogia == "true" ? "S" : "N");
+          qp3 = (mF?.trabalhadorEducacaoDiplomaCursoTecnico == "true" ? "S" : "N");
+          qp4 = (mF?.profissionalNotorioSaberEnsino == "true" ? "S" : "N");
+          qp5 = (mF?.graduadoComplementacaoPedagogica == "true" ? "S" : "N");
+          qp70outros = "N";
+          qp6 = (mF?.prestacaoServicoPsicologia == "true" ? "S" : "N");
+          qp7 = (mF?.prestacaoServicoServicoSocial == "true" ? "S" : "N");
+          qp30outros = "N";
+          
+          //Com a inclusão do tipo 'Outros' esta regra deixa de existir
+          /*if(qp1 == "N" && qp2 == "N" && qp3 == "N" && qp4 == "N" && qp5== "N" && qp6 == "N" && qp7 == "N") {
+qp3 = "S";
+}
+
+}else{
+qp1 = "N";
+qp2 = "N";
+qp3 = "S";
+qp4 = "N";
+qp5 = "N";
+qp6 = "N";
+qp7 = "N";
+qp70outros = "N"
+qp30outros = "N"*/
+        }
+        
+        if((parametroExercicio == 2021 && mes == '12') || parametroExercicio > 2021){
+          if(qp1 == "N" && qp2 == "N" && qp3 == "N" && qp4 == "N" && qp5 == "N"){
+            qp70outros = "S";
+          }
+          
+          if(qp6 == "N" && qp7 == "N"){
+            qp30outros = "S";
+          }
+        }
+        
+        grupo = [
+          exercicio: exercicio,
+          mes: mes,
+          matricula: matricula,
+          cpf: cpf,
+          nome: nome
+        ];
+        
+        if(mapaFuncionario[grupo]){
+          mapaFuncionario[grupo] << [matricula: matricula,
+                                     local: local,
+                                     descricaoLocal: descricaoLocal,
+                                     cargaHoraria: cargaHoraria,
+                                     tipo: tipo,
+                                     descricaoTipo: descricaoTipo,
+                                     categoria: categoria,
+                                     descricaoCategoria: descricaoCategoria,
+                                     situacao: situacao,
+                                     descricaoSituacao: descricaoSituacao,
+                                     valorSalario: valorSalario,
+                                     ehValido: ehValido,
+                                     descricaoSegmentoAtuacao: descricaoSegmentoAtuacao,
+                                     codigoSegmentoAtuacao: codigoSegmentoAtuacao,
+                                     qp1: qp1,
+                                     qp2: qp2,
+                                     qp3: qp3,
+                                     qp4: qp4,
+                                     qp5: qp5,
+                                     qp70outros: qp70outros,
+                                     qp6: qp6,
+                                     qp7: qp7,
+                                     qp30outros: qp30outros
+                                    ]
+        } else {  
+          // TODO: Item colocado aqui porque a folha havia implementado a matricula concatenada com o i_entidade do desktop dela.. coloquei para parar de dar problemas.
+          // Retirar esse código aqui nas próximas replicações.. isso não será mais necessário.. porem agora ainda é pois precisamos que os clientes atualizem a folha e enviem os dados novamente
+          // para o contábil, e isso pode demorar.
+          newGrupo = [
+            exercicio: exercicio,
+            mes: mes,
+            matricula: grupo.matricula.subTexto(1,grupo.matricula.tamanho()),
+            cpf: cpf,
+            nome: nome
+          ];
+          if(mapaFuncionario[newGrupo]){
+            mapaFuncionario[newGrupo] << [
+              matricula: matricula,
+              local: local,
+              descricaoLocal: descricaoLocal,
+              cargaHoraria: cargaHoraria,
+              tipo: tipo,
+              descricaoTipo: descricaoTipo,
+              categoria: categoria,
+              descricaoCategoria:descricaoCategoria,
+              situacao:situacao,
+              descricaoSituacao: descricaoSituacao,
+              valorSalario: valorSalario,
+              ehValido: ehValido,
+              descricaoSegmentoAtuacao: descricaoSegmentoAtuacao,
+              codigoSegmentoAtuacao: codigoSegmentoAtuacao,
+              qp1: qp1,
+              qp2: qp2,
+              qp3: qp3,
+              qp4: qp4,
+              qp5: qp5,
+              qp70outros: qp70outros,
+              qp6: qp6,
+              qp7: qp7,
+              qp30outros: qp30outros
+            ]
+          }else{
+            g = [tipo: "AVISO", erro: "No mês ${mes} o funcionário ${nome}(${cpf}) não possuiu empenhos vinculados a ele, ou possui empenhos que foram retidos totalmente, ou seus dados foram enviados com divergência nas informações complementares da folha. $grupo", nome:"", id:"" ];
+            // g = [erro: "No mês $i não existem dados registrados na tabela de informações complementares do funcionário:", nome:nome, id:cpf ];
+            mapaErroFuncionarios[g] = [];
+          }
+        }
+      }
+    } else {
+      g = [tipo: "ERRO", erro: "No mês $i não existem dados registrados na tabela de informações complementares de nenhum funcionário", nome: "", id: ""];
+      mapaErroFuncionarios[g] = [];
+    }
+  }
+  // Adiciona os dados do mapa de erros no arquivo de forma simplificada (sem repetição)
+  mapaErroFuncionarios.each { k, v ->
+    escreverLog([
+      "${k.tipo}",
+      "Funcionarios",
+      "$k.erro " + k.nome + " - " + k.id
+    ]);
+  }
+  // Escreve os valores deduzidos no .csv
+  for (i in mesInicial..mesFinal){
+    if (i == mesInicial) {
+      descricaoMes = escreverMes(mesInicial)
+      mes = mesInicial
+      if (mes < 10){
+        mes = 0 + mes.toString()
+      }
+    } else {
+      descricaoMes = escreverMes(mesFinal)
+      mes = mesFinal
+      if (mes < 10){
+        mes = 0 + mes.toString()
+      }
+    }
+    tot = 0
+    imprimir "mapaFuncionario >> " + mapaFuncionario
+    arquivoCSV.escrever("T;Dados Gerais \\ Remuneração dos Profissionais de Educação \\ "+ mes + " - " + descricaoMes)
+    arquivoCSV.novaLinha();
+    if(contextoExecucao.idDatabase == 79){
+      mapaRemuneracaoPrimeiroMes = mapaFuncionario.findAll{ it -> it.key.mes == i.toString() && it.value.ehValido == true && (it.value.pago60Fundeb != 0.00 || it.value.pago40Fundeb != 0.00 || it.value.pagoOutros != 0.00) }
+    }else{
+      mapaRemuneracaoPrimeiroMes = mapaFuncionario.findAll{ it -> it.key.mes == i.toString() && it.value.ehValido == true && (it.value.pago60Fundeb != 0.00 || it.value.pago40Fundeb != 0.00) }
+    }
+    
+    mapaRemuneracaoPrimeiroMes.each{ k, v ->
+      
+      descricaoSegmentoAtuacao = v.descricaoSegmentoAtuacao.size() > 0 ? v.descricaoSegmentoAtuacao : v.subFuncaodescricaoSegmentoAtuacao;
+      codigoSegmentoAtuacao    = v.codigoSegmentoAtuacao.size() > 0 ? String.format("%02d", v.codigoSegmentoAtuacao.toInteger()) : v.subFuncaocodigoSegmentoAtuacao;
+      total = ((v.pago60Fundeb) + (v.pago40Fundeb) + (v.pagoOutros))
+      escreverCSVProfissionais(
+        k.exercicio,
+        k.mes,
+        k.cpf,
+        k.matricula,
+        k.nome,
+        v.local.trim(),
+        v.descricaoLocal,
+        v.cargaHoraria,
+        v.tipo,
+        v.descricaoTipo,
+        v.categoria,
+        v.descricaoCategoria,
+        v.situacao,
+        v.descricaoSituacao,
+        codigoSegmentoAtuacao,
+        descricaoSegmentoAtuacao,
+        v.valorSalario,
+        v.pago60Fundeb,
+        v.pago40Fundeb,
+        v.pagoOutros,
+        total,
+        v.qp1,
+        v.qp2,
+        v.qp3,
+        v.qp4,
+        v.qp5,
+        (v.pago60Fundeb == 0.00 ? "N" : v.qp70outros),
+        v.qp6,
+        v.qp7,
+        (v.pago40Fundeb == 0.00 ? "N" : v.qp30outros)
+      )
+    }
+  }
+}
+
+/*
+* INFORMAÇÕES COMPLEMENTARES ANEXO 8
+*/
+
+param = [
+  exercicio: parametroExercicio,
+  consolidado: "S",
+  listaEntidade: listaEntidade,
+  emissao: "B",
+  periodo: parametroPeriodo,
+  transfConsorcio: "N",
+  ehPortalGestor: "N",
+  codigoAssinatura: "0",
+  mostraLog: "N",
+  ratearDespesas: (uf != "PR" ? "S" : "N"),
+  matriculasEducacaoInfantilCreche: matriculasEducacaoInfantilCreche,
+  matriculasEducacaoInfantilPreEscola: matriculasEducacaoInfantilPreEscola, 
+  matriculasEnsinoFundamental: matriculasEnsinoFundamental,
+  matriculasEnsinoMedio: matriculasEnsinoMedio,
+  matriculasEnsinoProfissional: matriculasEnsinoProfissional, 
+  matriculasEnsinoSuperior: matriculasEnsinoSuperior,
+  matriculasEducacaoJovensAdultos: matriculasEducacaoJovensAdultos,
+  matriculasEducacaoEspecial: matriculasEducacaoEspecial
+]
+
+if(GERA_LRF){
+  if(AN8){
+    // as linhas que possuem comentário, são linhas que o sistema do siope preenche automaticamente..
+    informacoes = AN8.dadosAnexo8MDE(param);
+    imprimir "INFO AN8 >> " + informacoes
+    
+    linha421SIOPE = 0.0;
+    
+    percorrer(informacoes[""].listaDeducoesIndicadores){a ->
+      indicadorFundeb13Empenhada = a.indicadorFundeb13Empenhada //linha 13 Anexo8 coluna (d) 
+      indicadorFundeb14Empenhada = a.indicadorFundeb14Empenhada //linha 14 Anexo8 coluna (d)
+      indicadorFundeb15Empenhada = a.indicadorFundeb15Empenhada //linha 15 Anexo8 coluna (d)
+      indicadorFundeb16Empenhada = a.indicadorFundeb16Empenhada //linha 16 Anexo8 coluna (d)
+      indicadorFundeb17Empenhada = a.indicadorFundeb17Empenhada //linha 17 Anexo8 coluna (d)
+      indicadorFundeb18Empenhada = a.indicadorFundeb18Empenhada //linha 18 Anexo8 coluna (d)
+      
+      indicadorFundeb13Liquidada = a.indicadorFundeb13Liquidada //linha 13 Anexo8 coluna (e)
+      indicadorFundeb14Liquidada = a.indicadorFundeb14Liquidada //linha 14 Anexo8 coluna (e)
+      indicadorFundeb15Liquidada = a.indicadorFundeb15Liquidada //linha 15 Anexo8 coluna (e)
+      indicadorFundeb16Liquidada = a.indicadorFundeb16Liquidada //linha 16 Anexo8 coluna (e)
+      indicadorFundeb17Liquidada = a.indicadorFundeb17Liquidada //linha 17 Anexo8 coluna (e)
+      indicadorFundeb18Liquidada = a.indicadorFundeb18Liquidada //linha 18 Anexo8 coluna (e)
+      
+      indicadorFundeb13Paga = a.indicadorFundeb13Paga //linha 13 Anexo8 coluna (f)
+      indicadorFundeb14Paga = a.indicadorFundeb14Paga //linha 14 Anexo8 coluna (f)
+      indicadorFundeb15Paga = a.indicadorFundeb15Paga //linha 15 Anexo8 coluna (f)
+      indicadorFundeb16Paga = a.indicadorFundeb16Paga //linha 16 Anexo8 coluna (f)
+      indicadorFundeb17Paga = a.indicadorFundeb17Paga //linha 17 Anexo8 coluna (f)
+      indicadorFundeb18Paga = a.indicadorFundeb18Paga //linha 18 Anexo8 coluna (f)
+      
+      indicadorFundeb13RNP = a.indicadorFundeb13RNP //linha 13 Anexo8 coluna (g)
+      indicadorFundeb14RNP = a.indicadorFundeb14RNP //linha 14 Anexo8 coluna (g)
+      indicadorFundeb15RNP = a.indicadorFundeb15RNP //linha 15 Anexo8 coluna (g)
+      indicadorFundeb16RNP = a.indicadorFundeb16RNP //linha 16 Anexo8 coluna (g)
+      indicadorFundeb17RNP = a.indicadorFundeb17RNP //linha 17 Anexo8 coluna (g)
+      indicadorFundeb18RNP = a.indicadorFundeb18RNP //linha 18 Anexo8 coluna (g)
+      
+      indicadorFundeb13RNPDisp = a.indicadorFundeb13RNPDisp //linha 13 Anexo8 coluna (h)
+      indicadorFundeb14RNPDisp = a.indicadorFundeb14RNPDisp //linha 14 Anexo8 coluna (h)
+      indicadorFundeb15RNPDisp = a.indicadorFundeb15RNPDisp //linha 15 Anexo8 coluna (h)
+      indicadorFundeb16RNPDisp = a.indicadorFundeb16RNPDisp //linha 16 Anexo8 coluna (h)
+      indicadorFundeb17RNPDisp = a.indicadorFundeb17RNPDisp //linha 17 Anexo8 coluna (h)
+      indicadorFundeb18RNPDisp = a.indicadorFundeb18RNPDisp //linha 18 Anexo8 coluna (h)
+      
+      indicadorFundeb23AplicadoLimite = a.indicadorFundeb23AplicadoLimite
+      indicadorFundeb23AplicadoApos= a.indicadorFundeb23AplicadoApos
+      indicadorFundeb23AplicadoAte = a.indicadorFundeb23AplicadoAte
+      indicadorFundeb23Permitido = a.indicadorFundeb23Permitido
+      
+      linha23_1s = a.indicadorFundeb231AplicadoAte
+      linha23_2s = a.indicadorFundeb232AplicadoAte
+      linha6_1_1_SIOPE = linha23_1s
+      linha6_1_2_SIOPE = linha23_2s
+      
+      linha23_1u = a.indicadorFundeb231AplicadoApos
+      linha23_2u = a.indicadorFundeb232AplicadoApos
+      linha6_2_1_SIOPE = linha23_1u
+      linha6_2_2_SIOPE = linha23_2u
+      
+      linha23_1t = a.indicadorFundeb231AplicadoLimite
+      linha23_2t = a.indicadorFundeb232AplicadoLimite
+      linha6_3_1_SIOPE = linha23_1t
+      linha6_3_2_SIOPE = linha23_2t
+    }
+    
+    linha6_2_SIOPE = indicadorFundeb23AplicadoApos + (indicadorFundeb23AplicadoAte > indicadorFundeb23Permitido? indicadorFundeb23AplicadoAte - indicadorFundeb23Permitido : 0.00)
+    
+    percorrer(informacoes[""].listaDeducoesParaFinsConstitucionais){b ->
+      linha30 = b.linha30 //Linha 30 Anexo 8
+    }
+    
+    percorrer(informacoes[""].listaDisponibilidadeFinanceira){c ->
+      saldoInicialFundeb = c.saldoInicialFundeb
+      calculoDisponibilidadeSalarioEducacao = c.calculoDisponibilidadeSalarioEducacao
+      valorRetencoesFundeb = c.valorRetencoesFundeb
+      valorRecuperarFundeb = c.valorRecuperarFundeb
+      valorRetencoesEducacao = c.valorRetencoesEducacao
+      valorRecuperarEducacao = c.valorRecuperarEducacao
+    }
+    
+    percorrer(informacoes[""].listaReceitasFUNDEB){d ->
+      linha6_1_1_1 = d.valorTransfRecursosFundebAteBimetre //6.1.1 (b) do Anexo 8
+      linha6_1_1_2 = d.valorAplicacaoFundebAteBimetre //6.1.2 (b) do Anexo 8
+      linha6_1_SIOPE = linha6_1_1_1 + linha6_1_1_2
+      
+      valorAplicacaoFundebAteBimetre = d.valorAplicacaoFundebAteBimetre //6.1.2 (b) do Anexo 8
+      valorComplementacaoRendAplicFundebAteBimetre = d.valorComplementacaoRendAplicFundebAteBimetre //6.2.2 (b) do Anexo 8
+      valorComplementacaoRendAplicVAATFundebAteBimetre = d.valorComplementacaoRendAplicVAATFundebAteBimetre // 6.3.2 (b) do Anexo 8
+      valorComplementacaoFundebAteBimetre = d.valorComplementacaoFundebAteBimetre //6.2.1 (b) do Anexo 8
+      valorComplementacaoVAATFundebAteBimetre = d.valorComplementacaoVAATFundebAteBimetre //6.3.1 (b) do Anexo 8
+    }
+    percorrer(informacoes[""].listaDespesasComMDE){e ->
+      
+      linha3_2_1_SIOPE= e.linha3_2_1_SIOPE
+      linha4_2_1_SIOPE= e.linha4_2_1_SIOPE
+      linha4_2_2_SIOPE= e.linha4_2_2_SIOPE
+      linha4_2_3_SIOPE= e.linha4_2_3_SIOPE
+      linha4_3_1_SIOPE= e.linha4_3_1_SIOPE
+      linha4_3_2_SIOPE= e.linha4_3_2_SIOPE
+      linha4_3_3_SIOPE= e.linha4_3_3_SIOPE
+      linha4_4_1_SIOPE= e.linha4_4_1_SIOPE
+      linha4_4_2_SIOPE= e.linha4_4_2_SIOPE
+      linha4_4_3_SIOPE= e.linha4_4_3_SIOPE
+      linha8_1_1_SIOPE= e.linha8_1_1_SIOPE
+      linha8_1_2_SIOPE= e.linha8_1_2_SIOPE
+      linha8_1_3_SIOPE= e.linha8_1_3_SIOPE
+      linha8_1_3_1_SIOPE= e.linha8_1_3_1_SIOPE
+      linha8_1_3_2_SIOPE= e.linha8_1_3_2_SIOPE
+      linha8_2_1_SIOPE= e.linha8_2_1_SIOPE
+      linha16_5_2_SIOPE= e.linha16_5_2_SIOPE
+      linha16_5_3_SIOPE= e.linha16_5_3_SIOPE
+    }
+    
+    percorrer(informacoes[""].listaReceitasEnsino){f ->
+      linha19_1_SIOPE = f.linha19_1_SIOPE
+      linha19_6_SIOPE = f.linha19_6_SIOPE
+      linha19_7_SIOPE = f.linha19_7_SIOPE
+      linha19_8_SIOPE = f.linha19_8_SIOPE
+      linha19_9_SIOPE = f.linha19_9_SIOPE
+      linha19_10_SIOPE= f.linha19_10_SIOPE
+      linha19_11_SIOPE= f.linha19_11_SIOPE
+      linha19_12_SIOPE= f.linha19_12_SIOPE
+      linha19_14_SIOPE= f.linha19_14_SIOPE
+      linha19_15_SIOPE= f.linha19_15_SIOPE
+      linha19_16_SIOPE= f.linha19_16_SIOPE
+      linha21_1_SIOPE= f.linha21_1_SIOPE
+    }
+    
+    //Como a linha 21.2 é zerada, utilizamos a mesma variável da linha 21.1 para a 21
+    
+    // TODO: Onde temos os valores fixos 10,00 temos que substituir pelo valor do relatório.. 
+    dadosComplementares = [
+      //['V','1','663','1','Despesas Custeadas Com a Complementação do Fundeb No Exercício',10.00.toString().replace('.',',')].join(';'),
+      ['V','1','663','1.1','Complementação - VAAF',indicadorFundeb15Empenhada.toString().replace('.',',')].join(';'),
+      ['V','1','663','1.2','Complementação - VAAT',indicadorFundeb16Empenhada.toString().replace('.',',')].join(';'),
+      ['V','1','663','1.3','Complementação - VAAR',0.00.toString().replace('.',',')].join(';'),
+      //['V','1','663','2','Restos a Pag. Insc. No Exerc. Sem Disp. Financ. de Rec. de Imp. Vinc. ao Ensino',10.00.toString().replace('.',',')].join(';'),
+      ['V','1','663','2.1','Restos a Pag. Não Processados Insc. No Exerc. Sem Disp. Financ. De Rec. De Imp. Vinc. Ao Ensino',linha30.toString().replace('.',',')].join(';'),
+      ['V','1','663','2.2','Restos a Pag. Processados Insc. No Exerc. Sem Disp. Financ. De Rec. De Imp. Vinc. Ao Ensino',0.00.toString().replace('.',',')].join(';'),
+      //['V','1','663','3','Restos a Pag. Insc. No Exerc. Sem Disp. Financeira de Recursos do Fundeb',10.00.toString().replace('.',',')].join(';'),
+      //['V','1','663','3.1','Fundeb 70%',10.00.toString().replace('.',',')].join(';'),
+      ['V','1','663','3.1.1','Fundeb - Impostos e Transferências',indicadorFundeb13RNPDisp.toString().replace('.',',')].join(';'),
+      ['V','1','663','3.1.2','VAAF',indicadorFundeb15RNPDisp.toString().replace('.',',')].join(';'),
+      ['V','1','663','3.1.3','VAAT',indicadorFundeb16RNPDisp.toString().replace('.',',')].join(';'),
+      //['V','1','663','3.2','Fundeb 30%',10.00.toString().replace('.',',')].join(';'),
+      ['V','1','663','3.2.1','Fundeb - Impostos e Transferências',linha3_2_1_SIOPE.toString().replace('.',',')].join(';'),
+      ['V','1','663','3.2.2','VAAF',0.00.toString().replace('.',',')].join(';'),
+      ['V','1','663','3.2.3','VAAT',0.00.toString().replace('.',',')].join(';'),
+      //['V','1','663','4','Restos a Pagar de Despesas Com Manutenção e Desenvolvimento do Ensino',10.00.toString().replace('.',',')].join(';'),
+      //['V','1','663','4.1','Saldo do Exercício Anterior','24092273,67'].join(';'),
+      //['V','1','663','4.1.1','Fundeb',0.00.toString().replace('.',',')].join(';'),
+      //['V','1','663','4.1.2','VAAF + VAAT',0.00.toString().replace('.',',')].join(';'),
+      //['V','1','663','4.1.3','Recursos Próprios',0.00.toString().replace('.',',')].join(';'),
+      //['V','1','663','4.2','Cancelado No Exercício',10.00.toString().replace('.',',')].join(';'),
+      ['V','1','663','4.2.1','Fundeb',linha4_2_1_SIOPE.toString().replace('.',',')].join(';'),
+      ['V','1','663','4.2.2','VAAF + VAAT',linha4_2_2_SIOPE.toString().replace('.',',')].join(';'),
+      ['V','1','663','4.2.3','Recursos Próprios',linha4_2_3_SIOPE.toString().replace('.',',')].join(';'),
+      //['V','1','663','4.3','Pagamento no Exercício',10.00.toString().replace('.',',')].join(';'),
+      ['V','1','663','4.3.1','Fundeb',linha4_3_1_SIOPE.toString().replace('.',',')].join(';'),
+      ['V','1','663','4.3.2','VAAF + VAAT',linha4_3_2_SIOPE.toString().replace('.',',')].join(';'),
+      ['V','1','663','4.3.3','Recursos Próprios',linha4_3_3_SIOPE.toString().replace('.',',')].join(';'),
+      //['V','1','663','4.4','Liquidado no Exercicio',10.00.toString().replace('.',',')].join(';'),
+      ['V','1','663','4.4.1','Fundeb',linha4_4_1_SIOPE.toString().replace('.',',')].join(';'),
+      ['V','1','663','4.4.2','VAAF + VAAT',linha4_4_2_SIOPE.toString().replace('.',',')].join(';'),
+      ['V','1','663','4.4.3','Recursos Próprios',linha4_4_3_SIOPE.toString().replace('.',',')].join(';'),
+      //['V','1','663','4.5','Saldo Final','24092273,67'].join(';'),
+      //['V','1','663','4.5.1','FUNDEB',10.00.toString().replace('.',',')].join(';'),
+      //['V','1','663','4.5.2','VAAF + VAAT',10.00.toString().replace('.',',')].join(';'),
+      //['V','1','663','4.5.3','Recursos Próprios',10.00.toString().replace('.',',')].join(';'),
+      //['V','1','663','5','Recursos recebidos do Fundeb, no Exercício Anterior, que não foram utilizados',10.00.toString().replace('.',',')].join(';'),
+      //['V','1','663','5.1','Limite de Despesa Com Superávit (Até O Limite de 10%) - Item XXX(x) do RREO',10.00.toString().replace('.',',')].join(';'),
+      //['V','1','663','5.2','Superávit Acima do Limite de 10% - Item XXX(x) do RREO',10.00.toString().replace('.',',')].join(';'),
+      //['V','1','663','6','Despesas Custeadas com o Saldo exercicio anterior até o 1º quadrimestre do exercício',10.00.toString().replace('.',',')].join(';'),
+      
+      // ['V','1','663','6.1','Valor de superavit aplicado até o 1º quadrimestre',linha6_1_SIOPE.toString().replace('.',',')].join(';'),
+      ['V','1','663','6.1.1','Fundeb - Impostos e Transferências',linha6_1_1_SIOPE.toString().replace('.',',')].join(';'),
+      ['V','1','663','6.1.2','VAAF + VAAT',linha6_1_2_SIOPE.toString().replace('.',',')].join(';'),
+      
+      // ['V','1','663','6.2','Valor aplicado após o 1º quadrimestre',linha6_2_SIOPE.toString().replace('.',',')].join(';'),
+      ['V','1','663','6.2.1','Fundeb - Impostos e Transferências',linha6_2_1_SIOPE.toString().replace('.',',')].join(';'),
+      ['V','1','663','6.2.2','VAAF + VAAT',linha6_2_2_SIOPE.toString().replace('.',',')].join(';'),
+      
+      
+      // ['V','1','663','6.3','Valor aplicado até o 1º quadrimestre (Até o limite)',indicadorFundeb23AplicadoLimite.toString().replace('.',',')].join(';'),
+      ['V','1','663','6.3.1','Fundeb - Iimpostos e Transferência que integrará o limite constitucional',linha6_3_1_SIOPE.toString().replace('.',',')].join(';'),
+      ['V','1','663','6.3.2','VAAF + VAAT',linha6_3_2_SIOPE.toString().replace('.',',')].join(';'),
+      
+      //['V','1','663','8','Despesas Custeadas com o Superávit Financeiro, ACUMULADO ATÉ o Exercício Anterior, do Fundeb',10.00.toString().replace('.',',')].join(';'),
+      //['V','1','663','8.1','Fundeb 70%',10.00.toString().replace('.',',')].join(';'),
+      ['V','1','663','8.1.1','Fundeb - Impostos e Transferências',linha8_1_1_SIOPE.toString().replace('.',',')].join(';'),
+      ['V','1','663','8.1.2','VAAF',linha8_1_2_SIOPE.toString().replace('.',',')].join(';'),
+      ['V','1','663','8.1.3','VAAT',linha8_1_3_SIOPE.toString().replace('.',',')].join(';'),
+      ['V','1','663','8.1.3.1','VAAT - Educação Infantil',linha8_1_3_1_SIOPE.toString().replace('.',',')].join(';'),
+      ['V','1','663','8.1.3.2','VAAT - Ensino Fundamental',linha8_1_3_2_SIOPE.toString().replace('.',',')].join(';'),
+      //['V','1','663','8.2','Fundeb 30%',10.00.toString().replace('.',',')].join(';'),
+      ['V','1','663','8.2.1','Fundeb - Impostos e Transferênicas',linha8_2_1_SIOPE.toString().replace('.',',')].join(';'),
+      ['V','1','663','8.2.2','VAAF',0.00.toString().replace('.',',')].join(';'),
+      ['V','1','663','8.2.3','VAAT',0.00.toString().replace('.',',')].join(';'),
+      ['V','1','663','8.2.3.1','VAAT - Infantil - Desp. Corrente',0.00.toString().replace('.',',')].join(';'),
+      ['V','1','663','8.2.3.2','VAAT - Infantil - Desp. Capital',0.00.toString().replace('.',',')].join(';'),
+      ['V','1','663','8.2.3.3','VAAT - VAAT - Fundamental - Desp. Capital',0.00.toString().replace('.',',')].join(';'),
+      ['V','1','663','8.2.3.4','VAAT - Fundamental - Desp. Corrente',0.00.toString().replace('.',',')].join(';'),
+      ['V','1','663','11','Saldo Financeiro do Fundeb Em 31 de Dezembro do Exercício Anterior',saldoInicialFundeb.toString().replace('.',',')].join(';'),
+      //['V','1','663','12','Ingresso de Recursos do Fundeb Até O Bimestre',10.00.toString().replace('.',',')].join(';'),
+      //['V','1','663','13','Pagamentos do Fundeb Efetuados Até O Bimestre',10.00.toString().replace('.',',')].join(';'),
+      //['V','1','663','16','Salário-Educação',10.00.toString().replace('.',',')].join(';'),
+      //['V','1','663','16.1','Saldo Financeiro em 31 de Dezembro do Exercício Anterior',10.00.toString().replace('.',',')].join(';'),
+      //['V','1','663','16.2','Ingresso de Recursos - Até O Bimestre',10.00.toString().replace('.',',')].join(';'),
+      //['V','1','663','16.3','Rendimento da Aplicação Financeira de Recursos do Salário-Educação - Até o Bimestre',10.00.toString().replace('.',',')].join(';'),
+      //['V','1','663','16.4','Pagamentos de Despesas - Até o Bimestre',10.00.toString().replace('.',',')].join(';'),
+      //['V','1','663','16.5','Restos a Pagar Com Recursos do Salário Educação',10.00.toString().replace('.',',')].join(';'),
+      //['V','1','663','16.5.1','Saldo de RP do Exercício Anterior',10.00.toString().replace('.',',')].join(';'),
+      ['V','1','663','16.5.2','Cancelamentos de RP - Exercício Atual',linha16_5_2_SIOPE.toString().replace('.',',')].join(';'),
+      ['V','1','663','16.5.3','Pagamentos de RP - Até O Bimestre',linha16_5_3_SIOPE.toString().replace('.',',')].join(';'),
+      //['V','1','663','16.5.4','Inscrição de Rp - Exercício Atual',10.00.toString().replace('.',',')].join(';'),
+      ['V','1','663','16.6','Saldo Financeiro do Salário Educação - Exercício Atual',calculoDisponibilidadeSalarioEducacao.toString().replace('.',',')].join(';'),
+      //['V','1','663','17','Ajustes - Controle da Disponibilidade Financeira (Fundeb e Salário-Educação)',10.00.toString().replace('.',',')].join(';'),
+      //['V','1','663','17.1','Fundeb',10.00.toString().replace('.',',')].join(';'),
+      ['V','1','663','17.1.1','(+) Positivos',valorRetencoesFundeb.toString().replace('.',',')].join(';'),
+      ['V','1','663','17.1.2','(-) Negativos',valorRecuperarFundeb.toString().replace('.',',')].join(';'),
+      //['V','1','663','17.2','Salário-Educação',10.00.toString().replace('.',',')].join(';'),
+      ['V','1','663','17.2.1','(+) Positivos',valorRetencoesEducacao.toString().replace('.',',')].join(';'),
+      ['V','1','663','17.2.2','(-) Negativos',valorRecuperarEducacao.toString().replace('.',',')].join(';'),
+      //['V','1','663','18','Fundef - Precatórios',10.00.toString().replace('.',',')].join(';'),
+      //['V','1','663','18.1','Banco',10.00.toString().replace('.',',')].join(';'),
+      //['V','1','663','18.2','Agencia',10.00.toString().replace('.',',')].join(';'),
+      //['V','1','663','18.3','Conta Corrente',10.00.toString().replace('.',',')].join(';'),
+      //['V','1','663','18.4','Nr. da Ação Judicial',10.00.toString().replace('.',',')].join(';'),
+      //['V','1','663','19','Remuneração de depósitos bancários',10.00.toString().replace('.',',')].join(';'),
+      ['V','1','663','19.1','Recursos próprios',linha19_1_SIOPE.toString().replace('.',',')].join(';'),
+      ['V','1','663','19.2','Transferências do FUNDEB - Impostos e Transferências de Impostos',valorAplicacaoFundebAteBimetre.toString().replace('.',',')].join(';'),
+      ['V','1','663','19.3','Transferências do FUNDEB - Complementação da União - VAAF',valorComplementacaoRendAplicFundebAteBimetre.toString().replace('.',',')].join(';'),
+      ['V','1','663','19.4','Transferências do FUNDEB - Complementação da União - VAAT',valorComplementacaoRendAplicVAATFundebAteBimetre.toString().replace('.',',')].join(';'),
+      ['V','1','663','19.5','Transferências do FUNDEB - Complementação da União - VAAR',0.00.toString().replace('.',',')].join(';'),
+      ['V','1','663','19.6','Transferência do Salário-Educação',linha19_6_SIOPE.toString().replace('.',',')].join(';'),
+      ['V','1','663','19.7','Transferências de Recursos do FNDE Referentes ao Programa Dinheiro Direto na Escola (PDDE)',linha19_7_SIOPE.toString().replace('.',',')].join(';'),
+      ['V','1','663','19.8','Transferências de Recursos do FNDE Referentes ao Programa Nacional de Alimentação Escolar (PNAE)',linha19_8_SIOPE.toString().replace('.',',')].join(';'),
+      ['V','1','663','19.9','Transferências de Recursos do FNDE Ref. ao Programa Nacional de Apoio ao Transporte Escolar (PNATE)',linha19_9_SIOPE.toString().replace('.',',')].join(';'),
+      ['V','1','663','19.10','Outras Transferências de Recursos do FNDE',linha19_10_SIOPE.toString().replace('.',',')].join(';'),
+      ['V','1','663','19.11','Transferências do Governo Federal ref. a Convênios ou de Contratos de Repasse vinculados à Educação',linha19_11_SIOPE.toString().replace('.',',')].join(';'),
+      ['V','1','663','19.12','Transferências do Estado referentes a Convênios ou de Contratos de Repasse vinculados à Educação',linha19_12_SIOPE.toString().replace('.',',')].join(';'),
+      ['V','1','663','19.13','Transferências de Municípios referentes a Convênios ou de Contratos de Repasse vinculados à Educação',0.00.toString().replace('.',',')].join(';'),
+      ['V','1','663','19.14','Royalties do Petróleo e Gás Natural Vinculados à Educação',linha19_14_SIOPE.toString().replace('.',',')].join(';'),
+      ['V','1','663','19.15','Operações de Crédito Vinculadas à Educação',linha19_15_SIOPE.toString().replace('.',',')].join(';'),
+      ['V','1','663','19.16','Outros Recursos Vinculados à Educação',linha19_16_SIOPE.toString().replace('.',',')].join(';'),
+      //['V','1','663','20','Transferências de Recursos de Complementação da União ao FUNDEB',10.00.toString().replace('.',',')].join(';'),
+      ['V','1','663','20.1','Complementação - VAAF',valorComplementacaoFundebAteBimetre.toString().replace('.',',')].join(';'),
+      ['V','1','663','20.2','Complementação - VAAT',valorComplementacaoVAATFundebAteBimetre.toString().replace('.',',')].join(';'),
+      ['V','1','663','20.3','Complementação - VAAR',0.00.toString().replace('.',',')].join(';'),
+      ['V','1','663','21','Total de receitas de Royalties de petróleo',linha21_1_SIOPE.toString().replace('.',',')].join(';'),
+      ['V','1','663','21.1','Receitas de Royalties de petróleo destinados à educação',linha21_1_SIOPE.toString().replace('.',',')].join(';'),
+      ['V','1','663','21.2','Receitas de Royalties - outros',0.00.toString().replace('.',',')].join(';')
+      
+    ];
+    percorrer(dadosComplementares){
+      escreverCSVDadosComplementares(
+        item
+      );
+    }
+    
+    // Foi comentada a geração destas informações, visto a constatação que o SIOPE está efetuando os cálculos automaticamente, não levando-as em consideração.
+    // DESPESAS CUSTEADAS COM RECEITAS DO FUNDEB RECEBIDAS NO EXERCÍCIO
+    // despesasCusteadasFundeb = [
+    //   ['V','1','1705','13','Total das Despesas do FUNDEB com Profissionais da Educação Básica',indicadorFundeb13Empenhada.toString().replace('.',','),indicadorFundeb13Liquidada.toString().replace('.',','),indicadorFundeb13Paga.toString().replace('.',','),indicadorFundeb13RNP.toString().replace('.',','),indicadorFundeb13RNPDisp.toString().replace('.',',')].join(';'),
+    //   ['V','1','1705','14','Total das Despesas custeadas com FUNDEB - Impostos e Transferências de Impostos',indicadorFundeb14Empenhada.toString().replace('.',','),indicadorFundeb14Liquidada.toString().replace('.',','),indicadorFundeb14Paga.toString().replace('.',','),indicadorFundeb14RNP.toString().replace('.',','),indicadorFundeb14RNPDisp.toString().replace('.',',')].join(';'),
+    //   ['V','1','1705','15','Total das Despesas custeadas com FUNDEB - Complementação da União - VAAF',indicadorFundeb15Empenhada.toString().replace('.',','),indicadorFundeb15Liquidada.toString().replace('.',','),indicadorFundeb15Paga.toString().replace('.',','),indicadorFundeb15RNP.toString().replace('.',','),indicadorFundeb15RNPDisp.toString().replace('.',',')].join(';'),
+    //   ['V','1','1705','16','Total das Despesas custeadas com FUNDEB - Complementação da União - VAAT',indicadorFundeb16Empenhada.toString().replace('.',','),indicadorFundeb16Liquidada.toString().replace('.',','),indicadorFundeb16Paga.toString().replace('.',','),indicadorFundeb16RNP.toString().replace('.',','),indicadorFundeb16RNPDisp.toString().replace('.',',')].join(';'),
+    //   ['V','1','1705','17','Total das Despesas custeadas com FUNDEB - Complementação da União - VAAT Aplicadas na Educação Infantil',indicadorFundeb17Empenhada.toString().replace('.',','),indicadorFundeb17Liquidada.toString().replace('.',','),indicadorFundeb17Paga.toString().replace('.',','),indicadorFundeb17RNP.toString().replace('.',','),indicadorFundeb17RNPDisp.toString().replace('.',',')].join(';'),
+    //   ['V','1','1705','18','Total das Despesas custeadas com FUNDEB - Complementação da União - VAAT Aplicadas em Despesa de Capital',indicadorFundeb18Empenhada.toString().replace('.',','),indicadorFundeb18Liquidada.toString().replace('.',','),indicadorFundeb18Paga.toString().replace('.',','),indicadorFundeb18RNP.toString().replace('.',','),indicadorFundeb18RNPDisp.toString().replace('.',',')].join(';'),
+    // ]
+    
+    // arquivoCSV.escrever("T;Dados Gerais \\ Administração Consolidada \\ Despesas com Manutenção e Desenvolvimento do Ensino \\ Despesas Custeadas com Receitas do FUNDEB Recebidas no Exercício")
+    // arquivoCSV.novaLinha();
+    // percorrer(despesasCusteadasFundeb){
+    //   escreverCSVdespesasCusteadasFundeb(
+    //     item
+    //   );
+    // }
+  }
+}
+
+Resultado.arquivo(arquivoCSV);
+
+if(GERA_LRF){
+  Resultado.arquivo(arquivoCSVInfoComplementar);
+}
+if(GERAR_LOG){
+  Resultado.arquivo(arquivoLOG);
+}
+if(LOG_FUNCIONARIOS){
+  def file = Arquivo.novo('Funcionarios Contabilidade.csv','csv')
+  file.escrever('Nome,CPF,Matricula')
+  file.novaLinha()
+  fonteFuncionarioContabil = Dados.contabilidade.v1.funcionarioContabil.lista(campos: "id, matricula, cpf, nome")
+  for(it in fonteFuncionarioContabil){
+    file.escrever("${it.nome},${it.cpf},${it.matricula}")
+    file.novaLinha()
+  }
+  Resultado.arquivo(file) 
+}

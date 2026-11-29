@@ -30,10 +30,17 @@ def redigir_segredos(codigo: str) -> str:
     return codigo
 
 
+SLUG_MAX = 100
+
+
 def slug(nome: str) -> str:
     s = unicodedata.normalize("NFKD", nome).encode("ascii", "ignore").decode().lower()
-    s = re.sub(r"[^a-z0-9]+", "-", s)
-    return s.strip("-")
+    s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+    if len(s) > SLUG_MAX:
+        # nomes muito longos estouram o limite de caminho do Windows; corta entre palavras
+        corte = s[: SLUG_MAX + 1]
+        s = corte.rsplit("-", 1)[0] if "-" in corte else s[:SLUG_MAX]
+    return s
 
 
 def fontes_dados(codigo: str) -> list[str]:

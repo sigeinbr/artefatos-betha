@@ -12,7 +12,14 @@ from pathlib import Path
 
 PADROES = (
     r"\.(cria|atualiza|exclui)\s*\(",
-    r"(?i)\.(post|put|patch|delete)\s*\(",
+    r"(?i)\.(post|patch|delete)\s*\(",
+    r"\.PUT\s*\(",  # `.put(` minúsculo é o put de mapa do Groovy, não HTTP
+    r"^\s*(POST|PUT|PATCH|DELETE)\s*\(",  # cadeia quebrada depois do ponto: `Http.servico(u).` + `DELETE()`
+    r"\.\w*[Ee]nvi[ao]\w*\s*\(",  # envio por componente: setEnvioLote, enviaLoteServiceLayer, cfgCarga.envio
+    r"\.update\w*\s*\(",
+    r"\.(aplicar|criar|insercao|remover|excluir|gravar\w*|incluir\w*|cadastrar\w*)\s*\(",  # componentes que gravam
+    r"\.executar\s*\(",  # Scripts.x.executar e integrações injetadas (parametros.integracao.executar)
+    r"\bVariavel\.\w*CHAVE\w*",  # chave de integração passada a componente
     r"\.chaveIntegracao\s*\(",
     r"\bSoap\.servico\s*\(",
     r"\bEmail\.novo\b",
@@ -67,7 +74,13 @@ def operacoes_que_gravam(codigo: str) -> list[str]:
     # variáveis que apontam para um tema de dados (ex.: dep = Dados.patrimonio.v1.depreciacaoBens)
     aliases = set(re.findall(rf"\b(\w+)\s*=\s*{TEMA}\s*;?\s*$", limpo, flags=re.M))
     alvos = [TEMA] + [rf"\b{re.escape(a)}\b" for a in aliases]
+    originais = codigo.splitlines()
     for n, linha in enumerate(limpo.splitlines(), start=1):
+        # verbo HTTP passado como texto a um componente (verbo: "POST"): olha a linha original. A linha limpa
+        # tem o mesmo tamanho até onde começa um comentário `//`, então o corte tira só o comentário.
+        original = originais[n - 1] if n - 1 < len(originais) else ""
+        for m in re.finditer(r"\bverbo\s*:\s*['\"](POST|PUT|PATCH|DELETE)['\"]", original[: len(linha)]):
+            achados.append(f"linha {n}: {m.group(0)}")
         for p in PADROES:
             for m in re.finditer(p, linha):
                 achados.append(f"linha {n}: {m.group(0)}")

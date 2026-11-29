@@ -78,3 +78,43 @@ def test_operacao_com_conteudo_grava_mesmo_com_criterio():
 
 def test_http_get_sozinho_nao_grava():
     assert operacoes_que_gravam("r = Http.servico(u).GET()") == []
+
+
+def test_verbo_http_na_linha_seguinte_ao_ponto():
+    codigo = "resultado = Http.servico(url).\n  cabecalho('Authorization', a).\n  DELETE();\nr2 = Http.servico(u).\n  POST(conteudo, Http.JSON)\n"
+    achados = operacoes_que_gravam(codigo)
+    assert any("DELETE" in a for a in achados)
+    assert any("POST" in a for a in achados)
+
+
+def test_put_minusculo_de_mapa_nao_grava():
+    assert operacoes_que_gravam('mapa = [:]\nmapa.put("a", 1)\nparametros.put("x", 2)\n') == []
+
+
+def test_put_http_maiusculo_grava():
+    assert operacoes_que_gravam("Http.servico(u).PUT(corpo, Http.JSON)\n") != []
+
+
+def test_verbo_de_gravacao_passado_a_componente():
+    codigo = 'util.setLote(url: "funcionarios-empenhos", verbo: "POST")\n'
+    assert operacoes_que_gravam(codigo) != []
+
+
+def test_envio_por_componente_grava():
+    for linha in (
+        "utilitariosSL.setEnvioLote(lote)\n",
+        "util.enviaLoteServiceLayer(api, registros, token)\n",
+        "cfgCarga.envio([env], [], layout)\n",
+        "planoContas.updateAccounts(lista)\n",
+        "parametros.integracao.executar(parametros)\n",
+        "componente.indicador(token: Variavel.BTH_CONTABIL_CHAVE)\n",
+    ):
+        assert operacoes_que_gravam(linha) != [], linha
+
+
+def test_aplicar_criar_insercao_de_componente_grava():
+    for linha in ("params = parametros.configuracao.aplicar(parametros)\n",
+                  "params = parametros.configuracao.criar(parametros)\n",
+                  "params.geracao.insercao(params)\n"):
+        assert operacoes_que_gravam(linha) != [], linha
+    assert operacoes_que_gravam("fonte.inserirLinha(a: 1)\nlog.salvarHtml(h)\n") == []

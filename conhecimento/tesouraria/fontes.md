@@ -94,6 +94,20 @@ Os quatro sub-recursos têm a mesma forma. Filtro sempre por `pacote.id in (...)
 
 Anulações no pacote: `anulacoes.documentosPagamentos.despesasExtras` (`documentoPagamentoDespesaExtra(id, pacote.id)`), `.empenhos` e `.subempenhos` (`relacao-de-pagamento-do-tesouraria`, linhas 114–116). Anulação de pagamento de empenho: `anulacoes.pagamentosEmpenhos` com `pagamento.id`, `anulacao(valor, data)` e `valorAnulacaoBaixa` (o comentário `@TES-20813` em `cnab-240-bb-pagto-fornecedores`, linha 585, diz que é o campo certo para o valor anulado da baixa).
 
+## Pagamentos por documento: confirmado em demanda
+
+**Confirmado em `2026-11-29-itatiaia-pagamentos-por-documento`** (execução "Concluído" e totais conferidos). Detalhes em `licoes/2026-11-29-campos-do-pagamento-de-empenho.md`.
+
+| Tema | Campos e filtros usados |
+|---|---|
+| `pagamentosEmpenhos` | `id, data, valorTotalPagamento, numeroCadastro(numero), exercicio(ano), baixa(numeroDocumento), subempenho(numero), empenho(numeroCadastro(numero), exercicio(ano), credor(nome), diaria(credor(nome)), precatorio(credor(nome)), divida(credor(nome)))`; filtro `data`, `entidade.id`, `id in`. **Não existe `valor`.** A baixa não tem data. |
+| `despesasExtras` | `id, valor, numeroCadastro(numero), exercicio(ano), credor(nome), baixa(data, numeroDocumento)`; filtro `baixa.data`, `entidade.id`, `id in` |
+| `recursos.pagamentos` / `recursos.despesasExtras` | `recursoVinculo(recurso(numero, descricao))`; filtro `pagamento.id in` / `despesaExtra.id in` |
+| `comprovantesLiquidacoes` / `comprovantes.despesasExtras` | `comprovanteVinculo(comprovante(numero, serie, tipo(descricao)))`; filtro `liquidacao.id in` / `despesaExtra.id in` |
+| `anulacoes.pagamentosEmpenhos` / `anulacoes.despesasExtras` | `anulacao(valor, data)`, `pagamento(id)` / `despesaExtra(id)`; filtro `anulacao.data`, `anulacao.entidade.id`. Anulação de despesa extra sem baixa é cancelamento: ver `licoes/2026-11-29-anulacao-de-despesa-extra-sem-baixa.md` |
+| `classificacoesDespesasExtras` | `valor, despesaExtra(id)`; filtro `despesaExtra.baixa.data` (rota de conferência: soma = `despesasExtras.valor`) |
+| `anulacoes.vinculosPagamentosLiquidacoes` | `anulacaoPagamento(id, anulacao(valor), pagamento(id))`; filtro `anulacaoPagamento.anulacao.data` (rota de conferência) |
+
 ## Dados.contabilidade.v1.pagamentosVinculosLiquidacoes
 
 Uma linha por par pagamento × liquidação. Um pagamento com duas liquidações volta duas vezes (comentário em `nota-da-ordem-de-pagamento-com-numero-das-liquidacoes`, linhas 7–12).

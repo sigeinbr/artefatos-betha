@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="PagamentosPorDocumento" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" whenNoDataType="AllSectionsNoDetail" whenResourceMissingType="Key">
+	<parameter name="RELATORIO_TITULO" class="java.lang.String"/>
+	<parameter name="RELATORIO_PARAMETROS" class="java.lang.String"/>
+	<parameter name="RELATORIO_PROTOCOLO_EXECUCAO" class="java.lang.String"/>
+	<parameter name="RELATORIO_VERSAO_NUM" class="java.lang.String"/>
+	<parameter name="RELATORIO_VERSAO_DATA" class="java.lang.String"/>
+	<parameter name="ENTIDADE_NOME" class="java.lang.String"/>
+	<parameter name="ENTIDADE_BRASAO" class="java.awt.Image"/>
+	<parameter name="BTH_ENTIDADE_ESTADO" class="java.lang.String"/>
+	<parameter name="USUARIO_ID" class="java.lang.String"/>
+	<parameter name="SISTEMA_NOME" class="java.lang.String"/>
+	<parameter name="DESENVOLVEDOR_NOME" class="java.lang.String"/>
+		<field name="grupo" class="java.lang.String"/>
+	<field name="agrupamento" class="java.lang.String"/>
+	<field name="exibirAnulacoes" class="java.lang.String"/>
+	<field name="tipo" class="java.lang.String"/>
+	<field name="dataPagamento" class="java.lang.String"/>
+	<field name="numero" class="java.lang.String"/>
+	<field name="empenho" class="java.lang.String"/>
+	<field name="fornecedor" class="java.lang.String"/>
+	<field name="recurso" class="java.lang.String"/>
+	<field name="notaFiscal" class="java.lang.String"/>
+	<field name="documento" class="java.lang.String"/>
+	<field name="valorBruto" class="java.math.BigDecimal"/>
+	<field name="valorAnulado" class="java.math.BigDecimal"/>
+	<field name="valorLiquido" class="java.math.BigDecimal"/>
+	<variable name="valorBruto_g" class="java.math.BigDecimal" resetType="Group" resetGroup="grupo" calculation="Sum"><variableExpression><![CDATA[$F{valorBruto}]]></variableExpression></variable>
+	<variable name="valorBruto_r" class="java.math.BigDecimal" calculation="Sum"><variableExpression><![CDATA[$F{valorBruto}]]></variableExpression></variable>
+	<variable name="valorAnulado_g" class="java.math.BigDecimal" resetType="Group" resetGroup="grupo" calculation="Sum"><variableExpression><![CDATA[$F{valorAnulado}]]></variableExpression></variable>
+	<variable name="valorAnulado_r" class="java.math.BigDecimal" calculation="Sum"><variableExpression><![CDATA[$F{valorAnulado}]]></variableExpression></variable>
+	<variable name="valorLiquido_g" class="java.math.BigDecimal" resetType="Group" resetGroup="grupo" calculation="Sum"><variableExpression><![CDATA[$F{valorLiquido}]]></variableExpression></variable>
+	<variable name="valorLiquido_r" class="java.math.BigDecimal" calculation="Sum"><variableExpression><![CDATA[$F{valorLiquido}]]></variableExpression></variable>
+	<group name="grupo" isReprintHeaderOnEachPage="true">
+		<groupExpression><![CDATA[$F{grupo}]]></groupExpression>
+		<groupHeader>
+			<band height="16">
+				<textField>
+					<reportElement x="0" y="2" width="802" height="13"/>
+					<textElement markup="html"><font fontName="Arial" size="8"/></textElement>
+					<textFieldExpression><![CDATA["<b>" + $F{agrupamento} + ": </b>" + $F{grupo}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="19">
+				<textField>
+					<reportElement x="0" y="0" width="592" height="15"/>
+					<box leftPadding="2" rightPadding="2"><topPen lineWidth="0.5"/></box>
+					<textElement verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
+					<textFieldExpression><![CDATA["Total do grupo (" + $V{grupo_COUNT} + " pagamentos)"]]></textFieldExpression>
+					</textField>
+				<textField pattern="#,##0.00;-#,##0.00">
+					<reportElement x="592" y="0" width="70" height="15"/>
+					<box leftPadding="2" rightPadding="2"><topPen lineWidth="0.5"/></box>
+					<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
+					<textFieldExpression><![CDATA[$V{valorBruto_g} == null ? java.math.BigDecimal.ZERO : $V{valorBruto_g}]]></textFieldExpression>
+					</textField>
+				<textField pattern="#,##0.00;-#,##0.00">
+					<reportElement x="662" y="0" width="70" height="15">
+						<printWhenExpression><![CDATA["S".equals($F{exibirAnulacoes})]]></printWhenExpression>
+						</reportElement>
+					<box leftPadding="2" rightPadding="2"><topPen lineWidth="0.5"/></box>
+					<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
+					<textFieldExpression><![CDATA[$V{valorAnulado_g} == null ? java.math.BigDecimal.ZERO : $V{valorAnulado_g}]]></textFieldExpression>
+					</textField>
+				<textField pattern="#,##0.00;-#,##0.00">
+					<reportElement x="732" y="0" width="70" height="15">
+						<printWhenExpression><![CDATA["S".equals($F{exibirAnulacoes})]]></printWhenExpression>
+						</reportElement>
+					<box leftPadding="2" rightPadding="2"><topPen lineWidth="0.5"/></box>
+					<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
+					<textFieldExpression><![CDATA[$V{valorLiquido_g} == null ? java.math.BigDecimal.ZERO : $V{valorLiquido_g}]]></textFieldExpression>
+					</textField>
+			</band>
+		</groupFooter>
+	</group>
+	<pageHeader>
+		<band height="76" splitType="Stretch">
+			<image>
+				<reportElement x="4" y="5" width="50" height="50"/>
+				<imageExpression><![CDATA[$P{ENTIDADE_BRASAO}]]></imageExpression>
+			</image>
+			<textField>
+				<reportElement x="60" y="0" width="617" height="17"/>
+				<textElement><font fontName="Arial" size="14"/></textElement>
+				<textFieldExpression><![CDATA[$P{BTH_ENTIDADE_ESTADO}.toUpperCase()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="60" y="22" width="617" height="15"/>
+				<textElement><font fontName="Arial" size="12"/></textElement>
+				<textFieldExpression><![CDATA[$P{ENTIDADE_NOME}.toUpperCase()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="60" y="43" width="617" height="15"/>
+				<textElement><font fontName="Arial" size="10" isBold="true"/></textElement>
+				<textFieldExpression><![CDATA[$P{RELATORIO_TITULO}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="719" y="0" width="33" height="12"/>
+				<textElement><font fontName="Arial" size="9"/></textElement>
+				<text><![CDATA[Página:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="752" y="0" width="22" height="12"/>
+				<textElement textAlignment="Right"><font fontName="Arial" size="9"/></textElement>
+				<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="774" y="0" width="10" height="12"/>
+				<textElement textAlignment="Center"><font fontName="Arial" size="9"/></textElement>
+				<text><![CDATA[/]]></text>
+			</staticText>
+			<textField evaluationTime="Report">
+				<reportElement x="780" y="0" width="22" height="12"/>
+				<textElement textAlignment="Right"><font fontName="Arial" size="9"/></textElement>
+				<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="719" y="14" width="22" height="12"/>
+				<textElement><font fontName="Arial" size="9"/></textElement>
+				<text><![CDATA[Data:]]></text>
+			</staticText>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="741" y="14" width="61" height="12"/>
+				<textElement textAlignment="Right"><font fontName="Arial" size="9"/></textElement>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="60" y="64" width="50" height="12">
+					<printWhenExpression><![CDATA[!$P{RELATORIO_PARAMETROS}.isEmpty()]]></printWhenExpression>
+				</reportElement>
+				<textElement><font fontName="Arial" size="9"/></textElement>
+				<text><![CDATA[Filtros:]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="113" y="64" width="689" height="12"/>
+				<textElement><font fontName="Arial" size="9"/></textElement>
+				<textFieldExpression><![CDATA[$P{RELATORIO_PARAMETROS}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="24">
+			<staticText>
+				<reportElement x="0" y="0" width="50" height="24"/>
+				<box leftPadding="2" rightPadding="2"><bottomPen lineWidth="0.5"/></box>
+				<textElement textAlignment="Left" verticalAlignment="Bottom"><font fontName="Arial" size="8" isBold="true"/></textElement>
+				<text><![CDATA[Data pagamento]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="50" y="0" width="62" height="24"/>
+				<box leftPadding="2" rightPadding="2"><bottomPen lineWidth="0.5"/></box>
+				<textElement textAlignment="Left" verticalAlignment="Bottom"><font fontName="Arial" size="8" isBold="true"/></textElement>
+				<text><![CDATA[Número]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="112" y="0" width="62" height="24"/>
+				<box leftPadding="2" rightPadding="2"><bottomPen lineWidth="0.5"/></box>
+				<textElement textAlignment="Left" verticalAlignment="Bottom"><font fontName="Arial" size="8" isBold="true"/></textElement>
+				<text><![CDATA[Empenho]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="174" y="0" width="150" height="24"/>
+				<box leftPadding="2" rightPadding="2"><bottomPen lineWidth="0.5"/></box>
+				<textElement textAlignment="Left" verticalAlignment="Bottom"><font fontName="Arial" size="8" isBold="true"/></textElement>
+				<text><![CDATA[Fornecedor]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="324" y="0" width="128" height="24"/>
+				<box leftPadding="2" rightPadding="2"><bottomPen lineWidth="0.5"/></box>
+				<textElement textAlignment="Left" verticalAlignment="Bottom"><font fontName="Arial" size="8" isBold="true"/></textElement>
+				<text><![CDATA[Recurso]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="452" y="0" width="80" height="24"/>
+				<box leftPadding="2" rightPadding="2"><bottomPen lineWidth="0.5"/></box>
+				<textElement textAlignment="Left" verticalAlignment="Bottom"><font fontName="Arial" size="8" isBold="true"/></textElement>
+				<text><![CDATA[Nota fiscal]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="532" y="0" width="60" height="24"/>
+				<box leftPadding="2" rightPadding="2"><bottomPen lineWidth="0.5"/></box>
+				<textElement textAlignment="Left" verticalAlignment="Bottom"><font fontName="Arial" size="8" isBold="true"/></textElement>
+				<text><![CDATA[Documento]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="592" y="0" width="70" height="24"/>
+				<box leftPadding="2" rightPadding="2"><bottomPen lineWidth="0.5"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Bottom"><font fontName="Arial" size="8" isBold="true"/></textElement>
+				<textFieldExpression><![CDATA["S".equals($F{exibirAnulacoes}) ? "Valor bruto" : "Valor"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="662" y="0" width="70" height="24">
+					<printWhenExpression><![CDATA["S".equals($F{exibirAnulacoes})]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="2" rightPadding="2"><bottomPen lineWidth="0.5"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Bottom"><font fontName="Arial" size="8" isBold="true"/></textElement>
+				<text><![CDATA[Valor anulado]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="732" y="0" width="70" height="24">
+					<printWhenExpression><![CDATA["S".equals($F{exibirAnulacoes})]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="2" rightPadding="2"><bottomPen lineWidth="0.5"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Bottom"><font fontName="Arial" size="8" isBold="true"/></textElement>
+				<text><![CDATA[Valor líquido]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="13" splitType="Prevent">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToTallestObject" x="0" y="0" width="50" height="13"/>
+				<box topPadding="1" leftPadding="2" bottomPadding="1" rightPadding="2"/>
+				<textElement textAlignment="Left"><font fontName="Arial" size="8"/></textElement>
+				<textFieldExpression><![CDATA[$F{dataPagamento}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToTallestObject" x="50" y="0" width="62" height="13"/>
+				<box topPadding="1" leftPadding="2" bottomPadding="1" rightPadding="2"/>
+				<textElement textAlignment="Left"><font fontName="Arial" size="8"/></textElement>
+				<textFieldExpression><![CDATA[$F{numero}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToTallestObject" x="112" y="0" width="62" height="13"/>
+				<box topPadding="1" leftPadding="2" bottomPadding="1" rightPadding="2"/>
+				<textElement textAlignment="Left"><font fontName="Arial" size="8"/></textElement>
+				<textFieldExpression><![CDATA["Despesa extra".equals($F{tipo}) ? "Desp. extra" : $F{empenho}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToTallestObject" x="174" y="0" width="150" height="13"/>
+				<box topPadding="1" leftPadding="2" bottomPadding="1" rightPadding="2"/>
+				<textElement textAlignment="Left"><font fontName="Arial" size="8"/></textElement>
+				<textFieldExpression><![CDATA[$F{fornecedor}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToTallestObject" x="324" y="0" width="128" height="13"/>
+				<box topPadding="1" leftPadding="2" bottomPadding="1" rightPadding="2"/>
+				<textElement textAlignment="Left"><font fontName="Arial" size="8"/></textElement>
+				<textFieldExpression><![CDATA[$F{recurso}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToTallestObject" x="452" y="0" width="80" height="13"/>
+				<box topPadding="1" leftPadding="2" bottomPadding="1" rightPadding="2"/>
+				<textElement textAlignment="Left"><font fontName="Arial" size="8"/></textElement>
+				<textFieldExpression><![CDATA[$F{notaFiscal}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToTallestObject" x="532" y="0" width="60" height="13"/>
+				<box topPadding="1" leftPadding="2" bottomPadding="1" rightPadding="2"/>
+				<textElement textAlignment="Left"><font fontName="Arial" size="8"/></textElement>
+				<textFieldExpression><![CDATA[$F{documento}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" pattern="#,##0.00;-#,##0.00" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToTallestObject" x="592" y="0" width="70" height="13"/>
+				<box topPadding="1" leftPadding="2" bottomPadding="1" rightPadding="2"/>
+				<textElement textAlignment="Right"><font fontName="Arial" size="8"/></textElement>
+				<textFieldExpression><![CDATA[$F{valorBruto}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" pattern="#,##0.00;-#,##0.00" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToTallestObject" x="662" y="0" width="70" height="13">
+					<printWhenExpression><![CDATA["S".equals($F{exibirAnulacoes})]]></printWhenExpression>
+				</reportElement>
+				<box topPadding="1" leftPadding="2" bottomPadding="1" rightPadding="2"/>
+				<textElement textAlignment="Right"><font fontName="Arial" size="8"/></textElement>
+				<textFieldExpression><![CDATA[$F{valorAnulado}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" pattern="#,##0.00;-#,##0.00" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToTallestObject" x="732" y="0" width="70" height="13">
+					<printWhenExpression><![CDATA["S".equals($F{exibirAnulacoes})]]></printWhenExpression>
+				</reportElement>
+				<box topPadding="1" leftPadding="2" bottomPadding="1" rightPadding="2"/>
+				<textElement textAlignment="Right"><font fontName="Arial" size="8"/></textElement>
+				<textFieldExpression><![CDATA[$F{valorLiquido}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="24">
+			<textField>
+				<reportElement x="40" y="0" width="762" height="12"/>
+				<textElement textAlignment="Right"><font fontName="Arial" size="9"/></textElement>
+				<textFieldExpression><![CDATA["Protocolo: " + $P{RELATORIO_PROTOCOLO_EXECUCAO} + "    Usuário: " + $P{USUARIO_ID} + "    Versão: " + $P{RELATORIO_VERSAO_NUM} + " de " + $P{RELATORIO_VERSAO_DATA}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="40" y="12" width="762" height="12"/>
+				<textElement textAlignment="Right"><font fontName="Arial" size="9"/></textElement>
+				<textFieldExpression><![CDATA["Desenvolvedor: " + $P{DESENVOLVEDOR_NOME} + "    Sistema: " + $P{SISTEMA_NOME}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="20">
+			<textField>
+				<reportElement x="0" y="0" width="592" height="15"/>
+				<box leftPadding="2" rightPadding="2"><topPen lineWidth="0.5"/></box>
+				<textElement verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
+				<textFieldExpression><![CDATA["Total geral (" + $V{REPORT_COUNT} + " pagamentos)"]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00;-#,##0.00">
+				<reportElement x="592" y="0" width="70" height="15"/>
+				<box leftPadding="2" rightPadding="2"><topPen lineWidth="0.5"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
+				<textFieldExpression><![CDATA[$V{valorBruto_r} == null ? java.math.BigDecimal.ZERO : $V{valorBruto_r}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00;-#,##0.00">
+				<reportElement x="662" y="0" width="70" height="15">
+					<printWhenExpression><![CDATA["S".equals($F{exibirAnulacoes})]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="2" rightPadding="2"><topPen lineWidth="0.5"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
+				<textFieldExpression><![CDATA[$V{valorAnulado_r} == null ? java.math.BigDecimal.ZERO : $V{valorAnulado_r}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00;-#,##0.00">
+				<reportElement x="732" y="0" width="70" height="15">
+					<printWhenExpression><![CDATA["S".equals($F{exibirAnulacoes})]]></printWhenExpression>
+				</reportElement>
+				<box leftPadding="2" rightPadding="2"><topPen lineWidth="0.5"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
+				<textFieldExpression><![CDATA[$V{valorLiquido_r} == null ? java.math.BigDecimal.ZERO : $V{valorLiquido_r}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

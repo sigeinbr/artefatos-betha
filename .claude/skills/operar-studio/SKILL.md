@@ -85,6 +85,17 @@ As coordenadas abaixo valem para a janela de 1536×735. Se o screenshot vier com
 
 **Achar a categoria de uma fonte de lista** (visto em 2026-11-27): a busca do campo Fonte só procura dentro da categoria escolhida. Para descobrir a categoria, consulte por JS `https://plataforma-dados.betha.cloud/dados/api/sistemas/@current/ativos?filter=descricao like '%<texto>%'` com o `$http` da página: cada item traz `categoria.description`, `tema` e `rotulo` (ex.: "Listagem das contratações" do Contratos fica em **Geral**).
 
+**Campos de uma fonte `Dados.*`:** leia pela API de metadados antes de escrever a fonte (`conhecimento/_geral/licoes/2026-11-29-campos-das-fontes-pela-api-de-metadados.md`). Isso é mais rápido que o explorador do editor e traz todos os campos com o tipo.
+
+**Quando o screenshot não responde** (visto em 2026-11-29: "Page.captureScreenshot timed out", principalmente com o editor de script aberto), trabalhe só pelo DOM:
+- leia rótulos e valores do diálogo por JS;
+- preencha os campos com `value` + eventos `input`/`change`/`blur`;
+- abra as listas com `mousedown` no `.select2-choice` (lista múltipla: `.select2-choices` + foco no `input`) e escolha com `__sel`.
+
+Antes de executar, confira por JS que cada campo ficou certo (texto dos `.select2-chosen` e valor das datas). Para clicar por coordenada, converta: `x_screenshot = x_css / (innerWidth / largura do screenshot)`.
+
+**ABRIR o PDF exige clique de verdade:** o `click()` por JS no ABRIR é bloqueado como pop-up e nenhuma aba abre. Calcule a coordenada do botão pelo `getBoundingClientRect` e use `left_click`. A aba nova entra no grupo e o PDF abre inline; tecle End para ir à última página (totais).
+
 **Editor de script depois de publicar:** a barra mostra "Visualizar parâmetros". Clique em "Editar o script" (`[title="Editar o script"]`) para aparecer "Editar parâmetros".
 
 Na mesma tela, os campos ficam sempre nas mesmas coordenadas (viewport 1536×735): Nome (508,124), Descrição (896,124), Tipo (636,291), Opções da lista (766,291), Obrigatório (1026,291), Categoria (766,409), Fonte (766,475), Valor (766,605), Descrição das colunas (766,672). Confirme com um screenshot na primeira vez.

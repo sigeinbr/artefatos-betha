@@ -6,7 +6,9 @@
 	<property name="net.sf.jasperreports.export.xls.white.page.background" value="false"/>
 	<property name="net.sf.jasperreports.export.xls.one.page.per.sheet" value="false"/>
 	<property name="net.sf.jasperreports.export.xls.freeze.row" value="5"/>
-	<parameter name="p_competencia" class="java.lang.Object"/>
+	<parameter name="p_competenciaInicial" class="java.lang.Object"/>
+	<parameter name="p_competenciaFinal" class="java.lang.Object"/>
+	<parameter name="p_eventos_map" class="java.util.Map"/>
 	<parameter name="RELATORIO_TITULO" class="java.lang.String"/>
 	<parameter name="RELATORIO_PARAMETROS" class="java.lang.String"/>
 	<parameter name="RELATORIO_PROTOCOLO_EXECUCAO" class="java.lang.String"/>
@@ -28,8 +30,7 @@
 	<field name="codigoEvento" class="java.lang.Long"/>
 	<field name="evento" class="java.lang.String"/>
 	<field name="valor" class="java.math.BigDecimal"/>
-	<field name="totalBruto" class="java.math.BigDecimal"/>
-	<title>
+		<title>
 		<band height="48" splitType="Stretch">
 			<textField>
 				<reportElement x="0" y="0" width="900" height="16"/>
@@ -44,7 +45,7 @@
 			<textField isStretchWithOverflow="true">
 				<reportElement x="0" y="32" width="900" height="16"/>
 				<textElement><font fontName="Arial" size="9"/></textElement>
-				<textFieldExpression><![CDATA["Filtros: " + ($P{RELATORIO_PARAMETROS} == null ? "" : $P{RELATORIO_PARAMETROS}) + "    Proventos (eventos de vencimento) da folha mensal integral."]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Filtros: " + ($P{RELATORIO_PARAMETROS} == null ? "" : $P{RELATORIO_PARAMETROS}) + "    Proventos (eventos de vencimento) das folhas mensais integrais do período, somados por servidor."]]></textFieldExpression>
 			</textField>
 		</band>
 	</title>
@@ -255,7 +256,7 @@
 								<reportElement mode="Opaque" x="0" y="0" width="70" height="40" backcolor="#DDDDDD"/>
 								<box leftPadding="2" rightPadding="2"><pen lineWidth="0.5"/></box>
 								<textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="Arial" size="7" isBold="true"/></textElement>
-								<textFieldExpression><![CDATA[$V{grpEvento}.replaceFirst("^0+", "")]]></textFieldExpression>
+								<textFieldExpression><![CDATA[$V{grpEvento}.startsWith("99999 - ") ? "DEMAIS EVENTOS" : $V{grpEvento}.replaceFirst("^0+", "")]]></textFieldExpression>
 							</textField>
 						</cellContents>
 					</crosstabColumnHeader>

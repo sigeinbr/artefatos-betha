@@ -79,6 +79,7 @@ As coordenadas abaixo valem para a janela de 1536×735. Se o screenshot vier com
    - **Lista que depende de outro parâmetro** (ex.: almoxarifados da entidade escolhida): FILTROS AVANÇADOS do parâmetro, ver `conhecimento/_geral/licoes/2026-11-27-lista-dependente-de-outro-parametro.md`. No editor de **script** esse filtro é um `textarea`; não use `querySelectorAll('.CodeMirror')` nele, porque pega o editor principal.
    - Depois de uma lista dinâmica, crie a próxima pelo **+ PARÂMETRO**, não por "Salvar e adicionar novo": as colunas da fonte anterior ficam presas (`conhecimento/_geral/licoes/2026-11-27-colunas-presas-no-salvar-e-adicionar-novo.md`).
    - Fonte nova com os mesmos parâmetros de uma `[AGENTE]` existente: COPIAR (engrenagem do detalhe) traz código e parâmetros (`conhecimento/_geral/licoes/2026-11-27-copiar-fonte-agente-para-reaproveitar-parametros.md`).
+4. **Lista estática com muitas opções ou várias opções padrão:** preencha pelo modelo da tela (`conhecimento/_geral/licoes/2026-11-30-lista-estatica-grande-e-limpar-lista-multipla.md`).
 4. **Lista estática** (por exemplo, "Agrupar por"): Opções da lista "Estática". Na grade, clique na célula Valor e digite, clique na célula Descrição e digite, marque Padrão na primeira linha e use "+ OPÇÃO" para a próxima. No script: `parametros.x.selecionado?.valor`.
 5. Obrigatório (`__sel('Sim')`), quando for o caso.
 6. Clique em "SALVAR E ADICIONAR NOVO" (ou "SALVAR" no último) por JS, pelo texto do botão. Feche com FECHAR.

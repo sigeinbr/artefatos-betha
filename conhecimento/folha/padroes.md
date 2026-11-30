@@ -98,6 +98,8 @@ Visto em: `relatorio-de-recibo-de-pagamento` (linhas 75–79, 136), `contrachequ
 
 ### Padrão: componentes importados
 
+O código dos 20 mais usados está em `exemplos/folha/componente-*`, e o estudo de cada um em `componentes.md`.
+
 | Componente (identificador) | Fontes | O que é chamado | O que faz (código lido em 2026-11-30) |
 |---|---|---|---|
 | `utilitario_parametro` | 89 | `retornaInicioFimMes` (123 usos), `retornaDescricaoQuebraSecretaria` (27), `getDescricaoOrganograma` (14), `getIsencaoInssPatronalAfastamento` (4), `retornaDescricaoQuebraSecretariaGabarito` (2), `criarMascara` (1) | `retornaInicioFimMes(anoMes)` → `[inicio, fim]` do mês (aceita `yyyy-MM...` ou as palavras-chave acima). `retornaDescricaoQuebraSecretaria(organograma)` sobe até o nível marcado como `nivelSecretaria` na configuração e devolve `"Secretaria: <número mascarado> - <descrição>"`; recebe o objeto organograma com `configuracao.niveis`. `getDescricaoOrganograma(id, nivelSecretaria=true, nivelRetorno=0)` faz o mesmo pelo id e devolve `[secretariaDescricao, secretariaNumero]`; em erro, devolve um **texto** "Não foi possível formatar...". `criarMascara(numero, idConfiguracao)` formata o número com os separadores da configuração. `getIsencaoInssPatronalAfastamento()` lê `folha.v2.parametrosGerais.buscaParametroCalculo` |
@@ -666,9 +668,9 @@ Só leitura, conferidos no código: os 14 de crédito bancário, os 12 atuariais
 - `informar-periodo-de-ferias-faltando-manual-rj`, linha 55: `sleep(5000)` e uma única consulta ao lote; se ainda estiver executando, o resultado não é conferido. Use o laço com limite de `excluir-servico-...` (linhas 49–65).
 - Caminhos de lote: `importacao-de-servico-de-autonomo-rpa-sapucaia` consulta `pessoa/lotes/<id>` também para lotes de bairro e logradouro (linha 104). O comentário de `excluir-servico-...` (linha 48) diz que o endpoint é único; não confirmado.
 
-### Componentes importados que não existem como exemplo
+### Componentes importados pelos scripts
 
-Nenhum dos componentes abaixo está em `exemplos/folha/` (a extração trouxe só relatórios e scripts executáveis). O comportamento descrito acima foi deduzido do script que os chama.
+Depois desta lista, os 20 componentes mais usados foram trazidos para `exemplos/folha/componente-*` e estudados em `componentes.md` (índice dos 188, famílias e componentes que gravam). Entre os nomes abaixo, `dirf_utils`, `dirf_folhas`, `rais_utils`, `rais_selecao_servidores`, `utils_manad`, `commons_sefip`, `commons_esocial`, `commons_transparencia`, `minha_folha_comunicacao`, `portal_gestor_comunicacao`, `dados_cadastrais_*`, `integracao_contabil_service`, `importacao_lancamento_evento` e `utils_object` já têm código no repositório; os outros, não. O comportamento descrito acima foi deduzido do script que os chama.
 
 - RAIS: `rais_selecao_servidores`, `rais_utils`, `rais_configuracao`, `rais_registro_tipo_0`, `rais_registro_tipo_1`, `rais_registro_tipo_2`, `rais_registro_tipo_9`, `registro_tipo_0_generico`, `rais_registro_tipo_1_generico`, `rais_registro_tipo_2_generico`, `rais_registro_tipo_9_generico`.
 - DIRF (38): `dirf_utils`, `dirf_folhas`, `dirf_selecao_naturezas`, `dirf_selecao_servidores`, `dirf_respo`, `dirf_rra`, `dirf_idrec`, `dirf_bpfdec`, `dirf_bpfrra`, `dirf_decpj`, `dirf_rtrt`, `dirf_rtpo`, `dirf_rtirf`, `dirf_rtdp`, `dirf_rtds`, `dirf_rtpa`, `dirf_ridac`, `dirf_rimog`, `dirf_rip65`, `dirf_ripts`, `dirf_riap`, `dirf_riirp`, `dirf_rtpp`, `dirf_ril96`, `dirf_rio`, `dirf_inf`, `dirf_infpa`, `dirf_pse`, `dirf_opse`, `dirf_tpse`, `dirf_rtpse`, `dirf_dtpse`, `dirf_rdtpse`, `dirf_rpde`, `dirf_brpde`, `dirf_vrpde`, `dirf_reembolso_despesas_plano_saude`, `dirf_despesas_plano_saude`.

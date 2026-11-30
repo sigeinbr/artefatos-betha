@@ -96,7 +96,7 @@ Antes de executar, confira por JS que cada campo ficou certo (texto dos `.select
 
 **ABRIR o PDF exige clique de verdade:** o `click()` por JS no ABRIR é bloqueado como pop-up e nenhuma aba abre. Calcule a coordenada do botão pelo `getBoundingClientRect` e use `left_click`. A aba nova entra no grupo e o PDF abre inline; tecle End para ir à última página (totais).
 
-**Editor de script depois de publicar:** a barra mostra "Visualizar parâmetros". Clique em "Editar o script" (`[title="Editar o script"]`) para aparecer "Editar parâmetros".
+**Editor de script depois de publicar:** a barra mostra "Visualizar parâmetros". Clique em "Editar o script" (`[title="Editar o script"]`) para aparecer "Editar parâmetros". Depois de publicar, o editor fica **só leitura**: um `setValue` feito sem clicar antes em "Editar o script" é descartado, e o Publicar republica o código antigo (visto em 2026-11-30). Clique em "Editar o script", confira `cm.getOption('readOnly') === false` e só então cole o código; depois de publicar, confira um trecho novo com `getValue().includes(...)`.
 
 Na mesma tela, os campos ficam sempre nas mesmas coordenadas (viewport 1536×735): Nome (508,124), Descrição (896,124), Tipo (636,291), Opções da lista (766,291), Obrigatório (1026,291), Categoria (766,409), Fonte (766,475), Valor (766,605), Descrição das colunas (766,672). Confirme com um screenshot na primeira vez.
 
@@ -110,6 +110,9 @@ Na mesma tela, os campos ficam sempre nas mesmas coordenadas (viewport 1536×735
 
 ### Preencher datas no diálogo de execução
 Clique no campo de texto da data (à direita do "Data específica"), digite `dd/mm/aaaa` e tecle **Tab**. Sem o Tab, a data seguinte às vezes não é aceita.
+
+### Executar em Excel (ou outro formato)
+No diálogo de execução, OPÇÕES abre "Opções de exportação": PDF (padrão), HTML, TXT, XML, CSV, XLS, **XLSX**, ODS, DOC, DOCX, ODT. Escolha pelo rádio, sem mexer em "Enviar por e-mail" nem nas outras opções. O resultado aparece no botão RESULTADO da execução e é **baixado** (não abre inline). Baixar exige a autorização do técnico. Leia só contagens e totais, fora do repositório, e apague o arquivo depois.
 
 ### Ler o resultado de um relatório
 Na aba EXECUÇÕES, ABRIR abre o PDF numa aba nova (S3). Leia com screenshot e role a página. Feche a aba depois e **não baixe** o PDF.

@@ -27,6 +27,8 @@ description: Gera o layout .jrxml (JasperReports) de um relatório Betha a parti
    - texto vazio → "Não informado" em vermelho (veja o exemplo de Porto Real em `conhecimento/patrimonio/padroes.md`, quando houver).
    Com mais de 6 colunas ou mais de 700 px de conteúdo, mude para paisagem: `pageWidth="842" pageHeight="595" columnWidth="802"` e reposicione o cabeçalho (os campos da direita em x+247).
 8. **Remova** os comentários de instrução do modelo.
+   - O Studio exige a seção `<detail>`, mesmo vazia (`<band height="0"/>`), inclusive em layout só com crosstab.
+   - Para Excel com uma coluna por item variável (eventos, meses...), use crosstab: `conhecimento/_geral/licoes/2026-11-30-excel-com-colunas-dinamicas-crosstab.md`.
 9. Valide: `python -c "import xml.etree.ElementTree as E; E.parse('demandas/<pasta>/relatorio.jrxml')"` → sem erro.
 
 ## No Studio

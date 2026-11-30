@@ -148,6 +148,8 @@ Uma linha = um cálculo de folha de uma matrícula numa competência, para um ti
 | `buscaComposicoesBasesFolha` | `parametros: [idFolha: id]` | `valor, classificacaoBaseCalculo, siglaBase, descricaoBase, codigoEvento, descricaoEvento` | quanto de cada evento entrou em cada base (INSS, FGTS, IRRF, RPPS). `contracheque-rj` (linha 316), `ficha-financeira` (linha 415) |
 | `buscaRateioDependentesEventoDaFolha` | `parametros: ["idFolha": id, "idEvento": id]` | `dependencia(pessoaDependente(nome, id, cpf)), valor` | rateio de pensão por dependente. `arquivo-de-credito-em-banco-banco-do-brasil-240-v08-8-beneficiario-oficial` (linha 284) |
 
+**Confirmado** em `2026-11-30-resende-descompressao-salarial`: `busca` (critério competência + `MENSAL` + `INTEGRAL`) → `buscaEventosDeFolhas` com `folhasIds` em lotes de 100. A soma dos eventos `VENCIMENTO` não replicados bateu com a soma de `totalBruto`. Campos usados com sucesso: `codigoEvento, descricaoEvento, tipo, valorCalculado, replicado, folhaId`; na folha: `matricula(tipo, dataInicioContrato, codigoMatricula(numero, contrato), pessoa(nome), funcionario|estagiario(cargo(descricao), nivelSalarial(descricao), classeReferencia(classe, referencia)), aposentado|pensionista(nivelSalarial, classeReferencia))`. `aposentado` não tem `cargo` (lição `2026-11-30-proventos-da-folha-por-evento.md`).
+
 Encadeamento típico (`contracheque-rj`, linhas 133–316): `matriculas.busca` → para cada matrícula, `remuneracoes.busca(criterio: matricula.id + competência + processamento)` → para cada folha, `buscaEventosDaFolha(idFolha)` e `buscaComposicoesBasesFolha(idFolha)`.
 
 ### Eventos e bases: dois vocabulários diferentes

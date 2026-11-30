@@ -74,6 +74,10 @@ Situações no banco de Brejetuba (contagem): Prefeitura EM_USO 10.414, BAIXADO 
 - Conferência `[AGENTE] Conferência - patrimonio` (script 9390361) versão 2: resultado por `suspender`, 3 s.
 - O zip do resultado foi lido só em memória no navegador para contar; nada foi salvo em disco nem no repositório.
 
+## Teste de importação (técnico, 2026-11-30)
+
+O técnico importou o CSV gerado pela versão 2 na tela de importação de bens: **concluída com sucesso**, arquivo totalmente funcional no layout.
+
 ## Observações para o técnico
 
 - **Decisões tomadas com o técnico:** só ativos; identificação = placa; classificação = grupo, categoria = móvel/imóvel, tipo = espécie; centro de custo = organograma nível 2; unidade física = entidade; localização vazia → descrição do organograma; vida útil 0 → 100 / % anual.

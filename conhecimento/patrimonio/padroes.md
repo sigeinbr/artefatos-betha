@@ -68,4 +68,4 @@ Visto em: demanda `2026-11-30-brejetuba-exportacao-bens-csv-importacao`.
 - Datas: `dataAquisicao.formatar("dd/MM/yyyy")` funciona no `LocalDate` do Patrimônio.
 - Gere junto um `resumo.txt` só com contagens e avisos (obrigatório vazio, chave repetida, data fora da faixa) para a conferência.
 
-Visto em: a mesma demanda (script `[AGENTE] Exportação de bens - layout CSV de importação`).
+Visto em: a mesma demanda (script `[AGENTE] Exportação de bens - layout CSV de importação`). O CSV gerado foi importado com sucesso pelo técnico (2026-11-30): o formato está validado no importador.

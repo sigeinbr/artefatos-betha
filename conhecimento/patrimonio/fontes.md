@@ -22,6 +22,13 @@
 | `organograma(numero, descricao)` | unidade/órgão (ver `padroes.md`) | [TESTE] Porto Real |
 | `camposAdicionais.BensDoados.processoNumAno` | campo adicional de uma entidade (não é padrão do sistema) | controle-de-bens-por-organograma-paisagem-rj |
 | `entidade.id` | filtro obrigatório por entidade | todos |
+| `numeroPlaca`, `numeroRegistro` | placa (texto) e número de registro (Long); `numeroPlaca` vazio → use o registro | demanda 2026-11-30-brejetuba |
+| `situacaoBem` | `EM_USO`, `BAIXADO`, `EM_EDICAO`, `AGUARDANDO_TOMBAMENTO`... Ativos: `situacaoBem not in ('BAIXADO','EM_EDICAO','AGUARDANDO_TOMBAMENTO')` | demanda 2026-11-30-brejetuba |
+| `grupoBem(descricao, vidaUtil, percentualDepreciacaoAnual, percentualValorResidual, tipoBem(classificacao))` | grupo (classificação contábil). `vidaUtil` pode vir 0 com % preenchido. `tipoBem.classificacao`: `MOVEIS`, `IMOVEIS`, `INTANGIVEIS`, `RECURSOS_NATURAIS` | demanda 2026-11-30-brejetuba |
+| `especieBem(descricao)`, `estadoConservacao(descricao)`, `localizacaoFisica(descricao)` | espécie, estado e local físico. `localizacaoFisica` costuma vir vazia | demanda 2026-11-30-brejetuba |
+| `responsavel(pessoa(nome, cpfCnpj))` | responsável pelo bem | demanda 2026-11-30-brejetuba |
+| `observacao`, `entidade(id, nome)` | observação do bem; nome da entidade | demanda 2026-11-30-brejetuba |
+| (não existe) data do comprovante | o tema `bens` só tem `numeroComprovante` e `tipoComprovante` | metadados, 2026-11-30 |
 
 **Exemplo de referência para "bens por fornecedor/empenho/nota fiscal":** `exemplos/patrimonio/entradas-por-docfiscal/`. Leia antes de começar uma demanda parecida.
 
@@ -30,6 +37,7 @@
 | Campo | Significado | Visto em |
 |---|---|---|
 | `numero`, `descricao` | número completo (texto de dígitos) e nome | [TESTE] Porto Real |
+| `nivel`, `configuracao(id)` | nível (1 = topo; pode ser a própria entidade) e configuração da máscara; ver `padroes.md` | demanda 2026-11-30-brejetuba |
 
 ## Outros temas
 

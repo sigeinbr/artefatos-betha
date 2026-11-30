@@ -47,3 +47,7 @@ Use `se (x ?: falso)`. Veja `conhecimento/_geral/licoes/2026-11-26-se-texto-vazi
 ## Credenciais no código
 
 Nunca escreva tokens (`Bearer ...`) ou `user-access` no script: 9 scripts antigos de Patrimônio faziam isso. Use **variáveis de ambiente** (`Variavel.<chave>`, ver `referencia/bfc-scripts/variaveis-ambiente.md`) ou parâmetro do tipo Senha.
+
+## Conferir o arquivo de um script
+
+O resultado (zip) pode ser lido em memória pela página, sem baixar; a lista de execuções não atualiza sozinha; retorno com `chave=valor` é bloqueado no `javascript_tool`. Veja `conhecimento/_geral/licoes/2026-11-30-conferir-resultado-de-script-em-memoria.md`.

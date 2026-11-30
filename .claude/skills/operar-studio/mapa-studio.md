@@ -38,7 +38,7 @@ Quando abrir outro sistema pela primeira vez (seletor de sistema no topo, ao lad
 
 ### Lista (relatórios ou scripts)
 - Filtros à esquerda: Todos, Favoritos, **Flexibilizados** (artefatos que **outra organização**, por exemplo a Betha, flexibilizou **para** a Custom), Lixeira, Naturezas, Tags. Scripts também têm **Rascunhos**.
-- A busca (caixa "Pesquisar" + Enter) filtra pelo título. Os títulos `[AGENTE] ...` ficam no fim da ordem alfabética, então use a busca por `AGENTE`.
+- A busca (caixa "Pesquisar" + Enter) filtra pelo título. Pegue a posição da caixa pelo `getBoundingClientRect` (escala `1568/innerWidth`) antes de clicar: os ícones à esquerda dela abrem os diálogos "Importar"/"Exportar", que ficam por cima da lista. Preencher a caixa só por JS não dispara a busca; clique, digite e tecle Enter (visto em 2026-11-30). Os títulos `[AGENTE] ...` ficam no fim da ordem alfabética, então use a busca por `AGENTE`.
 - 20 itens por página, com os botões ANTERIOR/PRÓXIMA.
 - Relatórios: colunas Título (com descrição), Origem (`Dinâmica v2` ou `Padrão`), Versão, Criação, Última alteração.
 

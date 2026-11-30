@@ -143,3 +143,17 @@ def test_redigir_segredos_em_comentario_e_webhook():
         assert s not in r, s
     assert 'token = "token_nao_requisitado"' in r
     assert "chat.googleapis.com/v1/spaces/XXXX/messages?key=" in r
+
+
+def test_gravar_componente_usa_nome_de_importacao():
+    meta = dict(META, tipo="componente", nome="Utilitários Contábil Cloud", importado_como="utilitarios_contabil_cloud",
+                identificador_publico="comp-1")
+    pasta = gravar_extracao(tmp_path_factory_dir := Path(__import__("tempfile").mkdtemp()), meta, "def f() { retornar 1 }\n")
+    assert pasta.name == "componente-utilitarios-contabil-cloud"
+    assert (pasta / "componente.groovy").exists()
+    assert "importado_como: utilitarios_contabil_cloud" in (pasta / "ficha.md").read_text(encoding="utf-8")
+
+
+def test_componente_com_nome_ja_prefixado_nao_duplica(tmp_path):
+    meta = dict(META, tipo="componente", nome="RREO 3", importado_como="componente_rreo_anexo3_2026", identificador_publico="c3")
+    assert gravar_extracao(tmp_path, meta, "x = 1\n").name == "componente-rreo-anexo3-2026"

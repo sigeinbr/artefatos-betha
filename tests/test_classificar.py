@@ -118,3 +118,8 @@ def test_aplicar_criar_insercao_de_componente_grava():
                   "params.geracao.insercao(params)\n"):
         assert operacoes_que_gravam(linha) != [], linha
     assert operacoes_que_gravam("fonte.inserirLinha(a: 1)\nlog.salvarHtml(h)\n") == []
+
+
+def test_notificacao_de_erro_por_componente_envia():
+    codigo = "try {\n  x = 1\n} catch (e) {\n  notificacoesUtil.setMsgError(tipo: 'ERRO', isMsgApp: true)\n}\n"
+    assert any("setMsgError" in a for a in operacoes_que_gravam(codigo))

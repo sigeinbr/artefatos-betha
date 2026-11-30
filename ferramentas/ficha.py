@@ -6,8 +6,8 @@ Uso pela skill extrair-base:
   python ferramentas/ficha.py visto <sistema> <identificador_publico>   # imprime sim/nao
   python ferramentas/ficha.py redigir   # mascara tokens/user-access literais em exemplos/ e conhecimento/
 
-meta.json: {tipo, nome, sistema, identificador_publico, flexibilizado_por, origem_url,
-            extraido_em, descricao?, natureza?, versao?, fonte_nome?}
+meta.json: {tipo (relatorio|script|componente), nome, sistema, identificador_publico, flexibilizado_por, origem_url,
+            extraido_em, descricao?, natureza?, versao?, fonte_nome?, importado_como? (componente)}
 """
 from __future__ import annotations
 
@@ -68,7 +68,7 @@ def montar_ficha(meta: dict, codigo: str) -> str:
         "origem_url": meta["origem_url"],
         "extraido_em": meta["extraido_em"],
     }
-    for extra in ("natureza", "versao", "fonte_nome"):
+    for extra in ("importado_como", "natureza", "versao", "fonte_nome"):
         if meta.get(extra):
             fm[extra] = meta[extra]
     corpo = [f"# {meta['nome']}", ""]
@@ -119,8 +119,14 @@ def registrar_ignorado(raiz: Path, sistema: str, ident: str, motivo: str) -> Non
 def _slug_livre(raiz: Path, meta: dict) -> str:
     """Slug do nome; se a pasta já pertence a outro artefato, acrescenta -<tipo> e depois -2, -3..."""
     base = raiz / "exemplos" / meta["sistema"]
-    candidatos = [slug(meta["nome"]), f"{slug(meta['nome'])}-{meta['tipo']}"]
-    candidatos += [f"{candidatos[1]}-{n}" for n in range(2, 50)]
+    if meta["tipo"] == "componente":
+        # componente é achado pelo nome usado no importar(...), não pelo título
+        base_slug = slug(meta.get("importado_como") or meta["nome"])
+        base_slug = base_slug if base_slug.startswith("componente-") else "componente-" + base_slug
+        candidatos = [base_slug] + [f"{base_slug}-{n}" for n in range(2, 50)]
+    else:
+        candidatos = [slug(meta["nome"]), f"{slug(meta['nome'])}-{meta['tipo']}"]
+        candidatos += [f"{candidatos[1]}-{n}" for n in range(2, 50)]
     for c in candidatos:
         ficha = base / c / "ficha.md"
         if not ficha.exists():
@@ -140,7 +146,7 @@ def gravar_extracao(raiz: Path, meta: dict, codigo: str) -> Path:
     pasta = raiz / "exemplos" / meta["sistema"] / s
     pasta.mkdir(parents=True, exist_ok=True)
     (pasta / "ficha.md").write_text(montar_ficha(meta, codigo), encoding="utf-8")
-    arquivo = "script.groovy" if meta["tipo"] == "script" else "fonte.groovy"
+    arquivo = {"script": "script.groovy", "componente": "componente.groovy"}.get(meta["tipo"], "fonte.groovy")
     (pasta / arquivo).write_text(codigo, encoding="utf-8")
     c = _ler_controle(raiz, meta["sistema"])
     c["ignorados"].pop(meta["identificador_publico"], None)

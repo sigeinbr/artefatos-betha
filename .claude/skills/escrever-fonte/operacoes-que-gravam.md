@@ -23,7 +23,9 @@ Use esta lista para classificar um script como **"grava dados"**. Se o código (
 | Chamada de componente com "envio"/"envia" no nome (`setEnvioLote`, `enviaLoteServiceLayer`, `cfgCarga.envio`), `update*`, `aplicar`, `criar`, `insercao`, `excluir`, `remover`, `gravar*`, `incluir*`, `cadastrar*` | o componente grava ou envia por dentro; o classificador não lê o componente | `exemplos/contabil/remanejamento-dos-vinculos-dos-funcionarios-nos-empenhos`, `conta-correntes-saldos-*-siconfi-*`, `orquestracao-*`, `plano-de-contas-e-ementarios`, `exemplos/compras/integracao-com-o-pncp` |
 | `Variavel.<...CHAVE...>` | chave de integração passada a um componente (Portal do Gestor, Service Layer) | `exemplos/contabil/integracao-portal-do-gestor-2026` |
 
-O classificador não segue `importar`. Antes de executar um script que importa componente, olhe o nome das funções que ele chama: no estudo do Contábil (2026-11-29), 33 scripts "só leitura" mandavam notificação no `catch` por um componente (`notificacoesUtil.setMsgError`), e vários enviavam dados ao Service Layer por funções de componente.
+| `.setMsgError(...)` (componente `bth.contabil.utilitarios.notifica.execucao`) | com `isMsgApp: true`, faz POST em webhooks do Google Chat da Betha com nome e UF da entidade e o protocolo (componente, linhas 46–48). Em 2026-11-30 aparecia no `catch` de 53 exemplos do Contábil | `exemplos/contabil/componente-bth-contabil-utilitarios-notifica-execucao` |
+
+O classificador não segue `importar`. Antes de executar um script que importa componente, olhe o nome das funções que ele chama: no estudo do Contábil (2026-11-29), vários scripts "só leitura" enviavam dados ao Service Layer ou a webhooks por funções de componente. O código dos componentes mais usados está em `exemplos/contabil/componente-*` e o índice em `conhecimento/contabil/componentes.md`.
 
 Não gravam (podem ser executados): `....busca(...)`, `Dados.dinamico.v2.novo`/`inserirLinha`, `Arquivo.novo`/`Arquivo.ler` (o arquivo fica só no resultado da execução), `Resultado.arquivo(...)`, `Cache.*`, `imprimir`, `suspender`.
 

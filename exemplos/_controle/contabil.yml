@@ -26,6 +26,7 @@ extraidos:
   047dfe6c-df22-4155-80fd-2423c5f10d9e: 4-encerramento-da-execucao-de-restos-a-pagar-2021-sc
   04956d7f-ad76-40ee-87aa-f9b4b1ff430e: declaracao-irrf-dirf-2021
   049977ae-314a-4d61-83b8-2d041e9746f8: tce-rj-sigfis-informes-mensais-2023
+  04b9d706-0034-48d5-b203-6c9caafb8ed0: componente-vdc-fonte-dados
   04d77c2d-94bc-41db-b702-32cd5825c2b4: rreo-anexo-07-demonstrativo-dos-restos-a-pagar-por-poder-e-orgao-relatorio-4
   04e76d3f-f1db-4c4a-86e0-216be98edbbe: tce-rj-sigfis-orcamento-2022
   052936de-22e1-4a5c-baef-c5405c6b983a: dados-arrecadacoes
@@ -97,6 +98,7 @@ extraidos:
   1419a000-c5d4-4692-b18e-c7c2f89883f4: dados-de-pagamentos-diarias
   1436c467-b773-4dfc-bba4-239a049841a1: conta-correntes-saldos-abertura-siconfi-2023-sc
   14633d52-10ee-4dc0-837a-c54d94039fb8: quadro-de-detalhamento-de-despesa-qdd-rj-paisagem
+  14f21854-ca98-4f5a-b00c-0dc1774e55c9: componente-util-service-layer
   15996c26-1598-4653-b21e-b013f0c042ce: 3-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2024-parte-3-mg
   15b2a181-de65-4ac7-8a68-aa6d8d7812d7: status-das-entregas-ao-siconfi
   15c330f9-8b0c-4e49-81f2-4ba621b155b6: checklist-do-ranking-stn-2023
@@ -173,6 +175,7 @@ extraidos:
   26a3dfa4-5a49-4b37-b4e6-01e7ff6937ca: 4-inscricao-de-restos-a-pagar-nao-processados-do-exercicio-anterior-2024-sc
   26b92825-ac2e-4658-9ab9-d0868d192606: 1-executar-envio-dados-transparencia-fly
   26cde871-4bdd-4919-8994-25d975d122f0: vdc-sc2-con600-entradas-e-saidas-versus-superavit-financeiro
+  26f84c69-3f28-43d8-8f84-4dd6795accee: componente-util-log
   27e64cdb-4969-4bb9-ad78-1fc65b97e580: 9-encerramento-da-execucao-dos-grupos-de-controle-2023-mg
   28054619-0fe2-4bf7-8802-a22f044ef33c: conta-correntes-saldos-abertura-siconfi-2021-sc
   287af403-0d49-43a3-b9ac-389588ff6c44: 2-inscricao-de-restos-a-pagar-do-exercicio-2026-parte-2-rj
@@ -255,6 +258,7 @@ extraidos:
   39f9beba-ccd5-4beb-83cd-843bebbd5c82: anexo-11-demonstrativo-da-receita-de-alienacao-de-ativos-e-aplicacao-dos-recursos-modelo-2020
   3a451ab8-2e91-42a7-b773-46a27c7a4751: 2021-e-anos-anteriores-pcg-deliberacao-285-modelo-19-quadro-f-1-despesas-custeadas-com-royalties-por
   3a64f0c9-7989-4612-ac2a-cdcf2a1658f6: vdc-g9-integridade-dfr-saldo-fisico-versus-saldo-contabil-financeiro-e-controle
+  3a8ab27b-02c6-4b88-bcdd-5a95b1e90bc4: componente-util-sigfis-funcoes-2026
   3a929b92-797f-489c-87bb-f01bd331b166: 8-apuracao-do-resultado-patrimonial-do-exercicio-2023-mg
   3a96e894-aa6f-45d6-9884-bd891678ee3c: nota-de-bloqueio-pmr
   3ab1df60-8744-48d4-9852-762abc41d291: geracao-de-arquivo-dirf-2025
@@ -279,6 +283,7 @@ extraidos:
   41463b25-786c-48f2-b721-4cff07413551: tce-rj-sigfis-informes-mensais-2024
   416fd63f-e226-4d19-b234-ff279fafd3c0: 8-repasse-de-resultado-patrimonial-do-exercicio-para-exercicios-anteriores-2021-sc
   41824dca-b8fe-409b-978b-85acbe70a714: balancete-da-despesa
+  41d645d7-523b-408f-9d02-3a675359d3de: componente-utilitarios-contabil-cloud
   42e62202-c85d-442d-8b02-624f470864f0: 3-encerramento-da-execucao-de-restos-a-pagar-2025-rj
   43ca5e39-b3e9-49c3-b341-89524858b7a7: rreo-anexo-12-demonstrativo-das-receitas-e-despesas-com-acoes-e-servicos-publicos-de-saude-relatorio-5
   445442a4-373e-4304-a6ad-e3529125bef1: dados-programas-novo
@@ -325,6 +330,7 @@ extraidos:
   504b4c78-ead5-4342-acd5-d7dcd2689748: relacao-de-comprovantes-do-efd-reinf-rj
   504d9f8b-ba2a-443f-ad27-2d291bf9d4be: encerramento-fase-5-encerramento-da-receita-orcamentaria-ni-orcamentaria-2019-rj
   5056383e-47ad-4f77-a0f0-5abab3a37781: 9-encerramento-da-execucao-dos-grupos-de-controle-2026-rj
+  505771d8-7b23-4405-8002-b5ac39d49a60: componente-bth-contabil-utilitarios-notifica-execucao
   5083b942-daf7-46d9-8a30-9e77bb889ff5: 4-encerramento-da-execucao-de-restos-a-pagar-2020-sc
   5088ef85-d4f7-44fc-bbbb-4f4fd0eeb808: 4-inscricao-de-restos-a-pagar-nao-processados-do-exercicio-anterior-2024-mg
   50a8eb15-0cbc-4c28-8ae7-79a369952a4d: conta-correntes-saldos-abertura-siconfi-2019-sc
@@ -389,6 +395,7 @@ extraidos:
   608cfba1-cd91-417a-9e6d-9265b2fc4fa1: relacao-de-despesas-do-siope
   60e54caa-d1d3-43d8-ba40-e18dd9e88017: nota-de-empenho-com-itens-rj
   61084747-af3c-488e-8819-9e0aab030822: rreo-anexo-04-demonstrativo-das-receitas-e-despesas-previdenciarias-relatorio-3
+  611aaf79-470e-47d4-8eb5-d469064ea7c3: componente-rgf-anexo1-2026
   619d73a1-4fdc-40fc-8e11-f03eddcb2244: sigein-implantacao-descartar-origens-via-api-de-tela
   61ebb4f3-8c21-4e8f-b69e-05f22a153ed5: rreo-anexo-04-demonstrativo-das-receitas-e-despesas-previdenciarias-relatorio
   620321a1-a119-4a55-8ffe-e45a2c8e2242: rgf-anexo-04-demonstrativo-das-operacoes-de-credito-relatorio-3
@@ -438,6 +445,7 @@ extraidos:
   6a25984f-a3a1-4c87-8b64-6ffc53610313: 5-gera-dados-movimentacao-despesa-natureza
   6aa72f7f-d607-4d11-9348-f35bd7ea0ce7: recibo-de-retencao-de-imposto
   6ac0de93-ab87-427b-b399-6e3e6879b0e9: nota-de-subempenho
+  6b3b5649-60c2-45a9-8de6-ced1ad0e384a: componente-vdc-script
   6b55f4f3-cc8c-4c7b-ba55-986b87b56954: livro-diario-paisagem
   6b8e4b40-7363-4fec-828c-d072773254e8: put-generico-de-credores-falta-ajustes
   6d5a1c29-a09f-46be-90f4-3cad75a1c731: dados-anulacoes-arrecadacoes
@@ -445,6 +453,8 @@ extraidos:
   6db4be31-e5f4-4696-9a24-87471545c771: anexo-06-receita-prevista-e-realizada-artigo-2o-inciso-xiv
   6db79576-3c22-4e6a-873d-149a395c5660: 9-apuracao-do-resultado-patrimonial-do-exercicio-2022-sc
   6e2e5b6d-e63d-4972-b1ed-12f63f4570e6: utilitario-conferencia-da-escrituracao-do-passivo-financeiro-x-movimentacao-de-empenhos
+  6e50cb49-a41f-4cac-aa77-43318b44dc94: componente-util-filtro-nivel-conteudo
+  6ea5a291-3ff6-48a1-950e-0fac212b75b3: componente-bth-contabil-utilitarios-encerramento-inicio
   6eee4858-a8cf-4187-8980-99ac16c6f371: dados-especificacao-tce
   6ef0c9fd-8729-4fe6-8cca-dc96ea1a91d4: relatorio-de-dividas-fundadas-e-precatorios
   6f464721-5bd9-4c82-883e-f27b89484a45: rreo-anexo-04-demonstrativo-das-receitas-e-despesas-previdenciarias-relatorio-7
@@ -539,9 +549,11 @@ extraidos:
   839edd8f-039e-4735-8023-eeced506629c: 2-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2024-parte-2-mg
   83a97598-d10d-4447-bc58-8ea38ddfafaa: lrf-restos-a-pagar-rj
   83ca7054-3029-4109-b271-55e56fe1caf1: 3-encerramento-da-execucao-de-restos-a-pagar-2023-mg
+  83d0bfe7-27a7-48bf-ad50-5f6fcbf030ba: componente-vdc-criterios
   83ec4ca7-fab8-42c3-8e56-5656a3df65ec: balancete-dos-recursos-antecipados-rj
   841a01a1-0843-433f-858b-862b56594f90: rgf-anexo-02-demonstrativo-da-divida-consolidada-liquida-relatorio-6
   8430f2c9-60b1-4777-8573-75eea5e4bacb: cidades-gerar-arquivos-de-abertura
+  84605f20-3892-4945-8410-c0f3cb1eb5d3: componente-custom-utilitarios-formatacoes-contabil
   84a4096b-4484-42ec-a8f0-10191907b5c0: quadro-de-detalhamento-de-despesa-qdd-pmr
   84b01b58-34e5-4b54-b333-360c2a72c197: escritura-saldos-iniciais-siconfi
   84f85207-d913-44ba-ab7f-759bc60f48ef: relacao-dos-adiantamentos-concedidos
@@ -553,6 +565,7 @@ extraidos:
   86bd03d0-fd35-4d00-8fab-787123ae103b: historico-de-liquidacoes-emitidas
   86d51a00-8950-4129-b26d-2a587e8e0cab: rgf-anexo-05-demonstrativo-da-disponibilidade-de-caixa-e-dos-restos-a-pagar-relatorio-6
   86dac1c0-eabd-4e83-b7ff-5f5ed0d6a7d1: vdc-rj7-verifica-se-o-saldo-anterior-movimentacoes-debito-e-credito-e-igual-ao-saldo-atual-da-msc-script
+  87bd9b9a-9607-43d5-aea0-b97963a8df6e: componente-bth-contabil-utilitarios-escrever-json
   89250518-490a-4929-ab08-a0b21c40a83b: vdc-rj6-verifica-equilibrio-dos-saldos-contabeis-por-natureza-da-informacao-da-msc-matriz-de-saldos-script
   895a012d-cf9f-43f6-b2ed-54dd882022c6: consistencia-de-dados-contabil-x-esocial-efd-reinf
   89d995dc-037f-4b0f-9a71-6e280a96d4f5: dados-de-anulacoes-de-empenhos
@@ -641,6 +654,7 @@ extraidos:
   99d980eb-cbeb-43a2-99c6-72a6dc932796: vdc-rj7-verifica-se-o-saldo-anterior-movimentacoes-debito-e-credito-e-igual-ao-saldo-atual-da-msc
   99f57c94-44a8-426d-9a6f-277c5b0e6a61: recibo-de-retencao-de-imposto-com-recurso
   9a4fdb0b-ab40-487c-a4c3-e08b2625b2e4: pcg-deliberacao-285-modelo-20-quadro-f-2-despesas-custeadas-com-royalties-por-funcao
+  9a726d74-8f47-4fbd-9555-b97bab96eb98: componente-rreo-anexo3-2026
   9ab89721-b079-46a3-98d5-94327171a7a5: 3-inscricao-de-restos-a-pagar-do-exercicio-ni-orcamentaria-2019-parte-2-sc
   9af9d12c-a88c-464e-9e4d-e29429ffa6d9: relacao-de-empenho-a-pagar
   9b39f4ff-b4c8-407d-81cb-100d75234c63: xlsx-anexo-13-demonstrativo-das-parcerias-publico-privadas
@@ -651,6 +665,7 @@ extraidos:
   9cf5967d-b6d6-4f75-86eb-7c516f4092e7: nota-de-desbloqueio-rj
   9d398d4b-7849-47ee-b67d-9b1e4ffa6ada: recibo-de-pagamento-a-autonomo-rpa
   9d542cd7-3494-4865-a464-9eece5bc4e17: sigfis-relacao-de-pagamentos-consignacao-e-retencao
+  9d656597-9e17-4400-8b7a-0714048cfc52: componente-bth-contabil-encerramentoinicio-gerar-arquivo
   9df4e0ce-1998-475e-994e-8c0b343de9e2: extrato-da-despesa-do-e-sfinge-online
   9e3ef8d5-be93-4f12-a4e5-398e80af0047: 2-inscricao-de-restos-a-pagar-do-exercicio-2022-parte-1-sc
   9e42c67e-f1f0-4ce8-8657-10d8e37cfede: decreto-de-alteracoes-orcamentarias-rj
@@ -692,9 +707,11 @@ extraidos:
   a4e95a7e-b0d0-41f0-80ad-3f8d15c9370f: tce-rj-sigfis-ppa-2026
   a4f4cf47-4484-4c0c-8701-19f343eaaccf: rreo-anexo-08-demonstrativo-das-receitas-e-despesas-com-manutencao-e-desenvolvimento-do-ensino-mde-relatorio-5
   a569d71a-e7c8-4680-9af2-709d3cd32da1: 8-repasse-de-resultado-patrimonial-do-exercicio-para-exercicios-anteriores-2022-sc
+  a57880c5-56b9-4513-8de0-3bb09cf9f447: componente-bth-contabil-utilitarios-auxiliar-cadastral
   a5a5f21d-a12d-450b-98c1-64da45e0d05b: declaracao-irrf-dirf
   a5ae22e7-4a9b-4899-a5e0-49e677b9c372: pcg-deliberacao-285-modelo-03-quadro-a-1-relacao-consolidada-de-todos-os-decretos-de-abertura-de
   a5bd6afa-d4bc-4737-95dc-eba27b0628b8: interacao-contabil-cloud-x-esocial-escrituracao-fiscal-efd-reinf
+  a6261e3c-195d-47bb-afde-91082e8dbaf1: componente-sigein-util-contabil
   a6623fa2-9a44-4e4a-b83a-0d09fe2bd262: rgf-anexo-04-demonstrativo-das-operacoes-de-credito-relatorio
   a667e74c-e6ff-4f9b-888c-8ab1a9cb2b04: geracao-de-arquivo-dirf-2024
   a68adacb-e036-46a0-9403-f46955736e76: rreo-anexo-09-demonstrativo-das-receitas-de-operacoes-de-credito-e-despesas-de-capital-relatorio-2
@@ -741,11 +758,13 @@ extraidos:
   b186bb9d-a49e-4ab3-a542-50110001067b: rgf-anexo-05-demonstrativo-da-disponibilidade-de-caixa-e-dos-restos-a-pagar-relatorio-8
   b18c913a-7ae4-4281-8380-9155cc96b80a: 2022-e-anos-posteriores-pcg-deliberacao-285-modelo-19-quadro-f-1-despesas-custeadas-com-royalties
   b25e2b83-7074-4537-8fab-1b0763d760a6: importacao-fonte-adicional-tema-fontedadosdespesasrestosdesktopcsv-sigein
+  b269ce57-e56f-4ebd-b88a-81631f77f5bb: componente-bth-contabil-auxiliar-envio-dados
   b2a3b662-3d5c-4d3a-8d4d-c374c35f7156: encerramento-fase-2-repasse-de-restos-a-pagar-do-exercicio-para-exercicios-anteriores-ni
   b2d94962-eebd-4547-ad7c-16146884eed1: anexo-i-c-balanco-orcamentario-receitas-orcamentarias-relatorio-6
   b3106f8f-8e89-4614-81d1-f83e2eee1813: replica-campo-adicional-conta-stn
   b36c3d15-fbf6-4c24-babb-0235ded9583f: demonstrativo-da-contribuicao-do-pasep
   b3911912-1ebd-4e41-912a-995271d2cdd3: relacao-de-configuracoes-da-arrecadacao-tributos-x-contabil
+  b3bfb632-147a-4bc7-9053-3f188a20cfe8: componente-vdc-numeros
   b3cfc7fa-03c1-46aa-a4f6-1fb262568cb1: 6-encerramento-da-despesa-orcamentaria-2020-sc
   b45318e9-ad1f-4e62-8db5-936e1a38311e: emenda-constitucional-109-2021-receitas-correntes-x-despesas-correntes
   b46b0051-b4ee-4332-b3e6-021e46bb11ef: 6-encerramento-da-receita-orcamentaria-2026-rj
@@ -813,6 +832,7 @@ extraidos:
   c4f7eed0-8dc4-4d51-8624-e120aab9d982: 7-encerramento-da-receita-orcamentaria-2021-sc
   c506cc5d-6513-4893-92c8-796d78fcaa9c: 2-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2025-parte-2-rj
   c58595af-eb6a-41a4-99ad-018b02f13b6d: vdc-rj9-saldo-bancario-fisico-por-recurso-versus-saldo-bancario-contabil-por-recurso
+  c60014f3-a747-49b6-8588-c6ed0eeeb8e5: componente-util-sigfis-arquivos-2026
   c617a28d-fde6-4525-bb01-f009c1f5fee8: rreo-anexo-04-demonstrativo-das-receitas-e-despesas-previdenciarias-relatorio-6
   c66b0345-4093-4e05-b9bd-d13ad94b2b82: nota-de-diaria
   c67567b3-e612-4e3d-89a0-cdba802156a6: rgf-anexo-01-demonstrativo-da-despesa-com-pessoal
@@ -1099,4 +1119,4 @@ ignorados:
   f19c1f2a-9725-4103-86eb-ae4e04ae828f: origem Padrão
   f3ee6863-716a-4393-9618-83fe5420f3bc: nome com 'teste'
   ffe8c9f7-8d1b-458f-92cd-f97ecfabedd3: nome com 'teste'
-ultima_execucao: '2026-11-29'
+ultima_execucao: '2026-11-30'

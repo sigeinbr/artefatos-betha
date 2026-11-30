@@ -14,6 +14,7 @@ Resumo do estudo de 2026-11-29 sobre os exemplos válidos de `exemplos/contabil/
 6. **RREO, RGF e DCA:** a fonte é fina e a apuração está num componente da Betha por ano (`componente_rreo_anexo3_2026`). Para um relatório novo, chame o componente e trabalhe sobre o retorno; não refaça a apuração. O ano não está no slug: veja o `fonte_nome` da ficha.
 7. **No Contábil, o parâmetro `exercicio` é o ano**, e não o id da LOA como no Tesouraria. Confira o tipo do parâmetro antes de copiar.
 8. **Scripts:** cerca de 94 dos 486 gravam ou enviam dados (Service Layer, API de tela, componentes de envio, tribunais). Rode `python ferramentas/classificar.py`, corrigido em 2026-11-29 a partir deste estudo, e mesmo assim leia os `importar`: o classificador não lê o código dos componentes.
+9. **Componentes:** a apuração e boa parte da lógica ficam em componentes. Veja `componentes.md`, com o índice de 385 componentes e o estudo dos 20 mais usados. Exemplos: `configuracoesCloud` devolve lista no `utilitarios_contabil_cloud` e mapa no `custom_utilitarios_formatacoes_contabil`; `setMsgError` envia para um webhook; a RCL do RGF 1 vem do RREO 3.
 
 ## Demonstrativos da Lei 4.320, DCASP, balancetes, razão e diário
 
@@ -209,7 +210,7 @@ Visto em: `anexo-02-...-relatorio` (linhas 60–62, 318). Com o componente Custo
 
 ### Componentes importados (Contábil)
 
-255 fontes importam `Scripts.utilitarios_contabil_cloud.importar()`; só 1 importa outro (`util_filtro_nivel_conteudo`). Funções mais chamadas (grep em todos os `fonte.groovy`): `formatarCampo` (787), `formatacaoMascara` (403), `formatacoesUtilitarias` (377), `configuracoesCloud` (192), `siaficIdentificacao` (186), `getAssinatura` (179), `geraAssinatura` (74), `geraAssinaturaPorConfiguracao` (61), `defineAssinatura` (54), `numeracaoDocumentosLotes` (31). O código do componente não está no repositório.
+255 fontes importam `Scripts.utilitarios_contabil_cloud.importar()`; só 1 importa outro (`util_filtro_nivel_conteudo`). Funções mais chamadas (grep em todos os `fonte.groovy`): `formatarCampo` (787), `formatacaoMascara` (403), `formatacoesUtilitarias` (377), `configuracoesCloud` (192), `siaficIdentificacao` (186), `getAssinatura` (179), `geraAssinatura` (74), `geraAssinaturaPorConfiguracao` (61), `defineAssinatura` (54), `numeracaoDocumentosLotes` (31). O código do componente está em `exemplos/contabil/componente-utilitarios-contabil-cloud/`, e o estudo das funções, em `componentes.md`.
 
 - `numeracaoDocumentosLotes(lista)` devolve um trecho de critério pronto para os números escolhidos; é usado assim: `criterio = "$numeros and exercicio.ano = $exercicio and entidade.id in ($entidade)"` (`nota-de-empenho`, linhas 165–166; `nota-de-diaria`, linha 80; `relacao-de-liquidacoes-pagas-e-a-pagar-rj`, linha 302). O campo usado dentro do trecho não aparece; provável `numeroCadastro.numero`.
 - Assinatura por grupo escolhido no parâmetro: `utilitarios.geraAssinaturaPorConfiguracao(codigoAssinatura)` (`demonstrativo-das-diarias-concedidas`, linha 51). Pela palavra-chave do grupo: `getAssinatura(p_assinatura, ehCadastro, mapa, ['EMP', 'NOTA DE EMP', 'NOTA'])` + `defineAssinatura(linha, mapa, mostraLog)` antes do `inserirLinha` (`nota-de-empenho`, linhas 444–449 e 835–837).
@@ -652,7 +653,7 @@ Compara os códigos cadastrados na LDO/LOA com as tabelas da STN do componente `
 
 ### Incertezas (para quem revisar)
 
-- O que o componente faz por dentro (contas, naturezas, regras de cada linha do RREO/RGF) não foi visto: os componentes não estão em `exemplos/`. Falta extrair pelo menos um (ex.: `componente_rreo_anexo3_2026`).
+- Como a Betha apura cada linha do RREO 3 (RCL) e do RGF 1 (pessoal) está em `componentes.md`, com o código em `exemplos/contabil/componente-rreo-anexo3-2026/` e `componente-rgf-anexo1-2026/`. Os outros anexos estão listados lá só pelo nome.
 - `modelo: "F"`, `buscaSTN` e os valores `ehIntra` "1"/"2" foram interpretados só pelo nome.
 - "Valores do mês, não acumulados" no balancete mensal é inferência pelo uso (laços por mês). Em `lrf-gastos-com-a-educacao-rj-2023`, o empenhado vem só do mês escolhido (`mes = $mes`, linha 241), enquanto a dotação soma os meses anteriores (linhas 149, 226). O relatório parece mensal; confirmar numa execução.
 - Os valores aceitos por `periodo` no RGF 3 e no RREO 13 (além de `"quadrimestre"`), por `segregacao` e por `dotacao_por` não aparecem no código.
@@ -736,7 +737,7 @@ Exceções no grupo:
 
 ### Padrão: SIGFIS TCE-RJ (orquestrador fino + componentes por ano)
 
-São 18 scripts `tce-rj-sigfis-*` mais 1 da Custom (`pedro-c-checando-liquidacoes-do-sigfis`, que reproduz localmente uma função do componente para depurar). Toda a geração fica nos componentes `util_sigfis_arquivos_<ano>` e `util_sigfis_funcoes_<ano>` (e `util_sigfis_tabelas_2026`), que não estão na base. O script só lê os parâmetros, escolhe a lista de arquivos e chama o componente pelo nome. Nenhum grava.
+São 18 scripts `tce-rj-sigfis-*` mais 1 da Custom (`pedro-c-checando-liquidacoes-do-sigfis`, que reproduz localmente uma função do componente para depurar). Toda a geração fica nos componentes `util_sigfis_arquivos_<ano>` e `util_sigfis_funcoes_<ano>` (e `util_sigfis_tabelas_2026`). Os de 2026 (funções e arquivos) estão em `exemplos/contabil/componente-util-sigfis-*-2026/` e foram estudados em `componentes.md`; `util_sigfis_dados_2026` e `util_sigfis_tabelas_2026` não foram extraídos. O script só lê os parâmetros, escolhe a lista de arquivos e chama o componente pelo nome. Nenhum grava.
 
 ```groovy
 arquivosSIGFIS = importar("util_sigfis_arquivos_2026");

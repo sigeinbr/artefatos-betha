@@ -65,6 +65,20 @@ Em vez de abrir artefato por artefato, leia tudo pelas APIs que o próprio Studi
 
 **Execuções pela API (passo 6):** use `GET https://plataforma-execucoes.betha.cloud/v1/api/execucoes?filter=(artefato.id='<referencia.id>' and artefato.tipo = 'SCRIPT' and artefato.emModoRascunho = false)&limit=50`, com `RELATORIO` no lugar de `SCRIPT` para relatórios e `true` para as execuções do rascunho. As execuções têm `visibilidade` PRIVADO: a API só devolve as do usuário logado. No Contábil, dos 17 artefatos de teste, só 1 execução apareceu, e era do próprio técnico. Então as lições do histórico só saem dos artefatos que o técnico executou.
 
+**Componentes (Contábil, 2026-11-30):**
+- **Onde estão:** na lista da API, são os scripts com `tipoScript` = `COMPONENTE`. O `importar("x")` usa o `identificador` (ou o identificador público) do componente.
+- **Ponto de partida:** os nomes importados pelos exemplos. Depois, siga os imports dos próprios componentes.
+- **O que guardar:** nas famílias com uma versão por ano, só a mais recente. Pule as tabelas de dados (`siops.layout_*`, `componente.mapa.msc*`, `natureza.receitas.siconfi*`, `componente.posicao.ranking*`).
+- **Como gravar:** use `meta.tipo = "componente"` e `importado_como = <nome do importar>`. O `ficha.py` grava em `exemplos/<sistema>/componente-<nome>/componente.groovy`.
+- **Sem download, pela tela:** foi o que o técnico preferiu no Contábil, e só cabem algumas centenas de KB. O código vai para um `<pre>` na página, e o `get_page_text` o lê. Esse texto perde informação de quatro formas:
+  - junta espaços seguidos;
+  - corta o espaço no fim da linha;
+  - junta linhas vazias seguidas;
+  - tira a indentação.
+- **Como compensar:** antes de mostrar, marque na página os espaços (`·`), as tabulações (`→`), as linhas vazias (`∅`) e o fim de linha com espaço (`¶`). Depois desfaça as marcas.
+- **Como conferir:** compare tamanho e hash (soma de (i+1)×código do caractere, mod 1000000007) entre a página e o arquivo.
+- **Segredos:** mascare na página antes de ler. `util_service_layer` tinha tokens Bearer, e `notifica.execucao` tinha chaves de webhook.
+
 O campo `natureza` vem `null` na API mesmo quando a tela mostra "Geral". Nesse caso a ficha fica sem natureza.
 
 ## Detalhes práticos (observados na extração de Patrimônio, 2026-11-26)

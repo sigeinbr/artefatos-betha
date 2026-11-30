@@ -109,11 +109,11 @@ Usado em 1 exemplo(s): balancete-bancario
 
 ## Dados.contabilidade.v1.acoes
 
-Usado em 25 exemplo(s): anexo-11-comparativo-da-despesa-autorizada-com-a-realizada, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada-rj, balancete-da-despesa, balancete-da-despesa-detalhado-rj, balancete-da-despesa-rj, extrato-da-despesa, ficha-orcamentaria, relacao-de-acoes ...
+Usado em 26 exemplo(s): anexo-11-comparativo-da-despesa-autorizada-com-a-realizada, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada-rj, balancete-da-despesa, balancete-da-despesa-detalhado-rj, balancete-da-despesa-rj, componente-util-filtro-nivel-conteudo, extrato-da-despesa, ficha-orcamentaria ...
 
 | Campo | Visto em |
 |---|---|
-| `configuracaoAcao.id` | anexo-11-comparativo-da-despesa-autorizada-com-a-realizada, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada-rj, balancete-da-despesa, balancete-da-despesa-detalhado-rj (+19) |
+| `configuracaoAcao.id` | anexo-11-comparativo-da-despesa-autorizada-com-a-realizada, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada-rj, balancete-da-despesa, balancete-da-despesa-detalhado-rj (+20) |
 | `descricao` | anexo-11-comparativo-da-despesa-autorizada-com-a-realizada, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada-rj, balancete-da-despesa, balancete-da-despesa-detalhado-rj (+4) |
 | `finalidade` | relacao-de-acoes |
 | `nivel` | anexo-11-comparativo-da-despesa-autorizada-com-a-realizada, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada-rj, balancete-da-despesa, balancete-da-despesa-detalhado-rj (+3) |
@@ -403,20 +403,26 @@ Usado em 7 exemplo(s): execucao-da-receita-de-emendas-parlamentares, extrato-da-
 
 ## Dados.contabilidade.v1.assinatura
 
-Usado em 59 exemplo(s): anexo-02-natureza-da-despesa-segundo-as-categorias-economicas, anexo-12-balanco-orcamentario, anexo-13-balanco-financeiro-2018, anexo-14-balanco-patrimonial-relatorio, anexo-i-d-balanco-orcamentario-despesas-orcamentarias-relatorio, anexo-i-d-balanco-orcamentario-despesas-orcamentarias-relatorio-3, anexo-i-d-balanco-orcamentario-despesas-orcamentarias-relatorio-4, anexo-i-f-balanco-orcamentario-despesas-orcamentarias-sub-quadro-execucao-de-restos-a-pagar-relatorio-2 ...
+Usado em 60 exemplo(s): anexo-02-natureza-da-despesa-segundo-as-categorias-economicas, anexo-12-balanco-orcamentario, anexo-13-balanco-financeiro-2018, anexo-14-balanco-patrimonial-relatorio, anexo-i-d-balanco-orcamentario-despesas-orcamentarias-relatorio, anexo-i-d-balanco-orcamentario-despesas-orcamentarias-relatorio-3, anexo-i-d-balanco-orcamentario-despesas-orcamentarias-relatorio-4, anexo-i-f-balanco-orcamentario-despesas-orcamentarias-sub-quadro-execucao-de-restos-a-pagar-relatorio-2 ...
 
 | Campo | Visto em |
 |---|---|
-| `assinante.complemento` | anexo-02-natureza-da-despesa-segundo-as-categorias-economicas, anexo-12-balanco-orcamentario, anexo-13-balanco-financeiro-2018, anexo-14-balanco-patrimonial-relatorio (+50) |
-| `assinante.cpfFormatado` | anexo-02-natureza-da-despesa-segundo-as-categorias-economicas, anexo-12-balanco-orcamentario, anexo-13-balanco-financeiro-2018, anexo-14-balanco-patrimonial-relatorio (+40) |
-| `assinante.funcao` | anexo-02-natureza-da-despesa-segundo-as-categorias-economicas, anexo-12-balanco-orcamentario, anexo-13-balanco-financeiro-2018, anexo-14-balanco-patrimonial-relatorio (+50) |
-| `assinante.id` | decreto-de-alteracoes-orcamentarias-nao-orquestrar, nota-da-ordem-de-pagamento-pmr, nota-de-anulacao-de-empenho-rj, nota-de-anulacao-de-empenho-sus (+18) |
-| `assinante.nome` | anexo-02-natureza-da-despesa-segundo-as-categorias-economicas, anexo-12-balanco-orcamentario, anexo-13-balanco-financeiro-2018, anexo-14-balanco-patrimonial-relatorio (+50) |
-| `dataFinal` | nota-de-anulacao-de-empenho-rj, nota-de-liquidacao-pmp, versao-em-lote-nota-de-liquidacao-pmp |
-| `dataInicial` | nota-de-anulacao-de-empenho-rj, nota-de-liquidacao-pmp, versao-em-lote-nota-de-liquidacao-pmp |
-| `grupoConfiguracaoAssinatura.descricao` | decreto-de-alteracoes-orcamentarias-nao-orquestrar, decreto-de-alteracoes-orcamentarias-pmr-com-minuta, decreto-de-alteracoes-orcamentarias-pmr-minuta, decreto-de-alteracoes-orcamentarias-rj (+23) |
-| `grupoConfiguracaoAssinatura.id` | decreto-de-alteracoes-orcamentarias-nao-orquestrar, decreto-de-alteracoes-orcamentarias-pmr-com-minuta, decreto-de-alteracoes-orcamentarias-pmr-minuta, decreto-de-alteracoes-orcamentarias-rj (+23) |
-| `ordem` | anexo-02-natureza-da-despesa-segundo-as-categorias-economicas, anexo-12-balanco-orcamentario, anexo-13-balanco-financeiro-2018, anexo-14-balanco-patrimonial-relatorio (+24) |
+| `assinante.complemento` | anexo-02-natureza-da-despesa-segundo-as-categorias-economicas, anexo-12-balanco-orcamentario, anexo-13-balanco-financeiro-2018, anexo-14-balanco-patrimonial-relatorio (+51) |
+| `assinante.cpfFormatado` | anexo-02-natureza-da-despesa-segundo-as-categorias-economicas, anexo-12-balanco-orcamentario, anexo-13-balanco-financeiro-2018, anexo-14-balanco-patrimonial-relatorio (+41) |
+| `assinante.funcao` | anexo-02-natureza-da-despesa-segundo-as-categorias-economicas, anexo-12-balanco-orcamentario, anexo-13-balanco-financeiro-2018, anexo-14-balanco-patrimonial-relatorio (+51) |
+| `assinante.id` | componente-utilitarios-contabil-cloud, decreto-de-alteracoes-orcamentarias-nao-orquestrar, nota-da-ordem-de-pagamento-pmr, nota-de-anulacao-de-empenho-rj (+19) |
+| `assinante.nome` | anexo-02-natureza-da-despesa-segundo-as-categorias-economicas, anexo-12-balanco-orcamentario, anexo-13-balanco-financeiro-2018, anexo-14-balanco-patrimonial-relatorio (+51) |
+| `dataFinal` | componente-utilitarios-contabil-cloud, nota-de-anulacao-de-empenho-rj, nota-de-liquidacao-pmp, versao-em-lote-nota-de-liquidacao-pmp |
+| `dataInicial` | componente-utilitarios-contabil-cloud, nota-de-anulacao-de-empenho-rj, nota-de-liquidacao-pmp, versao-em-lote-nota-de-liquidacao-pmp |
+| `grupoConfiguracaoAssinatura.descricao` | componente-utilitarios-contabil-cloud, decreto-de-alteracoes-orcamentarias-nao-orquestrar, decreto-de-alteracoes-orcamentarias-pmr-com-minuta, decreto-de-alteracoes-orcamentarias-pmr-minuta (+24) |
+| `grupoConfiguracaoAssinatura.id` | componente-utilitarios-contabil-cloud, decreto-de-alteracoes-orcamentarias-nao-orquestrar, decreto-de-alteracoes-orcamentarias-pmr-com-minuta, decreto-de-alteracoes-orcamentarias-pmr-minuta (+24) |
+| `ordem` | anexo-02-natureza-da-despesa-segundo-as-categorias-economicas, anexo-12-balanco-orcamentario, anexo-13-balanco-financeiro-2018, anexo-14-balanco-patrimonial-relatorio (+25) |
+| `organograma.descricao` | componente-utilitarios-contabil-cloud |
+| `organograma.id` | componente-utilitarios-contabil-cloud |
+| `organograma.numero` | componente-utilitarios-contabil-cloud |
+| `organograma.organogramaPai.descricao` | componente-utilitarios-contabil-cloud |
+| `organograma.organogramaPai.id` | componente-utilitarios-contabil-cloud |
+| `organograma.organogramaPai.numero` | componente-utilitarios-contabil-cloud |
 
 ## Dados.contabilidade.v1.balanceteAnualEmpenhos
 
@@ -447,18 +453,18 @@ Usado em 4 exemplo(s): balancete-dos-recursos, relacao-de-despesas-a-pagar-por-o
 
 ## Dados.contabilidade.v1.balanceteDinamico
 
-Usado em 52 exemplo(s): 1-1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-1-sp, 1-2-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-2-sp, 1-3-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-3-sp, 1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2022-parte-1-sc, 1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-1-ba, 1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-1-mg, 1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-1-sc, 1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2024-parte-1-mg ...
+Usado em 53 exemplo(s): 1-1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-1-sp, 1-2-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-2-sp, 1-3-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-3-sp, 1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2022-parte-1-sc, 1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-1-ba, 1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-1-mg, 1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-1-sc, 1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2024-parte-1-mg ...
 
 | Campo | Visto em |
 |---|---|
-| `conta.descricao` | 1-1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-1-sp, 1-2-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-2-sp, 1-3-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-3-sp, 1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2022-parte-1-sc (+35) |
-| `conta.id` | 1-1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-1-sp, 1-2-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-2-sp, 1-3-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-3-sp, 1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2022-parte-1-sc (+39) |
-| `conta.mascara` | 1-1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-1-sp, 1-2-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-2-sp, 1-3-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-3-sp, 1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2022-parte-1-sc (+45) |
-| `conta.mascaraFormatada` | 1-1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-1-sp, 1-2-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-2-sp, 1-3-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-3-sp, 1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2022-parte-1-sc (+29) |
-| `conta.mascaraReduzida` | 1-1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-1-sp, 1-2-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-2-sp, 1-3-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-3-sp, 1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2022-parte-1-sc (+27) |
-| `conta.mascaraReduzidaFormatada` | 1-1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-1-sp, 1-2-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-2-sp, 1-3-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-3-sp, 1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2022-parte-1-sc (+35) |
-| `conta.nivel` | 1-1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-1-sp, 1-2-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-2-sp, 1-3-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-3-sp, 1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2022-parte-1-sc (+29) |
-| `conta.tipo` | 1-1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-1-sp, 1-2-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-2-sp, 1-3-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-3-sp, 1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2022-parte-1-sc (+33) |
+| `conta.descricao` | 1-1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-1-sp, 1-2-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-2-sp, 1-3-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-3-sp, 1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2022-parte-1-sc (+36) |
+| `conta.id` | 1-1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-1-sp, 1-2-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-2-sp, 1-3-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-3-sp, 1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2022-parte-1-sc (+40) |
+| `conta.mascara` | 1-1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-1-sp, 1-2-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-2-sp, 1-3-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-3-sp, 1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2022-parte-1-sc (+46) |
+| `conta.mascaraFormatada` | 1-1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-1-sp, 1-2-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-2-sp, 1-3-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-3-sp, 1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2022-parte-1-sc (+30) |
+| `conta.mascaraReduzida` | 1-1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-1-sp, 1-2-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-2-sp, 1-3-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-3-sp, 1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2022-parte-1-sc (+28) |
+| `conta.mascaraReduzidaFormatada` | 1-1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-1-sp, 1-2-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-2-sp, 1-3-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-3-sp, 1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2022-parte-1-sc (+36) |
+| `conta.nivel` | 1-1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-1-sp, 1-2-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-2-sp, 1-3-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-3-sp, 1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2022-parte-1-sc (+30) |
+| `conta.tipo` | 1-1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-1-sp, 1-2-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-2-sp, 1-3-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-3-sp, 1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2022-parte-1-sc (+34) |
 | `contasCorrentes.contaCorrente.componentes.posicao` | 2-auxiliar-inscricao-de-restos-a-pagar-do-exercicio-ni-orcamentaria-2019-parte-1-sc, 6-auxiliar-encerramento-da-despesa-orcamentaria-ni-orcamentaria-2019-sc |
 | `contasCorrentes.contaCorrente.componentes.propriedade` | 2-auxiliar-inscricao-de-restos-a-pagar-do-exercicio-ni-orcamentaria-2019-parte-1-sc, 6-auxiliar-encerramento-da-despesa-orcamentaria-ni-orcamentaria-2019-sc |
 | `contasCorrentes.contaCorrente.componentes.valor` | 2-auxiliar-inscricao-de-restos-a-pagar-do-exercicio-ni-orcamentaria-2019-parte-1-sc, 6-auxiliar-encerramento-da-despesa-orcamentaria-ni-orcamentaria-2019-sc |
@@ -471,10 +477,10 @@ Usado em 52 exemplo(s): 1-1-inscricao-de-saldos-iniciais-remanescentes-do-exerci
 | `contasSuperiores.mascara` | anexo-14-balanco-patrimonial, quadro-demonstrativo-do-comportamento-orcamentario-e-financeiro, vdc-g3-saldos-de-contas-correntes-invertidos |
 | `contasSuperiores.nivel` | anexo-14-balanco-patrimonial, quadro-demonstrativo-do-comportamento-orcamentario-e-financeiro |
 | `contasSuperiores.tipo` | vdc-g3-saldos-de-contas-correntes-invertidos |
-| `saldoAnterior` | anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, anexo-14-balanco-patrimonial, anexo-19-demonstracao-das-mutacoes-do-patrimonio-liquido-dmpl (+15) |
-| `saldoAtual` | 1-1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-1-sp, 1-2-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-2-sp, 1-3-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-3-sp, 1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2022-parte-1-sc (+47) |
-| `totalCredito` | anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, anexo-14-balanco-patrimonial, anexo-19-demonstracao-das-mutacoes-do-patrimonio-liquido-dmpl (+13) |
-| `totalDebito` | anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, anexo-14-balanco-patrimonial, anexo-19-demonstracao-das-mutacoes-do-patrimonio-liquido-dmpl (+13) |
+| `saldoAnterior` | anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, anexo-14-balanco-patrimonial, anexo-19-demonstracao-das-mutacoes-do-patrimonio-liquido-dmpl (+16) |
+| `saldoAtual` | 1-1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-1-sp, 1-2-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-2-sp, 1-3-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-3-sp, 1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2022-parte-1-sc (+48) |
+| `totalCredito` | anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, anexo-14-balanco-patrimonial, anexo-19-demonstracao-das-mutacoes-do-patrimonio-liquido-dmpl (+14) |
+| `totalDebito` | anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, anexo-14-balanco-patrimonial, anexo-19-demonstracao-das-mutacoes-do-patrimonio-liquido-dmpl (+14) |
 
 ## Dados.contabilidade.v1.balanceteDinamicoContaCorrente
 
@@ -613,7 +619,7 @@ Usado em 8 exemplo(s): anexo-05-receitas-realizadas-artigo-2o-inciso-xii, anexo-
 
 ## Dados.contabilidade.v1.balanceteMensalEmpenhos
 
-Usado em 8 exemplo(s): anexo-08-demonstrativo-da-despesa-por-funcoes-subfuncoes-e-programas-conforme-o-vinculo-com-os, anexo-09-demonstrativo-da-despesa-por-orgaos-e-funcoes, anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, anexo-17-demonstrativo-da-divida-flutuante, anexo-18-demonstracao-dos-fluxos-de-caixa-relatorio, balanco-da-execucao-orcamentaria-e-financeira
+Usado em 9 exemplo(s): anexo-08-demonstrativo-da-despesa-por-funcoes-subfuncoes-e-programas-conforme-o-vinculo-com-os, anexo-09-demonstrativo-da-despesa-por-orgaos-e-funcoes, anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, anexo-17-demonstrativo-da-divida-flutuante, anexo-18-demonstracao-dos-fluxos-de-caixa-relatorio, balanco-da-execucao-orcamentaria-e-financeira ...
 
 | Campo | Visto em |
 |---|---|
@@ -626,27 +632,30 @@ Usado em 8 exemplo(s): anexo-08-demonstrativo-da-despesa-por-funcoes-subfuncoes-
 | `despesa.organograma.organogramaPai.descricao` | anexo-09-demonstrativo-da-despesa-por-orgaos-e-funcoes |
 | `despesa.organograma.organogramaPai.nivel` | anexo-09-demonstrativo-da-despesa-por-orgaos-e-funcoes |
 | `despesa.organograma.organogramaPai.numero` | anexo-09-demonstrativo-da-despesa-por-orgaos-e-funcoes |
+| `empenho.contratoRateio.id` | componente-rgf-anexo1-2026 |
 | `empenho.despesa.subfuncao` | anexo-13-balanco-financeiro |
 | `empenho.divida.credor.nome` | anexo-17-demonstrativo-da-divida-flutuante, balanco-da-execucao-orcamentaria-e-financeira |
 | `empenho.divida.numero` | anexo-17-demonstrativo-da-divida-flutuante, balanco-da-execucao-orcamentaria-e-financeira |
 | `empenho.exercicio.ano` | anexo-17-demonstrativo-da-divida-flutuante, balanco-da-execucao-orcamentaria-e-financeira |
 | `empenho.identificador` | anexo-17-demonstrativo-da-divida-flutuante, balanco-da-execucao-orcamentaria-e-financeira |
+| `empenho.natureza.descricao` | componente-rgf-anexo1-2026 |
 | `empenho.natureza.id` | anexo-18-demonstracao-dos-fluxos-de-caixa-relatorio |
-| `empenho.natureza.numero` | anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj |
+| `empenho.natureza.numero` | anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, componente-rgf-anexo1-2026 |
 | `empenho.precatorio.credor.nome` | anexo-17-demonstrativo-da-divida-flutuante, balanco-da-execucao-orcamentaria-e-financeira |
 | `empenho.precatorio.numero` | anexo-17-demonstrativo-da-divida-flutuante, balanco-da-execucao-orcamentaria-e-financeira |
-| `entidade.id` | anexo-13-balanco-financeiro |
-| `exercicio.ano` | anexo-13-balanco-financeiro |
+| `entidade.id` | anexo-13-balanco-financeiro, componente-rgf-anexo1-2026 |
+| `entidade.nome` | componente-rgf-anexo1-2026 |
+| `exercicio.ano` | anexo-13-balanco-financeiro, componente-rgf-anexo1-2026 |
 | `id` | anexo-18-demonstracao-dos-fluxos-de-caixa-relatorio |
-| `mes` | anexo-09-demonstrativo-da-despesa-por-orgaos-e-funcoes, anexo-13-balanco-financeiro |
+| `mes` | anexo-09-demonstrativo-da-despesa-por-orgaos-e-funcoes, anexo-13-balanco-financeiro, componente-rgf-anexo1-2026 |
 | `recursoValidoExercicio.descricao` | anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj |
 | `recursoValidoExercicio.id` | anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj |
-| `recursoValidoExercicio.marcadores` | anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj |
-| `recursoValidoExercicio.numero` | anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj |
+| `recursoValidoExercicio.marcadores` | anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, componente-rgf-anexo1-2026 |
+| `recursoValidoExercicio.numero` | anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, componente-rgf-anexo1-2026 |
 | `recursoValidoExercicio.tipo` | anexo-08-demonstrativo-da-despesa-por-funcoes-subfuncoes-e-programas-conforme-o-vinculo-com-os, anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj |
-| `valorEmpenhado` | anexo-08-demonstrativo-da-despesa-por-funcoes-subfuncoes-e-programas-conforme-o-vinculo-com-os, anexo-09-demonstrativo-da-despesa-por-orgaos-e-funcoes, anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-relatorio (+3) |
-| `valorLiquidado` | anexo-08-demonstrativo-da-despesa-por-funcoes-subfuncoes-e-programas-conforme-o-vinculo-com-os, anexo-09-demonstrativo-da-despesa-por-orgaos-e-funcoes, anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-relatorio (+3) |
-| `valorPago` | anexo-08-demonstrativo-da-despesa-por-funcoes-subfuncoes-e-programas-conforme-o-vinculo-com-os, anexo-09-demonstrativo-da-despesa-por-orgaos-e-funcoes, anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-relatorio (+4) |
+| `valorEmpenhado` | anexo-08-demonstrativo-da-despesa-por-funcoes-subfuncoes-e-programas-conforme-o-vinculo-com-os, anexo-09-demonstrativo-da-despesa-por-orgaos-e-funcoes, anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-relatorio (+4) |
+| `valorLiquidado` | anexo-08-demonstrativo-da-despesa-por-funcoes-subfuncoes-e-programas-conforme-o-vinculo-com-os, anexo-09-demonstrativo-da-despesa-por-orgaos-e-funcoes, anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-relatorio (+4) |
+| `valorPago` | anexo-08-demonstrativo-da-despesa-por-funcoes-subfuncoes-e-programas-conforme-o-vinculo-com-os, anexo-09-demonstrativo-da-despesa-por-orgaos-e-funcoes, anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-relatorio (+5) |
 
 ## Dados.contabilidade.v1.balanceteMensalRecurso
 
@@ -805,22 +814,24 @@ Usado em 7 exemplo(s): balancete-dos-recursos, balanco-da-execucao-orcamentaria-
 
 ## Dados.contabilidade.v1.balanceteRestosMensal
 
-Usado em 8 exemplo(s): anexo-12-balanco-orcamentario-relatorio, anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, anexo-17-demonstrativo-da-divida-flutuante, anexo-18-demonstracao-dos-fluxos-de-caixa-relatorio, balanco-da-execucao-orcamentaria-e-financeira, quadro-comparativo-de-ingressos-e-dispendios
+Usado em 9 exemplo(s): anexo-12-balanco-orcamentario-relatorio, anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, anexo-17-demonstrativo-da-divida-flutuante, anexo-18-demonstracao-dos-fluxos-de-caixa-relatorio, balanco-da-execucao-orcamentaria-e-financeira, componente-rgf-anexo1-2026 ...
 
 | Campo | Visto em |
 |---|---|
 | `empenho.anoFinal` | anexo-12-balanco-orcamentario-relatorio |
+| `empenho.contratoRateio.id` | componente-rgf-anexo1-2026 |
 | `empenho.divida.credor.nome` | balanco-da-execucao-orcamentaria-e-financeira |
 | `empenho.divida.numero` | balanco-da-execucao-orcamentaria-e-financeira |
+| `empenho.exercicio.ano` | componente-rgf-anexo1-2026 |
 | `empenho.id` | anexo-12-balanco-orcamentario-relatorio |
 | `empenho.identificador` | balanco-da-execucao-orcamentaria-e-financeira |
 | `empenho.precatorio.credor.nome` | balanco-da-execucao-orcamentaria-e-financeira |
 | `empenho.precatorio.numero` | balanco-da-execucao-orcamentaria-e-financeira |
-| `entidade.id` | anexo-12-balanco-orcamentario-relatorio, anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj (+2) |
+| `entidade.id` | anexo-12-balanco-orcamentario-relatorio, anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj (+3) |
 | `entidade.nome` | anexo-12-balanco-orcamentario-relatorio, balanco-da-execucao-orcamentaria-e-financeira, quadro-comparativo-de-ingressos-e-dispendios |
-| `exercicio.ano` | anexo-12-balanco-orcamentario-relatorio, anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj (+2) |
-| `exercicioOrigem` | anexo-12-balanco-orcamentario-relatorio, balanco-da-execucao-orcamentaria-e-financeira |
-| `mes` | balanco-da-execucao-orcamentaria-e-financeira, quadro-comparativo-de-ingressos-e-dispendios |
+| `exercicio.ano` | anexo-12-balanco-orcamentario-relatorio, anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj (+3) |
+| `exercicioOrigem` | anexo-12-balanco-orcamentario-relatorio, balanco-da-execucao-orcamentaria-e-financeira, componente-rgf-anexo1-2026 |
+| `mes` | balanco-da-execucao-orcamentaria-e-financeira, componente-rgf-anexo1-2026, quadro-comparativo-de-ingressos-e-dispendios |
 | `recurso.descricao` | quadro-comparativo-de-ingressos-e-dispendios |
 | `recurso.numero` | quadro-comparativo-de-ingressos-e-dispendios |
 | `valorCanceladoRestosPagarNaoProcessados` | balanco-da-execucao-orcamentaria-e-financeira, quadro-comparativo-de-ingressos-e-dispendios |
@@ -1097,6 +1108,20 @@ Usado em 37 exemplo(s): consistencia-de-dados-contabil-x-esocial-efd-reinf, dado
 | `liquidacao.valor` | pedro-c-checando-liquidacoes-do-sigfis, relacao-de-comprovantes-fiscais, relacao-de-liquidacoes-por-comprovante-fiscal-de-restos-a-pagar, relacao-de-liquidacoes-por-comprovante-fiscal-do-exercicio (+4) |
 | `tipoRegistro` | relacao-de-empenho, relacao-de-empenhos |
 
+## Dados.contabilidade.v1.configuracaoAssinatura
+
+Usado em 1 exemplo(s): componente-utilitarios-contabil-cloud
+
+| Campo | Visto em |
+|---|---|
+| `dataFinal` | componente-utilitarios-contabil-cloud |
+| `dataInicial` | componente-utilitarios-contabil-cloud |
+| `entidade.id` | componente-utilitarios-contabil-cloud |
+| `entidade.nome` | componente-utilitarios-contabil-cloud |
+| `grupoConfiguracaoAssinatura.descricao` | componente-utilitarios-contabil-cloud |
+| `grupoConfiguracaoAssinatura.id` | componente-utilitarios-contabil-cloud |
+| `id` | componente-utilitarios-contabil-cloud |
+
 ## Dados.contabilidade.v1.configuracaoContaCorrente
 
 Usado em 1 exemplo(s): delete-post-importacao-conta-corrente-2022
@@ -1111,52 +1136,59 @@ Usado em 1 exemplo(s): delete-post-importacao-conta-corrente-2022
 
 ## Dados.contabilidade.v1.configuracaoContaCorrenteComponentes
 
-Usado em 19 exemplo(s): balancete-de-verificacao, conta-correntes-saldos-abertura-siconfi-2019-sc, conta-correntes-saldos-abertura-siconfi-2020-sc, conta-correntes-saldos-abertura-siconfi-2021-sc, conta-correntes-saldos-abertura-siconfi-2022-sc, conta-correntes-saldos-abertura-siconfi-2023-sc, conta-correntes-saldos-abertura-siconfi-2024-sc, conta-correntes-saldos-iniciais-siconfi ...
+Usado em 20 exemplo(s): balancete-de-verificacao, componente-bth-contabil-utilitarios-encerramento-inicio, conta-correntes-saldos-abertura-siconfi-2019-sc, conta-correntes-saldos-abertura-siconfi-2020-sc, conta-correntes-saldos-abertura-siconfi-2021-sc, conta-correntes-saldos-abertura-siconfi-2022-sc, conta-correntes-saldos-abertura-siconfi-2023-sc, conta-correntes-saldos-abertura-siconfi-2024-sc ...
 
 | Campo | Visto em |
 |---|---|
-| `componente.descricao` | balancete-de-verificacao, vdc-g11-saldos-de-destinacoes-de-recursos-dfrs-sem-cadastros-correspondentes, vdc-g12-verifica-integridade-dos-saldos-de-contas-correntes, vdc-g6-saldo-contratual-fisico-versus-saldo-contratual-contabil (+1) |
+| `componente.descricao` | balancete-de-verificacao, componente-bth-contabil-utilitarios-encerramento-inicio, vdc-g11-saldos-de-destinacoes-de-recursos-dfrs-sem-cadastros-correspondentes, vdc-g12-verifica-integridade-dos-saldos-de-contas-correntes (+2) |
 | `componente.entidade.id` | balancete-de-verificacao |
 | `componente.entidade.nome` | balancete-de-verificacao |
-| `componente.id` | balancete-de-verificacao, vdc-g11-saldos-de-destinacoes-de-recursos-dfrs-sem-cadastros-correspondentes, vdc-g12-verifica-integridade-dos-saldos-de-contas-correntes, vdc-g6-saldo-contratual-fisico-versus-saldo-contratual-contabil (+1) |
-| `componenteDescricao` | vdc-g12-verifica-integridade-dos-saldos-de-contas-correntes, xml-importacao-balancont |
+| `componente.id` | balancete-de-verificacao, componente-bth-contabil-utilitarios-encerramento-inicio, vdc-g11-saldos-de-destinacoes-de-recursos-dfrs-sem-cadastros-correspondentes, vdc-g12-verifica-integridade-dos-saldos-de-contas-correntes (+2) |
+| `componenteDescricao` | componente-bth-contabil-utilitarios-encerramento-inicio, vdc-g12-verifica-integridade-dos-saldos-de-contas-correntes, xml-importacao-balancont |
 | `configuracao.configuracao.descricao` | conta-correntes-saldos-abertura-siconfi-2019-sc, conta-correntes-saldos-abertura-siconfi-2020-sc, conta-correntes-saldos-abertura-siconfi-2021-sc, conta-correntes-saldos-abertura-siconfi-2022-sc (+10) |
 | `configuracao.configuracao.id` | conta-correntes-saldos-abertura-siconfi-2019-sc, conta-correntes-saldos-abertura-siconfi-2020-sc, conta-correntes-saldos-abertura-siconfi-2021-sc, conta-correntes-saldos-abertura-siconfi-2022-sc (+10) |
-| `configuracao.descricao` | balancete-de-verificacao, vdc-g11-saldos-de-destinacoes-de-recursos-dfrs-sem-cadastros-correspondentes, vdc-g12-verifica-integridade-dos-saldos-de-contas-correntes, vdc-g6-saldo-contratual-fisico-versus-saldo-contratual-contabil (+1) |
+| `configuracao.descricao` | balancete-de-verificacao, componente-bth-contabil-utilitarios-encerramento-inicio, vdc-g11-saldos-de-destinacoes-de-recursos-dfrs-sem-cadastros-correspondentes, vdc-g12-verifica-integridade-dos-saldos-de-contas-correntes (+2) |
 | `configuracao.entidade.id` | balancete-de-verificacao |
 | `configuracao.entidade.nome` | balancete-de-verificacao |
 | `configuracao.exercicio.ano` | balancete-de-verificacao, xml-importacao-balancont |
-| `configuracao.id` | balancete-de-verificacao, vdc-g11-saldos-de-destinacoes-de-recursos-dfrs-sem-cadastros-correspondentes, vdc-g6-saldo-contratual-fisico-versus-saldo-contratual-contabil, xml-importacao-balancont |
-| `configuracao.lote` | balancete-de-verificacao, vdc-g11-saldos-de-destinacoes-de-recursos-dfrs-sem-cadastros-correspondentes, vdc-g12-verifica-integridade-dos-saldos-de-contas-correntes, vdc-g6-saldo-contratual-fisico-versus-saldo-contratual-contabil |
-| `id` | balancete-de-verificacao, vdc-g11-saldos-de-destinacoes-de-recursos-dfrs-sem-cadastros-correspondentes, vdc-g12-verifica-integridade-dos-saldos-de-contas-correntes, vdc-g6-saldo-contratual-fisico-versus-saldo-contratual-contabil (+1) |
-| `posicao` | vdc-g12-verifica-integridade-dos-saldos-de-contas-correntes |
+| `configuracao.id` | balancete-de-verificacao, componente-bth-contabil-utilitarios-encerramento-inicio, vdc-g11-saldos-de-destinacoes-de-recursos-dfrs-sem-cadastros-correspondentes, vdc-g6-saldo-contratual-fisico-versus-saldo-contratual-contabil (+1) |
+| `configuracao.lote` | balancete-de-verificacao, componente-bth-contabil-utilitarios-encerramento-inicio, vdc-g11-saldos-de-destinacoes-de-recursos-dfrs-sem-cadastros-correspondentes, vdc-g12-verifica-integridade-dos-saldos-de-contas-correntes (+1) |
+| `id` | balancete-de-verificacao, componente-bth-contabil-utilitarios-encerramento-inicio, vdc-g11-saldos-de-destinacoes-de-recursos-dfrs-sem-cadastros-correspondentes, vdc-g12-verifica-integridade-dos-saldos-de-contas-correntes (+2) |
+| `posicao` | componente-bth-contabil-utilitarios-encerramento-inicio, vdc-g12-verifica-integridade-dos-saldos-de-contas-correntes |
 
 ## Dados.contabilidade.v1.configuracaoContaCorrenteMascarasContas
 
-Usado em 21 exemplo(s): 2-inscricao-de-restos-a-pagar-do-exercicio-2022-parte-2-mg, 2-inscricao-de-restos-a-pagar-do-exercicio-2023-parte-2-mg, 3-encerramento-da-execucao-de-restos-a-pagar-2022-mg, 3-encerramento-da-execucao-de-restos-a-pagar-2023-mg, 8-apuracao-do-resultado-patrimonial-do-exercicio-2021-ba, conta-correntes-saldos-abertura-siconfi-2019-sc, conta-correntes-saldos-abertura-siconfi-2020-sc, conta-correntes-saldos-abertura-siconfi-2021-sc ...
+Usado em 22 exemplo(s): 2-inscricao-de-restos-a-pagar-do-exercicio-2022-parte-2-mg, 2-inscricao-de-restos-a-pagar-do-exercicio-2023-parte-2-mg, 3-encerramento-da-execucao-de-restos-a-pagar-2022-mg, 3-encerramento-da-execucao-de-restos-a-pagar-2023-mg, 8-apuracao-do-resultado-patrimonial-do-exercicio-2021-ba, componente-bth-contabil-utilitarios-encerramento-inicio, conta-correntes-saldos-abertura-siconfi-2019-sc, conta-correntes-saldos-abertura-siconfi-2020-sc ...
 
 | Campo | Visto em |
 |---|---|
 | `configuracao.configuracao.descricao` | conta-correntes-saldos-abertura-siconfi-2019-sc, conta-correntes-saldos-abertura-siconfi-2020-sc, conta-correntes-saldos-abertura-siconfi-2021-sc, conta-correntes-saldos-abertura-siconfi-2022-sc (+11) |
 | `configuracao.configuracao.id` | conta-correntes-saldos-abertura-siconfi-2019-sc, conta-correntes-saldos-abertura-siconfi-2020-sc, conta-correntes-saldos-abertura-siconfi-2021-sc, conta-correntes-saldos-abertura-siconfi-2022-sc (+11) |
-| `configuracao.descricao` | 2-inscricao-de-restos-a-pagar-do-exercicio-2022-parte-2-mg, 2-inscricao-de-restos-a-pagar-do-exercicio-2023-parte-2-mg, 3-encerramento-da-execucao-de-restos-a-pagar-2022-mg, 3-encerramento-da-execucao-de-restos-a-pagar-2023-mg (+3) |
+| `configuracao.descricao` | 2-inscricao-de-restos-a-pagar-do-exercicio-2022-parte-2-mg, 2-inscricao-de-restos-a-pagar-do-exercicio-2023-parte-2-mg, 3-encerramento-da-execucao-de-restos-a-pagar-2022-mg, 3-encerramento-da-execucao-de-restos-a-pagar-2023-mg (+4) |
 | `configuracao.entidade.id` | delete-post-importacao-conta-corrente-2022 |
 | `configuracao.entidade.nome` | delete-post-importacao-conta-corrente-2022 |
 | `configuracao.exercicio.ano` | delete-post-importacao-conta-corrente-2022 |
 | `configuracao.id` | delete-post-importacao-conta-corrente-2022 |
-| `configuracao.lote` | 2-inscricao-de-restos-a-pagar-do-exercicio-2022-parte-2-mg, 2-inscricao-de-restos-a-pagar-do-exercicio-2023-parte-2-mg, 3-encerramento-da-execucao-de-restos-a-pagar-2022-mg, 3-encerramento-da-execucao-de-restos-a-pagar-2023-mg (+3) |
+| `configuracao.lote` | 2-inscricao-de-restos-a-pagar-do-exercicio-2022-parte-2-mg, 2-inscricao-de-restos-a-pagar-do-exercicio-2023-parte-2-mg, 3-encerramento-da-execucao-de-restos-a-pagar-2022-mg, 3-encerramento-da-execucao-de-restos-a-pagar-2023-mg (+4) |
 | `id` | delete-post-importacao-conta-corrente-2022 |
 | `mascara` | delete-post-importacao-conta-corrente-2022 |
-| `mascaraReduzida` | 2-inscricao-de-restos-a-pagar-do-exercicio-2022-parte-2-mg, 2-inscricao-de-restos-a-pagar-do-exercicio-2023-parte-2-mg, 3-encerramento-da-execucao-de-restos-a-pagar-2022-mg, 3-encerramento-da-execucao-de-restos-a-pagar-2023-mg (+3) |
+| `mascaraReduzida` | 2-inscricao-de-restos-a-pagar-do-exercicio-2022-parte-2-mg, 2-inscricao-de-restos-a-pagar-do-exercicio-2023-parte-2-mg, 3-encerramento-da-execucao-de-restos-a-pagar-2022-mg, 3-encerramento-da-execucao-de-restos-a-pagar-2023-mg (+4) |
 
 ## Dados.contabilidade.v1.contaBancariaAdministracaoRecurso
 
-Usado em 1 exemplo(s): demonstrativo-dos-saldos-da-administracao-de-recursos-dfrs
+Usado em 2 exemplo(s): componente-util-sigfis-funcoes-2026, demonstrativo-dos-saldos-da-administracao-de-recursos-dfrs
 
 | Campo | Visto em |
 |---|---|
+| `contaBancariaEntidade.conta.agencia.numeroAgencia` | componente-util-sigfis-funcoes-2026 |
 | `contaBancariaEntidade.conta.banco.nome` | demonstrativo-dos-saldos-da-administracao-de-recursos-dfrs |
-| `contaBancariaEntidade.conta.banco.numeroBanco` | demonstrativo-dos-saldos-da-administracao-de-recursos-dfrs |
+| `contaBancariaEntidade.conta.banco.numeroBanco` | componente-util-sigfis-funcoes-2026, demonstrativo-dos-saldos-da-administracao-de-recursos-dfrs |
+| `contaBancariaEntidade.conta.numero` | componente-util-sigfis-funcoes-2026 |
+| `contaBancariaEntidade.conta.tipo` | componente-util-sigfis-funcoes-2026 |
+| `contaBancariaEntidade.contaCorrente` | componente-util-sigfis-funcoes-2026 |
+| `contaBancariaEntidade.contaPoupanca` | componente-util-sigfis-funcoes-2026 |
+| `contaBancariaEntidade.contaSalario` | componente-util-sigfis-funcoes-2026 |
+| `contaBancariaEntidade.id` | componente-util-sigfis-funcoes-2026 |
 
 ## Dados.contabilidade.v1.contaBancariaEntidadeExercicioOrganograma
 
@@ -1171,45 +1203,56 @@ Usado em 2 exemplo(s): balancete-bancario, boletim-da-movimentacao-geral
 
 ## Dados.contabilidade.v1.contaBancariaEntidadeTipoAplicacao
 
-Usado em 1 exemplo(s): vdc-rj12-contas-contabeis-vinculadas-a-contas-bancarias
+Usado em 3 exemplo(s): componente-sigein-util-contabil, componente-util-sigfis-funcoes-2026, vdc-rj12-contas-contabeis-vinculadas-a-contas-bancarias
 
 | Campo | Visto em |
 |---|---|
-| `tipoAplicacao.descricao` | vdc-rj12-contas-contabeis-vinculadas-a-contas-bancarias |
+| `tipoAplicacao.descricao` | componente-sigein-util-contabil, componente-util-sigfis-funcoes-2026, vdc-rj12-contas-contabeis-vinculadas-a-contas-bancarias |
 
 ## Dados.contabilidade.v1.contaBancariaRecursoMovimentado
 
-Usado em 2 exemplo(s): consulta-guilhermy, contas-bancarias
+Usado em 3 exemplo(s): componente-util-sigfis-funcoes-2026, consulta-guilhermy, contas-bancarias
 
 | Campo | Visto em |
 |---|---|
-| `contaBancariaRecurso.contaBancariaEntidadeExercicio.contaBancariaEntidade.conta.numero` | consulta-guilhermy |
-| `contaBancariaRecurso.contaBancariaEntidadeExercicio.contaBancariaEntidade.id` | consulta-guilhermy, contas-bancarias |
+| `contaBancariaRecurso.contaBancariaEntidadeExercicio.contaBancariaEntidade.conta.agencia.numeroAgencia` | componente-util-sigfis-funcoes-2026 |
+| `contaBancariaRecurso.contaBancariaEntidadeExercicio.contaBancariaEntidade.conta.banco.numeroBanco` | componente-util-sigfis-funcoes-2026 |
+| `contaBancariaRecurso.contaBancariaEntidadeExercicio.contaBancariaEntidade.conta.numero` | componente-util-sigfis-funcoes-2026, consulta-guilhermy |
+| `contaBancariaRecurso.contaBancariaEntidadeExercicio.contaBancariaEntidade.conta.tipo` | componente-util-sigfis-funcoes-2026 |
+| `contaBancariaRecurso.contaBancariaEntidadeExercicio.contaBancariaEntidade.contaCorrente` | componente-util-sigfis-funcoes-2026 |
+| `contaBancariaRecurso.contaBancariaEntidadeExercicio.contaBancariaEntidade.contaPoupanca` | componente-util-sigfis-funcoes-2026 |
+| `contaBancariaRecurso.contaBancariaEntidadeExercicio.contaBancariaEntidade.contaSalario` | componente-util-sigfis-funcoes-2026 |
+| `contaBancariaRecurso.contaBancariaEntidadeExercicio.contaBancariaEntidade.id` | componente-util-sigfis-funcoes-2026, consulta-guilhermy, contas-bancarias |
 | `contaBancariaRecurso.contaBancariaEntidadeExercicio.exercicio.ano` | contas-bancarias |
-| `contaBancariaRecurso.padrao` | consulta-guilhermy |
+| `contaBancariaRecurso.padrao` | componente-util-sigfis-funcoes-2026, consulta-guilhermy |
 | `contaBancariaRecurso.recurso.descricao` | contas-bancarias |
-| `contaBancariaRecurso.recurso.id` | contas-bancarias |
+| `contaBancariaRecurso.recurso.id` | componente-util-sigfis-funcoes-2026, contas-bancarias |
 | `contaBancariaRecurso.recurso.numero` | consulta-guilhermy, contas-bancarias |
 
 ## Dados.contabilidade.v1.contaContabil
 
-Usado em 163 exemplo(s): 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge, 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge-2020-sc, 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge-2021-sc, 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge-2022-sc, 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge-2023-sc, 1-inscricao-de-restos-a-pagar-do-exercicio-2022-parte-1-mg, 1-inscricao-de-restos-a-pagar-do-exercicio-2023-parte-1-mg, 1-inscricao-de-restos-a-pagar-do-exercicio-2024-parte-1-rj ...
+Usado em 167 exemplo(s): 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge, 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge-2020-sc, 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge-2021-sc, 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge-2022-sc, 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge-2023-sc, 1-inscricao-de-restos-a-pagar-do-exercicio-2022-parte-1-mg, 1-inscricao-de-restos-a-pagar-do-exercicio-2023-parte-1-mg, 1-inscricao-de-restos-a-pagar-do-exercicio-2024-parte-1-rj ...
 
 | Campo | Visto em |
 |---|---|
-| `camposAdicionais.padrao.contaContabil_tce` | vdc-rj12-contas-contabeis-vinculadas-a-contas-bancarias |
+| `camposAdicionais.padrao.contaContabil_tce` | componente-sigein-util-contabil, componente-util-sigfis-funcoes-2026, vdc-rj12-contas-contabeis-vinculadas-a-contas-bancarias |
 | `camposAdicionais.padrao.conta_stn` | replica-campo-adicional-conta-stn, replicar-plano-de-contas-2020-sc |
 | `configuracao.id` | anexo-14-balanco-patrimonial, anexo-14-balanco-patrimonial-relatorio, anexo-15-demonstrativo-das-variacoes-patrimoniais, anexo-15-demonstrativo-das-variacoes-patrimoniais-relatorio (+5) |
+| `contaContabilPai.descricao` | componente-utilitarios-contabil-cloud |
+| `contaContabilPai.id` | componente-utilitarios-contabil-cloud |
+| `contaContabilPai.mascara` | componente-utilitarios-contabil-cloud |
+| `contaContabilPai.nivel` | componente-utilitarios-contabil-cloud |
+| `contaContabilPai.tipo` | componente-utilitarios-contabil-cloud |
 | `dataVigenciaFinal` | csv-importar-plano-de-contas, dados-contas, exclusao-de-datas-finais-das-contas-contabeis-do-plano-de-contas, replica-campo-adicional-conta-stn (+3) |
 | `dataVigenciaInicial` | csv-importar-plano-de-contas, dados-contas, replica-campo-adicional-conta-stn, replicar-plano-de-contas-2020-sc (+2) |
-| `descricao` | anexo-14-balanco-patrimonial, anexo-14-balanco-patrimonial-relatorio, anexo-15-demonstrativo-das-variacoes-patrimoniais, anexo-15-demonstrativo-das-variacoes-patrimoniais-relatorio (+9) |
+| `descricao` | anexo-14-balanco-patrimonial, anexo-14-balanco-patrimonial-relatorio, anexo-15-demonstrativo-das-variacoes-patrimoniais, anexo-15-demonstrativo-das-variacoes-patrimoniais-relatorio (+10) |
 | `funcao` | csv-importar-plano-de-contas, plano-de-contas, replica-campo-adicional-conta-stn, replicar-plano-de-contas-2020-sc (+1) |
-| `id` | 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge, 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge-2020-sc, 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge-2021-sc, 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge-2022-sc (+152) |
-| `mascara` | 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge, 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge-2020-sc, 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge-2021-sc, 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge-2022-sc (+155) |
-| `mascaraFormatada` | 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge, 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge-2020-sc, 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge-2021-sc, 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge-2022-sc (+149) |
+| `id` | 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge, 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge-2020-sc, 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge-2021-sc, 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge-2022-sc (+155) |
+| `mascara` | 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge, 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge-2020-sc, 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge-2021-sc, 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge-2022-sc (+158) |
+| `mascaraFormatada` | 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge, 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge-2020-sc, 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge-2021-sc, 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge-2022-sc (+150) |
 | `mascaraFormatadaReduzida` | 10-encerramento-da-execucao-dos-grupos-de-controle-2022-sc, 10-encerramento-da-execucao-dos-grupos-de-controle-2023-sc, 10-inscricao-de-restos-a-pagar-do-exercicio-2022-parte-2-grupos-7-e-8-mt, 2-inscricao-de-restos-a-pagar-do-exercicio-2022-parte-2-mg (+20) |
-| `nivel` | anexo-14-balanco-patrimonial, anexo-14-balanco-patrimonial-relatorio, anexo-15-demonstrativo-das-variacoes-patrimoniais, anexo-15-demonstrativo-das-variacoes-patrimoniais-relatorio (+4) |
-| `tipo` | csv-importar-plano-de-contas, dados-contas, plano-de-contas, replica-campo-adicional-conta-stn (+3) |
+| `nivel` | anexo-14-balanco-patrimonial, anexo-14-balanco-patrimonial-relatorio, anexo-15-demonstrativo-das-variacoes-patrimoniais, anexo-15-demonstrativo-das-variacoes-patrimoniais-relatorio (+5) |
+| `tipo` | componente-utilitarios-contabil-cloud, csv-importar-plano-de-contas, dados-contas, plano-de-contas (+4) |
 
 ## Dados.contabilidade.v1.contaCorrenteRegistroContabil
 
@@ -1253,14 +1296,14 @@ Usado em 8 exemplo(s): livro-razao, livro-razao-rj, razao-analitico-continuo, vd
 
 ## Dados.contabilidade.v1.contasBancarias
 
-Usado em 6 exemplo(s): consulta-guilhermy, contas-bancarias, extrato-da-receita, v-2-vdc-rj3-saldo-bancario-fisico-versus-saldo-bancario-contabil-detalhado, vdc-rj12-contas-contabeis-vinculadas-a-contas-bancarias, vdc-rj3-saldo-bancario-fisico-versus-saldo-bancario-contabil-detalhado
+Usado em 8 exemplo(s): componente-sigein-util-contabil, componente-util-sigfis-funcoes-2026, consulta-guilhermy, contas-bancarias, extrato-da-receita, v-2-vdc-rj3-saldo-bancario-fisico-versus-saldo-bancario-contabil-detalhado, vdc-rj12-contas-contabeis-vinculadas-a-contas-bancarias, vdc-rj3-saldo-bancario-fisico-versus-saldo-bancario-contabil-detalhado
 
 | Campo | Visto em |
 |---|---|
 | `agencia.digitoAgencia` | extrato-da-receita |
 | `agencia.numeroAgencia` | extrato-da-receita |
 | `banco.nome` | extrato-da-receita |
-| `contaBancariaEntidade.classificacao.descricao` | vdc-rj12-contas-contabeis-vinculadas-a-contas-bancarias |
+| `contaBancariaEntidade.classificacao.descricao` | componente-sigein-util-contabil, componente-util-sigfis-funcoes-2026, vdc-rj12-contas-contabeis-vinculadas-a-contas-bancarias |
 | `contaBancariaEntidade.conta.agencia.digitoAgencia` | consulta-guilhermy, contas-bancarias, vdc-rj12-contas-contabeis-vinculadas-a-contas-bancarias, vdc-rj3-saldo-bancario-fisico-versus-saldo-bancario-contabil-detalhado |
 | `contaBancariaEntidade.conta.agencia.id` | consulta-guilhermy |
 | `contaBancariaEntidade.conta.agencia.nome` | consulta-guilhermy, contas-bancarias |
@@ -1282,7 +1325,7 @@ Usado em 6 exemplo(s): consulta-guilhermy, contas-bancarias, extrato-da-receita,
 | `dataInicial` | consulta-guilhermy, vdc-rj12-contas-contabeis-vinculadas-a-contas-bancarias |
 | `digito` | extrato-da-receita |
 | `entidade.nome` | contas-bancarias |
-| `id` | contas-bancarias, vdc-rj12-contas-contabeis-vinculadas-a-contas-bancarias |
+| `id` | componente-sigein-util-contabil, componente-util-sigfis-funcoes-2026, contas-bancarias, vdc-rj12-contas-contabeis-vinculadas-a-contas-bancarias |
 | `numero` | extrato-da-receita |
 | `tipoAplicacao.descricao` | v-2-vdc-rj3-saldo-bancario-fisico-versus-saldo-bancario-contabil-detalhado, vdc-rj12-contas-contabeis-vinculadas-a-contas-bancarias, vdc-rj3-saldo-bancario-fisico-versus-saldo-bancario-contabil-detalhado |
 | `tipoAplicacao.id` | v-2-vdc-rj3-saldo-bancario-fisico-versus-saldo-bancario-contabil-detalhado, vdc-rj12-contas-contabeis-vinculadas-a-contas-bancarias, vdc-rj3-saldo-bancario-fisico-versus-saldo-bancario-contabil-detalhado |
@@ -1311,41 +1354,41 @@ Usado em 31 exemplo(s): nota-da-ordem-de-pagamento, nota-da-ordem-de-pagamento-p
 
 ## Dados.contabilidade.v1.contasBancariasEntidadeExercicio
 
-Usado em 1 exemplo(s): vdc-rj12-contas-contabeis-vinculadas-a-contas-bancarias
+Usado em 3 exemplo(s): componente-sigein-util-contabil, componente-util-sigfis-funcoes-2026, vdc-rj12-contas-contabeis-vinculadas-a-contas-bancarias
 
 | Campo | Visto em |
 |---|---|
-| `contaBancariaEntidade.classificacao.descricao` | vdc-rj12-contas-contabeis-vinculadas-a-contas-bancarias |
+| `contaBancariaEntidade.classificacao.descricao` | componente-sigein-util-contabil, componente-util-sigfis-funcoes-2026, vdc-rj12-contas-contabeis-vinculadas-a-contas-bancarias |
 | `exercicio.ano` | vdc-rj12-contas-contabeis-vinculadas-a-contas-bancarias |
-| `id` | vdc-rj12-contas-contabeis-vinculadas-a-contas-bancarias |
+| `id` | componente-sigein-util-contabil, componente-util-sigfis-funcoes-2026, vdc-rj12-contas-contabeis-vinculadas-a-contas-bancarias |
 
 ## Dados.contabilidade.v1.contasBancariasEntidades
 
-Usado em 8 exemplo(s): boletim-da-movimentacao-geral, conciliacao-da-arrecadacao-tributos-x-contabil, demonstrativo-dos-saldos-da-administracao-de-recursos-dfrs, execucao-da-despesa-de-emendas-parlamentares, extrato-da-receita, realizar-transferencias-entre-entidades-rj, vdc-rj12-contas-contabeis-vinculadas-a-contas-bancarias, vdc-sc4-con220-verifica-consistencia-conta-corrente-vs-conta-bancaria
+Usado em 11 exemplo(s): boletim-da-movimentacao-geral, componente-bth-contabil-utilitarios-auxiliar-cadastral, componente-sigein-util-contabil, componente-util-sigfis-funcoes-2026, conciliacao-da-arrecadacao-tributos-x-contabil, demonstrativo-dos-saldos-da-administracao-de-recursos-dfrs, execucao-da-despesa-de-emendas-parlamentares, extrato-da-receita ...
 
 | Campo | Visto em |
 |---|---|
 | `conta.agencia.banco.nome` | conciliacao-da-arrecadacao-tributos-x-contabil, execucao-da-despesa-de-emendas-parlamentares |
 | `conta.agencia.banco.sigla` | conciliacao-da-arrecadacao-tributos-x-contabil, execucao-da-despesa-de-emendas-parlamentares |
-| `conta.agencia.digitoAgencia` | boletim-da-movimentacao-geral, conciliacao-da-arrecadacao-tributos-x-contabil, execucao-da-despesa-de-emendas-parlamentares, extrato-da-receita (+1) |
-| `conta.agencia.id` | boletim-da-movimentacao-geral, vdc-sc4-con220-verifica-consistencia-conta-corrente-vs-conta-bancaria |
-| `conta.agencia.nome` | boletim-da-movimentacao-geral, vdc-sc4-con220-verifica-consistencia-conta-corrente-vs-conta-bancaria |
-| `conta.agencia.numeroAgencia` | boletim-da-movimentacao-geral, conciliacao-da-arrecadacao-tributos-x-contabil, execucao-da-despesa-de-emendas-parlamentares, extrato-da-receita (+2) |
-| `conta.banco.id` | boletim-da-movimentacao-geral, vdc-sc4-con220-verifica-consistencia-conta-corrente-vs-conta-bancaria |
-| `conta.banco.nome` | boletim-da-movimentacao-geral, extrato-da-receita, vdc-sc4-con220-verifica-consistencia-conta-corrente-vs-conta-bancaria |
-| `conta.banco.numeroBanco` | boletim-da-movimentacao-geral, vdc-rj12-contas-contabeis-vinculadas-a-contas-bancarias, vdc-sc4-con220-verifica-consistencia-conta-corrente-vs-conta-bancaria |
+| `conta.agencia.digitoAgencia` | boletim-da-movimentacao-geral, componente-bth-contabil-utilitarios-auxiliar-cadastral, conciliacao-da-arrecadacao-tributos-x-contabil, execucao-da-despesa-de-emendas-parlamentares (+2) |
+| `conta.agencia.id` | boletim-da-movimentacao-geral, componente-bth-contabil-utilitarios-auxiliar-cadastral, vdc-sc4-con220-verifica-consistencia-conta-corrente-vs-conta-bancaria |
+| `conta.agencia.nome` | boletim-da-movimentacao-geral, componente-bth-contabil-utilitarios-auxiliar-cadastral, vdc-sc4-con220-verifica-consistencia-conta-corrente-vs-conta-bancaria |
+| `conta.agencia.numeroAgencia` | boletim-da-movimentacao-geral, componente-bth-contabil-utilitarios-auxiliar-cadastral, componente-sigein-util-contabil, componente-util-sigfis-funcoes-2026 (+5) |
+| `conta.banco.id` | boletim-da-movimentacao-geral, componente-bth-contabil-utilitarios-auxiliar-cadastral, vdc-sc4-con220-verifica-consistencia-conta-corrente-vs-conta-bancaria |
+| `conta.banco.nome` | boletim-da-movimentacao-geral, componente-bth-contabil-utilitarios-auxiliar-cadastral, extrato-da-receita, vdc-sc4-con220-verifica-consistencia-conta-corrente-vs-conta-bancaria |
+| `conta.banco.numeroBanco` | boletim-da-movimentacao-geral, componente-bth-contabil-utilitarios-auxiliar-cadastral, componente-sigein-util-contabil, componente-util-sigfis-funcoes-2026 (+2) |
 | `conta.dataAbertura` | demonstrativo-dos-saldos-da-administracao-de-recursos-dfrs |
 | `conta.dataFechamento` | demonstrativo-dos-saldos-da-administracao-de-recursos-dfrs |
-| `conta.digito` | boletim-da-movimentacao-geral, conciliacao-da-arrecadacao-tributos-x-contabil, demonstrativo-dos-saldos-da-administracao-de-recursos-dfrs, execucao-da-despesa-de-emendas-parlamentares (+2) |
-| `conta.id` | boletim-da-movimentacao-geral, demonstrativo-dos-saldos-da-administracao-de-recursos-dfrs, vdc-sc4-con220-verifica-consistencia-conta-corrente-vs-conta-bancaria |
-| `conta.numero` | boletim-da-movimentacao-geral, conciliacao-da-arrecadacao-tributos-x-contabil, demonstrativo-dos-saldos-da-administracao-de-recursos-dfrs, execucao-da-despesa-de-emendas-parlamentares (+3) |
+| `conta.digito` | boletim-da-movimentacao-geral, componente-bth-contabil-utilitarios-auxiliar-cadastral, conciliacao-da-arrecadacao-tributos-x-contabil, demonstrativo-dos-saldos-da-administracao-de-recursos-dfrs (+3) |
+| `conta.id` | boletim-da-movimentacao-geral, componente-bth-contabil-utilitarios-auxiliar-cadastral, demonstrativo-dos-saldos-da-administracao-de-recursos-dfrs, vdc-sc4-con220-verifica-consistencia-conta-corrente-vs-conta-bancaria |
+| `conta.numero` | boletim-da-movimentacao-geral, componente-bth-contabil-utilitarios-auxiliar-cadastral, componente-sigein-util-contabil, componente-util-sigfis-funcoes-2026 (+6) |
 | `conta.situacao` | demonstrativo-dos-saldos-da-administracao-de-recursos-dfrs |
-| `conta.tipo` | demonstrativo-dos-saldos-da-administracao-de-recursos-dfrs, vdc-rj12-contas-contabeis-vinculadas-a-contas-bancarias |
+| `conta.tipo` | componente-sigein-util-contabil, componente-util-sigfis-funcoes-2026, demonstrativo-dos-saldos-da-administracao-de-recursos-dfrs, vdc-rj12-contas-contabeis-vinculadas-a-contas-bancarias |
 | `contaCorrente` | demonstrativo-dos-saldos-da-administracao-de-recursos-dfrs |
 | `contaPoupanca` | demonstrativo-dos-saldos-da-administracao-de-recursos-dfrs |
 | `contaSalario` | demonstrativo-dos-saldos-da-administracao-de-recursos-dfrs |
-| `descricao` | boletim-da-movimentacao-geral, conciliacao-da-arrecadacao-tributos-x-contabil, demonstrativo-dos-saldos-da-administracao-de-recursos-dfrs, execucao-da-despesa-de-emendas-parlamentares (+1) |
-| `id` | boletim-da-movimentacao-geral, conciliacao-da-arrecadacao-tributos-x-contabil, execucao-da-despesa-de-emendas-parlamentares, realizar-transferencias-entre-entidades-rj |
+| `descricao` | boletim-da-movimentacao-geral, componente-bth-contabil-utilitarios-auxiliar-cadastral, conciliacao-da-arrecadacao-tributos-x-contabil, demonstrativo-dos-saldos-da-administracao-de-recursos-dfrs (+2) |
+| `id` | boletim-da-movimentacao-geral, componente-bth-contabil-utilitarios-auxiliar-cadastral, componente-util-sigfis-funcoes-2026, conciliacao-da-arrecadacao-tributos-x-contabil (+2) |
 | `marcadores` | demonstrativo-dos-saldos-da-administracao-de-recursos-dfrs |
 
 ## Dados.contabilidade.v1.contasBancariasRecursosAdministrados
@@ -1361,13 +1404,16 @@ Usado em 1 exemplo(s): contas-bancarias
 
 ## Dados.contabilidade.v1.contasContabeisExercicios
 
-Usado em 5 exemplo(s): balancete-de-verificacao, livro-razao, livro-razao-rj, razao-analitico-continuo, relacao-de-escrituracao-de-documentos
+Usado em 6 exemplo(s): balancete-de-verificacao, componente-bth-contabil-utilitarios-encerramento-inicio, livro-razao, livro-razao-rj, razao-analitico-continuo, relacao-de-escrituracao-de-documentos
 
 | Campo | Visto em |
 |---|---|
-| `id` | livro-razao, livro-razao-rj, razao-analitico-continuo, relacao-de-escrituracao-de-documentos |
-| `mascara` | balancete-de-verificacao, livro-razao, livro-razao-rj, razao-analitico-continuo (+1) |
-| `tipo` | balancete-de-verificacao |
+| `descricao` | componente-bth-contabil-utilitarios-encerramento-inicio |
+| `id` | componente-bth-contabil-utilitarios-encerramento-inicio, livro-razao, livro-razao-rj, razao-analitico-continuo (+1) |
+| `mascara` | balancete-de-verificacao, componente-bth-contabil-utilitarios-encerramento-inicio, livro-razao, livro-razao-rj (+2) |
+| `mascaraFormatada` | componente-bth-contabil-utilitarios-encerramento-inicio |
+| `nivel` | componente-bth-contabil-utilitarios-encerramento-inicio |
+| `tipo` | balancete-de-verificacao, componente-bth-contabil-utilitarios-encerramento-inicio |
 
 ## Dados.contabilidade.v1.controleTce
 
@@ -1704,7 +1750,7 @@ Usado em 1 exemplo(s): consulta-movimentacao-de-recursos-para-exclusao
 
 ## Dados.contabilidade.v1.despesaConsorcioPrestacaoContas
 
-Usado em 1 exemplo(s): relacao-de-prestacao-de-contas-de-consorcios
+Usado em 2 exemplo(s): componente-rgf-anexo1-2026, relacao-de-prestacao-de-contas-de-consorcios
 
 | Campo | Visto em |
 |---|---|
@@ -1712,51 +1758,61 @@ Usado em 1 exemplo(s): relacao-de-prestacao-de-contas-de-consorcios
 | `data` | relacao-de-prestacao-de-contas-de-consorcios |
 | `despesaConsorcio.contrato.anoContratacao` | relacao-de-prestacao-de-contas-de-consorcios |
 | `despesaConsorcio.contrato.contratacaoId` | relacao-de-prestacao-de-contas-de-consorcios |
-| `despesaConsorcio.contrato.entidade.id` | relacao-de-prestacao-de-contas-de-consorcios |
+| `despesaConsorcio.contrato.entidade.id` | componente-rgf-anexo1-2026, relacao-de-prestacao-de-contas-de-consorcios |
 | `despesaConsorcio.contrato.entidade.nome` | relacao-de-prestacao-de-contas-de-consorcios |
 | `despesaConsorcio.contrato.id` | relacao-de-prestacao-de-contas-de-consorcios |
 | `despesaConsorcio.contrato.numeroContratacao` | relacao-de-prestacao-de-contas-de-consorcios |
 | `despesaConsorcio.credor.id` | relacao-de-prestacao-de-contas-de-consorcios |
-| `despesaConsorcio.credor.nome` | relacao-de-prestacao-de-contas-de-consorcios |
+| `despesaConsorcio.credor.nome` | componente-rgf-anexo1-2026, relacao-de-prestacao-de-contas-de-consorcios |
 | `despesaConsorcio.funcao.numero` | relacao-de-prestacao-de-contas-de-consorcios |
 | `despesaConsorcio.natureza.configuracao.id` | relacao-de-prestacao-de-contas-de-consorcios |
-| `despesaConsorcio.natureza.numero` | relacao-de-prestacao-de-contas-de-consorcios |
+| `despesaConsorcio.natureza.descricao` | componente-rgf-anexo1-2026 |
+| `despesaConsorcio.natureza.marcadores` | componente-rgf-anexo1-2026 |
+| `despesaConsorcio.natureza.numero` | componente-rgf-anexo1-2026, relacao-de-prestacao-de-contas-de-consorcios |
+| `despesaConsorcio.numeroCadastro.numero` | componente-rgf-anexo1-2026 |
 | `despesaConsorcio.recurso.configuracao.id` | relacao-de-prestacao-de-contas-de-consorcios |
 | `despesaConsorcio.recurso.descricao` | relacao-de-prestacao-de-contas-de-consorcios |
-| `despesaConsorcio.recurso.numero` | relacao-de-prestacao-de-contas-de-consorcios |
+| `despesaConsorcio.recurso.marcadores` | componente-rgf-anexo1-2026 |
+| `despesaConsorcio.recurso.numero` | componente-rgf-anexo1-2026, relacao-de-prestacao-de-contas-de-consorcios |
 | `despesaConsorcio.subfuncao.numero` | relacao-de-prestacao-de-contas-de-consorcios |
 | `especificacao` | relacao-de-prestacao-de-contas-de-consorcios |
 | `numeroCadastro.numero` | relacao-de-prestacao-de-contas-de-consorcios |
-| `valorEmpenhado` | relacao-de-prestacao-de-contas-de-consorcios |
-| `valorLiquidado` | relacao-de-prestacao-de-contas-de-consorcios |
-| `valorPago` | relacao-de-prestacao-de-contas-de-consorcios |
+| `valorEmpenhado` | componente-rgf-anexo1-2026, relacao-de-prestacao-de-contas-de-consorcios |
+| `valorLiquidado` | componente-rgf-anexo1-2026, relacao-de-prestacao-de-contas-de-consorcios |
+| `valorPago` | componente-rgf-anexo1-2026, relacao-de-prestacao-de-contas-de-consorcios |
 
 ## Dados.contabilidade.v1.despesaOrcamentaria
 
-Usado em 9 exemplo(s): anexo-08-demonstrativo-da-despesa-por-funcoes-subfuncoes-e-programas-conforme-o-vinculo-com-os, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada-rj, balancete-da-despesa, ficha-orcamentaria-modelo-especifico, ficha-orcamentaria-rj, nota-de-liquidacao-com-descontos, nota-de-liquidacao-com-descontos-ambiente ...
+Usado em 10 exemplo(s): anexo-08-demonstrativo-da-despesa-por-funcoes-subfuncoes-e-programas-conforme-o-vinculo-com-os, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada-rj, balancete-da-despesa, componente-bth-contabil-utilitarios-auxiliar-cadastral, ficha-orcamentaria-modelo-especifico, ficha-orcamentaria-rj, nota-de-liquidacao-com-descontos ...
 
 | Campo | Visto em |
 |---|---|
 | `acao.descricao` | anexo-08-demonstrativo-da-despesa-por-funcoes-subfuncoes-e-programas-conforme-o-vinculo-com-os, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada-rj, balancete-da-despesa (+4) |
 | `acao.numero` | anexo-08-demonstrativo-da-despesa-por-funcoes-subfuncoes-e-programas-conforme-o-vinculo-com-os, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada-rj, balancete-da-despesa (+4) |
+| `entidade.id` | componente-bth-contabil-utilitarios-auxiliar-cadastral |
+| `entidade.nome` | componente-bth-contabil-utilitarios-auxiliar-cadastral |
 | `funcao.descricao` | anexo-08-demonstrativo-da-despesa-por-funcoes-subfuncoes-e-programas-conforme-o-vinculo-com-os, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada-rj, balancete-da-despesa (+4) |
 | `funcao.numero` | anexo-08-demonstrativo-da-despesa-por-funcoes-subfuncoes-e-programas-conforme-o-vinculo-com-os, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada-rj, balancete-da-despesa (+4) |
-| `id` | anexo-08-demonstrativo-da-despesa-por-funcoes-subfuncoes-e-programas-conforme-o-vinculo-com-os, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada-rj, balancete-da-despesa (+5) |
+| `id` | anexo-08-demonstrativo-da-despesa-por-funcoes-subfuncoes-e-programas-conforme-o-vinculo-com-os, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada-rj, balancete-da-despesa (+6) |
+| `loa.exercicio.ano` | componente-bth-contabil-utilitarios-auxiliar-cadastral |
 | `loa.ppa.quadrienio.fim` | nota-de-liquidacao-com-descontos, nota-de-liquidacao-com-descontos-ambiente |
 | `loa.ppa.quadrienio.inicio` | nota-de-liquidacao-com-descontos, nota-de-liquidacao-com-descontos-ambiente |
+| `marcadores` | componente-bth-contabil-utilitarios-auxiliar-cadastral |
 | `natureza.descricao` | anexo-11-comparativo-da-despesa-autorizada-com-a-realizada, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada-rj, balancete-da-despesa, ficha-orcamentaria-modelo-especifico (+1) |
 | `natureza.id` | anexo-11-comparativo-da-despesa-autorizada-com-a-realizada, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada-rj, balancete-da-despesa |
 | `natureza.nivel` | anexo-11-comparativo-da-despesa-autorizada-com-a-realizada, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada-rj, balancete-da-despesa |
 | `natureza.numero` | anexo-11-comparativo-da-despesa-autorizada-com-a-realizada, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada-rj, balancete-da-despesa, ficha-orcamentaria-modelo-especifico (+1) |
-| `numero` | balancete-da-despesa, ficha-orcamentaria-modelo-especifico, ficha-orcamentaria-rj |
+| `numero` | balancete-da-despesa, componente-bth-contabil-utilitarios-auxiliar-cadastral, ficha-orcamentaria-modelo-especifico, ficha-orcamentaria-rj |
 | `organograma.descricao` | ficha-orcamentaria-modelo-especifico, ficha-orcamentaria-rj, nota-de-liquidacao-com-descontos, nota-de-liquidacao-com-descontos-ambiente |
 | `organograma.numero` | ficha-orcamentaria-modelo-especifico, ficha-orcamentaria-rj, nota-de-liquidacao-com-descontos, nota-de-liquidacao-com-descontos-ambiente |
 | `organograma.organogramaPai.descricao` | ficha-orcamentaria-modelo-especifico, ficha-orcamentaria-rj, nota-de-liquidacao-com-descontos, nota-de-liquidacao-com-descontos-ambiente |
 | `organograma.organogramaPai.numero` | ficha-orcamentaria-modelo-especifico, ficha-orcamentaria-rj, nota-de-liquidacao-com-descontos, nota-de-liquidacao-com-descontos-ambiente |
 | `programa.descricao` | anexo-08-demonstrativo-da-despesa-por-funcoes-subfuncoes-e-programas-conforme-o-vinculo-com-os, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada-rj, balancete-da-despesa (+4) |
 | `programa.numero` | anexo-08-demonstrativo-da-despesa-por-funcoes-subfuncoes-e-programas-conforme-o-vinculo-com-os, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada-rj, balancete-da-despesa (+4) |
+| `situacao` | componente-bth-contabil-utilitarios-auxiliar-cadastral |
 | `subfuncao.descricao` | anexo-08-demonstrativo-da-despesa-por-funcoes-subfuncoes-e-programas-conforme-o-vinculo-com-os, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada-rj, balancete-da-despesa (+4) |
 | `subfuncao.numero` | anexo-08-demonstrativo-da-despesa-por-funcoes-subfuncoes-e-programas-conforme-o-vinculo-com-os, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada-rj, balancete-da-despesa (+4) |
+| `tipo` | componente-bth-contabil-utilitarios-auxiliar-cadastral |
 
 ## Dados.contabilidade.v1.despesasExtras
 
@@ -2187,15 +2243,17 @@ Usado em 2 exemplo(s): relacao-dos-adiantamentos-concedidos, relacao-dos-adianta
 
 ## Dados.contabilidade.v1.encerramentoPeriodo
 
-Usado em 2 exemplo(s): gerar-arquivo-siconfi-msc-2022, relacao-de-periodos-encerrados-das-entidades-rj
+Usado em 3 exemplo(s): componente-util-sigfis-funcoes-2026, gerar-arquivo-siconfi-msc-2022, relacao-de-periodos-encerrados-das-entidades-rj
 
 | Campo | Visto em |
 |---|---|
-| `data` | gerar-arquivo-siconfi-msc-2022, relacao-de-periodos-encerrados-das-entidades-rj |
+| `configuracao.descricao` | componente-util-sigfis-funcoes-2026 |
+| `configuracao.id` | componente-util-sigfis-funcoes-2026 |
+| `data` | componente-util-sigfis-funcoes-2026, gerar-arquivo-siconfi-msc-2022, relacao-de-periodos-encerrados-das-entidades-rj |
 | `entidade.id` | gerar-arquivo-siconfi-msc-2022 |
-| `exercicio.ano` | gerar-arquivo-siconfi-msc-2022 |
+| `exercicio.ano` | componente-util-sigfis-funcoes-2026, gerar-arquivo-siconfi-msc-2022 |
 | `id` | gerar-arquivo-siconfi-msc-2022 |
-| `status` | gerar-arquivo-siconfi-msc-2022 |
+| `status` | componente-util-sigfis-funcoes-2026, gerar-arquivo-siconfi-msc-2022 |
 
 ## Dados.contabilidade.v1.enderecos
 
@@ -2224,18 +2282,18 @@ Usado em 54 exemplo(s): extrato-das-prestacoes-de-contas, nota-da-ordem-de-pagam
 
 ## Dados.contabilidade.v1.entidades
 
-Usado em 179 exemplo(s): 1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-1-sc, 2-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2024-parte-2-sc, 3-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2024-parte-3-sc, anexo-01-demonstrativo-receita-e-despesa-segundo-as-categorias-economicas, anexo-02-instrumentos-celebrados-transferencias-voluntarias, anexo-02-natureza-da-despesa-segundo-as-categorias-economicas-relatorio, anexo-02-recursos-recebidos-transferencias-constitucionais, anexo-02-recursos-recebidos-transferencias-voluntarias ...
+Usado em 186 exemplo(s): 1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-1-sc, 2-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2024-parte-2-sc, 3-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2024-parte-3-sc, anexo-01-demonstrativo-receita-e-despesa-segundo-as-categorias-economicas, anexo-02-instrumentos-celebrados-transferencias-voluntarias, anexo-02-natureza-da-despesa-segundo-as-categorias-economicas-relatorio, anexo-02-recursos-recebidos-transferencias-constitucionais, anexo-02-recursos-recebidos-transferencias-voluntarias ...
 
 | Campo | Visto em |
 |---|---|
-| `camposAdicionais.padrao.dataEnvio_PagEmpConsigRet` | sigfis-relacao-de-pagamentos-consignacao-e-retencao |
+| `camposAdicionais.padrao.dataEnvio_PagEmpConsigRet` | componente-util-sigfis-arquivos-2026, sigfis-relacao-de-pagamentos-consignacao-e-retencao |
 | `camposAdicionais.padrao.unidade_tce` | pca-municipal-modelo-36, pca-municipal-modelo-37, pca-municipal-modelo-38, sigfis-confere-regularizacao-de-conciliacao-bancaria |
 | `cnpj` | dados-de-convenio, excluir-comprovantes-com-valor-diferente-das-nfs-e-originadas-do-monitor-df-e, inserir-nf-e-originadas-do-monitor-df-e-selecao-de-entidades, inserir-nfs-e-originadas-do-monitor-df-e-selecao-de-entidades |
 | `codigoNatureza` | cidades-gerar-arquivos-de-abertura, cidades-gerar-arquivos-mensais, custom-pcg-deliberacao-285-modelo-10-demonstrativo-da-disponibilidade-de-caixa-e-dos-restos-a-pagar, gerar-arquivo-siconfi-rgf-2022 (+2) |
-| `databaseId` | gerar-arquivo-siconfi-msc-2019, gerar-arquivo-siconfi-msc-2020, gerar-arquivo-siconfi-msc-2021 |
-| `id` | 1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-1-sc, 2-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2024-parte-2-sc, 3-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2024-parte-3-sc, anexo-01-demonstrativo-receita-e-despesa-segundo-as-categorias-economicas (+120) |
-| `nome` | 1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-1-sc, anexo-02-instrumentos-celebrados-transferencias-voluntarias, anexo-02-recursos-recebidos-transferencias-voluntarias, anexo-03-instrumentos-celebrados-recursos-repassados (+37) |
-| `uf` | 2-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2024-parte-2-sc, 3-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2024-parte-3-sc, anexo-02-recursos-recebidos-transferencias-constitucionais, anexo-12-balanco-orcamentario-relatorio (+52) |
+| `databaseId` | componente-util-sigfis-funcoes-2026, gerar-arquivo-siconfi-msc-2019, gerar-arquivo-siconfi-msc-2020, gerar-arquivo-siconfi-msc-2021 |
+| `id` | 1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-1-sc, 2-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2024-parte-2-sc, 3-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2024-parte-3-sc, anexo-01-demonstrativo-receita-e-despesa-segundo-as-categorias-economicas (+124) |
+| `nome` | 1-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2023-parte-1-sc, anexo-02-instrumentos-celebrados-transferencias-voluntarias, anexo-02-recursos-recebidos-transferencias-voluntarias, anexo-03-instrumentos-celebrados-recursos-repassados (+42) |
+| `uf` | 2-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2024-parte-2-sc, 3-inscricao-de-saldos-iniciais-remanescentes-do-exercicio-anterior-2024-parte-3-sc, anexo-02-recursos-recebidos-transferencias-constitucionais, anexo-12-balanco-orcamentario-relatorio (+54) |
 
 ## Dados.contabilidade.v1.entidadesDetalhamento
 
@@ -2419,15 +2477,41 @@ Usado em 2 exemplo(s): buscar-dados-de-despesas-do-desktop-x-cloud-fonte-csv, im
 | `idEntidadeDesktop` | buscar-dados-de-despesas-do-desktop-x-cloud-fonte-csv, importacao-fonte-adicional-tema-fontedadosdespesasrestosdesktopcsv-sigein |
 | `idRecursoDespesaCloud` | importacao-fonte-adicional-tema-fontedadosdespesasrestosdesktopcsv-sigein |
 
-## Dados.contabilidade.v1.funcao
+## Dados.contabilidade.v1.fonteLrfRgfAnexoPessoalAnteriores
 
-Usado em 2 exemplo(s): dados-cadastro-funcoes, exportar-saldos-para-prefeitura
+Usado em 1 exemplo(s): componente-rgf-anexo1-2026
 
 | Campo | Visto em |
 |---|---|
-| `descricao` | dados-cadastro-funcoes, exportar-saldos-para-prefeitura |
-| `id` | exportar-saldos-para-prefeitura |
-| `numero` | dados-cadastro-funcoes, exportar-saldos-para-prefeitura |
+| `chave` | componente-rgf-anexo1-2026 |
+| `entidade` | componente-rgf-anexo1-2026 |
+| `exercicio` | componente-rgf-anexo1-2026 |
+| `linha` | componente-rgf-anexo1-2026 |
+| `mes` | componente-rgf-anexo1-2026 |
+| `valor` | componente-rgf-anexo1-2026 |
+
+## Dados.contabilidade.v1.fonteLrfRreoAnexoRclAnterioresAtualizada
+
+Usado em 1 exemplo(s): componente-rreo-anexo3-2026
+
+| Campo | Visto em |
+|---|---|
+| `chave` | componente-rreo-anexo3-2026 |
+| `entidade` | componente-rreo-anexo3-2026 |
+| `exercicio` | componente-rreo-anexo3-2026 |
+| `linha` | componente-rreo-anexo3-2026 |
+| `mes` | componente-rreo-anexo3-2026 |
+| `valor` | componente-rreo-anexo3-2026 |
+
+## Dados.contabilidade.v1.funcao
+
+Usado em 3 exemplo(s): componente-bth-contabil-utilitarios-auxiliar-cadastral, dados-cadastro-funcoes, exportar-saldos-para-prefeitura
+
+| Campo | Visto em |
+|---|---|
+| `descricao` | componente-bth-contabil-utilitarios-auxiliar-cadastral, dados-cadastro-funcoes, exportar-saldos-para-prefeitura |
+| `id` | componente-bth-contabil-utilitarios-auxiliar-cadastral, exportar-saldos-para-prefeitura |
+| `numero` | componente-bth-contabil-utilitarios-auxiliar-cadastral, dados-cadastro-funcoes, exportar-saldos-para-prefeitura |
 
 ## Dados.contabilidade.v1.funcionarioFolhaSiope
 
@@ -2570,18 +2654,20 @@ Usado em 2 exemplo(s): relacao-de-empenhos-da-interacao-da-folha-de-pagamento, r
 
 ## Dados.contabilidade.v1.itensEquivalenciasInformados
 
-Usado em 7 exemplo(s): anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, balanco-da-execucao-orcamentaria-e-financeira, vdc-rj10-saldo-de-retencao-fisico-por-recurso-versus-saldo-de-retencao-contabil-por-recurso, vdc-rj12-contas-contabeis-vinculadas-a-contas-bancarias, vdc-rj4-saldo-fisico-de-consignacao-versus-saldo-contabil, vdc-rj9-saldo-bancario-fisico-por-recurso-versus-saldo-bancario-contabil-por-recurso
+Usado em 9 exemplo(s): anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, balanco-da-execucao-orcamentaria-e-financeira, componente-sigein-util-contabil, componente-util-sigfis-funcoes-2026, vdc-rj10-saldo-de-retencao-fisico-por-recurso-versus-saldo-de-retencao-contabil-por-recurso, vdc-rj12-contas-contabeis-vinculadas-a-contas-bancarias, vdc-rj4-saldo-fisico-de-consignacao-versus-saldo-contabil ...
 
 | Campo | Visto em |
 |---|---|
+| `configuracao.descricao` | componente-util-sigfis-funcoes-2026 |
+| `configuracao.id` | componente-util-sigfis-funcoes-2026 |
 | `equivalencia.configuracaoEquivalencia.descricao` | anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, balanco-da-execucao-orcamentaria-e-financeira, vdc-rj10-saldo-de-retencao-fisico-por-recurso-versus-saldo-de-retencao-contabil-por-recurso (+3) |
 | `equivalencia.entidade.id` | anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, balanco-da-execucao-orcamentaria-e-financeira |
 | `equivalencia.exercicio.ano` | anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj |
-| `equivalencia.id` | vdc-rj10-saldo-de-retencao-fisico-por-recurso-versus-saldo-de-retencao-contabil-por-recurso, vdc-rj12-contas-contabeis-vinculadas-a-contas-bancarias, vdc-rj4-saldo-fisico-de-consignacao-versus-saldo-contabil, vdc-rj9-saldo-bancario-fisico-por-recurso-versus-saldo-bancario-contabil-por-recurso |
-| `equivalencia.mascara` | anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, balanco-da-execucao-orcamentaria-e-financeira, vdc-rj10-saldo-de-retencao-fisico-por-recurso-versus-saldo-de-retencao-contabil-por-recurso (+3) |
+| `equivalencia.id` | componente-sigein-util-contabil, vdc-rj10-saldo-de-retencao-fisico-por-recurso-versus-saldo-de-retencao-contabil-por-recurso, vdc-rj12-contas-contabeis-vinculadas-a-contas-bancarias, vdc-rj4-saldo-fisico-de-consignacao-versus-saldo-contabil (+1) |
+| `equivalencia.mascara` | anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, balanco-da-execucao-orcamentaria-e-financeira, componente-sigein-util-contabil (+4) |
 | `item.descricao` | anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, vdc-rj10-saldo-de-retencao-fisico-por-recurso-versus-saldo-de-retencao-contabil-por-recurso, vdc-rj12-contas-contabeis-vinculadas-a-contas-bancarias (+2) |
 | `posicao` | vdc-rj10-saldo-de-retencao-fisico-por-recurso-versus-saldo-de-retencao-contabil-por-recurso, vdc-rj4-saldo-fisico-de-consignacao-versus-saldo-contabil, vdc-rj9-saldo-bancario-fisico-por-recurso-versus-saldo-bancario-contabil-por-recurso |
-| `valor` | anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, balanco-da-execucao-orcamentaria-e-financeira, vdc-rj10-saldo-de-retencao-fisico-por-recurso-versus-saldo-de-retencao-contabil-por-recurso (+3) |
+| `valor` | anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, balanco-da-execucao-orcamentaria-e-financeira, componente-sigein-util-contabil (+4) |
 
 ## Dados.contabilidade.v1.lancamentosContabeis
 
@@ -3021,20 +3107,20 @@ Usado em 3 exemplo(s): balancete-da-despesa, nota-de-bloqueio, nota-de-bloqueio-
 
 ## Dados.contabilidade.v1.movimentacaoBalanceteMensalReceita
 
-Usado em 32 exemplo(s): anexo-01-demonstrativo-receita-e-despesa-segundo-as-categorias-economicas, anexo-01-tributos-arrecadados-artigo-2-inciso-i, anexo-02-receita-segundo-as-categorias-economicas, anexo-06-resultado-orcamentario-artigo-2o-inciso-xiv, anexo-10-comparativo-da-receita-orcada-com-arrecadada, anexo-12-balanco-orcamentario-relatorio, anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-2018 ...
+Usado em 34 exemplo(s): anexo-01-demonstrativo-receita-e-despesa-segundo-as-categorias-economicas, anexo-01-tributos-arrecadados-artigo-2-inciso-i, anexo-02-receita-segundo-as-categorias-economicas, anexo-06-resultado-orcamentario-artigo-2o-inciso-xiv, anexo-10-comparativo-da-receita-orcada-com-arrecadada, anexo-12-balanco-orcamentario-relatorio, anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-2018 ...
 
 | Campo | Visto em |
 |---|---|
 | `deducaoExercicio.deducaoReceita.descricao` | anexo-01-demonstrativo-receita-e-despesa-segundo-as-categorias-economicas, anexo-01-tributos-arrecadados-artigo-2-inciso-i, anexo-02-receita-segundo-as-categorias-economicas, anexo-10-comparativo-da-receita-orcada-com-arrecadada (+12) |
-| `deducaoExercicio.deducaoReceita.id` | anexo-01-demonstrativo-receita-e-despesa-segundo-as-categorias-economicas, balancete-da-receita, prestacao-de-contas-siope-2019, prestacao-de-contas-siope-2020 (+7) |
-| `deducaoExercicio.deducaoReceita.tipo` | anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-2018, prestacao-de-contas-siope-2021, prestacao-de-contas-siope-2022 (+5) |
+| `deducaoExercicio.deducaoReceita.id` | anexo-01-demonstrativo-receita-e-despesa-segundo-as-categorias-economicas, balancete-da-receita, componente-rreo-anexo3-2026, prestacao-de-contas-siope-2019 (+8) |
+| `deducaoExercicio.deducaoReceita.tipo` | anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-2018, componente-rreo-anexo3-2026, prestacao-de-contas-siope-2021 (+6) |
 | `deducaoExercicio.id` | anexo-01-demonstrativo-receita-e-despesa-segundo-as-categorias-economicas, balancete-da-receita, prestacao-de-contas-siope-2021, prestacao-de-contas-siope-2022 (+5) |
 | `deducaoExercicio.situacao` | demonstrativo-da-contribuicao-para-o-pasep, demonstrativo-da-contribuicao-para-o-pasep-rj |
 | `entidade.id` | anexo-01-demonstrativo-receita-e-despesa-segundo-as-categorias-economicas, anexo-01-tributos-arrecadados-artigo-2-inciso-i, anexo-02-receita-segundo-as-categorias-economicas, anexo-06-resultado-orcamentario-artigo-2o-inciso-xiv (+22) |
 | `entidade.nome` | anexo-01-tributos-arrecadados-artigo-2-inciso-i, anexo-02-receita-segundo-as-categorias-economicas, anexo-10-comparativo-da-receita-orcada-com-arrecadada, anexo-12-balanco-orcamentario-relatorio (+19) |
-| `exercicio.ano` | anexo-01-demonstrativo-receita-e-despesa-segundo-as-categorias-economicas, anexo-06-resultado-orcamentario-artigo-2o-inciso-xiv, anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-2018 (+4) |
-| `id` | anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-2018, balanco-da-execucao-orcamentaria-e-financeira |
-| `mes` | anexo-01-demonstrativo-receita-e-despesa-segundo-as-categorias-economicas, anexo-01-tributos-arrecadados-artigo-2-inciso-i, anexo-02-receita-segundo-as-categorias-economicas, anexo-06-resultado-orcamentario-artigo-2o-inciso-xiv (+25) |
+| `exercicio.ano` | anexo-01-demonstrativo-receita-e-despesa-segundo-as-categorias-economicas, anexo-06-resultado-orcamentario-artigo-2o-inciso-xiv, anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-2018 (+5) |
+| `id` | anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-2018, balanco-da-execucao-orcamentaria-e-financeira, componente-rreo-anexo3-2026 |
+| `mes` | anexo-01-demonstrativo-receita-e-despesa-segundo-as-categorias-economicas, anexo-01-tributos-arrecadados-artigo-2-inciso-i, anexo-02-receita-segundo-as-categorias-economicas, anexo-06-resultado-orcamentario-artigo-2o-inciso-xiv (+26) |
 | `naturezaNivel1.descricao` | anexo-01-tributos-arrecadados-artigo-2-inciso-i, anexo-02-receita-segundo-as-categorias-economicas, anexo-10-comparativo-da-receita-orcada-com-arrecadada, anexo-12-balanco-orcamentario-relatorio (+8) |
 | `naturezaNivel1.id` | anexo-12-balanco-orcamentario-relatorio, prestacao-de-contas-siope-2019, prestacao-de-contas-siope-2020, prestacao-de-contas-siope-2021 (+1) |
 | `naturezaNivel1.nivel` | demonstrativo-da-contribuicao-para-o-pasep, demonstrativo-da-contribuicao-para-o-pasep-rj |
@@ -3102,13 +3188,13 @@ Usado em 32 exemplo(s): anexo-01-demonstrativo-receita-e-despesa-segundo-as-cate
 | `recurso.descricao` | anexo-01-tributos-arrecadados-artigo-2-inciso-i, anexo-02-receita-segundo-as-categorias-economicas, anexo-10-comparativo-da-receita-orcada-com-arrecadada, anexo-12-balanco-orcamentario-relatorio (+17) |
 | `recurso.id` | comparativo-orcamentario-x-financeiro-modelo-ii, metas-de-arrecadacao-por-fonte-de-recurso, previsao-e-execucao-da-receita-e-da-despesa |
 | `recurso.marcadores` | anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, prestacao-de-contas-siope-2019, prestacao-de-contas-siope-2020 (+7) |
-| `recurso.numero` | anexo-01-tributos-arrecadados-artigo-2-inciso-i, anexo-02-receita-segundo-as-categorias-economicas, anexo-10-comparativo-da-receita-orcada-com-arrecadada, anexo-12-balanco-orcamentario-relatorio (+17) |
+| `recurso.numero` | anexo-01-tributos-arrecadados-artigo-2-inciso-i, anexo-02-receita-segundo-as-categorias-economicas, anexo-10-comparativo-da-receita-orcada-com-arrecadada, anexo-12-balanco-orcamentario-relatorio (+18) |
 | `recurso.recursoSuperavitFinanceiroAutomatico` | previsao-e-execucao-da-receita-e-da-despesa |
 | `recurso.superavitFinanceiro` | previsao-e-execucao-da-receita-e-da-despesa |
 | `recurso.tipo` | anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, comparativo-orcamentario-x-financeiro-modelo-ii, previsao-e-execucao-da-receita-e-da-despesa |
-| `valorAlteracao` | anexo-01-tributos-arrecadados-artigo-2-inciso-i, anexo-02-receita-segundo-as-categorias-economicas, anexo-06-resultado-orcamentario-artigo-2o-inciso-xiv, anexo-10-comparativo-da-receita-orcada-com-arrecadada (+17) |
-| `valorPrevisto` | anexo-01-tributos-arrecadados-artigo-2-inciso-i, anexo-02-receita-segundo-as-categorias-economicas, anexo-06-resultado-orcamentario-artigo-2o-inciso-xiv, anexo-10-comparativo-da-receita-orcada-com-arrecadada (+18) |
-| `valorRealizado` | anexo-01-demonstrativo-receita-e-despesa-segundo-as-categorias-economicas, anexo-01-tributos-arrecadados-artigo-2-inciso-i, anexo-02-receita-segundo-as-categorias-economicas, anexo-06-resultado-orcamentario-artigo-2o-inciso-xiv (+27) |
+| `valorAlteracao` | anexo-01-tributos-arrecadados-artigo-2-inciso-i, anexo-02-receita-segundo-as-categorias-economicas, anexo-06-resultado-orcamentario-artigo-2o-inciso-xiv, anexo-10-comparativo-da-receita-orcada-com-arrecadada (+18) |
+| `valorPrevisto` | anexo-01-tributos-arrecadados-artigo-2-inciso-i, anexo-02-receita-segundo-as-categorias-economicas, anexo-06-resultado-orcamentario-artigo-2o-inciso-xiv, anexo-10-comparativo-da-receita-orcada-com-arrecadada (+19) |
+| `valorRealizado` | anexo-01-demonstrativo-receita-e-despesa-segundo-as-categorias-economicas, anexo-01-tributos-arrecadados-artigo-2-inciso-i, anexo-02-receita-segundo-as-categorias-economicas, anexo-06-resultado-orcamentario-artigo-2o-inciso-xiv (+29) |
 
 ## Dados.contabilidade.v1.movimentacaoContabilDespesa
 
@@ -3465,125 +3551,135 @@ Usado em 6 exemplo(s): consulta-movimentacao-de-recursos-para-exclusao, extrato-
 
 ## Dados.contabilidade.v1.naturezasDespesas
 
-Usado em 4 exemplo(s): balanco-da-execucao-orcamentaria-e-financeira, dados-cadastro-elementos, exportar-saldos-para-prefeitura, relacao-de-configuracoes-da-integracao-folha-x-contabil-relatorio
+Usado em 5 exemplo(s): balanco-da-execucao-orcamentaria-e-financeira, componente-bth-contabil-utilitarios-auxiliar-cadastral, dados-cadastro-elementos, exportar-saldos-para-prefeitura, relacao-de-configuracoes-da-integracao-folha-x-contabil-relatorio
 
 | Campo | Visto em |
 |---|---|
-| `descricao` | balanco-da-execucao-orcamentaria-e-financeira, dados-cadastro-elementos, exportar-saldos-para-prefeitura |
-| `id` | exportar-saldos-para-prefeitura, relacao-de-configuracoes-da-integracao-folha-x-contabil-relatorio |
-| `nivel` | dados-cadastro-elementos, exportar-saldos-para-prefeitura |
-| `numero` | balanco-da-execucao-orcamentaria-e-financeira, dados-cadastro-elementos, exportar-saldos-para-prefeitura |
-| `tipo` | exportar-saldos-para-prefeitura |
+| `descricao` | balanco-da-execucao-orcamentaria-e-financeira, componente-bth-contabil-utilitarios-auxiliar-cadastral, dados-cadastro-elementos, exportar-saldos-para-prefeitura |
+| `id` | componente-bth-contabil-utilitarios-auxiliar-cadastral, exportar-saldos-para-prefeitura, relacao-de-configuracoes-da-integracao-folha-x-contabil-relatorio |
+| `marcadores` | componente-bth-contabil-utilitarios-auxiliar-cadastral |
+| `nivel` | componente-bth-contabil-utilitarios-auxiliar-cadastral, dados-cadastro-elementos, exportar-saldos-para-prefeitura |
+| `numero` | balanco-da-execucao-orcamentaria-e-financeira, componente-bth-contabil-utilitarios-auxiliar-cadastral, dados-cadastro-elementos, exportar-saldos-para-prefeitura |
+| `tipo` | componente-bth-contabil-utilitarios-auxiliar-cadastral, exportar-saldos-para-prefeitura |
 
 ## Dados.contabilidade.v1.naturezasReceitas
 
-Usado em 4 exemplo(s): dados-cadastro-rubrica, metas-de-arrecadacao, replicacao-do-desmembramento-da-receita, vdc-g23-verifica-deducao-de-20-da-receita-para-formacao-do-fundeb
+Usado em 5 exemplo(s): componente-bth-contabil-utilitarios-auxiliar-cadastral, dados-cadastro-rubrica, metas-de-arrecadacao, replicacao-do-desmembramento-da-receita, vdc-g23-verifica-deducao-de-20-da-receita-para-formacao-do-fundeb
 
 | Campo | Visto em |
 |---|---|
-| `descricao` | dados-cadastro-rubrica, replicacao-do-desmembramento-da-receita, vdc-g23-verifica-deducao-de-20-da-receita-para-formacao-do-fundeb |
-| `id` | replicacao-do-desmembramento-da-receita, vdc-g23-verifica-deducao-de-20-da-receita-para-formacao-do-fundeb |
-| `nivel` | dados-cadastro-rubrica, vdc-g23-verifica-deducao-de-20-da-receita-para-formacao-do-fundeb |
-| `numero` | dados-cadastro-rubrica, replicacao-do-desmembramento-da-receita, vdc-g23-verifica-deducao-de-20-da-receita-para-formacao-do-fundeb |
+| `descricao` | componente-bth-contabil-utilitarios-auxiliar-cadastral, dados-cadastro-rubrica, replicacao-do-desmembramento-da-receita, vdc-g23-verifica-deducao-de-20-da-receita-para-formacao-do-fundeb |
+| `id` | componente-bth-contabil-utilitarios-auxiliar-cadastral, replicacao-do-desmembramento-da-receita, vdc-g23-verifica-deducao-de-20-da-receita-para-formacao-do-fundeb |
+| `marcadores` | componente-bth-contabil-utilitarios-auxiliar-cadastral |
+| `nivel` | componente-bth-contabil-utilitarios-auxiliar-cadastral, dados-cadastro-rubrica, vdc-g23-verifica-deducao-de-20-da-receita-para-formacao-do-fundeb |
+| `numero` | componente-bth-contabil-utilitarios-auxiliar-cadastral, dados-cadastro-rubrica, replicacao-do-desmembramento-da-receita, vdc-g23-verifica-deducao-de-20-da-receita-para-formacao-do-fundeb |
 | `numeroFormatado` | replicacao-do-desmembramento-da-receita |
 | `numeroFormatadoReduzido` | replicacao-do-desmembramento-da-receita |
-| `tipo` | dados-cadastro-rubrica, vdc-g23-verifica-deducao-de-20-da-receita-para-formacao-do-fundeb |
+| `tipo` | componente-bth-contabil-utilitarios-auxiliar-cadastral, dados-cadastro-rubrica, vdc-g23-verifica-deducao-de-20-da-receita-para-formacao-do-fundeb |
 
 ## Dados.contabilidade.v1.niveisConfiguracoesAcoes
 
-Usado em 24 exemplo(s): balancete-da-despesa, balancete-da-despesa-detalhado-rj, balancete-da-despesa-rj, extrato-da-despesa, ficha-orcamentaria, quadro-de-detalhamento-de-despesa-qdd-pmpr, quadro-de-detalhamento-de-despesa-qdd-pmr, quadro-de-detalhamento-de-despesa-qdd-rj-retrato ...
+Usado em 25 exemplo(s): balancete-da-despesa, balancete-da-despesa-detalhado-rj, balancete-da-despesa-rj, componente-util-filtro-nivel-conteudo, extrato-da-despesa, ficha-orcamentaria, quadro-de-detalhamento-de-despesa-qdd-pmpr, quadro-de-detalhamento-de-despesa-qdd-pmr ...
 
 | Campo | Visto em |
 |---|---|
-| `descricao` | balancete-da-despesa, balancete-da-despesa-detalhado-rj, balancete-da-despesa-rj, extrato-da-despesa (+17) |
-| `digitos` | balancete-da-despesa, balancete-da-despesa-detalhado-rj, balancete-da-despesa-rj, extrato-da-despesa (+20) |
-| `nivel` | balancete-da-despesa, balancete-da-despesa-detalhado-rj, balancete-da-despesa-rj, extrato-da-despesa (+20) |
+| `descricao` | balancete-da-despesa, balancete-da-despesa-detalhado-rj, balancete-da-despesa-rj, componente-util-filtro-nivel-conteudo (+18) |
+| `digitos` | balancete-da-despesa, balancete-da-despesa-detalhado-rj, balancete-da-despesa-rj, componente-util-filtro-nivel-conteudo (+21) |
+| `nivel` | balancete-da-despesa, balancete-da-despesa-detalhado-rj, balancete-da-despesa-rj, componente-util-filtro-nivel-conteudo (+21) |
 | `separador` | balancete-da-despesa-detalhado-rj, balancete-da-despesa-rj, quadro-de-detalhamento-de-despesa-qdd-pmpr, quadro-de-detalhamento-de-despesa-qdd-pmr (+1) |
 
 ## Dados.contabilidade.v1.niveisOrganogramas
 
-Usado em 35 exemplo(s): anexo-02-natureza-da-despesa-segundo-as-categorias-economicas, anexo-02-natureza-da-despesa-segundo-as-categorias-economicas-relatorio, anexo-02-resumo-geral-da-despesa, anexo-04-despesas-fixadas-artigo-2o-inciso-x, anexo-05-despesa-autorizadas-e-realizadas-artigo-2o-inciso-xii, anexo-06-programa-de-trabalho-por-orgao-e-unidade-orcamentaria, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada-rj ...
+Usado em 38 exemplo(s): anexo-02-natureza-da-despesa-segundo-as-categorias-economicas, anexo-02-natureza-da-despesa-segundo-as-categorias-economicas-relatorio, anexo-02-resumo-geral-da-despesa, anexo-04-despesas-fixadas-artigo-2o-inciso-x, anexo-05-despesa-autorizadas-e-realizadas-artigo-2o-inciso-xii, anexo-06-programa-de-trabalho-por-orgao-e-unidade-orcamentaria, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada-rj ...
 
 | Campo | Visto em |
 |---|---|
 | `configuracao.id` | anexo-02-natureza-da-despesa-segundo-as-categorias-economicas, anexo-02-natureza-da-despesa-segundo-as-categorias-economicas-relatorio, anexo-02-resumo-geral-da-despesa, anexo-04-despesas-fixadas-artigo-2o-inciso-x (+4) |
-| `descricao` | balancete-bancario, balancete-da-despesa, balancete-da-despesa-detalhado-rj, balancete-da-despesa-rj (+23) |
-| `digitos` | anexo-02-natureza-da-despesa-segundo-as-categorias-economicas, anexo-02-natureza-da-despesa-segundo-as-categorias-economicas-relatorio, anexo-02-resumo-geral-da-despesa, anexo-04-despesas-fixadas-artigo-2o-inciso-x (+31) |
-| `nivel` | anexo-02-natureza-da-despesa-segundo-as-categorias-economicas, anexo-02-natureza-da-despesa-segundo-as-categorias-economicas-relatorio, anexo-02-resumo-geral-da-despesa, anexo-04-despesas-fixadas-artigo-2o-inciso-x (+31) |
+| `descricao` | balancete-bancario, balancete-da-despesa, balancete-da-despesa-detalhado-rj, balancete-da-despesa-rj (+24) |
+| `digitos` | anexo-02-natureza-da-despesa-segundo-as-categorias-economicas, anexo-02-natureza-da-despesa-segundo-as-categorias-economicas-relatorio, anexo-02-resumo-geral-da-despesa, anexo-04-despesas-fixadas-artigo-2o-inciso-x (+34) |
+| `nivel` | anexo-02-natureza-da-despesa-segundo-as-categorias-economicas, anexo-02-natureza-da-despesa-segundo-as-categorias-economicas-relatorio, anexo-02-resumo-geral-da-despesa, anexo-04-despesas-fixadas-artigo-2o-inciso-x (+33) |
+| `separador` | componente-custom-utilitarios-formatacoes-contabil, componente-utilitarios-contabil-cloud |
 
 ## Dados.contabilidade.v1.niveisRecursos
 
-Usado em 27 exemplo(s): balancete-bancario, balancete-da-despesa, balancete-da-despesa-detalhado-rj, balancete-da-despesa-rj, balancete-da-receita, balancete-dos-recursos, extrato-da-despesa, extrato-da-receita ...
+Usado em 31 exemplo(s): balancete-bancario, balancete-da-despesa, balancete-da-despesa-detalhado-rj, balancete-da-despesa-rj, balancete-da-receita, balancete-dos-recursos, componente-bth-contabil-utilitarios-auxiliar-cadastral, componente-custom-utilitarios-formatacoes-contabil ...
 
 | Campo | Visto em |
 |---|---|
-| `descricao` | balancete-bancario, balancete-da-despesa, balancete-da-despesa-detalhado-rj, balancete-da-despesa-rj (+23) |
-| `digitos` | balancete-bancario, balancete-da-despesa, balancete-da-despesa-detalhado-rj, balancete-da-despesa-rj (+23) |
-| `id` | plano-de-contas-e-ementarios |
-| `nivel` | balancete-bancario, balancete-da-despesa, balancete-da-despesa-detalhado-rj, balancete-da-despesa-rj (+23) |
-| `separador` | plano-de-contas-e-ementarios |
+| `descricao` | balancete-bancario, balancete-da-despesa, balancete-da-despesa-detalhado-rj, balancete-da-despesa-rj (+25) |
+| `digitos` | balancete-bancario, balancete-da-despesa, balancete-da-despesa-detalhado-rj, balancete-da-despesa-rj (+27) |
+| `id` | componente-bth-contabil-utilitarios-auxiliar-cadastral, plano-de-contas-e-ementarios |
+| `nivel` | balancete-bancario, balancete-da-despesa, balancete-da-despesa-detalhado-rj, balancete-da-despesa-rj (+25) |
+| `separador` | componente-bth-contabil-utilitarios-auxiliar-cadastral, componente-custom-utilitarios-formatacoes-contabil, componente-utilitarios-contabil-cloud, plano-de-contas-e-ementarios |
 
 ## Dados.contabilidade.v1.nivelConfiguracaoPlanoContas
 
-Usado em 2 exemplo(s): vdc-g22-saldos-de-contas-contabeis-invertidos-7o-nivel, vdc-rj12-contas-contabeis-vinculadas-a-contas-bancarias
+Usado em 3 exemplo(s): componente-custom-utilitarios-formatacoes-contabil, vdc-g22-saldos-de-contas-contabeis-invertidos-7o-nivel, vdc-rj12-contas-contabeis-vinculadas-a-contas-bancarias
 
 | Campo | Visto em |
 |---|---|
 | `configuracao.id` | vdc-rj12-contas-contabeis-vinculadas-a-contas-bancarias |
 | `descricao` | vdc-g22-saldos-de-contas-contabeis-invertidos-7o-nivel |
-| `digitos` | vdc-g22-saldos-de-contas-contabeis-invertidos-7o-nivel, vdc-rj12-contas-contabeis-vinculadas-a-contas-bancarias |
+| `digitos` | componente-custom-utilitarios-formatacoes-contabil, vdc-g22-saldos-de-contas-contabeis-invertidos-7o-nivel, vdc-rj12-contas-contabeis-vinculadas-a-contas-bancarias |
 | `id` | vdc-g22-saldos-de-contas-contabeis-invertidos-7o-nivel |
 | `nivel` | vdc-g22-saldos-de-contas-contabeis-invertidos-7o-nivel |
+| `separador` | componente-custom-utilitarios-formatacoes-contabil |
 
 ## Dados.contabilidade.v1.nivelNaturezaDespesa
 
-Usado em 3 exemplo(s): dados-parametros, nota-de-empenho-folha-de-pagamento, plano-de-contas-e-ementarios
+Usado em 5 exemplo(s): componente-custom-utilitarios-formatacoes-contabil, componente-utilitarios-contabil-cloud, dados-parametros, nota-de-empenho-folha-de-pagamento, plano-de-contas-e-ementarios
 
 | Campo | Visto em |
 |---|---|
 | `descricao` | plano-de-contas-e-ementarios |
-| `digitos` | dados-parametros, plano-de-contas-e-ementarios |
+| `digitos` | componente-custom-utilitarios-formatacoes-contabil, componente-utilitarios-contabil-cloud, dados-parametros, plano-de-contas-e-ementarios |
 | `id` | plano-de-contas-e-ementarios |
 | `nivel` | dados-parametros, nota-de-empenho-folha-de-pagamento, plano-de-contas-e-ementarios |
-| `separador` | dados-parametros, plano-de-contas-e-ementarios |
+| `separador` | componente-custom-utilitarios-formatacoes-contabil, componente-utilitarios-contabil-cloud, dados-parametros, plano-de-contas-e-ementarios |
 
 ## Dados.contabilidade.v1.nivelNaturezaReceita
 
-Usado em 3 exemplo(s): dados-parametros, plano-de-contas-e-ementarios, relacao-de-arrecadacao
+Usado em 5 exemplo(s): componente-custom-utilitarios-formatacoes-contabil, componente-utilitarios-contabil-cloud, dados-parametros, plano-de-contas-e-ementarios, relacao-de-arrecadacao
 
 | Campo | Visto em |
 |---|---|
 | `descricao` | plano-de-contas-e-ementarios |
-| `digitos` | dados-parametros, plano-de-contas-e-ementarios, relacao-de-arrecadacao |
+| `digitos` | componente-custom-utilitarios-formatacoes-contabil, componente-utilitarios-contabil-cloud, dados-parametros, plano-de-contas-e-ementarios (+1) |
 | `id` | plano-de-contas-e-ementarios |
 | `nivel` | dados-parametros, plano-de-contas-e-ementarios |
-| `separador` | dados-parametros, plano-de-contas-e-ementarios, relacao-de-arrecadacao |
+| `separador` | componente-custom-utilitarios-formatacoes-contabil, componente-utilitarios-contabil-cloud, dados-parametros, plano-de-contas-e-ementarios (+1) |
 
 ## Dados.contabilidade.v1.operacoesBancarias
 
-Usado em 4 exemplo(s): anexo-13-balanco-financeiro-2018, demonstrativo-dos-saldos-da-administracao-de-recursos-dfrs, quadro-demonstrativo-do-comportamento-orcamentario-e-financeiro, quadro-demonstrativo-orcamentario-e-financeiro-com-opcao-de-emitir-transferidos
+Usado em 5 exemplo(s): anexo-13-balanco-financeiro-2018, componente-utilitarios-contabil-cloud, demonstrativo-dos-saldos-da-administracao-de-recursos-dfrs, quadro-demonstrativo-do-comportamento-orcamentario-e-financeiro, quadro-demonstrativo-orcamentario-e-financeiro-com-opcao-de-emitir-transferidos
 
 | Campo | Visto em |
 |---|---|
-| `id` | anexo-13-balanco-financeiro-2018, demonstrativo-dos-saldos-da-administracao-de-recursos-dfrs, quadro-demonstrativo-orcamentario-e-financeiro-com-opcao-de-emitir-transferidos |
-| `operacaoBancaria.entidade.id` | anexo-13-balanco-financeiro-2018, demonstrativo-dos-saldos-da-administracao-de-recursos-dfrs, quadro-demonstrativo-orcamentario-e-financeiro-com-opcao-de-emitir-transferidos |
-| `operacaoBancaria.entidade.nome` | anexo-13-balanco-financeiro-2018, demonstrativo-dos-saldos-da-administracao-de-recursos-dfrs, quadro-demonstrativo-orcamentario-e-financeiro-com-opcao-de-emitir-transferidos |
-| `operacaoBancaria.exercicio.ano` | anexo-13-balanco-financeiro-2018, demonstrativo-dos-saldos-da-administracao-de-recursos-dfrs, quadro-demonstrativo-do-comportamento-orcamentario-e-financeiro, quadro-demonstrativo-orcamentario-e-financeiro-com-opcao-de-emitir-transferidos |
+| `id` | anexo-13-balanco-financeiro-2018, componente-utilitarios-contabil-cloud, demonstrativo-dos-saldos-da-administracao-de-recursos-dfrs, quadro-demonstrativo-orcamentario-e-financeiro-com-opcao-de-emitir-transferidos |
+| `operacaoBancaria.entidade.id` | anexo-13-balanco-financeiro-2018, componente-utilitarios-contabil-cloud, demonstrativo-dos-saldos-da-administracao-de-recursos-dfrs, quadro-demonstrativo-orcamentario-e-financeiro-com-opcao-de-emitir-transferidos |
+| `operacaoBancaria.entidade.nome` | anexo-13-balanco-financeiro-2018, componente-utilitarios-contabil-cloud, demonstrativo-dos-saldos-da-administracao-de-recursos-dfrs, quadro-demonstrativo-orcamentario-e-financeiro-com-opcao-de-emitir-transferidos |
+| `operacaoBancaria.exercicio.ano` | anexo-13-balanco-financeiro-2018, componente-utilitarios-contabil-cloud, demonstrativo-dos-saldos-da-administracao-de-recursos-dfrs, quadro-demonstrativo-do-comportamento-orcamentario-e-financeiro (+1) |
 | `operacaoBancaria.id` | quadro-demonstrativo-do-comportamento-orcamentario-e-financeiro, quadro-demonstrativo-orcamentario-e-financeiro-com-opcao-de-emitir-transferidos |
 | `operacaoBancaria.valor` | quadro-demonstrativo-do-comportamento-orcamentario-e-financeiro, quadro-demonstrativo-orcamentario-e-financeiro-com-opcao-de-emitir-transferidos |
 
 ## Dados.contabilidade.v1.ordenadoresDespesas
 
-Usado em 4 exemplo(s): extrato-das-prestacoes-de-contas, nota-de-anulacao-de-prestacao-de-contas-de-adiantamento-e-diaria, nota-de-prestacao-de-contas-de-adiantamento-e-diaria, pedro-c-checando-liquidacoes-do-sigfis
+Usado em 5 exemplo(s): componente-util-sigfis-funcoes-2026, extrato-das-prestacoes-de-contas, nota-de-anulacao-de-prestacao-de-contas-de-adiantamento-e-diaria, nota-de-prestacao-de-contas-de-adiantamento-e-diaria, pedro-c-checando-liquidacoes-do-sigfis
 
 | Campo | Visto em |
 |---|---|
-| `dataFinal` | extrato-das-prestacoes-de-contas, nota-de-anulacao-de-prestacao-de-contas-de-adiantamento-e-diaria, nota-de-prestacao-de-contas-de-adiantamento-e-diaria, pedro-c-checando-liquidacoes-do-sigfis |
-| `dataInicial` | extrato-das-prestacoes-de-contas, nota-de-anulacao-de-prestacao-de-contas-de-adiantamento-e-diaria, nota-de-prestacao-de-contas-de-adiantamento-e-diaria |
+| `camposAdicionais.padrao.unidade_tce` | componente-util-sigfis-funcoes-2026 |
+| `cnpj` | componente-util-sigfis-funcoes-2026 |
+| `dataFinal` | componente-util-sigfis-funcoes-2026, extrato-das-prestacoes-de-contas, nota-de-anulacao-de-prestacao-de-contas-de-adiantamento-e-diaria, nota-de-prestacao-de-contas-de-adiantamento-e-diaria (+1) |
+| `dataInicial` | componente-util-sigfis-funcoes-2026, extrato-das-prestacoes-de-contas, nota-de-anulacao-de-prestacao-de-contas-de-adiantamento-e-diaria, nota-de-prestacao-de-contas-de-adiantamento-e-diaria |
+| `id` | componente-util-sigfis-funcoes-2026 |
 | `motivo` | extrato-das-prestacoes-de-contas, nota-de-anulacao-de-prestacao-de-contas-de-adiantamento-e-diaria, nota-de-prestacao-de-contas-de-adiantamento-e-diaria |
-| `organogramaOrdenador.ordenador.cpf` | extrato-das-prestacoes-de-contas, nota-de-anulacao-de-prestacao-de-contas-de-adiantamento-e-diaria, nota-de-prestacao-de-contas-de-adiantamento-e-diaria, pedro-c-checando-liquidacoes-do-sigfis |
-| `organogramaOrdenador.ordenador.nome` | extrato-das-prestacoes-de-contas, nota-de-anulacao-de-prestacao-de-contas-de-adiantamento-e-diaria, nota-de-prestacao-de-contas-de-adiantamento-e-diaria |
+| `nome` | componente-util-sigfis-funcoes-2026 |
+| `organogramaOrdenador.ordenador.cpf` | componente-util-sigfis-funcoes-2026, extrato-das-prestacoes-de-contas, nota-de-anulacao-de-prestacao-de-contas-de-adiantamento-e-diaria, nota-de-prestacao-de-contas-de-adiantamento-e-diaria (+1) |
+| `organogramaOrdenador.ordenador.nome` | componente-util-sigfis-funcoes-2026, extrato-das-prestacoes-de-contas, nota-de-anulacao-de-prestacao-de-contas-de-adiantamento-e-diaria, nota-de-prestacao-de-contas-de-adiantamento-e-diaria |
+| `organogramaOrdenador.organograma.descricao` | componente-util-sigfis-funcoes-2026 |
 | `organogramaOrdenador.organograma.id` | extrato-das-prestacoes-de-contas, nota-de-anulacao-de-prestacao-de-contas-de-adiantamento-e-diaria, nota-de-prestacao-de-contas-de-adiantamento-e-diaria |
+| `organogramaOrdenador.organograma.numero` | componente-util-sigfis-funcoes-2026 |
 
 ## Dados.contabilidade.v1.organogramas
 
@@ -3798,11 +3894,11 @@ Usado em 17 exemplo(s): balancete-da-despesa, e-sfinge-csb-con200-relacao-de-rec
 
 ## Dados.contabilidade.v1.origensCreditosOrcamentariosVinculos
 
-Usado em 19 exemplo(s): anexo-12-balanco-orcamentario, balanco-da-execucao-orcamentaria-e-financeira, dados-suplement, decreto-de-alteracoes-orcamentarias, decreto-de-alteracoes-orcamentarias-nao-orquestrar, decreto-de-alteracoes-orcamentarias-pmr-com-minuta, decreto-de-alteracoes-orcamentarias-pmr-minuta, decreto-de-alteracoes-orcamentarias-relatorio ...
+Usado em 20 exemplo(s): anexo-12-balanco-orcamentario, balanco-da-execucao-orcamentaria-e-financeira, componente-sigein-util-contabil, dados-suplement, decreto-de-alteracoes-orcamentarias, decreto-de-alteracoes-orcamentarias-nao-orquestrar, decreto-de-alteracoes-orcamentarias-pmr-com-minuta, decreto-de-alteracoes-orcamentarias-pmr-minuta ...
 
 | Campo | Visto em |
 |---|---|
-| `creditoOrcamentario.dataSancao` | anexo-12-balanco-orcamentario, balanco-da-execucao-orcamentaria-e-financeira, dados-suplement, decreto-de-alteracoes-orcamentarias-nao-orquestrar (+8) |
+| `creditoOrcamentario.dataSancao` | anexo-12-balanco-orcamentario, balanco-da-execucao-orcamentaria-e-financeira, componente-sigein-util-contabil, dados-suplement (+9) |
 | `creditoOrcamentario.desconsideraLimite` | relacao-de-alteracoes-orcamentarias-da-despesa-rj |
 | `creditoOrcamentario.despesa.acao.descricao` | decreto-de-alteracoes-orcamentarias-pmr-minuta, decreto-de-alteracoes-orcamentarias-rj |
 | `creditoOrcamentario.despesa.acao.numero` | decreto-de-alteracoes-orcamentarias-nao-orquestrar, decreto-de-alteracoes-orcamentarias-pmr-minuta, decreto-de-alteracoes-orcamentarias-rj, relatorio-de-alteracoes-orcamentarias-por-recurso-totalizador (+1) |
@@ -3825,20 +3921,28 @@ Usado em 19 exemplo(s): anexo-12-balanco-orcamentario, balanco-da-execucao-orcam
 | `creditoOrcamentario.despesa.subfuncao.numero` | decreto-de-alteracoes-orcamentarias-pmr-minuta, decreto-de-alteracoes-orcamentarias-rj |
 | `creditoOrcamentario.exercicio.ano` | anexo-12-balanco-orcamentario, dados-suplement, vdc-g7-execucao-orcamentaria-da-despesa-saldo-fisico-versus-saldo-contabil |
 | `creditoOrcamentario.finalidade` | relacao-de-alteracoes-orcamentarias-da-despesa, relacao-de-alteracoes-orcamentarias-da-despesa-com-funcao-e-subfuncao, relacao-de-alteracoes-orcamentarias-da-despesa-quebra-por-recurso-tipo-de-alteracao-orcamentaria, relacao-de-alteracoes-orcamentarias-da-despesa-rj (+1) |
-| `creditoOrcamentario.id` | decreto-de-alteracoes-orcamentarias, decreto-de-alteracoes-orcamentarias-nao-orquestrar, decreto-de-alteracoes-orcamentarias-pmr-com-minuta, decreto-de-alteracoes-orcamentarias-pmr-minuta (+12) |
+| `creditoOrcamentario.id` | componente-sigein-util-contabil, decreto-de-alteracoes-orcamentarias, decreto-de-alteracoes-orcamentarias-nao-orquestrar, decreto-de-alteracoes-orcamentarias-pmr-com-minuta (+13) |
 | `creditoOrcamentario.situacao` | balanco-da-execucao-orcamentaria-e-financeira, relacao-de-alteracoes-orcamentarias-da-despesa-rj, situacao-da-despesa-rj |
 | `creditoOrcamentario.valor` | anexo-12-balanco-orcamentario, relacao-de-alteracoes-orcamentarias-da-despesa, relacao-de-alteracoes-orcamentarias-da-despesa-com-funcao-e-subfuncao, relacao-de-alteracoes-orcamentarias-da-despesa-quebra-por-recurso-tipo-de-alteracao-orcamentaria (+2) |
 | `creditoOrcamentario.via` | anexo-12-balanco-orcamentario, decreto-de-alteracoes-orcamentarias-nao-orquestrar, relacao-de-alteracoes-orcamentarias-da-despesa, relacao-de-alteracoes-orcamentarias-da-despesa-com-funcao-e-subfuncao (+5) |
-| `despesa.entidade.id` | decreto-de-alteracoes-orcamentarias-nao-orquestrar, relacao-de-alteracoes-orcamentarias-da-despesa, relacao-de-alteracoes-orcamentarias-da-despesa-com-funcao-e-subfuncao, relacao-de-alteracoes-orcamentarias-da-despesa-quebra-por-recurso-tipo-de-alteracao-orcamentaria (+3) |
+| `despesa.acao.numero` | componente-sigein-util-contabil |
+| `despesa.entidade.id` | componente-sigein-util-contabil, decreto-de-alteracoes-orcamentarias-nao-orquestrar, relacao-de-alteracoes-orcamentarias-da-despesa, relacao-de-alteracoes-orcamentarias-da-despesa-com-funcao-e-subfuncao (+4) |
 | `despesa.entidade.nome` | decreto-de-alteracoes-orcamentarias-nao-orquestrar, relacao-de-alteracoes-orcamentarias-da-despesa, relacao-de-alteracoes-orcamentarias-da-despesa-com-funcao-e-subfuncao, relacao-de-alteracoes-orcamentarias-da-despesa-quebra-por-recurso-tipo-de-alteracao-orcamentaria (+3) |
-| `id` | dados-suplement, decreto-de-alteracoes-orcamentarias, decreto-de-alteracoes-orcamentarias-nao-orquestrar, decreto-de-alteracoes-orcamentarias-pmr-com-minuta (+11) |
+| `despesa.funcao.numero` | componente-sigein-util-contabil |
+| `despesa.natureza.camposAdicionais.padrao.natureza_tce` | componente-sigein-util-contabil |
+| `despesa.natureza.numero` | componente-sigein-util-contabil |
+| `despesa.numero` | componente-sigein-util-contabil |
+| `despesa.organograma.numero` | componente-sigein-util-contabil |
+| `despesa.programa.numero` | componente-sigein-util-contabil |
+| `despesa.subfuncao.numero` | componente-sigein-util-contabil |
+| `id` | componente-sigein-util-contabil, dados-suplement, decreto-de-alteracoes-orcamentarias, decreto-de-alteracoes-orcamentarias-nao-orquestrar (+12) |
 | `motivo` | dados-suplement, decreto-de-alteracoes-orcamentarias, decreto-de-alteracoes-orcamentarias-pmr-com-minuta, decreto-de-alteracoes-orcamentarias-pmr-minuta (+6) |
 | `origemCreditoOrcamentarioExercicio.id` | vdc-g7-execucao-orcamentaria-da-despesa-saldo-fisico-versus-saldo-contabil |
-| `origemCreditoOrcamentarioExercicio.origemCreditoOrcamentario.descricao` | decreto-de-alteracoes-orcamentarias, decreto-de-alteracoes-orcamentarias-nao-orquestrar, decreto-de-alteracoes-orcamentarias-pmr-com-minuta, decreto-de-alteracoes-orcamentarias-pmr-minuta (+5) |
-| `origemCreditoOrcamentarioExercicio.origemCreditoOrcamentario.enquadramento` | anexo-12-balanco-orcamentario, decreto-de-alteracoes-orcamentarias, decreto-de-alteracoes-orcamentarias-pmr-com-minuta, decreto-de-alteracoes-orcamentarias-pmr-minuta (+3) |
+| `origemCreditoOrcamentarioExercicio.origemCreditoOrcamentario.descricao` | componente-sigein-util-contabil, decreto-de-alteracoes-orcamentarias, decreto-de-alteracoes-orcamentarias-nao-orquestrar, decreto-de-alteracoes-orcamentarias-pmr-com-minuta (+6) |
+| `origemCreditoOrcamentarioExercicio.origemCreditoOrcamentario.enquadramento` | anexo-12-balanco-orcamentario, componente-sigein-util-contabil, decreto-de-alteracoes-orcamentarias, decreto-de-alteracoes-orcamentarias-pmr-com-minuta (+4) |
 | `origemCreditoOrcamentarioExercicio.origemCreditoOrcamentario.id` | decreto-de-alteracoes-orcamentarias, decreto-de-alteracoes-orcamentarias-pmr-com-minuta, decreto-de-alteracoes-orcamentarias-pmr-minuta, decreto-de-alteracoes-orcamentarias-relatorio (+2) |
-| `tipo` | dados-suplement, decreto-de-alteracoes-orcamentarias, decreto-de-alteracoes-orcamentarias-pmr-com-minuta, decreto-de-alteracoes-orcamentarias-pmr-minuta (+7) |
-| `valor` | anexo-12-balanco-orcamentario, balanco-da-execucao-orcamentaria-e-financeira, dados-suplement, decreto-de-alteracoes-orcamentarias (+15) |
+| `tipo` | componente-sigein-util-contabil, dados-suplement, decreto-de-alteracoes-orcamentarias, decreto-de-alteracoes-orcamentarias-pmr-com-minuta (+8) |
+| `valor` | anexo-12-balanco-orcamentario, balanco-da-execucao-orcamentaria-e-financeira, componente-sigein-util-contabil, dados-suplement (+16) |
 
 ## Dados.contabilidade.v1.origensSolicitacoesDespesasVinculos
 
@@ -4038,15 +4142,18 @@ Usado em 37 exemplo(s): balancete-dos-recursos-antecipados-rj, dados-de-document
 
 ## Dados.contabilidade.v1.parametroEscrituracao
 
-Usado em 136 exemplo(s): 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge, 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge-2020-sc, 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge-2021-sc, 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge-2022-sc, 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge-2023-sc, 1-inscricao-de-restos-a-pagar-do-exercicio-2022-parte-1-mg, 1-inscricao-de-restos-a-pagar-do-exercicio-2023-parte-1-mg, 1-inscricao-de-restos-a-pagar-do-exercicio-2024-parte-1-rj ...
+Usado em 141 exemplo(s): 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge, 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge-2020-sc, 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge-2021-sc, 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge-2022-sc, 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge-2023-sc, 1-inscricao-de-restos-a-pagar-do-exercicio-2022-parte-1-mg, 1-inscricao-de-restos-a-pagar-do-exercicio-2023-parte-1-mg, 1-inscricao-de-restos-a-pagar-do-exercicio-2024-parte-1-rj ...
 
 | Campo | Visto em |
 |---|---|
-| `configuracao.descricao` | replicar-plano-de-contas-2020-sc |
-| `configuracao.id` | 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge, 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge-2020-sc, 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge-2021-sc, 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge-2022-sc (+132) |
+| `configuracao.descricao` | componente-util-sigfis-funcoes-2026, replicar-plano-de-contas-2020-sc |
+| `configuracao.id` | 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge, 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge-2020-sc, 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge-2021-sc, 1-encerramento-da-execucao-de-subempenhos-conta-corrente-7-empenho-e-sfinge-2022-sc (+136) |
 | `entidade.id` | anexo-14-balanco-patrimonial, anexo-14-balanco-patrimonial-relatorio, anexo-15-demonstrativo-das-variacoes-patrimoniais, anexo-15-demonstrativo-das-variacoes-patrimoniais-relatorio |
+| `equivalencia.id` | componente-sigein-util-contabil |
+| `equivalencia.mascara` | componente-sigein-util-contabil |
 | `exercicio.ano` | dados-lancamentos-de-retencoes |
 | `id` | replicar-plano-de-contas-2020-sc |
+| `valor` | componente-sigein-util-contabil |
 
 ## Dados.contabilidade.v1.parametroEscrituracaoFiscalReinf
 
@@ -4062,15 +4169,15 @@ Usado em 2 exemplo(s): efd-envio-para, efd-reinf-comprovante-anual-de-retencoes
 
 ## Dados.contabilidade.v1.parametroIntegracaoAccessToken
 
-Usado em 2 exemplo(s): inserir-nf-e-originadas-do-monitor-df-e-selecao-de-entidades, inserir-nfs-e-originadas-do-monitor-df-e-selecao-de-entidades
+Usado em 3 exemplo(s): componente-utilitarios-contabil-cloud, inserir-nf-e-originadas-do-monitor-df-e-selecao-de-entidades, inserir-nfs-e-originadas-do-monitor-df-e-selecao-de-entidades
 
 | Campo | Visto em |
 |---|---|
-| `accessToken` | inserir-nf-e-originadas-do-monitor-df-e-selecao-de-entidades, inserir-nfs-e-originadas-do-monitor-df-e-selecao-de-entidades |
-| `entidade.id` | inserir-nf-e-originadas-do-monitor-df-e-selecao-de-entidades, inserir-nfs-e-originadas-do-monitor-df-e-selecao-de-entidades |
+| `accessToken` | componente-utilitarios-contabil-cloud, inserir-nf-e-originadas-do-monitor-df-e-selecao-de-entidades, inserir-nfs-e-originadas-do-monitor-df-e-selecao-de-entidades |
+| `entidade.id` | componente-utilitarios-contabil-cloud, inserir-nf-e-originadas-do-monitor-df-e-selecao-de-entidades, inserir-nfs-e-originadas-do-monitor-df-e-selecao-de-entidades |
 | `entidade.nome` | inserir-nf-e-originadas-do-monitor-df-e-selecao-de-entidades, inserir-nfs-e-originadas-do-monitor-df-e-selecao-de-entidades |
-| `id` | inserir-nf-e-originadas-do-monitor-df-e-selecao-de-entidades, inserir-nfs-e-originadas-do-monitor-df-e-selecao-de-entidades |
-| `integracaoSistemaDestino` | inserir-nf-e-originadas-do-monitor-df-e-selecao-de-entidades, inserir-nfs-e-originadas-do-monitor-df-e-selecao-de-entidades |
+| `id` | componente-utilitarios-contabil-cloud, inserir-nf-e-originadas-do-monitor-df-e-selecao-de-entidades, inserir-nfs-e-originadas-do-monitor-df-e-selecao-de-entidades |
+| `integracaoSistemaDestino` | componente-utilitarios-contabil-cloud, inserir-nf-e-originadas-do-monitor-df-e-selecao-de-entidades, inserir-nfs-e-originadas-do-monitor-df-e-selecao-de-entidades |
 
 ## Dados.contabilidade.v1.parametroTransparencia
 
@@ -4090,28 +4197,33 @@ Usado em 9 exemplo(s): 1-executar-envio-dados-transparencia-fly, 3-gera-arquivo-
 
 ## Dados.contabilidade.v1.parametrosOrcamentarios
 
-Usado em 68 exemplo(s): 9-encerramento-da-execucao-dos-grupos-de-controle-2022-mg, 9-encerramento-da-execucao-dos-grupos-de-controle-2023-mg, 9-encerramento-da-execucao-dos-grupos-de-controle-2025-rj, 9-encerramento-da-execucao-dos-grupos-de-controle-2026-rj, anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-2018, anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj ...
+Usado em 71 exemplo(s): 9-encerramento-da-execucao-dos-grupos-de-controle-2022-mg, 9-encerramento-da-execucao-dos-grupos-de-controle-2023-mg, 9-encerramento-da-execucao-dos-grupos-de-controle-2025-rj, 9-encerramento-da-execucao-dos-grupos-de-controle-2026-rj, anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-2018, anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj ...
 
 | Campo | Visto em |
 |---|---|
+| `configFuncional.descricao` | componente-custom-utilitarios-formatacoes-contabil, componente-utilitarios-contabil-cloud |
 | `configFuncional.emUso` | dados-cadastro-funcoes, dados-cadastro-subfuncoes |
-| `configFuncional.id` | balancete-de-verificacao, dados-cadastro-funcoes, dados-cadastro-subfuncoes, plano-de-contas-e-ementarios |
-| `configNaturezaDespesa.id` | balancete-de-verificacao, dados-cadastro-elementos, dados-parametros, plano-de-contas-e-ementarios |
-| `configNaturezaReceita.id` | balancete-de-verificacao, dados-cadastro-rubrica, dados-parametros, plano-de-contas-e-ementarios (+1) |
-| `configOrganograma.id` | balancete-da-despesa, balancete-da-despesa-detalhado-rj, balancete-da-despesa-rj, balancete-de-verificacao (+25) |
+| `configFuncional.id` | balancete-de-verificacao, componente-custom-utilitarios-formatacoes-contabil, componente-utilitarios-contabil-cloud, dados-cadastro-funcoes (+2) |
+| `configNaturezaDespesa.descricao` | componente-custom-utilitarios-formatacoes-contabil, componente-utilitarios-contabil-cloud |
+| `configNaturezaDespesa.id` | balancete-de-verificacao, componente-custom-utilitarios-formatacoes-contabil, componente-utilitarios-contabil-cloud, dados-cadastro-elementos (+2) |
+| `configNaturezaReceita.descricao` | componente-custom-utilitarios-formatacoes-contabil, componente-utilitarios-contabil-cloud |
+| `configNaturezaReceita.id` | balancete-de-verificacao, componente-custom-utilitarios-formatacoes-contabil, componente-utilitarios-contabil-cloud, dados-cadastro-rubrica (+3) |
+| `configOrganograma.descricao` | componente-custom-utilitarios-formatacoes-contabil, componente-utilitarios-contabil-cloud |
+| `configOrganograma.id` | balancete-da-despesa, balancete-da-despesa-detalhado-rj, balancete-da-despesa-rj, balancete-de-verificacao (+28) |
+| `configRecurso.descricao` | componente-custom-utilitarios-formatacoes-contabil, componente-utilitarios-contabil-cloud |
 | `configRecurso.emUso` | anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-2018, anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj (+4) |
-| `configRecurso.id` | 9-encerramento-da-execucao-dos-grupos-de-controle-2022-mg, 9-encerramento-da-execucao-dos-grupos-de-controle-2023-mg, 9-encerramento-da-execucao-dos-grupos-de-controle-2025-rj, 9-encerramento-da-execucao-dos-grupos-de-controle-2026-rj (+36) |
-| `estagioEfetivacaoRetencao` | nota-de-empenho-folha-de-pagamento, relacao-da-situacao-da-despesa-e-extrato-do-credor, relacao-de-despesa-extra, relacao-de-empenho (+2) |
+| `configRecurso.id` | 9-encerramento-da-execucao-dos-grupos-de-controle-2022-mg, 9-encerramento-da-execucao-dos-grupos-de-controle-2023-mg, 9-encerramento-da-execucao-dos-grupos-de-controle-2025-rj, 9-encerramento-da-execucao-dos-grupos-de-controle-2026-rj (+39) |
+| `estagioEfetivacaoRetencao` | componente-utilitarios-contabil-cloud, nota-de-empenho-folha-de-pagamento, relacao-da-situacao-da-despesa-e-extrato-do-credor, relacao-de-despesa-extra (+3) |
 | `exercicio.ano` | 9-encerramento-da-execucao-dos-grupos-de-controle-2022-mg, 9-encerramento-da-execucao-dos-grupos-de-controle-2023-mg, 9-encerramento-da-execucao-dos-grupos-de-controle-2025-rj, 9-encerramento-da-execucao-dos-grupos-de-controle-2026-rj (+16) |
 | `id` | dados-cadastro-elementos, dados-cadastro-funcoes, dados-cadastro-orgao, dados-cadastro-programas (+6) |
 
 ## Dados.contabilidade.v1.parametrosOrcamentariosEntidades
 
-Usado em 1 exemplo(s): recibo-de-retencao-de-imposto
+Usado em 2 exemplo(s): componente-utilitarios-contabil-cloud, recibo-de-retencao-de-imposto
 
 | Campo | Visto em |
 |---|---|
-| `estagioEfetivacaoRetencao` | recibo-de-retencao-de-imposto |
+| `estagioEfetivacaoRetencao` | componente-utilitarios-contabil-cloud, recibo-de-retencao-de-imposto |
 
 ## Dados.contabilidade.v1.parcelasDividas
 
@@ -4438,7 +4550,7 @@ Usado em 2 exemplo(s): nota-de-liquidacao-com-descontos, nota-de-liquidacao-com-
 
 ## Dados.contabilidade.v1.recursos
 
-Usado em 109 exemplo(s): 9-encerramento-da-execucao-dos-grupos-de-controle-2022-mg, 9-encerramento-da-execucao-dos-grupos-de-controle-2023-mg, 9-encerramento-da-execucao-dos-grupos-de-controle-2025-rj, 9-encerramento-da-execucao-dos-grupos-de-controle-2026-rj, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada-rj, anexo-12-balanco-orcamentario-relatorio, anexo-13-balanco-financeiro ...
+Usado em 112 exemplo(s): 9-encerramento-da-execucao-dos-grupos-de-controle-2022-mg, 9-encerramento-da-execucao-dos-grupos-de-controle-2023-mg, 9-encerramento-da-execucao-dos-grupos-de-controle-2025-rj, 9-encerramento-da-execucao-dos-grupos-de-controle-2026-rj, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada-rj, anexo-12-balanco-orcamentario-relatorio, anexo-13-balanco-financeiro ...
 
 | Campo | Visto em |
 |---|---|
@@ -4532,7 +4644,7 @@ Usado em 109 exemplo(s): 9-encerramento-da-execucao-dos-grupos-de-controle-2022-
 | `desbloqueio.finalidade` | ficha-orcamentaria-modelo-especifico, ficha-orcamentaria-rj, nota-de-desbloqueio, nota-de-desbloqueio-itaguai (+3) |
 | `desbloqueio.id` | nota-de-bloqueio, nota-de-bloqueio-itaguai, nota-de-bloqueio-rj, nota-de-desbloqueio (+4) |
 | `desbloqueio.valor` | nota-de-bloqueio, nota-de-bloqueio-itaguai, nota-de-desbloqueio, nota-de-desbloqueio-itaguai (+3) |
-| `descricao` | 9-encerramento-da-execucao-dos-grupos-de-controle-2022-mg, 9-encerramento-da-execucao-dos-grupos-de-controle-2023-mg, 9-encerramento-da-execucao-dos-grupos-de-controle-2025-rj, 9-encerramento-da-execucao-dos-grupos-de-controle-2026-rj (+27) |
+| `descricao` | 9-encerramento-da-execucao-dos-grupos-de-controle-2022-mg, 9-encerramento-da-execucao-dos-grupos-de-controle-2023-mg, 9-encerramento-da-execucao-dos-grupos-de-controle-2025-rj, 9-encerramento-da-execucao-dos-grupos-de-controle-2026-rj (+28) |
 | `despesaExtra.baixa.data` | balancete-extraorcamentario |
 | `despesaExtra.id` | balancete-extraorcamentario, relacao-de-pagamentos-efetuados-rj |
 | `despesaExtra.tipo` | balancete-extraorcamentario |
@@ -4549,11 +4661,13 @@ Usado em 109 exemplo(s): 9-encerramento-da-execucao-dos-grupos-de-controle-2022-
 | `emenda.valorPrevisto` | execucao-da-despesa-de-emendas-parlamentares |
 | `entidade.id` | relacao-de-arrecadacao |
 | `entidade.nome` | relacao-de-arrecadacao |
+| `equivalencia.id` | componente-sigein-util-contabil |
+| `equivalencia.mascara` | componente-sigein-util-contabil |
 | `exercicio.ano` | dados-arrecadacoes-diario, relacao-de-arrecadacao |
-| `id` | 9-encerramento-da-execucao-dos-grupos-de-controle-2022-mg, 9-encerramento-da-execucao-dos-grupos-de-controle-2023-mg, 9-encerramento-da-execucao-dos-grupos-de-controle-2025-rj, 9-encerramento-da-execucao-dos-grupos-de-controle-2026-rj (+35) |
-| `marcadores` | anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj |
+| `id` | 9-encerramento-da-execucao-dos-grupos-de-controle-2022-mg, 9-encerramento-da-execucao-dos-grupos-de-controle-2023-mg, 9-encerramento-da-execucao-dos-grupos-de-controle-2025-rj, 9-encerramento-da-execucao-dos-grupos-de-controle-2026-rj (+37) |
+| `marcadores` | anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, componente-bth-contabil-utilitarios-auxiliar-cadastral |
 | `nivel` | anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-2018, anexo-14-balanco-patrimonial, anexo-14-balanco-patrimonial-relatorio (+1) |
-| `numero` | 9-encerramento-da-execucao-dos-grupos-de-controle-2022-mg, 9-encerramento-da-execucao-dos-grupos-de-controle-2023-mg, 9-encerramento-da-execucao-dos-grupos-de-controle-2025-rj, 9-encerramento-da-execucao-dos-grupos-de-controle-2026-rj (+40) |
+| `numero` | 9-encerramento-da-execucao-dos-grupos-de-controle-2022-mg, 9-encerramento-da-execucao-dos-grupos-de-controle-2023-mg, 9-encerramento-da-execucao-dos-grupos-de-controle-2025-rj, 9-encerramento-da-execucao-dos-grupos-de-controle-2026-rj (+42) |
 | `numeroFormatado` | anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-2018, anexo-14-balanco-patrimonial, anexo-14-balanco-patrimonial-relatorio (+7) |
 | `numeroFormatadoReduzido` | anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-2018, anexo-14-balanco-patrimonial, anexo-14-balanco-patrimonial-relatorio |
 | `operacaoBancaria.data` | quadro-demonstrativo-orcamentario-e-financeiro-com-opcao-de-emitir-transferidos |
@@ -4672,9 +4786,10 @@ Usado em 109 exemplo(s): 9-encerramento-da-execucao-dos-grupos-de-controle-2022-
 | `recursoArrecadacao.recurso.id` | nota-de-anulacao-de-arrecadacao |
 | `recursoArrecadacao.recurso.numero` | nota-de-anulacao-de-arrecadacao |
 | `recursoArrecadacao.valor` | nota-de-anulacao-de-arrecadacao |
-| `recursoSuperavitFinanceiro.descricao` | relacao-de-despesas-a-pagar-por-ordem-cronologica, vdc-g16-cadastros-de-recursos-de-sf-superavit-financeiro-inconsistentes |
-| `recursoSuperavitFinanceiro.id` | balancete-dos-recursos, integridade-da-escrituracao-das-disponibilidades-de-fontes-de-recursos-dfrs, previsao-e-execucao-da-receita-e-da-despesa, relacao-de-despesas-a-pagar-por-ordem-cronologica (+2) |
-| `recursoSuperavitFinanceiro.numero` | balancete-dos-recursos, integridade-da-escrituracao-das-disponibilidades-de-fontes-de-recursos-dfrs, previsao-e-execucao-da-receita-e-da-despesa, relacao-de-despesas-a-pagar-por-ordem-cronologica (+2) |
+| `recursoSuperavitFinanceiro.descricao` | componente-bth-contabil-utilitarios-auxiliar-cadastral, relacao-de-despesas-a-pagar-por-ordem-cronologica, vdc-g16-cadastros-de-recursos-de-sf-superavit-financeiro-inconsistentes |
+| `recursoSuperavitFinanceiro.id` | balancete-dos-recursos, componente-bth-contabil-utilitarios-auxiliar-cadastral, integridade-da-escrituracao-das-disponibilidades-de-fontes-de-recursos-dfrs, previsao-e-execucao-da-receita-e-da-despesa (+3) |
+| `recursoSuperavitFinanceiro.marcadores` | componente-bth-contabil-utilitarios-auxiliar-cadastral |
+| `recursoSuperavitFinanceiro.numero` | balancete-dos-recursos, componente-bth-contabil-utilitarios-auxiliar-cadastral, integridade-da-escrituracao-das-disponibilidades-de-fontes-de-recursos-dfrs, previsao-e-execucao-da-receita-e-da-despesa (+3) |
 | `recursoSuperavitFinanceiro.numeroFormatado` | balancete-dos-recursos, integridade-da-escrituracao-das-disponibilidades-de-fontes-de-recursos-dfrs, previsao-e-execucao-da-receita-e-da-despesa, relacao-de-despesas-a-pagar-por-ordem-cronologica (+1) |
 | `recursoSuperavitFinanceiro.recursoSuperavitFinanceiroAutomatico` | dados-especificacao-tce |
 | `recursoSuperavitFinanceiro.superavitFinanceiro` | balancete-dos-recursos, integridade-da-escrituracao-das-disponibilidades-de-fontes-de-recursos-dfrs, previsao-e-execucao-da-receita-e-da-despesa, relacao-de-excesso-de-arrecadacao |
@@ -4709,9 +4824,9 @@ Usado em 109 exemplo(s): 9-encerramento-da-execucao-dos-grupos-de-controle-2022-
 | `retencaoVinculo.retencaoExercicio.retencao.descricao` | extrato-de-retencoes-consignacoes-entradas-e-saidas |
 | `retencaoVinculo.retencaoExercicio.retencao.pagamentoAntecipado` | extrato-de-retencoes-consignacoes-entradas-e-saidas |
 | `retencaoVinculo.retencaoExercicio.retencao.tipo` | extrato-de-retencoes-consignacoes-entradas-e-saidas |
-| `superavitFinanceiro` | balancete-da-receita, balancete-dos-recursos, boletim-da-movimentacao-geral, extrato-extraorcamentario (+12) |
-| `tipo` | 9-encerramento-da-execucao-dos-grupos-de-controle-2022-mg, 9-encerramento-da-execucao-dos-grupos-de-controle-2023-mg, 9-encerramento-da-execucao-dos-grupos-de-controle-2025-rj, 9-encerramento-da-execucao-dos-grupos-de-controle-2026-rj (+24) |
-| `valor` | nota-de-anulacao-de-arrecadacao, relacao-de-arrecadacao |
+| `superavitFinanceiro` | balancete-da-receita, balancete-dos-recursos, boletim-da-movimentacao-geral, componente-bth-contabil-utilitarios-auxiliar-cadastral (+13) |
+| `tipo` | 9-encerramento-da-execucao-dos-grupos-de-controle-2022-mg, 9-encerramento-da-execucao-dos-grupos-de-controle-2023-mg, 9-encerramento-da-execucao-dos-grupos-de-controle-2025-rj, 9-encerramento-da-execucao-dos-grupos-de-controle-2026-rj (+25) |
+| `valor` | componente-sigein-util-contabil, nota-de-anulacao-de-arrecadacao, relacao-de-arrecadacao |
 
 ## Dados.contabilidade.v1.recursosClassificacaoAnulacaoDespesaExtra
 
@@ -4805,7 +4920,7 @@ Usado em 2 exemplo(s): relacao-de-comprovantes-do-efd-reinf-relatorio, relacao-d
 
 ## Dados.contabilidade.v1.registroContabil
 
-Usado em 42 exemplo(s): conta-correntes-saldos-abertura-siconfi-2019-sc, conta-correntes-saldos-abertura-siconfi-2020-sc, conta-correntes-saldos-abertura-siconfi-2021-sc, conta-correntes-saldos-abertura-siconfi-2022-sc, conta-correntes-saldos-abertura-siconfi-2023-sc, conta-correntes-saldos-abertura-siconfi-2024-sc, conta-correntes-saldos-iniciais-siconfi, conta-correntes-saldos-iniciais-siconfi-2019-sc ...
+Usado em 43 exemplo(s): componente-rgf-anexo1-2026, conta-correntes-saldos-abertura-siconfi-2019-sc, conta-correntes-saldos-abertura-siconfi-2020-sc, conta-correntes-saldos-abertura-siconfi-2021-sc, conta-correntes-saldos-abertura-siconfi-2022-sc, conta-correntes-saldos-abertura-siconfi-2023-sc, conta-correntes-saldos-abertura-siconfi-2024-sc, conta-correntes-saldos-iniciais-siconfi ...
 
 | Campo | Visto em |
 |---|---|
@@ -4813,12 +4928,12 @@ Usado em 42 exemplo(s): conta-correntes-saldos-abertura-siconfi-2019-sc, conta-c
 | `configuracao.id` | vdc-rj5-superavit-controle-versus-superavit-financeiro, vdc-sc1-con200-superavit-controle-versus-superavit-financeiro, vdc-sc2-con600-entradas-e-saidas-versus-superavit-financeiro |
 | `conta.descricao` | conta-correntes-saldos-abertura-siconfi-2019-sc, conta-correntes-saldos-abertura-siconfi-2020-sc, conta-correntes-saldos-abertura-siconfi-2021-sc, conta-correntes-saldos-abertura-siconfi-2022-sc (+20) |
 | `conta.id` | conta-correntes-saldos-abertura-siconfi-2019-sc, conta-correntes-saldos-abertura-siconfi-2020-sc, conta-correntes-saldos-abertura-siconfi-2021-sc, conta-correntes-saldos-abertura-siconfi-2022-sc (+25) |
-| `conta.mascara` | conta-correntes-saldos-abertura-siconfi-2019-sc, conta-correntes-saldos-abertura-siconfi-2020-sc, conta-correntes-saldos-abertura-siconfi-2021-sc, conta-correntes-saldos-abertura-siconfi-2022-sc (+25) |
+| `conta.mascara` | componente-rgf-anexo1-2026, conta-correntes-saldos-abertura-siconfi-2019-sc, conta-correntes-saldos-abertura-siconfi-2020-sc, conta-correntes-saldos-abertura-siconfi-2021-sc (+26) |
 | `conta.mascaraFormatada` | conta-correntes-saldos-abertura-siconfi-2019-sc, conta-correntes-saldos-abertura-siconfi-2020-sc, conta-correntes-saldos-abertura-siconfi-2021-sc, conta-correntes-saldos-abertura-siconfi-2022-sc (+19) |
 | `conta.mascaraReduzida` | conta-correntes-saldos-abertura-siconfi-2019-sc, conta-correntes-saldos-abertura-siconfi-2020-sc, conta-correntes-saldos-abertura-siconfi-2021-sc, conta-correntes-saldos-abertura-siconfi-2022-sc (+14) |
 | `conta.mascaraReduzidaFormatada` | conta-correntes-saldos-abertura-siconfi-2019-sc, conta-correntes-saldos-abertura-siconfi-2020-sc, conta-correntes-saldos-abertura-siconfi-2021-sc, conta-correntes-saldos-abertura-siconfi-2022-sc (+13) |
 | `conta.nivel` | conta-correntes-saldos-abertura-siconfi-2019-sc, conta-correntes-saldos-abertura-siconfi-2020-sc, conta-correntes-saldos-abertura-siconfi-2021-sc, conta-correntes-saldos-abertura-siconfi-2022-sc (+13) |
-| `conta.tipo` | conta-correntes-saldos-abertura-siconfi-2019-sc, conta-correntes-saldos-abertura-siconfi-2020-sc, conta-correntes-saldos-abertura-siconfi-2021-sc, conta-correntes-saldos-abertura-siconfi-2022-sc (+17) |
+| `conta.tipo` | componente-rgf-anexo1-2026, conta-correntes-saldos-abertura-siconfi-2019-sc, conta-correntes-saldos-abertura-siconfi-2020-sc, conta-correntes-saldos-abertura-siconfi-2021-sc (+18) |
 | `contasCorrentes.chaveContaCorrente` | vdc-g10-saldo-bancario-fisico-versus-saldo-bancario-contabil, vdc-g13-saldo-extraorcamentario-de-obrigacoes-fisico-versus-contabil, vdc-g14-saldo-extraorcamentario-de-pagamentos-antecipados-fisico-versus-contabil, vdc-g15-execucao-orcamentaria-da-receita-saldo-fisico-versus-saldo-contabil (+6) |
 | `contasCorrentes.componentes.posicao` | relatorio-de-lancamento-contabil, relatorio-de-lancamento-contabil-rj, vdc-g10-saldo-bancario-fisico-versus-saldo-bancario-contabil, vdc-g13-saldo-extraorcamentario-de-obrigacoes-fisico-versus-contabil (+8) |
 | `contasCorrentes.componentes.propriedade` | relatorio-de-lancamento-contabil, relatorio-de-lancamento-contabil-rj, vdc-g10-saldo-bancario-fisico-versus-saldo-bancario-contabil, vdc-g13-saldo-extraorcamentario-de-obrigacoes-fisico-versus-contabil (+8) |
@@ -4827,7 +4942,7 @@ Usado em 42 exemplo(s): conta-correntes-saldos-abertura-siconfi-2019-sc, conta-c
 | `contasCorrentes.lote` | relatorio-de-lancamento-contabil, relatorio-de-lancamento-contabil-rj, vdc-g10-saldo-bancario-fisico-versus-saldo-bancario-contabil, vdc-g13-saldo-extraorcamentario-de-obrigacoes-fisico-versus-contabil (+9) |
 | `contasCorrentes.tipo` | relatorio-de-lancamento-contabil, relatorio-de-lancamento-contabil-rj, vdc-g10-saldo-bancario-fisico-versus-saldo-bancario-contabil, vdc-g13-saldo-extraorcamentario-de-obrigacoes-fisico-versus-contabil (+9) |
 | `contasCorrentes.valor` | relatorio-de-lancamento-contabil, relatorio-de-lancamento-contabil-rj, vdc-g10-saldo-bancario-fisico-versus-saldo-bancario-contabil, vdc-g13-saldo-extraorcamentario-de-obrigacoes-fisico-versus-contabil (+9) |
-| `data` | dados-de-transferencias, dados-lancamentos-de-retencoes, exportar-saldos-para-prefeitura, gerar-arquivo-siconfi-msc-2022 (+22) |
+| `data` | componente-rgf-anexo1-2026, dados-de-transferencias, dados-lancamentos-de-retencoes, exportar-saldos-para-prefeitura (+23) |
 | `documento.documentoEscrituracaoId` | livro-diario, livro-diario-paisagem, relatorio-de-lancamento-contabil, relatorio-de-lancamento-contabil-rj (+8) |
 | `documento.documentoEscrituracaoNumeroControle` | livro-diario, livro-diario-paisagem, relatorio-de-conferencia-com-almoxarifado, relatorio-de-conferencia-com-almoxarifado-fms-resende (+7) |
 | `documento.documentoOrigemId` | livro-diario, livro-diario-paisagem, relatorio-de-conferencia-com-almoxarifado, relatorio-de-conferencia-com-almoxarifado-fms-resende (+10) |
@@ -4844,10 +4959,10 @@ Usado em 42 exemplo(s): conta-correntes-saldos-abertura-siconfi-2019-sc, conta-c
 | `exercicio.ano` | vdc-g10-saldo-bancario-fisico-versus-saldo-bancario-contabil, vdc-g13-saldo-extraorcamentario-de-obrigacoes-fisico-versus-contabil, vdc-g14-saldo-extraorcamentario-de-pagamentos-antecipados-fisico-versus-contabil, vdc-g15-execucao-orcamentaria-da-receita-saldo-fisico-versus-saldo-contabil (+4) |
 | `historico` | dados-de-transferencias, exportar-saldos-para-prefeitura, livro-razao, livro-razao-rj (+18) |
 | `id` | gerar-arquivo-siconfi-msc-2022, relatorio-de-conferencia-com-almoxarifado, relatorio-de-conferencia-com-almoxarifado-fms-resende, relatorio-de-conferencia-com-farmacia-fms-resende (+10) |
-| `identificacao` | dados-lancamentos-de-retencoes, gerar-arquivo-siconfi-msc-2022, livro-razao, livro-razao-rj (+14) |
+| `identificacao` | componente-rgf-anexo1-2026, dados-lancamentos-de-retencoes, gerar-arquivo-siconfi-msc-2022, livro-razao (+15) |
 | `registroContabilId` | dados-de-transferencias, exportar-saldos-para-prefeitura, livro-razao, livro-razao-rj (+9) |
-| `tipo` | dados-de-transferencias, dados-lancamentos-de-retencoes, exportar-saldos-para-prefeitura, gerar-arquivo-siconfi-msc-2022 (+22) |
-| `valor` | dados-de-transferencias, dados-lancamentos-de-retencoes, exportar-saldos-para-prefeitura, gerar-arquivo-siconfi-msc-2022 (+22) |
+| `tipo` | componente-rgf-anexo1-2026, dados-de-transferencias, dados-lancamentos-de-retencoes, exportar-saldos-para-prefeitura (+23) |
+| `valor` | componente-rgf-anexo1-2026, dados-de-transferencias, dados-lancamentos-de-retencoes, exportar-saldos-para-prefeitura (+23) |
 
 ## Dados.contabilidade.v1.registrosExtratoDespesas
 
@@ -4902,6 +5017,29 @@ Usado em 4 exemplo(s): balancete-dos-recursos, extrato-da-receita, vdc-g15-execu
 | `tipoRegistroDetalhamento` | balancete-dos-recursos, extrato-da-receita, vdc-g15-execucao-orcamentaria-da-receita-saldo-fisico-versus-saldo-contabil, vdc-g23-verifica-deducao-de-20-da-receita-para-formacao-do-fundeb |
 | `valor` | balancete-dos-recursos, extrato-da-receita, vdc-g15-execucao-orcamentaria-da-receita-saldo-fisico-versus-saldo-contabil, vdc-g23-verifica-deducao-de-20-da-receita-para-formacao-do-fundeb |
 
+## Dados.contabilidade.v1.relacionamentoContaContabil
+
+Usado em 1 exemplo(s): componente-bth-contabil-utilitarios-encerramento-inicio
+
+| Campo | Visto em |
+|---|---|
+| `anoExercicio` | componente-bth-contabil-utilitarios-encerramento-inicio |
+| `configuracaoPlanoContasDestino.id` | componente-bth-contabil-utilitarios-encerramento-inicio |
+| `contaDestino.descricao` | componente-bth-contabil-utilitarios-encerramento-inicio |
+| `contaDestino.id` | componente-bth-contabil-utilitarios-encerramento-inicio |
+| `contaDestino.mascara` | componente-bth-contabil-utilitarios-encerramento-inicio |
+| `contaDestino.mascaraFormatada` | componente-bth-contabil-utilitarios-encerramento-inicio |
+| `contaDestino.mascaraFormatadaReduzida` | componente-bth-contabil-utilitarios-encerramento-inicio |
+| `contaDestino.nivel` | componente-bth-contabil-utilitarios-encerramento-inicio |
+| `contaDestino.tipo` | componente-bth-contabil-utilitarios-encerramento-inicio |
+| `contaOrigem.descricao` | componente-bth-contabil-utilitarios-encerramento-inicio |
+| `contaOrigem.mascara` | componente-bth-contabil-utilitarios-encerramento-inicio |
+| `contaOrigem.mascaraFormatada` | componente-bth-contabil-utilitarios-encerramento-inicio |
+| `contaOrigem.mascaraFormatadaReduzida` | componente-bth-contabil-utilitarios-encerramento-inicio |
+| `contaOrigem.nivel` | componente-bth-contabil-utilitarios-encerramento-inicio |
+| `contaOrigem.tipo` | componente-bth-contabil-utilitarios-encerramento-inicio |
+| `entidade` | componente-bth-contabil-utilitarios-encerramento-inicio |
+
 ## Dados.contabilidade.v1.relacionamentoDespesaEventoFolha
 
 Usado em 1 exemplo(s): consulta-movimentacao-de-recursos-para-exclusao
@@ -4936,19 +5074,20 @@ Usado em 1 exemplo(s): relacao-da-situacao-da-despesa-e-extrato-do-credor
 
 ## Dados.contabilidade.v1.relacionamentoRecurso
 
-Usado em 9 exemplo(s): anexo-13-balanco-financeiro, balancete-da-despesa, conta-correntes-saldos-iniciais-siconfi, custom-pcg-deliberacao-285-modelo-10-demonstrativo-da-disponibilidade-de-caixa-e-dos-restos-a-pagar, nota-de-liquidacao-pmp, nota-de-liquidacao-pmr-descontinuado, nota-de-liquidacao-rj, relacionamento-de-para-de-recursos ...
+Usado em 10 exemplo(s): anexo-13-balanco-financeiro, balancete-da-despesa, componente-bth-contabil-utilitarios-encerramento-inicio, conta-correntes-saldos-iniciais-siconfi, custom-pcg-deliberacao-285-modelo-10-demonstrativo-da-disponibilidade-de-caixa-e-dos-restos-a-pagar, nota-de-liquidacao-pmp, nota-de-liquidacao-pmr-descontinuado, nota-de-liquidacao-rj ...
 
 | Campo | Visto em |
 |---|---|
-| `id` | conta-correntes-saldos-iniciais-siconfi, nota-de-liquidacao-pmp, nota-de-liquidacao-pmr-descontinuado, nota-de-liquidacao-rj (+1) |
+| `id` | componente-bth-contabil-utilitarios-encerramento-inicio, conta-correntes-saldos-iniciais-siconfi, nota-de-liquidacao-pmp, nota-de-liquidacao-pmr-descontinuado (+2) |
 | `recursoDestino.descricao` | balancete-da-despesa, custom-pcg-deliberacao-285-modelo-10-demonstrativo-da-disponibilidade-de-caixa-e-dos-restos-a-pagar, nota-de-liquidacao-pmp, nota-de-liquidacao-pmr-descontinuado (+3) |
 | `recursoDestino.id` | balancete-da-despesa, conta-correntes-saldos-iniciais-siconfi, nota-de-liquidacao-pmp, nota-de-liquidacao-pmr-descontinuado (+3) |
-| `recursoDestino.numero` | anexo-13-balanco-financeiro, balancete-da-despesa, conta-correntes-saldos-iniciais-siconfi, custom-pcg-deliberacao-285-modelo-10-demonstrativo-da-disponibilidade-de-caixa-e-dos-restos-a-pagar (+5) |
+| `recursoDestino.numero` | anexo-13-balanco-financeiro, balancete-da-despesa, componente-bth-contabil-utilitarios-encerramento-inicio, conta-correntes-saldos-iniciais-siconfi (+6) |
 | `recursoDestino.superavitFinanceiro` | relacionamento-de-para-de-recursos |
 | `recursoDestino.tipo` | custom-pcg-deliberacao-285-modelo-10-demonstrativo-da-disponibilidade-de-caixa-e-dos-restos-a-pagar, nota-de-liquidacao-pmp, nota-de-liquidacao-pmr-descontinuado, nota-de-liquidacao-rj (+1) |
+| `recursoOrigem.configuracao.id` | componente-bth-contabil-utilitarios-encerramento-inicio |
 | `recursoOrigem.descricao` | balancete-da-despesa, nota-de-liquidacao-pmp, nota-de-liquidacao-pmr-descontinuado, nota-de-liquidacao-rj (+2) |
 | `recursoOrigem.id` | balancete-da-despesa, nota-de-liquidacao-pmp, nota-de-liquidacao-pmr-descontinuado, nota-de-liquidacao-rj (+2) |
-| `recursoOrigem.numero` | anexo-13-balanco-financeiro, balancete-da-despesa, conta-correntes-saldos-iniciais-siconfi, nota-de-liquidacao-pmp (+4) |
+| `recursoOrigem.numero` | anexo-13-balanco-financeiro, balancete-da-despesa, componente-bth-contabil-utilitarios-encerramento-inicio, conta-correntes-saldos-iniciais-siconfi (+5) |
 | `recursoOrigem.superavitFinanceiro` | relacionamento-de-para-de-recursos |
 | `recursoOrigem.tipo` | nota-de-liquidacao-pmp, nota-de-liquidacao-pmr-descontinuado, nota-de-liquidacao-rj, versao-em-lote-nota-de-liquidacao-pmp |
 
@@ -5371,13 +5510,13 @@ Usado em 5 exemplo(s): nota-de-anulacao-de-subempenho, nota-de-empenho-com-no-da
 
 ## Dados.contabilidade.v1.subfuncao
 
-Usado em 2 exemplo(s): dados-cadastro-subfuncoes, exportar-saldos-para-prefeitura
+Usado em 3 exemplo(s): componente-bth-contabil-utilitarios-auxiliar-cadastral, dados-cadastro-subfuncoes, exportar-saldos-para-prefeitura
 
 | Campo | Visto em |
 |---|---|
-| `descricao` | dados-cadastro-subfuncoes, exportar-saldos-para-prefeitura |
-| `id` | exportar-saldos-para-prefeitura |
-| `numero` | dados-cadastro-subfuncoes, exportar-saldos-para-prefeitura |
+| `descricao` | componente-bth-contabil-utilitarios-auxiliar-cadastral, dados-cadastro-subfuncoes, exportar-saldos-para-prefeitura |
+| `id` | componente-bth-contabil-utilitarios-auxiliar-cadastral, exportar-saldos-para-prefeitura |
+| `numero` | componente-bth-contabil-utilitarios-auxiliar-cadastral, dados-cadastro-subfuncoes, exportar-saldos-para-prefeitura |
 
 ## Dados.contabilidade.v1.telefones
 
@@ -5506,11 +5645,11 @@ Usado em 2 exemplo(s): despesas-em-aberto-por-data-de-vencimento, liquidacoes-em
 
 ## Dados.contabilidade.v1.vinculoContaContabil
 
-Usado em 2 exemplo(s): vdc-rj12-contas-contabeis-vinculadas-a-contas-bancarias, vdc-rj4-saldo-fisico-de-consignacao-versus-saldo-contabil
+Usado em 4 exemplo(s): componente-sigein-util-contabil, componente-util-sigfis-funcoes-2026, vdc-rj12-contas-contabeis-vinculadas-a-contas-bancarias, vdc-rj4-saldo-fisico-de-consignacao-versus-saldo-contabil
 
 | Campo | Visto em |
 |---|---|
-| `mascara` | vdc-rj12-contas-contabeis-vinculadas-a-contas-bancarias, vdc-rj4-saldo-fisico-de-consignacao-versus-saldo-contabil |
+| `mascara` | componente-sigein-util-contabil, componente-util-sigfis-funcoes-2026, vdc-rj12-contas-contabeis-vinculadas-a-contas-bancarias, vdc-rj4-saldo-fisico-de-consignacao-versus-saldo-contabil |
 
 ## Dados.contabilidade.v1.vinculoOrganogramaRelacionamentoDespesaEventoFolha
 

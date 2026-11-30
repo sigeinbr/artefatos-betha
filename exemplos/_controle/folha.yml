@@ -7,9 +7,11 @@ extraidos:
   04d29dd4-a7e7-4d9c-a8a6-78f5e6280aa1: implantacao-migrar-formulas-dos-eventos
   05355890-1eea-46fd-b629-95f3cc8239ca: declaracao-de-tempo-de-contribuicao-rj
   062e33e3-71ca-4b21-bcfc-9991dd589c33: relatorio-de-verbas-rescisorias-rj
+  06e70477-26fc-4729-ac01-a34e234e8f09: componente-utilitario-parametro
   0b7cdb5e-030a-4e77-bdba-d1042d7167a5: relatorio-de-liquidos-pensionista-judicial-rj
   0bee26ab-8703-4dde-96ea-22c457e65e7a: dirf
   0d393aab-e4a2-482e-8929-ad2a805c1a8c: 02-qualificacao-cadastral-retorno
+  0d7d335e-c05b-4795-930c-3c095a14edc6: componente-commons-sefip
   0eaf968d-49c3-435d-8852-6554fa6e82cf: relacao-de-admitidos-e-demitidos-no-mes
   0f2f8380-1c83-413c-9abd-cdea9387f515: relatorio-de-logs-de-calculos-modelo-da-listagem-de-folhas
   0f794d2f-ac92-4a98-854c-f76be79275e8: guia-de-previdencia-municipal-rj
@@ -17,7 +19,9 @@ extraidos:
   12f8b75b-41cf-40c0-b456-8916e636c010: relatorio-de-extrato-mensal-da-folha-sem-eventos-informativos
   13283e85-b888-4ebe-8371-c0ee83057dcf: sicoprev-rio-previdencia-rj
   132a2627-6fcd-49af-833d-f55425bd706e: declaracao-de-investidura-com-averbacao-rj
+  133686a2-a437-4958-a4be-0cde4282641c: componente-portal-gestor-comunicacao
   14615e60-2460-4f2b-979a-3492787a12dc: relatorio-de-niveis-salariais-rj
+  1491cc02-fec7-49a8-a671-39bc89b088eb: componente-commons-esocial
   1654c0eb-7f74-4474-a14a-b37492b6f1f5: arquivos-atuariais-2026-previdencia-progetec-iprevi
   16905939-2666-4bd2-8e4d-592111136d0e: contracheque-rj
   185ce485-e15b-4ea3-beab-ed8bb15c128e: relatorio-acompanhamento-de-decimo-terceiro-salario
@@ -32,6 +36,7 @@ extraidos:
   2104d233-3802-45b8-8208-dee5d0d4abdc: arquivo-credito-em-conta-santander-versao-2005-v060
   216fe3e7-5f44-4bed-b8d0-60ba9edab760: relatorio-de-niveis-salariais-rj-protec
   21d7c7fe-f138-4a03-aa25-76e91f191f07: relatorio-de-requerimentos-e-solicitacoes-de-beneficio-por-incapacidade
+  226e1b46-3ab5-4a26-ae81-d58b32fbef03: componente-dados-cadastrais-service
   2394a825-538a-44f9-b0a1-c14befabe17b: folha-individual-de-ponto
   2401ee96-6c47-42b4-9e53-6aa5f2cf030e: relacao-das-bases-de-calculo
   260fa3c5-822b-44a6-aca4-58b7922beaf0: listagem-de-efetivos-cargo-comissionado
@@ -54,6 +59,7 @@ extraidos:
   358e7f0e-7dac-441b-b3cc-8a5e3aa450c6: relatorio-de-alteracoes-de-cargos
   36065735-d31f-4ef9-90f4-9e637812c7a8: arquivo-rais
   378002f7-bf40-41f6-8d0b-7fdb772ef0c3: relatorio-fgts-esocial
+  397aae07-59e3-4c13-91a9-465ffc4b106c: componente-utils-object
   3bbe5223-d5a8-448a-bdbb-9f506d331db5: arquivos-atuariais-2020-base-gov
   3cdcf689-c935-4297-9ca1-f2e9c27c110b: informar-periodo-de-ferias-faltando-manual-rj
   3d5ef82e-c76d-4e24-ace1-3f4535ba5c43: relatorio-de-pessoas-fisicas
@@ -67,6 +73,7 @@ extraidos:
   444b837c-a9cc-4f0e-893f-c946d95b457e: 1-8-ficha-cadastral-funcional-pessoal-rj
   446459bb-12cb-45eb-8253-8e0dc03426bd: itaguai-relacao-de-salario-de-contribuicao-servidor-contratado-ou-comissionado
   448d4c26-f110-4bb2-ab95-950b61b5338a: resumo-da-folha-para-empenho-por-funcionario-rj
+  4570dde8-1ce7-483a-a5c4-78d14e6acef7: componente-minha-folha-comunicacao
   4605e687-4542-4fcf-a2d2-cb55f3bd5224: relatorio-de-escala-de-ferias
   47534bbe-599a-48ce-97c0-726446635e79: custom-resolucao-de-ferias-relatorio
   47f29ea0-dd1c-4c2d-a01c-5989bb567d7d: relatorio-de-resumo-mensal-da-folha-rj
@@ -104,6 +111,7 @@ extraidos:
   5c0eadb4-4ba0-4118-9db3-4194ac09b8aa: relacao-mensal-de-bases-da-assistencia-previdencia-municipal-fundo-financeiro
   5c976e6e-72bc-42d2-b4cf-38020be48a71: relatorio-de-liquidos-da-folha-rj-2
   5d428293-954f-43a4-8c07-399550fd0c86: relatorio-de-recibo-de-pagamento-rj
+  5db7683a-5f83-4dd1-b621-3f8729e0dcc8: componente-assinaturas-tabelas-auxiliares
   5f6e4b1d-640b-4757-883a-f4802652fde2: relacao-das-remuneracoes-de-contribuicoes-anexo-xxiii-da-in-128-2022
   5fa4e0b2-220a-4c66-b419-5795dd558bba: verificacao-do-periodo-aquisitivo-concomitante
   5fbb0535-6f56-4ff6-b402-2cd083e838a5: relatorio-de-listagem-de-matriculas
@@ -114,7 +122,9 @@ extraidos:
   62af2430-2ba7-42c2-adc6-0fa26c21f1b7: relatorio-espelho-demonstrativo-da-folha-de-pagamento-analitico-itaguai
   63ef2e5f-f738-4cdf-a88b-d8c641670100: relatorio-de-permissoes
   649ff8f3-103f-4775-aa46-7abcd7888716: relatorio-de-pagamentos-anteriores-rra
+  657d12be-da93-48e5-ae92-837ca63bd2c4: componente-rais-utils
   661d0873-a6fc-4a15-a3d0-b47ff5f36dd1: importacao-de-lancamentos-de-variaveis-rj
+  66eef963-39e9-4adf-8ea3-9c226a742013: componente-importacao-lancamento-evento
   67a33225-56c8-4a30-9c0d-534be0b5ae98: relatorio-de-periodo-aquisitivo-de-ferias
   67e6b3d0-df2b-4aa8-831c-1c39cf499c6b: relatorio-do-retorno-da-qualificacao-cadastral
   696069a9-4511-44f9-9a07-b23c20c3fbce: termo-aditivo-lei-no-4-084-2023-pa-no-4598-2026
@@ -123,6 +133,7 @@ extraidos:
   6ae76370-f628-4f8f-b899-272051e82c19: relatorio-de-recibo-de-pagamento-modelo-da-listagem-de-folhas
   6b06765c-4f3c-45c6-9e33-d261de289cc8: relatorio-de-resumo-da-folha-por-funcionario
   6b598517-8d5d-4445-9c09-94cc53a3567d: relatorio-de-escala-de-ferias-avanca-pagina
+  6e0e34b1-515e-4cf7-a05a-ed4559d0a783: componente-utilitarios-folha
   6e1c9525-3b40-4d8f-b3dd-6e4371803a65: termo-aditivo-lei-no-4-084-2023
   6e8a4563-3738-478b-9b68-f176fb0082bf: e-sfinge-online-resumo-de-proventos-e-descontos
   6ec01c4b-a535-49cc-8a66-97b4cf17d4c1: ficha-financeira
@@ -143,6 +154,7 @@ extraidos:
   7c8a4244-2518-4013-aa76-1a6e472fd137: z-fora-de-mercado-relatorio-da-ficha-cadastral-com-foto
   7e22ac44-f2a8-480b-bfde-a5304078c1cf: relatorio-de-provisoes-modelo-detalhado
   804294ef-2df2-46e1-a561-da193ee51420: termo-de-contrato-de-trabalho-lei-no-4-330-2026
+  81d9d973-bd82-4637-b25a-6402d169e728: componente-dirf-folhas
   83a394fa-eb58-4963-93e5-2e8df432cf9b: arquivo-de-credito-em-banco-banco-do-brasil-240-v08-8-beneficiario-oficial
   83f29fce-b9a8-4d95-832b-656ed505205f: conferencia-esocial-x-folha-cloud-eventos-rj
   89793aec-73b8-4edb-bd7b-780fc58e8821: relatorio-comparativo-folha-x-esocial-s-5002
@@ -169,8 +181,10 @@ extraidos:
   994e8c0a-3e4d-4f56-9b68-8b4b67cf5dd0: listagem-de-funcionarios-dinamica-modelo-2
   9aca5ce9-8514-4804-bc8f-9eaf529f2845: relatorio-de-calculo-de-termino-de-beneficio-rj
   9c6b8e29-03a6-427b-8b34-69eff2fd6e7d: listagem-comparativa-dos-liquidos
+  9cc067c7-3e7e-4198-9d4d-e6566532fa73: componente-rais-selecao-servidores
   9e897fe4-3739-4eb9-bfcf-bcb8c49a3b59: relatorio-de-extrato-mensal-da-folha
   9f91e10e-d4bd-47ad-a70d-d5190acfefb0: ficha-financeira-totalizador
+  a0589a47-0caf-4def-925f-bd275300246d: componente-integracao-contabil-service
   a22b785f-2911-4a25-9264-c193a0ef2ca3: listagem-de-encargos-da-previdencia-municipal-detalhada-rj
   a35aea32-9142-4d07-acce-9b7043970f48: relatorio-de-movimentos-por-eventos-itaguai
   a36831cd-cc2a-4a51-be09-080378de3f48: get-post-alteracao-pensionista-sem-conta-bancaria
@@ -180,6 +194,7 @@ extraidos:
   a8e561b7-c3ba-43fb-b86c-dcb560eda1e0: relatorio-de-extrato-mensal-da-folha-rj
   a92cf4e1-c8f0-49b3-854d-4ef21ced4cce: comprovante-de-rendimentos-dirf-pgd-c
   aa6db029-d01a-41aa-b03b-1e598ba2d79c: relatorio-de-liquidos-da-folha
+  ab634e93-f405-4d12-a5b0-c0694493945d: componente-dados-cadastrais-commons
   ab9d3863-fa51-4911-bb79-152f78453da7: relatorio-de-resumo-mensal-da-folha
   adebd200-1de3-4138-b59d-bd2c013fdd81: listagem-de-funcionarios-dinamica-copia
   af1f25bc-a817-471e-9c3e-478a3ac9715d: relatorio-de-ferias
@@ -187,6 +202,7 @@ extraidos:
   af3873ae-1259-4cd1-ae18-0bfa24edb14c: informe-de-rendimentos-pensionista-judicial-rj
   af63e58b-44bc-467b-831a-e7f18c9824dd: termo-de-contrato-de-trabalho-lei-no-4-084-2023
   af98b833-3607-4a45-83d8-c4d6e78e8df7: relatorio-de-recibo-de-pagamento-rpa
+  b056f77e-d5c1-4ed0-8885-ac8fd1d20684: componente-dirf-utils
   b161c991-268f-4380-83e5-8d97f71e0615: relatorio-de-liquidos-da-folha-por-organograma
   b222b0d3-f96c-420f-83b6-65dd1431c3fc: relatorio-de-funcionarios-conta
   b23f4fe6-30f6-4c66-a8fa-3e0c002e8ca5: integracao-contabil-siope-2026
@@ -206,6 +222,7 @@ extraidos:
   c4f9d2ce-5937-4609-afef-994ffae0760a: csm-arquivo-de-credito-em-banco-santander-240
   c76aa48c-bc9c-44ad-9812-15b0ceba1948: base-de-dados-2023-calculo-atuarial-progetec
   c7f84695-1bde-4282-acfd-39a4926bb75f: arquivo-de-credito-em-banco-itau-cnab-240-beneficiarios-rj
+  c8476458-f7f9-4af4-97f1-c6c292ecae79: componente-valor-por-extenso
   c98ac7af-508b-4e12-b4a9-4fb358963de4: relacao-de-tabelas-manutencao-de-estabelecimentos-rj
   cd8c0d36-fe02-4ba0-b499-9f9f06d777aa: relatorio-de-registros-enviados-ao-e-sfinge-online
   ce68909e-3481-4a02-a12a-2bbe8ecf16bf: relatorio-de-tqrct-termo-de-quitacao-de-rescisao-do-contrato-de-trabalho
@@ -225,9 +242,11 @@ extraidos:
   e06e30dc-ea00-4f3a-beb3-a51eee36b10b: consigfacil-verbas-rj
   e26a485b-2181-4c67-be09-8b5c0549317b: relatorio-de-progressao-de-classe-referencia-niveis-salariais
   e42dc123-f83b-4939-b220-baf4ff4d89d8: relatorio-de-niveis-salariais
+  e46c7db4-b1b3-4d0f-aa81-ec3d70ec7742: componente-utils-manad
   e6d14bf4-d047-464c-8d20-8af993d01a4a: remodelagem-de-periodos-aquisitivos-rj
   e7bca68c-a5e3-44a7-bbf7-888edc83c5de: relatorio-de-recibo-de-rescisao-portaria-302-2002
   e87c6b32-a307-478f-933f-04bc3cfb0d2c: siope-2023-oficial-por-parametros
+  e94d9f27-e565-4f06-bb47-060250c2021f: componente-dados-historico-matricula
   ebdef447-2404-4c00-aeba-fbc565f23a93: relatorio-comparativo-de-rubricas-esocial-x-eventos-folha
   ecc1f363-ea5c-4d1a-aad1-0d859658d833: custom-ficha-cadastral-com-relacao-de-dependentes
   ee714d84-2c31-4dbb-8822-c76a57e2179a: verificar-campo-adicional-cargo-origem
@@ -249,6 +268,7 @@ extraidos:
   fb48d06b-47a4-45ab-8620-8ba3b3202fbd: atuarial-base-de-dados-2021-progetec
   fc2d6d57-cc90-4b1a-ac74-998a1077a9d0: relatorio-de-funcionarios-forma-de-pagamento
   fe16041a-acb0-40df-adc7-c47bf6492216: arquivo-de-folha-de-pagamento-imc
+  fec002d8-0ce1-418c-9bc6-4dab30cd37c4: componente-commons-transparencia
   fed45a8e-2dd3-4c59-ad68-d977551f0bc2: relacao-de-dependentes
 ignorados:
   0e2209f6-1064-48e3-9c10-2494ecfc430f: origem Padrão

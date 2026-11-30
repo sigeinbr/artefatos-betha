@@ -40,6 +40,12 @@ SEGREDOS = (
     # valor guardado em comentário na linha de um parâmetro de token/user-access: p_token = parametros...; //'uuid'
     (re.compile(r"(?i)(\b\w*(?:token|user_?access)\w*\b[^\n]*//\s*['\"])(?!<REDIGIDO>)[A-Za-z0-9+/=_.-]{16,}(['\"])"),
      r"\1" + REDIGIDO + r"\2"),
+    # senha e usuário (CPF) anotados em comentário: // Senha: abc123 / // Usuário: 00000000000
+    (re.compile(r"(?i)(//[^\n]*\b(?:senha|password)\s*[:=]\s*)(?!<REDIGIDO>)[^\s'\"]{4,}"), r"\1" + REDIGIDO),
+    (re.compile(r"(?i)(\b\w*(?:senha|password)\w*\s*=\s*['\"])(?!<REDIGIDO>)[^'\"\s]{4,}(['\"])"), r"\1" + REDIGIDO + r"\2"),
+    (re.compile(r"(?i)(\busu[aá]rio\s*:\s*)\d{11}\b"), r"\1" + REDIGIDO),
+    # chave de autorização literal em variável (pAuthorization = "uuid"), inclusive comentada
+    (re.compile(r"(?i)(\b\w*authorization\w*\s*=\s*['\"])(?!<REDIGIDO>)[A-Za-z0-9+/=_.-]{16,}(['\"])"), r"\1" + REDIGIDO + r"\2"),
     # chave de API do Google e key/token na URL (webhooks)
     (re.compile(r"AIza[0-9A-Za-z_\-]{30,}"), REDIGIDO),
     (re.compile(r"([?&](?:key|token)=)(?!<REDIGIDO>)[A-Za-z0-9_\-%.]{16,}"), r"\1" + REDIGIDO),

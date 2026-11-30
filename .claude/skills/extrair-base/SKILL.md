@@ -23,7 +23,7 @@ Para cada artefato, leia o detalhe:
 | Não tem o campo (artefato próprio da Custom) | válido | `CUSTOM INFORMATICA LTDA (própria)` |
 | Nome contém "teste" (qualquer caixa), `[AGENTE]` ou "[Apenas para os técnicos]" | **ignorar** | — |
 | Relatório com Origem `Padrão` (não tem script de fonte) | **ignorar** (motivo `origem Padrão`) | — |
-| Nome marcado como fora de uso: `[NÃO USAR]`, `NÃO UTILIZAR`, `(Descontinuado)` | **ignorar** (motivo `fora de uso`) | — |
+| Nome marcado como fora de uso: `[NÃO USAR]` ou "NÃO USAR" em qualquer posição, `NÃO UTILIZAR`, `(Descontinuado)` | **ignorar** (motivo `fora de uso`) | — |
 | Flexibilizado por outra organização | **ignorar** | — |
 
 ## Passo a passo
@@ -62,6 +62,8 @@ Em vez de abrir artefato por artefato, leia tudo pelas APIs que o próprio Studi
 **Vínculo relatório → fonte (visto no Tesouraria, 2026-11-28):** o `identificadorScript` do relatório pode ser o `identificador` **ou** o `identificadorPublico` da fonte. Procure nos dois. Se não achar em nenhum, a fonte não está acessível para a Custom: no detalhe, "Dinâmica v2" aparece como texto sem link, e a API de scripts não a devolve. Ignore com o motivo `fonte inacessível (link da fonte desabilitado)`. No Tesouraria foram 44 dos 81 relatórios dinâmicos, entre eles os balancetes e boletins padrão da Betha.
 
 **Contábil (2026-11-29):** sistema 68, a maior base até aqui. Foram 599 relatórios e 507 scripts executáveis (`JOB`); da lista de scripts da API, 1.960 são componentes e 566 são fontes. Só 6 relatórios tinham fonte inacessível. O código somou cerca de 25 MB, num único JSON baixado. Nomes muito longos ("PCG Deliberação 285 ...") estouravam o limite de caminho do Windows, e agora o `slug` corta em 100 caracteres, entre palavras.
+
+**Folha (2026-11-30):** sistema 33. Foram 170 relatórios (169 `DINAMICA_V2`, 1 `PADRAO`) e 96 scripts `JOB`; a lista de scripts da API tem ainda 166 fontes, 200 componentes e 5 críticas. Todos os 397 flexibilizados vieram da Betha (entidade 3890) e todas as fontes estavam acessíveis. Ficaram 251 exemplos (cerca de 3,8 MB, num único JSON baixado). Dois nomes marcavam "NAO USAR" sem colchetes (`... - NAO USAR`, `NAO USAR - ...`): procure `nao usar` em qualquer posição e ignore como `fora de uso`.
 
 **Execuções pela API (passo 6):** use `GET https://plataforma-execucoes.betha.cloud/v1/api/execucoes?filter=(artefato.id='<referencia.id>' and artefato.tipo = 'SCRIPT' and artefato.emModoRascunho = false)&limit=50`, com `RELATORIO` no lugar de `SCRIPT` para relatórios e `true` para as execuções do rascunho. As execuções têm `visibilidade` PRIVADO: a API só devolve as do usuário logado. No Contábil, dos 17 artefatos de teste, só 1 execução apareceu, e era do próprio técnico. Então as lições do histórico só saem dos artefatos que o técnico executou.
 

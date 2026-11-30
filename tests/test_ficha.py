@@ -157,3 +157,19 @@ def test_gravar_componente_usa_nome_de_importacao():
 def test_componente_com_nome_ja_prefixado_nao_duplica(tmp_path):
     meta = dict(META, tipo="componente", nome="RREO 3", importado_como="componente_rreo_anexo3_2026", identificador_publico="c3")
     assert gravar_extracao(tmp_path, meta, "x = 1\n").name == "componente-rreo-anexo3-2026"
+
+
+def test_redigir_senha_usuario_e_authorization():
+    codigo = (
+        "// Usuário: 11122233344\n"
+        "// Senha: abc123\n"
+        "senhaFixa = \"Xy12ab\"\n"
+        "//pAuthorizationOficial     = \"00000000-1111-2222-3333-444444444444\"\n"
+        "senha = Variavel.senha_DOM\n"
+    )
+    from ficha import redigir_segredos
+
+    r = redigir_segredos(codigo)
+    assert "11122233344" not in r and "abc123" not in r and "Xy12ab" not in r and "00000000-1111" not in r
+    assert r.count("<REDIGIDO>") == 4
+    assert "senha = Variavel.senha_DOM" in r  # referência a variável não é segredo

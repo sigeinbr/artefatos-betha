@@ -123,3 +123,12 @@ def test_aplicar_criar_insercao_de_componente_grava():
 def test_notificacao_de_erro_por_componente_envia():
     codigo = "try {\n  x = 1\n} catch (e) {\n  notificacoesUtil.setMsgError(tipo: 'ERRO', isMsgApp: true)\n}\n"
     assert any("setMsgError" in a for a in operacoes_que_gravam(codigo))
+
+
+def test_tema_com_nome_entre_aspas_ou_colchetes():
+    from classificar import operacoes_que_gravam
+
+    assert operacoes_que_gravam("Dados.'folha-integracao'.v1.envioEsfinge.importa(lote)")
+    assert operacoes_que_gravam("x = Dados['folha'].v2.remuneracoes\nx.alterarClassificacaoLegado(a)")
+    assert not operacoes_que_gravam("Dados.'folha-integracao'.v1.envioEsfinge.busca(campos: \"id\")")
+    assert operacoes_que_gravam("servico.consolidar(competencia)")

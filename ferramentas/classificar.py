@@ -19,6 +19,7 @@ PADROES = (
     r"\.update\w*\s*\(",
     r"\.(aplicar|criar|insercao|remover|excluir|gravar\w*|incluir\w*|cadastrar\w*)\s*\(",  # componentes que gravam
     r"\.executar\s*\(",  # Scripts.x.executar e integrações injetadas (parametros.integracao.executar)
+    r"\.(consolidar|finalizar)\s*\(",  # IntegracaoService da integração contábil antiga da Folha
     r"\bVariavel\.\w*CHAVE\w*",  # chave de integração passada a componente
     r"\.setMsgError\s*\(",  # bth.contabil.utilitarios.notifica.execucao: POST em webhook do Google Chat
     r"\.chaveIntegracao\s*\(",
@@ -66,7 +67,9 @@ def _sem_comentarios_e_strings(codigo: str) -> str:
     return "".join(saida)
 
 
-TEMA = r"Dados\.(?!dinamico\b)\w+\.v\d+\.\w+"
+# o nome do ativo pode vir entre aspas (Dados.'folha-integracao'.v1) ou em colchetes (Dados['folha'].v2);
+# aqui o conteúdo das strings já chegou trocado por espaços
+TEMA = r"""Dados(?:\.(?!dinamico\b)\w+|\.'[^'\n]*'|\."[^"\n]*"|\[\s*['"][^'"\n]*['"]\s*\])\.v\d+\.\w+"""
 
 
 def operacoes_que_gravam(codigo: str) -> list[str]:

@@ -11,6 +11,8 @@ tecnico: Eliel Ferreira
 
 **Ajuste 1 (2026-11-30, pedido do técnico):** "adicione nos parâmetros a competência inicial e final. Adicione também uma relação de eventos para detalhar trazendo os principais eventos de proventos da folha, os demais devem ser agrupados em uma única coluna chamada 'demais eventos'; esse parâmetro já deve vir com os principais eventos setados como padrão e, se emitir sem nenhum evento, deve gerar todos como hoje."
 
+**Ajuste 2 (2026-11-30, pedido do técnico):** "A planilha tem a coluna de competência? Se não tiver, pode adicionar." Não tinha (o período era somado por servidor). Agora cada linha é servidor × competência.
+
 ## Pedido do cliente (texto original)
 
 > Preciso fazer uns simulados de descompressão salarial na folha, logo preciso de um relatório em excel, contendo matrícula, nome, data de admissão, cargo, nível, letra, salário base e todas as outras verbas recebidas pelo servidor.
@@ -33,6 +35,7 @@ Exemplo enviado (sem dados pessoais): uma coluna por servidor com as linhas matr
 | 10 | Competência inicial e final | filtro | `p_competenciaInicial`, `p_competenciaFinal` (Mês/Ano, obrigatórios); folhas MENSAL / INTEGRAL do período, somadas por servidor (ajuste 1) |
 | 11 | Excel | formato | crosstab exportável em XLS/XLSX |
 | 12 | Relação de eventos a detalhar | filtro | `p_eventos` (lista múltipla estática por código), com os principais proventos já marcados como padrão (ajuste 1) |
+| 14 | Competência | coluna | COMPETÊNCIA (MM/AAAA): uma linha por servidor e competência, com cargo, nível e letra da folha daquela competência (ajuste 2) |
 | 13 | Demais eventos | coluna | eventos fora da relação somados na coluna "DEMAIS EVENTOS"; relação vazia = uma coluna por evento, como na primeira versão (ajuste 1) |
 
 ## Decisões sobre ambiguidades
@@ -48,3 +51,4 @@ Exemplo enviado (sem dados pessoais): uma coluna por servidor com as linhas matr
 - (Ajuste 1) Período → soma as folhas mensais integrais de todas as competências; matrícula, cargo, nível e letra vêm da folha mais recente do servidor no período, para não abrir duas linhas quando algo muda no meio (decisão do agente).
 - (Ajuste 1) "Principais eventos" → ranking por valor dos eventos de vencimento de Resende (10/2026 e 01 a 10/2026). Padrão = 16 eventos: os de maior valor ligados à remuneração (1, 564, 488, 16, 575, 601, 24, 293, 288, 241, 730, 316, 349) e os do exemplo do cliente (18, 311, 312). Ficam na lista desmarcados os eventuais de valor alto (827 auxílio-doença, 350 terço de férias, 166/167 diárias, 38, 7...) e outros 10 (decisão do agente, a confirmar).
 - (Ajuste 1) A lista é estática por **código** do evento: vale para Resende. Para outro cliente, as opções precisam ser revistas.
+- (Ajuste 2) Com a coluna de competência, os valores deixam de ser somados no período: cada competência é uma linha, e os dados cadastrais são os da folha daquela competência. Ordenação: matrícula e, dentro dela, competência (decisão do agente).

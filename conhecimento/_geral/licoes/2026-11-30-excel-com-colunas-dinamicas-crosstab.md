@@ -26,3 +26,9 @@ tags: [jrxml, crosstab, excel, xlsx, exportacao, colunas-dinamicas]
 - **Seção `<detail>`:** precisa existir, mesmo vazia (`2026-11-30-jrxml-exige-secao-detail.md`).
 
 **Resultado visto:** uma planilha com o cabeçalho numa linha, uma linha por servidor e 121 colunas de evento + TOTAL. As datas e os valores saem como tipos do Excel (data e número). As células sem valor saem 0. Para 6 mil linhas × 121 colunas, a execução levou cerca de 1 min.
+
+**Visto também (ajuste 2 da mesma demanda): evitar células mescladas no Excel**
+- **Grupos de linha aninhados mesclam células verticalmente.** Com os grupos matrícula > competência, a célula da matrícula ocupa as linhas de todas as competências e, no Excel, as linhas de baixo ficam sem matrícula, o que quebra filtro e ordenação. Correção: **um único `rowGroup`** com uma chave única por linha, que traz as colunas fixas juntas (`ordenação|matrícula|competência|nome|...`, montada na fonte). No cabeçalho da linha, um `textField` por coluna com `$V{grpOrdem}.split("\|", -1)[i]`; no XML a expressão fica `split("\|", -1)`. Para a data voltar a ser data no Excel: `new java.text.SimpleDateFormat("dd/MM/yyyy").parse(...)` com `pattern="dd/MM/yyyy"`.
+- **Toda borda de elemento vira coluna no Excel.** Um campo de título com 900 px, cuja borda cai no meio de uma coluna de evento, fez o Excel mesclar duas colunas em todas as 12 mil linhas. Deixe a largura dos campos fora do crosstab igual a uma borda que já existe, por exemplo a largura das colunas fixas.
+- Conferir no arquivo: `openpyxl` → `ws.merged_cells.ranges`; o normal é sobrar só o título e o rótulo de total.
+- Na fonte, escreva texto que vai entrar na chave sem o separador: `.replace('|', '/')`.

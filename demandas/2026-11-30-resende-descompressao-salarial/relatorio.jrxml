@@ -21,6 +21,7 @@
 	<parameter name="DESENVOLVEDOR_NOME" class="java.lang.String"/>
 	<field name="ordem" class="java.lang.String"/>
 	<field name="matricula" class="java.lang.String"/>
+	<field name="competencia" class="java.lang.String"/>
 	<field name="nome" class="java.lang.String"/>
 	<field name="dataAdmissao" class="java.util.Date"/>
 	<field name="cargo" class="java.lang.String"/>
@@ -33,19 +34,19 @@
 		<title>
 		<band height="48" splitType="Stretch">
 			<textField>
-				<reportElement x="0" y="0" width="900" height="16"/>
+				<reportElement x="0" y="0" width="670" height="16"/>
 				<textElement><font fontName="Arial" size="12" isBold="true"/></textElement>
 				<textFieldExpression><![CDATA[$P{ENTIDADE_NOME} == null ? "" : $P{ENTIDADE_NOME}.toUpperCase()]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="0" y="16" width="900" height="16"/>
+				<reportElement x="0" y="16" width="670" height="16"/>
 				<textElement><font fontName="Arial" size="10" isBold="true"/></textElement>
 				<textFieldExpression><![CDATA[$P{RELATORIO_TITULO}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
-				<reportElement x="0" y="32" width="900" height="16"/>
+				<reportElement x="0" y="32" width="670" height="16"/>
 				<textElement><font fontName="Arial" size="9"/></textElement>
-				<textFieldExpression><![CDATA["Filtros: " + ($P{RELATORIO_PARAMETROS} == null ? "" : $P{RELATORIO_PARAMETROS}) + "    Proventos (eventos de vencimento) das folhas mensais integrais do período, somados por servidor."]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Filtros: " + ($P{RELATORIO_PARAMETROS} == null ? "" : $P{RELATORIO_PARAMETROS}) + "    Proventos (eventos de vencimento) das folhas mensais integrais, uma linha por servidor e competência."]]></textFieldExpression>
 			</textField>
 		</band>
 	</title>
@@ -65,185 +66,114 @@
 							<text><![CDATA[MATRÍCULA]]></text>
 						</staticText>
 						<staticText>
-							<reportElement mode="Opaque" x="55" y="0" width="190" height="40" backcolor="#DDDDDD"/>
+							<reportElement mode="Opaque" x="55" y="0" width="55" height="40" backcolor="#DDDDDD"/>
+							<box leftPadding="2"><pen lineWidth="0.5"/></box>
+							<textElement verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
+							<text><![CDATA[COMPETÊNCIA]]></text>
+						</staticText>
+						<staticText>
+							<reportElement mode="Opaque" x="110" y="0" width="190" height="40" backcolor="#DDDDDD"/>
 							<box leftPadding="2"><pen lineWidth="0.5"/></box>
 							<textElement verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
 							<text><![CDATA[NOME]]></text>
 						</staticText>
 						<staticText>
-							<reportElement mode="Opaque" x="245" y="0" width="60" height="40" backcolor="#DDDDDD"/>
+							<reportElement mode="Opaque" x="300" y="0" width="60" height="40" backcolor="#DDDDDD"/>
 							<box leftPadding="2"><pen lineWidth="0.5"/></box>
 							<textElement verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
 							<text><![CDATA[ADMISSÃO]]></text>
 						</staticText>
 						<staticText>
-							<reportElement mode="Opaque" x="305" y="0" width="170" height="40" backcolor="#DDDDDD"/>
+							<reportElement mode="Opaque" x="360" y="0" width="170" height="40" backcolor="#DDDDDD"/>
 							<box leftPadding="2"><pen lineWidth="0.5"/></box>
 							<textElement verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
 							<text><![CDATA[CARGO]]></text>
 						</staticText>
 						<staticText>
-							<reportElement mode="Opaque" x="475" y="0" width="70" height="40" backcolor="#DDDDDD"/>
+							<reportElement mode="Opaque" x="530" y="0" width="70" height="40" backcolor="#DDDDDD"/>
 							<box leftPadding="2"><pen lineWidth="0.5"/></box>
 							<textElement verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
 							<text><![CDATA[NÍVEL]]></text>
 						</staticText>
 						<staticText>
-							<reportElement mode="Opaque" x="545" y="0" width="35" height="40" backcolor="#DDDDDD"/>
+							<reportElement mode="Opaque" x="600" y="0" width="35" height="40" backcolor="#DDDDDD"/>
 							<box leftPadding="2"><pen lineWidth="0.5"/></box>
 							<textElement verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
 							<text><![CDATA[LETRA]]></text>
 						</staticText>
 						<staticText>
-							<reportElement mode="Opaque" x="580" y="0" width="35" height="40" backcolor="#DDDDDD"/>
+							<reportElement mode="Opaque" x="635" y="0" width="35" height="40" backcolor="#DDDDDD"/>
 							<box leftPadding="2"><pen lineWidth="0.5"/></box>
 							<textElement verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
 							<text><![CDATA[REF.]]></text>
 						</staticText>
 					</cellContents>
 				</crosstabHeaderCell>
-				<rowGroup name="grpOrdem" width="0" totalPosition="End">
+				<rowGroup name="grpOrdem" width="670" totalPosition="End">
 					<bucket class="java.lang.String">
 						<bucketExpression><![CDATA[$F{ordem}]]></bucketExpression>
 					</bucket>
 					<crosstabRowHeader>
-						<cellContents/>
+						<cellContents>
+							<textField isBlankWhenNull="true">
+								<reportElement x="0" y="0" width="55" height="15"/>
+								<box leftPadding="2"><pen lineWidth="0.5"/></box>
+								<textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="Arial" size="8"/></textElement>
+								<textFieldExpression><![CDATA[$V{grpOrdem}.split("\\|", -1)[1]]]></textFieldExpression>
+							</textField>
+							<textField isBlankWhenNull="true">
+								<reportElement x="55" y="0" width="55" height="15"/>
+								<box leftPadding="2"><pen lineWidth="0.5"/></box>
+								<textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="Arial" size="8"/></textElement>
+								<textFieldExpression><![CDATA[$V{grpOrdem}.split("\\|", -1)[2]]]></textFieldExpression>
+							</textField>
+							<textField isBlankWhenNull="true">
+								<reportElement x="110" y="0" width="190" height="15"/>
+								<box leftPadding="2"><pen lineWidth="0.5"/></box>
+								<textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="Arial" size="8"/></textElement>
+								<textFieldExpression><![CDATA[$V{grpOrdem}.split("\\|", -1)[3]]]></textFieldExpression>
+							</textField>
+							<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
+								<reportElement x="300" y="0" width="60" height="15"/>
+								<box leftPadding="2"><pen lineWidth="0.5"/></box>
+								<textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="Arial" size="8"/></textElement>
+								<textFieldExpression><![CDATA[$V{grpOrdem}.split("\\|", -1)[4].isEmpty() ? null : new java.text.SimpleDateFormat("dd/MM/yyyy").parse($V{grpOrdem}.split("\\|", -1)[4])]]></textFieldExpression>
+							</textField>
+							<textField isBlankWhenNull="true">
+								<reportElement x="360" y="0" width="170" height="15"/>
+								<box leftPadding="2"><pen lineWidth="0.5"/></box>
+								<textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="Arial" size="8"/></textElement>
+								<textFieldExpression><![CDATA[$V{grpOrdem}.split("\\|", -1)[5]]]></textFieldExpression>
+							</textField>
+							<textField isBlankWhenNull="true">
+								<reportElement x="530" y="0" width="70" height="15"/>
+								<box leftPadding="2"><pen lineWidth="0.5"/></box>
+								<textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="Arial" size="8"/></textElement>
+								<textFieldExpression><![CDATA[$V{grpOrdem}.split("\\|", -1)[6]]]></textFieldExpression>
+							</textField>
+							<textField isBlankWhenNull="true">
+								<reportElement x="600" y="0" width="35" height="15"/>
+								<box leftPadding="2"><pen lineWidth="0.5"/></box>
+								<textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="Arial" size="8"/></textElement>
+								<textFieldExpression><![CDATA[$V{grpOrdem}.split("\\|", -1)[7]]]></textFieldExpression>
+							</textField>
+							<textField isBlankWhenNull="true">
+								<reportElement x="635" y="0" width="35" height="15"/>
+								<box leftPadding="2"><pen lineWidth="0.5"/></box>
+								<textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="Arial" size="8"/></textElement>
+								<textFieldExpression><![CDATA[$V{grpOrdem}.split("\\|", -1)[8]]]></textFieldExpression>
+							</textField>
+						</cellContents>
 					</crosstabRowHeader>
 					<crosstabTotalRowHeader>
 						<cellContents>
 							<staticText>
-								<reportElement mode="Opaque" x="0" y="0" width="615" height="15" backcolor="#DDDDDD"/>
+								<reportElement mode="Opaque" x="0" y="0" width="670" height="15" backcolor="#DDDDDD"/>
 								<box leftPadding="2"><pen lineWidth="0.5"/></box>
 								<textElement verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
 								<text><![CDATA[TOTAL GERAL]]></text>
 							</staticText>
 						</cellContents>
-					</crosstabTotalRowHeader>
-				</rowGroup>
-				<rowGroup name="grpMatricula" width="55">
-					<bucket class="java.lang.String">
-						<bucketExpression><![CDATA[$F{matricula}]]></bucketExpression>
-					</bucket>
-					<crosstabRowHeader>
-						<cellContents>
-							<textField>
-								<reportElement x="0" y="0" width="55" height="15"/>
-								<box leftPadding="2"><pen lineWidth="0.5"/></box>
-								<textElement verticalAlignment="Middle"><font fontName="Arial" size="8"/></textElement>
-								<textFieldExpression><![CDATA[$V{grpMatricula}]]></textFieldExpression>
-							</textField>
-						</cellContents>
-					</crosstabRowHeader>
-					<crosstabTotalRowHeader>
-						<cellContents/>
-					</crosstabTotalRowHeader>
-				</rowGroup>
-				<rowGroup name="grpNome" width="190">
-					<bucket class="java.lang.String">
-						<bucketExpression><![CDATA[$F{nome}]]></bucketExpression>
-					</bucket>
-					<crosstabRowHeader>
-						<cellContents>
-							<textField>
-								<reportElement x="0" y="0" width="190" height="15"/>
-								<box leftPadding="2"><pen lineWidth="0.5"/></box>
-								<textElement verticalAlignment="Middle"><font fontName="Arial" size="8"/></textElement>
-								<textFieldExpression><![CDATA[$V{grpNome}]]></textFieldExpression>
-							</textField>
-						</cellContents>
-					</crosstabRowHeader>
-					<crosstabTotalRowHeader>
-						<cellContents/>
-					</crosstabTotalRowHeader>
-				</rowGroup>
-				<rowGroup name="grpAdmissao" width="60">
-					<bucket class="java.util.Date">
-						<bucketExpression><![CDATA[$F{dataAdmissao}]]></bucketExpression>
-					</bucket>
-					<crosstabRowHeader>
-						<cellContents>
-							<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
-								<reportElement x="0" y="0" width="60" height="15"/>
-								<box leftPadding="2"><pen lineWidth="0.5"/></box>
-								<textElement verticalAlignment="Middle"><font fontName="Arial" size="8"/></textElement>
-								<textFieldExpression><![CDATA[$V{grpAdmissao}]]></textFieldExpression>
-							</textField>
-						</cellContents>
-					</crosstabRowHeader>
-					<crosstabTotalRowHeader>
-						<cellContents/>
-					</crosstabTotalRowHeader>
-				</rowGroup>
-				<rowGroup name="grpCargo" width="170">
-					<bucket class="java.lang.String">
-						<bucketExpression><![CDATA[$F{cargo}]]></bucketExpression>
-					</bucket>
-					<crosstabRowHeader>
-						<cellContents>
-							<textField>
-								<reportElement x="0" y="0" width="170" height="15"/>
-								<box leftPadding="2"><pen lineWidth="0.5"/></box>
-								<textElement verticalAlignment="Middle"><font fontName="Arial" size="8"/></textElement>
-								<textFieldExpression><![CDATA[$V{grpCargo}]]></textFieldExpression>
-							</textField>
-						</cellContents>
-					</crosstabRowHeader>
-					<crosstabTotalRowHeader>
-						<cellContents/>
-					</crosstabTotalRowHeader>
-				</rowGroup>
-				<rowGroup name="grpNivel" width="70">
-					<bucket class="java.lang.String">
-						<bucketExpression><![CDATA[$F{nivel}]]></bucketExpression>
-					</bucket>
-					<crosstabRowHeader>
-						<cellContents>
-							<textField>
-								<reportElement x="0" y="0" width="70" height="15"/>
-								<box leftPadding="2"><pen lineWidth="0.5"/></box>
-								<textElement verticalAlignment="Middle"><font fontName="Arial" size="8"/></textElement>
-								<textFieldExpression><![CDATA[$V{grpNivel}]]></textFieldExpression>
-							</textField>
-						</cellContents>
-					</crosstabRowHeader>
-					<crosstabTotalRowHeader>
-						<cellContents/>
-					</crosstabTotalRowHeader>
-				</rowGroup>
-				<rowGroup name="grpLetra" width="35">
-					<bucket class="java.lang.String">
-						<bucketExpression><![CDATA[$F{letra}]]></bucketExpression>
-					</bucket>
-					<crosstabRowHeader>
-						<cellContents>
-							<textField>
-								<reportElement x="0" y="0" width="35" height="15"/>
-								<box leftPadding="2"><pen lineWidth="0.5"/></box>
-								<textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="Arial" size="8"/></textElement>
-								<textFieldExpression><![CDATA[$V{grpLetra}]]></textFieldExpression>
-							</textField>
-						</cellContents>
-					</crosstabRowHeader>
-					<crosstabTotalRowHeader>
-						<cellContents/>
-					</crosstabTotalRowHeader>
-				</rowGroup>
-				<rowGroup name="grpReferencia" width="35">
-					<bucket class="java.lang.String">
-						<bucketExpression><![CDATA[$F{referencia}]]></bucketExpression>
-					</bucket>
-					<crosstabRowHeader>
-						<cellContents>
-							<textField>
-								<reportElement x="0" y="0" width="35" height="15"/>
-								<box leftPadding="2"><pen lineWidth="0.5"/></box>
-								<textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="Arial" size="8"/></textElement>
-								<textFieldExpression><![CDATA[$V{grpReferencia}]]></textFieldExpression>
-							</textField>
-						</cellContents>
-					</crosstabRowHeader>
-					<crosstabTotalRowHeader>
-						<cellContents/>
 					</crosstabTotalRowHeader>
 				</rowGroup>
 				<columnGroup name="grpEvento" height="40" totalPosition="End">

@@ -13,3 +13,5 @@ tags: [bfc, busca, campos, camposAdicionais]
 **Causa:** campos adicionais são pedidos pelo caminho completo, com grupo e campo, como nos exemplos (`camposAdicionais.padrao.bairro`). Não dá para pedir o bloco inteiro para descobrir o que existe.
 
 **Correção:** tire `camposAdicionais` de `campos:`. Para descobrir os campos adicionais de uma entidade, olhe exemplos que já os usam (`grep -r "camposAdicionais\." exemplos/`) ou pergunte ao técnico.
+
+Visto também em: 2026-12-01-pirai-siope-campos-adicionais. Chave inexistente dentro do grupo não dá erro, vem vazia. Para achar a chave pelo rótulo da tela, ver `conhecimento/folha/licoes/2026-12-01-descobrir-chave-de-campo-adicional.md`.

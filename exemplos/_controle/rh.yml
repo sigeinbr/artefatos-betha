@@ -1,0 +1,67 @@
+extraidos:
+  0189b182-81b4-4169-a498-4be834973c85: comprovante-de-agendamento-de-consultas-exames
+  112bf30e-6ff9-46a4-8075-e7bd876b4e7e: 01-importacao-de-tipo-de-comissao-de-avaliacao
+  118096ad-3aff-46d2-950c-812e895761ff: importacao-de-emprestimo
+  17397558-3a9a-41de-9f61-9cdb9a08d350: relatorio-de-planos-de-saude
+  18dc9ee8-33c7-4a7b-b64f-f48a7b4325d3: relatorio-de-c-a-t
+  19d76a7c-2c4d-4949-97eb-dabfaa7a52ae: relatorio-de-aposentadorias-e-pensoes
+  1b985046-1a92-44fb-9377-e7b4ad8a87e1: componente-importacao-emprestimos-econsignado-v2
+  1d7a8a5a-51d8-42c3-a62e-49cd7717dbe8: declaracao-de-tempo-de-servico-documento-rj
+  259789d5-32a4-48dc-88f4-026253a9f930: componente-importacao-despesas-plano-saude
+  25cf7157-6247-4901-b055-43330a59f286: importacao-de-despesas-de-planos-de-saude-mensalidade
+  2808df8d-90ea-45ff-9a9a-507902e2002c: 04-importacao-de-candidatos-sistema
+  2b2a5c0a-c2a0-465d-8aa6-6b19183ef415: relatorio-de-acidentes-de-trabalho
+  2cd5b7be-a235-4d34-a3f9-d9c431617000: 04-importacao-de-candidatos
+  2f8314fa-348b-42f7-af91-15f424a37689: componente-importacao-emprestimos
+  2fcd19cd-6d5a-47c3-a2dc-7406b8a60924: componente-importacao-concursos
+  3fe175d1-c6c3-4f8e-b88c-8ab9fdc30efb: 03-importacao-de-concursos-e-processos-seletivos-sistema
+  438620f0-12ec-4b24-a006-2bc6d16556de: relatorio-de-margem-consignavel
+  44352f2b-20a9-40e9-ae87-3b7bd92899dd: componente-organogramacommons
+  48c15c29-7b78-44f4-8743-9e98f48c164e: declaracao-de-recebimento-de-epi-epc
+  4a7ecf1d-ceef-42f1-bcbb-ac48f2fc2be7: relatorio-de-tempo-de-servico-estagiarios
+  4cc9bacb-e979-4161-8bd5-65daccfbfb8f: 06-importacao-de-classificacao-dos-candidatos-sistema
+  4e4cfc3e-5ca1-4b50-9313-bddd89da1c2e: 05-importacao-de-avaliacao-dos-candidatos-sistema
+  53db6811-3130-4195-b301-a3147838887d: relatorio-de-emprestimos
+  56d1f8d6-2618-4ca6-b844-21877ec5474f: relatorio-de-cargos-e-salarios
+  59345439-6830-4304-8cfc-9fc83262c56f: componente-valorporextenso
+  5ec381ab-01d6-42b6-b241-4bed3a361bb6: relatorio-de-contratos-temporarios
+  5ef33f97-9053-4aef-9916-d360e312c85d: importacao-de-despesas-de-planos-de-saude-adesao
+  5f998e3c-f3d7-4442-bc99-591976ed2857: declaracao-de-tempo-de-servico-rj
+  601653f4-1cfb-4231-b57f-5910d1ae3722: relacao-de-vales-transportes-rj
+  6057eaa1-c8bf-4703-b97f-c76db0e3462c: relatorio-de-licenca-premio-ferias-premio-rj
+  681191a4-33bc-40db-8abe-2d8cb0c5cb25: econsig-pinheiral
+  68f5498a-9359-45f8-934a-d4e31e37295b: relatorio-de-contratos-temporarios-itaguai
+  69ddb85a-5127-430e-b9fe-5999ebfaac0e: relatorio-ppra
+  6c3ff8ac-e3bf-425d-88ab-c53563f0ecb4: importacao-de-despesas-de-planos-de-saude-procedimentos
+  6f9b3532-bc2d-4780-ac0d-6c9424f15495: 02-importacao-de-comissao-de-avaliacao
+  703d992e-214f-4766-b2c8-a61629414e00: relatorio-ppp
+  788632ba-1452-4a43-a120-c666c6c576ac: relatorio-de-periodos-aquisitivos-de-adicionais
+  7942a533-bfd6-45b0-ae5a-93589328052a: 07-importacao-de-convocacoes-dos-candidatos-sistema
+  7a3dc926-5606-4f1f-8336-3456e8b16725: ltcat-laudo-tecnico-das-condicoes-ambientais-do-trabalho
+  7a569c9b-520b-45c0-8a99-9c7741bc8126: relatorio-de-procedimentos-medicos
+  7a9ed77e-eb55-46f5-8053-23fb737d9f2f: relatorio-pgr
+  7c2317c8-207c-4c36-9dbd-cb0d2a992f3d: relatorio-de-tempo-de-servico
+  8515c84b-d840-4314-81f4-73e6778032a0: relatorio-de-despesas-de-plano-de-saude
+  85d27fa7-fa89-4a8b-9209-550449aa1e38: relacao-de-diarias
+  8baa4b7a-d091-4c94-b8cb-42bf10bbc223: 05-importacao-de-avaliacao-dos-candidatos
+  9164b5ea-79e7-45eb-9ea4-f055f976b616: relacao-de-ocorrencias-disciplinares-dos-funcionarios
+  91ff9f90-6442-4301-bae5-619402f0900a: takada
+  947758ba-f047-4657-97c5-1246719a469c: relatorio-de-licencas-premio
+  956e0ec3-3554-4a2a-b64a-4bca065f1742: 07-importacao-de-convocacoes-dos-candidatos
+  a60f45f4-ebea-45a4-9274-17c45d75bcd7: componente-importacao-preparacao-concursos
+  a9f7ff69-5b2c-4059-937a-8614478359a2: relacao-de-bolsas-de-estudo
+  ad638e53-5f95-4d1b-bb1b-a0db2d32ed71: pessoas-curso
+  c87d43fa-3dbf-45b9-85a6-69e772fe3259: 02-importacao-de-comissao-de-avaliacao-sistema
+  caa0846a-36cf-4411-9c21-0409bc2f9d17: relatorio-de-cursos
+  d1d71b3a-5082-43a3-9d1b-77a9ef822c8f: 06-importacao-de-classificacao-dos-candidatos
+  d209e250-b4fe-4642-acd3-482a691e090b: certidao-de-tempo-de-contribuicao
+  de4b220f-9136-4683-ba74-acbc0c4c5d48: 01-importacao-de-tipo-de-comissao-de-avaliacao-sistema
+  e8152a73-3230-416a-8dc2-98b867c8b366: relatorio-de-atestados
+  f7dc01f1-69b3-46c5-bb17-71f1097c1157: importacao-de-emprestimo-econsignado
+  f7e0abbf-4e32-44a2-a3d6-846bab80c145: 03-importacao-de-concursos-e-processos-seletivos
+  fdab6b2a-765c-45d4-bd87-c056d60275b7: relatorio-de-funcoes-gratificadas
+ignorados:
+  24e47c5e-df10-4166-b67a-fa03cfc7b57a: teste no nome
+  63ef2e5f-f738-4cdf-a88b-d8c641670100: fonte inacessível (link da fonte desabilitado)
+  6b9b3b48-2c1b-40ef-bdfe-a7a2c2ffbf64: código protegido (Visualizar desabilitado)
+ultima_execucao: '2026-12-01'

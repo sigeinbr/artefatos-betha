@@ -22,6 +22,7 @@ Para conferir em qual entidade você está, olhe o primeiro botão do topo (abai
 | Contábil | `contabil` | 68 |
 | Contratos | `contratos` | 103 |
 | Folha | `folha` | 33 |
+| RH | `rh` | 75 |
 | Tesouraria | `tesouraria` | 67 |
 
 Quando abrir outro sistema pela primeira vez (seletor de sistema no topo, ao lado da entidade), anote aqui o id que aparece na URL (`/sistemas/<id>/`).

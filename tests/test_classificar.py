@@ -132,3 +132,11 @@ def test_tema_com_nome_entre_aspas_ou_colchetes():
     assert operacoes_que_gravam("x = Dados['folha'].v2.remuneracoes\nx.alterarClassificacaoLegado(a)")
     assert not operacoes_que_gravam("Dados.'folha-integracao'.v1.envioEsfinge.busca(campos: \"id\")")
     assert operacoes_que_gravam("servico.consolidar(competencia)")
+
+
+def test_chamada_com_conteudo_grava_mesmo_sem_tema_visivel():
+    from classificar import operacoes_que_gravam
+
+    assert operacoes_que_gravam("mensagem = Servico(tipo).importar(conteudo: conteudo)")
+    assert operacoes_que_gravam("fonteX.importa(conteudo: lista)")
+    assert not operacoes_que_gravam("fonteX.busca(campos: \"id\")")

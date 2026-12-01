@@ -82,6 +82,8 @@ Componentes da Folha (mesmo dia): 167 nomes importados levaram a 188 componentes
 - **Como conferir:** compare tamanho e hash (soma de (i+1)×código do caractere, mod 1000000007) entre a página e o arquivo.
 - **Segredos:** mascare na página antes de ler. `util_service_layer` tinha tokens Bearer, e `notifica.execucao` tinha chaves de webhook.
 
+**RH (2026-12-01):** sistema 75, base pequena: 34 relatórios, 22 scripts e 8 componentes, todos flexibilizados pela Betha (entidade 3890) ou próprios. Foram extraídos 61 e ignorados 3 (teste, fonte inacessível, código protegido). O JSON baixado chegou na pasta Downloads como `<uuid>.tmp`; reconheça-o pelo tamanho do blob (`b.size`). Se a aba travar no meio (CDP timeout), recarregue e refaça a coleta e o download num único `javascript_tool`, porque as variáveis `window.__*` se perdem.
+
 O campo `natureza` vem `null` na API mesmo quando a tela mostra "Geral". Nesse caso a ficha fica sem natureza.
 
 ## Detalhes práticos (observados na extração de Patrimônio, 2026-11-26)

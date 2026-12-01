@@ -20,6 +20,7 @@ PADROES = (
     r"\.(aplicar|criar|insercao|remover|excluir|gravar\w*|incluir\w*|cadastrar\w*)\s*\(",  # componentes que gravam
     r"\.executar\s*\(",  # Scripts.x.executar e integrações injetadas (parametros.integracao.executar)
     r"\.(consolidar|finalizar)\s*\(",  # IntegracaoService da integração contábil antiga da Folha
+    r"\.\w+\s*\(\s*conteudo\s*:",  # operação de tema com conteudo: mesmo sem `Dados.` à vista (Servico(tipo).importar(conteudo: x))
     r"\bVariavel\.\w*CHAVE\w*",  # chave de integração passada a componente
     r"\.setMsgError\s*\(",  # bth.contabil.utilitarios.notifica.execucao: POST em webhook do Google Chat
     r"\.chaveIntegracao\s*\(",

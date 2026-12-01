@@ -81,7 +81,7 @@ def repo_ok(raiz: Path) -> Path:
 def test_sistemas():
     assert SISTEMAS == (
         "contabil", "compras", "patrimonio", "folha",
-        "tributos", "procuradoria", "educacao", "saude", "almoxarifado", "contratos", "tesouraria",
+        "tributos", "procuradoria", "educacao", "saude", "almoxarifado", "contratos", "tesouraria", "rh",
     )
 
 
@@ -155,8 +155,8 @@ def test_licao_status_invalido_falha(tmp_path):
 
 def test_sistema_desconhecido_falha(tmp_path):
     raiz = repo_ok(tmp_path)
-    escrever(raiz, "conhecimento/rh/padroes.md", "# x\n")
-    assert any("rh" in e for e in validar(raiz))
+    escrever(raiz, "conhecimento/recursos/padroes.md", "# x\n")
+    assert any("recursos" in e for e in validar(raiz))
 
 
 def test_referencia_sem_origem_falha(tmp_path):

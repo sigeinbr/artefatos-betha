@@ -21,3 +21,5 @@ total = fora.size()
 ```
 
 `lista.unique()`, `collate(n)`, `groupBy` e `sum(0)` funcionam normalmente.
+
+Visto também em: 2026-12-01-pirai-vales-transporte-quebras (`matriculas = [] as Set` no script de conferência do RH; corrigido com `matriculas[id] = true`).

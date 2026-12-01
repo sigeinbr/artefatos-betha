@@ -9,6 +9,7 @@ O `<id>` da URL é o base64 de `database:N,entity:M`.
 | **CUSTOM INFORMATICA LTDA** (onde o agente trabalha) | `database:7,entity:15` | `ZGF0YWJhc2U6NyxlbnRpdHk6MTU=` |
 | CAMARA MUNICIPAL DE PORTO REAL (cliente, **não usar para criar nada**) | `database:296,entity:555` | `ZGF0YWJhc2U6Mjk2LGVudGl0eTo1NTU=` |
 | PREFEITURA MUNICIPAL DE PORTO REAL (cliente) | `database:296,entity:2904` | `ZGF0YWJhc2U6Mjk2LGVudGl0eToyOTA0` |
+| PREFEITURA MUNICIPAL DE PIRAI (cliente) | `database:6812,entity:7183` | `ZGF0YWJhc2U6NjgxMixlbnRpdHk6NzE4Mw==` |
 
 Para conferir em qual entidade você está, olhe o primeiro botão do topo (abaixo da barra preta): ele mostra o nome da entidade. Se não for "CUSTOM INFORMATICA LTDA", pare.
 
@@ -22,6 +23,7 @@ Para conferir em qual entidade você está, olhe o primeiro botão do topo (abai
 | Contábil | `contabil` | 68 |
 | Contratos | `contratos` | 103 |
 | Folha | `folha` | 33 |
+| RH | `rh` | 75 |
 | Tesouraria | `tesouraria` | 67 |
 
 Quando abrir outro sistema pela primeira vez (seletor de sistema no topo, ao lado da entidade), anote aqui o id que aparece na URL (`/sistemas/<id>/`).
@@ -41,6 +43,7 @@ Quando abrir outro sistema pela primeira vez (seletor de sistema no topo, ao lad
 - Filtros à esquerda: Todos, Favoritos, **Flexibilizados** (artefatos que **outra organização**, por exemplo a Betha, flexibilizou **para** a Custom), Lixeira, Naturezas, Tags. Scripts também têm **Rascunhos**.
 - A busca (caixa "Pesquisar" + Enter) filtra pelo título. Pegue a posição da caixa pelo `getBoundingClientRect` (escala `1568/innerWidth`) antes de clicar: os ícones à esquerda dela abrem os diálogos "Importar"/"Exportar", que ficam por cima da lista. Preencher a caixa só por JS não dispara a busca; clique, digite e tecle Enter (visto em 2026-11-30). Os títulos `[AGENTE] ...` ficam no fim da ordem alfabética, então use a busca por `AGENTE`.
 - 20 itens por página, com os botões ANTERIOR/PRÓXIMA.
+- Cada busca vira um "chip" de filtro abaixo da caixa (ex.: `Vales ×` `PMP ×`), e os chips **se acumulam** entre buscas, mesmo trocando de entidade. Antes de concluir que um artefato não existe, remova os chips pelo × ou clique em LIMPAR (visto em 2026-12-01).
 - Relatórios: colunas Título (com descrição), Origem (`Dinâmica v2` ou `Padrão`), Versão, Criação, Última alteração.
 
 ### Detalhe de relatório

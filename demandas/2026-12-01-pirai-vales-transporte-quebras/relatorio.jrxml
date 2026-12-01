@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ValesTransportePorEmpresa" isSummaryWithPageHeaderAndFooter="true" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" scriptletClass="ar.com.fdvs.dj.core.DJDefaultScriptlet" whenResourceMissingType="Key" uuid="529eaa27-6b95-4e25-925d-de4652bd5670">
+	<property name="com.jaspersoft.studio.unit." value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
+	<parameter name="competencia" class="java.time.YearMonth"/>
+	<parameter name="Rota_map" class="java.util.Map"/>
+	<parameter name="ordenacao" class="java.lang.String"/>
+	<parameter name="selecaoAvancada_map" class="java.util.Map"/>
+	<parameter name="SUB_REPORT_JASPERS" class="java.util.Map"/>
+	<parameter name="SUB_REPORT_DATA_SOURCES" class="java.util.Map"/>
+	<parameter name="RELATORIO_TITULO" class="java.lang.String"/>
+	<parameter name="RELATORIO_PARAMETROS" class="java.lang.String"/>
+	<parameter name="RELATORIO_PROTOCOLO_EXECUCAO" class="java.lang.String"/>
+	<parameter name="RELATORIO_FORMATO_EXPORTACAO" class="java.lang.String"/>
+	<parameter name="RELATORIO_VERSAO_NUM" class="java.lang.String"/>
+	<parameter name="RELATORIO_VERSAO_DATA" class="java.lang.String"/>
+	<parameter name="ENTIDADE_NOME" class="java.lang.String"/>
+	<parameter name="ENTIDADE_BRASAO" class="java.awt.Image"/>
+	<parameter name="BTH_ENTIDADE" class="java.util.Map"/>
+	<parameter name="BTH_ENTIDADE_ESTADO" class="java.lang.String"/>
+	<parameter name="USUARIO_ID" class="java.lang.String"/>
+	<parameter name="USUARIO_NOME" class="java.lang.String"/>
+	<parameter name="USUARIO_EMAIL" class="java.lang.String"/>
+	<parameter name="SISTEMA_NOME" class="java.lang.String"/>
+	<parameter name="DESENVOLVEDOR_NOME" class="java.lang.String"/>
+		<field name="empresaCodigo" class="java.lang.String"/>
+	<field name="empresaNome" class="java.lang.String"/>
+	<field name="empresaCnpj" class="java.lang.String"/>
+	<field name="ordem" class="java.lang.String"/>
+	<field name="matricula" class="java.lang.String"/>
+	<field name="nomeFuncionario" class="java.lang.String"/>
+	<field name="linhaOnibus" class="java.lang.String"/>
+	<field name="faixa" class="java.lang.String"/>
+	<field name="quantidadeDias" class="java.lang.String"/>
+	<field name="diasUtilizados" class="java.lang.String"/>
+	<field name="quantidadePasses" class="java.math.BigDecimal"/>
+	<field name="valorUnitario" class="java.math.BigDecimal"/>
+	<field name="valorServidor" class="java.math.BigDecimal"/>
+	<field name="valorEntidade" class="java.math.BigDecimal"/>
+	<field name="valorOrganograma" class="java.lang.String"/>
+	<sortField name="empresaNome"/>
+	<sortField name="empresaCodigo"/>
+	<sortField name="ordem"/>
+	<sortField name="matricula"/>
+	<sortField name="linhaOnibus"/>
+	<variable name="qtdeServidor" class="java.math.BigDecimal" resetType="Group" resetGroup="Servidor" calculation="Sum"><variableExpression><![CDATA[$F{quantidadePasses}]]></variableExpression></variable>
+	<variable name="valorServidor" class="java.math.BigDecimal" resetType="Group" resetGroup="Servidor" calculation="Sum"><variableExpression><![CDATA[$F{valorEntidade}]]></variableExpression></variable>
+	<variable name="qtdeEmpresa" class="java.math.BigDecimal" resetType="Group" resetGroup="Empresa" calculation="Sum"><variableExpression><![CDATA[$F{quantidadePasses}]]></variableExpression></variable>
+	<variable name="valorEmpresa" class="java.math.BigDecimal" resetType="Group" resetGroup="Empresa" calculation="Sum"><variableExpression><![CDATA[$F{valorEntidade}]]></variableExpression></variable>
+	<variable name="qtdeGeral" class="java.math.BigDecimal" calculation="Sum"><variableExpression><![CDATA[$F{quantidadePasses}]]></variableExpression></variable>
+	<variable name="valorGeral" class="java.math.BigDecimal" calculation="Sum"><variableExpression><![CDATA[$F{valorEntidade}]]></variableExpression></variable>
+	<variable name="servidoresEmpresa" class="java.lang.Integer" resetType="Group" resetGroup="Empresa" calculation="DistinctCount"><variableExpression><![CDATA[$F{matricula}]]></variableExpression></variable>
+	<variable name="servidoresGeral" class="java.lang.Integer" calculation="DistinctCount"><variableExpression><![CDATA[$F{matricula}]]></variableExpression></variable>
+	<group name="Empresa" isReprintHeaderOnEachPage="true">
+		<groupExpression><![CDATA[$F{empresaCodigo} + "|" + $F{empresaNome}]]></groupExpression>
+		<groupHeader><band height="22"><textField isStretchWithOverflow="true"><reportElement x="0" y="4" width="802" height="16" uuid="219d3c53-c718-410d-8601-db10a788136e"/><box leftPadding="2"><bottomPen lineWidth="1.0"/></box><textElement markup="html"><font fontName="Arial" size="10"/></textElement><textFieldExpression><![CDATA["<b>Local de Compra: </b>" + ($F{empresaCodigo} == null || $F{empresaCodigo}.isEmpty() ? "" : $F{empresaCodigo} + " ") + $F{empresaNome} + ($F{empresaCnpj} == null || $F{empresaCnpj}.isEmpty() ? "" : "   <b>CNPJ: </b>" + $F{empresaCnpj})]]></textFieldExpression></textField></band><band height="15"><staticText><reportElement x="0" y="0" width="55" height="15" uuid="008f52be-e1e0-487e-8a37-c69552abbb8c"/><box leftPadding="2" rightPadding="2"><topPen lineWidth="1.0"/><leftPen lineWidth="1.0"/><bottomPen lineWidth="1.0"/><rightPen lineWidth="1.0"/></box><textElement textAlignment="Left"><font fontName="Arial" size="9" isBold="true"/></textElement><text><![CDATA[Matrícula]]></text></staticText><staticText><reportElement x="55" y="0" width="200" height="15" uuid="7f452b93-7d98-436c-b0c4-9521c4d5763b"/><box leftPadding="2" rightPadding="2"><topPen lineWidth="1.0"/><leftPen lineWidth="1.0"/><bottomPen lineWidth="1.0"/><rightPen lineWidth="1.0"/></box><textElement textAlignment="Left"><font fontName="Arial" size="9" isBold="true"/></textElement><text><![CDATA[Nome]]></text></staticText><staticText><reportElement x="255" y="0" width="170" height="15" uuid="f0a62a02-8b24-4f72-96f6-aa82c156d04a"/><box leftPadding="2" rightPadding="2"><topPen lineWidth="1.0"/><leftPen lineWidth="1.0"/><bottomPen lineWidth="1.0"/><rightPen lineWidth="1.0"/></box><textElement textAlignment="Left"><font fontName="Arial" size="9" isBold="true"/></textElement><text><![CDATA[Linha]]></text></staticText><staticText><reportElement x="425" y="0" width="100" height="15" uuid="9226432d-2348-4414-b1a7-93412f1283d4"/><box leftPadding="2" rightPadding="2"><topPen lineWidth="1.0"/><leftPen lineWidth="1.0"/><bottomPen lineWidth="1.0"/><rightPen lineWidth="1.0"/></box><textElement textAlignment="Left"><font fontName="Arial" size="9" isBold="true"/></textElement><text><![CDATA[Faixa]]></text></staticText><staticText><reportElement x="525" y="0" width="70" height="15" uuid="864f3ff6-6222-4058-adf5-5f0a1541c550"/><box leftPadding="2" rightPadding="2"><topPen lineWidth="1.0"/><leftPen lineWidth="1.0"/><bottomPen lineWidth="1.0"/><rightPen lineWidth="1.0"/></box><textElement textAlignment="Center"><font fontName="Arial" size="9" isBold="true"/></textElement><text><![CDATA[Dias Utilizados]]></text></staticText><staticText><reportElement x="595" y="0" width="50" height="15" uuid="3553326f-9e0b-4e6f-a975-3d66b1348322"/><box leftPadding="2" rightPadding="2"><topPen lineWidth="1.0"/><leftPen lineWidth="1.0"/><bottomPen lineWidth="1.0"/><rightPen lineWidth="1.0"/></box><textElement textAlignment="Right"><font fontName="Arial" size="9" isBold="true"/></textElement><text><![CDATA[Qtde]]></text></staticText><staticText><reportElement x="645" y="0" width="75" height="15" uuid="117ff417-9e5f-4b8d-b78c-421a53c64d5d"/><box leftPadding="2" rightPadding="2"><topPen lineWidth="1.0"/><leftPen lineWidth="1.0"/><bottomPen lineWidth="1.0"/><rightPen lineWidth="1.0"/></box><textElement textAlignment="Right"><font fontName="Arial" size="9" isBold="true"/></textElement><text><![CDATA[Valor Unitário]]></text></staticText><staticText><reportElement x="720" y="0" width="82" height="15" uuid="32254f92-9165-455a-8efa-9c8c4d66c1a0"/><box leftPadding="2" rightPadding="2"><topPen lineWidth="1.0"/><leftPen lineWidth="1.0"/><bottomPen lineWidth="1.0"/><rightPen lineWidth="1.0"/></box><textElement textAlignment="Right"><font fontName="Arial" size="9" isBold="true"/></textElement><text><![CDATA[Valor Total]]></text></staticText></band></groupHeader>
+		<groupFooter><band height="20"><textField isStretchWithOverflow="true"><reportElement stretchType="RelativeToTallestObject" x="0" y="2" width="595" height="15" uuid="eff8b29f-83e0-4bb9-b3e0-78566f92ef7c"/><box leftPadding="2" rightPadding="2"/><textElement textAlignment="Right" markup="none"><font fontName="Arial" size="9" isBold="true"/></textElement><textFieldExpression><![CDATA["Total do Local de Compra (" + $V{servidoresEmpresa} + " servidor(es)):"]]></textFieldExpression></textField><textField isStretchWithOverflow="true" pattern="#,##0"><reportElement stretchType="RelativeToTallestObject" x="595" y="2" width="50" height="15" uuid="227c064f-77cf-4071-aaf3-b49149c33f5e"/><box leftPadding="2" rightPadding="2"><topPen lineWidth="0.5"/></box><textElement textAlignment="Right" markup="none"><font fontName="Arial" size="9" isBold="true"/></textElement><textFieldExpression><![CDATA[$V{qtdeEmpresa}]]></textFieldExpression></textField><textField isStretchWithOverflow="true"><reportElement stretchType="RelativeToTallestObject" x="645" y="2" width="75" height="15" uuid="8edb8058-c679-4759-af72-9cb41a4f2034"/><box leftPadding="2" rightPadding="2"><topPen lineWidth="0.5"/></box><textElement textAlignment="Left" markup="none"><font fontName="Arial" size="9"/></textElement><textFieldExpression><![CDATA[""]]></textFieldExpression></textField><textField isStretchWithOverflow="true" pattern="#,##0.00;-#,##0.00"><reportElement stretchType="RelativeToTallestObject" x="720" y="2" width="82" height="15" uuid="9010d894-c597-4ad2-b49a-bd74562fcd67"/><box leftPadding="2" rightPadding="2"><topPen lineWidth="0.5"/></box><textElement textAlignment="Right" markup="none"><font fontName="Arial" size="9" isBold="true"/></textElement><textFieldExpression><![CDATA[$V{valorEmpresa}]]></textFieldExpression></textField></band></groupFooter>
+	</group>
+	<group name="Servidor">
+		<groupExpression><![CDATA[$F{matricula}]]></groupExpression>
+		<groupFooter><band height="17"><textField isStretchWithOverflow="true"><reportElement stretchType="RelativeToTallestObject" x="0" y="0" width="595" height="15" uuid="a55c115c-4b26-42c6-805e-da1f58f4e74f"/><box leftPadding="2" rightPadding="2"/><textElement textAlignment="Right" markup="none"><font fontName="Arial" size="9" isBold="true"/></textElement><textFieldExpression><![CDATA["Valor Total Por Servidor:"]]></textFieldExpression></textField><textField isStretchWithOverflow="true" pattern="#,##0"><reportElement stretchType="RelativeToTallestObject" x="595" y="0" width="50" height="15" uuid="3350e214-d948-45f5-ae6b-46abe5ab50ca"/><box leftPadding="2" rightPadding="2"><topPen lineWidth="0.5"/></box><textElement textAlignment="Right" markup="none"><font fontName="Arial" size="9" isBold="true"/></textElement><textFieldExpression><![CDATA[$V{qtdeServidor}]]></textFieldExpression></textField><textField isStretchWithOverflow="true"><reportElement stretchType="RelativeToTallestObject" x="645" y="0" width="75" height="15" uuid="63cadd4d-5806-4237-8b5f-965549a7c1d3"/><box leftPadding="2" rightPadding="2"><topPen lineWidth="0.5"/></box><textElement textAlignment="Left" markup="none"><font fontName="Arial" size="9"/></textElement><textFieldExpression><![CDATA[""]]></textFieldExpression></textField><textField isStretchWithOverflow="true" pattern="#,##0.00;-#,##0.00"><reportElement stretchType="RelativeToTallestObject" x="720" y="0" width="82" height="15" uuid="d78e1983-9e3a-4765-b3e5-2acf83390c55"/><box leftPadding="2" rightPadding="2"><topPen lineWidth="0.5"/></box><textElement textAlignment="Right" markup="none"><font fontName="Arial" size="9" isBold="true"/></textElement><textFieldExpression><![CDATA[$V{valorServidor}]]></textFieldExpression></textField></band></groupFooter>
+	</group>
+	<pageHeader>
+		<band height="76" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+			<textField>
+				<reportElement x="60" y="0" width="370" height="17" uuid="d6e8ec31-a5bb-4d41-a072-9d066c040ef8">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Arial" size="14"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{BTH_ENTIDADE_ESTADO}.toUpperCase()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="60" y="22" width="370" height="15" uuid="9a59547d-348d-4770-b1a4-c01a04d1bb48">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{ENTIDADE_NOME}.toUpperCase()]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="721" y="14" width="54" height="12" uuid="94898ae4-c85b-4af7-8167-39755ba993fb">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="725" y="0" width="22" height="12" uuid="4deeb654-a5f8-462a-b671-e508777d03d9">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="692" y="14" width="22" height="12" uuid="5a8b712a-4a4c-469b-8aa8-09a356f38509">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<text><![CDATA[Data:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="60" y="64" width="50" height="12" uuid="dc113404-d3fa-461e-9cb5-0aa4f0ea5b1b">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<printWhenExpression><![CDATA[!$P{RELATORIO_PARAMETROS}.isEmpty()]]></printWhenExpression>
+				</reportElement>
+				<textElement>
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<text><![CDATA[Parâmetros:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="113" y="64" width="441" height="12" uuid="78de859a-fddb-4542-9412-acf4929cd9b3"/>
+				<textElement>
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{RELATORIO_PARAMETROS}]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement x="753" y="0" width="22" height="12" uuid="8a1aaab0-08ca-4440-8425-69ed5a25d4f2">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="747" y="0" width="10" height="12" uuid="68e5bbf0-a7af-4449-afe4-83433d2cda16">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<text><![CDATA[/]]></text>
+			</staticText>
+			<image>
+				<reportElement x="4" y="5" width="50" height="50" uuid="e9831725-3114-4fb6-a8dc-75bc05ca92b1"/>
+				<imageExpression><![CDATA[$P{ENTIDADE_BRASAO}]]></imageExpression>
+			</image>
+			<textField>
+				<reportElement x="61" y="43" width="370" height="15" uuid="817deee7-e996-405f-9a5a-6cb9cdedbeb2">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font fontName="Arial" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{RELATORIO_TITULO}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="692" y="0" width="33" height="12" uuid="48216cb5-9bff-495b-9f81-1620e96ee3db">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<text><![CDATA[Página:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="640" y="36" width="135" height="15" uuid="cf61a567-76ba-46a0-ad17-9a04b646b88f">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Competência: " + $P{competencia}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<detail><band height="15"><textField isStretchWithOverflow="true"><reportElement stretchType="RelativeToTallestObject" x="0" y="0" width="55" height="15" uuid="abcba976-6289-4655-b1cd-d216f9c1b3b2"/><box leftPadding="2" rightPadding="2"/><textElement textAlignment="Left" markup="none"><font fontName="Arial" size="9"/></textElement><textFieldExpression><![CDATA[$F{matricula}]]></textFieldExpression></textField><textField isStretchWithOverflow="true"><reportElement stretchType="RelativeToTallestObject" x="55" y="0" width="200" height="15" uuid="610d612b-a1d4-4046-b10a-96c8583d3235"/><box leftPadding="2" rightPadding="2"/><textElement textAlignment="Left" markup="none"><font fontName="Arial" size="9"/></textElement><textFieldExpression><![CDATA[$F{nomeFuncionario}]]></textFieldExpression></textField><textField isStretchWithOverflow="true"><reportElement stretchType="RelativeToTallestObject" x="255" y="0" width="170" height="15" uuid="43422874-4497-4e87-a657-4e397d74c387"/><box leftPadding="2" rightPadding="2"/><textElement textAlignment="Left" markup="none"><font fontName="Arial" size="9"/></textElement><textFieldExpression><![CDATA[$F{linhaOnibus}]]></textFieldExpression></textField><textField isStretchWithOverflow="true"><reportElement stretchType="RelativeToTallestObject" x="425" y="0" width="100" height="15" uuid="433a6834-16f1-4ceb-b65c-1fb2cdd42ae7"/><box leftPadding="2" rightPadding="2"/><textElement textAlignment="Left" markup="none"><font fontName="Arial" size="9"/></textElement><textFieldExpression><![CDATA[$F{faixa}]]></textFieldExpression></textField><textField isStretchWithOverflow="true"><reportElement stretchType="RelativeToTallestObject" x="525" y="0" width="70" height="15" uuid="9ee4f11d-d9a3-4565-9308-cf9bb935a011"/><box leftPadding="2" rightPadding="2"/><textElement textAlignment="Center" markup="none"><font fontName="Arial" size="9"/></textElement><textFieldExpression><![CDATA[$F{diasUtilizados}]]></textFieldExpression></textField><textField isStretchWithOverflow="true" pattern="#,##0"><reportElement stretchType="RelativeToTallestObject" x="595" y="0" width="50" height="15" uuid="53baf9e2-cc71-479f-9b6d-92b4a722b572"/><box leftPadding="2" rightPadding="2"/><textElement textAlignment="Right" markup="none"><font fontName="Arial" size="9"/></textElement><textFieldExpression><![CDATA[$F{quantidadePasses}]]></textFieldExpression></textField><textField isStretchWithOverflow="true" pattern="#,##0.00;-#,##0.00"><reportElement stretchType="RelativeToTallestObject" x="645" y="0" width="75" height="15" uuid="2b361b96-62b7-46ba-9ae6-c21e51595e65"/><box leftPadding="2" rightPadding="2"/><textElement textAlignment="Right" markup="none"><font fontName="Arial" size="9"/></textElement><textFieldExpression><![CDATA[$F{valorUnitario}]]></textFieldExpression></textField><textField isStretchWithOverflow="true" pattern="#,##0.00;-#,##0.00"><reportElement stretchType="RelativeToTallestObject" x="720" y="0" width="82" height="15" uuid="c7ba5738-1f9f-4106-90cd-365d15aa0142"/><box leftPadding="2" rightPadding="2"/><textElement textAlignment="Right" markup="none"><font fontName="Arial" size="9"/></textElement><textFieldExpression><![CDATA[$F{valorEntidade}]]></textFieldExpression></textField></band></detail>
+	<pageFooter>
+		<band height="24">
+			<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+			<textField>
+				<reportElement x="220" y="0" width="515" height="12" uuid="4dd07145-fc8e-4a55-96bb-00aa049c38cb">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Protocolo: " +  $P{RELATORIO_PROTOCOLO_EXECUCAO} + "    " + "Usuário: " + $P{USUARIO_ID} + "    " + "Versão: " + $P{RELATORIO_VERSAO_NUM} + " de " + $P{RELATORIO_VERSAO_DATA}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="220" y="12" width="515" height="12" uuid="fdfd341e-7bf2-4eea-a045-bb693e463c62">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Desenvolvedor: " +  $P{DESENVOLVEDOR_NOME} + "    " + "Sistema: " + $P{SISTEMA_NOME}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary><band height="22"><textField isStretchWithOverflow="true"><reportElement stretchType="RelativeToTallestObject" x="0" y="5" width="595" height="15" uuid="1fcafb44-dc15-4f37-89e1-a4ce8c6e21cc"/><box leftPadding="2" rightPadding="2"/><textElement textAlignment="Right" markup="none"><font fontName="Arial" size="9" isBold="true"/></textElement><textFieldExpression><![CDATA["Total geral (" + $V{servidoresGeral} + " servidor(es)):"]]></textFieldExpression></textField><textField isStretchWithOverflow="true" pattern="#,##0"><reportElement stretchType="RelativeToTallestObject" x="595" y="5" width="50" height="15" uuid="ca45d803-3c6a-417e-b60e-5a2b275fbc77"/><box leftPadding="2" rightPadding="2"><topPen lineWidth="0.5"/></box><textElement textAlignment="Right" markup="none"><font fontName="Arial" size="9" isBold="true"/></textElement><textFieldExpression><![CDATA[$V{qtdeGeral}]]></textFieldExpression></textField><textField isStretchWithOverflow="true"><reportElement stretchType="RelativeToTallestObject" x="645" y="5" width="75" height="15" uuid="4e3f67af-d69c-4894-a869-5817f65d1e97"/><box leftPadding="2" rightPadding="2"><topPen lineWidth="0.5"/></box><textElement textAlignment="Left" markup="none"><font fontName="Arial" size="9"/></textElement><textFieldExpression><![CDATA[""]]></textFieldExpression></textField><textField isStretchWithOverflow="true" pattern="#,##0.00;-#,##0.00"><reportElement stretchType="RelativeToTallestObject" x="720" y="5" width="82" height="15" uuid="83c64552-2db4-4d8a-8bec-5392de919d1f"/><box leftPadding="2" rightPadding="2"><topPen lineWidth="0.5"/></box><textElement textAlignment="Right" markup="none"><font fontName="Arial" size="9" isBold="true"/></textElement><textFieldExpression><![CDATA[$V{valorGeral}]]></textFieldExpression></textField></band></summary>
+</jasperReport>

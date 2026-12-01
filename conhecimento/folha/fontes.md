@@ -107,6 +107,12 @@ A matrícula de `matriculas` traz o estado **atual**. Para salário, cargo ou or
 - Consequência vista: filtrar cargo pela fonte não dá o cargo da época. `relacao-de-admitidos-e-demitidos-no-mes` filtra o cargo em memória depois do histórico (linha 84, comentário "Não é possivel filtrar pela fonte por conta dos dados históricos").
 - Parâmetro `vigenciaHistoricaSelecao` (data) aparece junto da seleção avançada em `frequencia-mensal-modelo-2` (linha 133) e `integracao-contabil-siope-2023` (linha 117). Provável: aplica a seleção avançada sobre os dados históricos.
 
+### Campos adicionais do funcionário
+
+- Lidos em `matriculas` ou `historicoMatricula`: `funcionario(camposAdicionais(<grupo>(<chave>, ...)))`. Campos SIOPE em Piraí (grupo `padrao`): `codigo_do_local_do_exerci`, `categoria_profissional_si`, `segmento_de_atuacao`, todos lista (`valor` + `descricao` "código-descrição"); grupo `betha_siope_padrao` com os S/N da qualificação (`prof_hab_medio_superior`, `trab_educ_pedagogia`...) (`siope-2023-oficial-por-parametros`; visto em 2026-12-01-pirai-siope-campos-adicionais).
+- Chave inexistente não dá erro, vem vazia; a chave é o rótulo cortado em 25 caracteres (`licoes/2026-12-01-descobrir-chave-de-campo-adicional.md`).
+- Pela folha (`remuneracoes.matricula.funcionario`) **não** vem: "O campo 'camposAdicionais' não existe em 'FuncionarioFonteDados'" (`licoes/2026-12-01-remuneracoes-sem-campos-adicionais.md`).
+
 ### A folha calculada: `Dados.folha.v2.remuneracoes`
 
 Uma linha = um cálculo de folha de uma matrícula numa competência, para um tipo e subtipo de processamento. O `id` da linha é o **id da folha** (`idFolha`), usado nos métodos de eventos e bases.

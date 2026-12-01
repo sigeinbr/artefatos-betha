@@ -60,7 +60,7 @@ Quando abrir outro sistema pela primeira vez (seletor de sistema no topo, ao lad
 ### Detalhe de script
 - Botões: **EXECUTAR**, **EDITAR**, **VISUALIZAR** (abre o código só para leitura, **sem** criar rascunho) e uma engrenagem.
 - Painel: Tipo (`Fonte dinâmica`, `Script`, `Componente`, `Crítica`), Versão atual, Identificador público...
-- Abas EXECUÇÕES (com a entidade de contexto abaixo do status), ATUALIZAÇÕES e AGENDAMENTOS. A engrenagem de cada execução tem Reexecutar, Visualizar, Parâmetros, Métricas, Log execução e Protocolo.
+- Abas EXECUÇÕES (com a entidade de contexto abaixo do status), ATUALIZAÇÕES e AGENDAMENTOS. **O botão RESULTADO de uma execução de script baixa o arquivo na hora** (zip com os arquivos do `Resultado`, para a pasta Downloads, sem perguntar; visto em 2026-12-01). Só clique quando for conferir o resultado; conte linhas/colunas sem exibir dados e apague o arquivo depois. "Log execução" no menu da execução também só tem "Baixar". A engrenagem de cada execução tem Reexecutar, Visualizar, Parâmetros, Métricas, Log execução e Protocolo.
 
 ### Criar script
 - Botão **+SCRIPT** abre o diálogo "Adicionando script": Título*, Tipo* (Script | Componente | Fonte dinâmica | Crítica), Descrição. SALVAR abre o editor.

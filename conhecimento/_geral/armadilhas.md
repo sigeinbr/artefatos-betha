@@ -51,3 +51,7 @@ Nunca escreva tokens (`Bearer ...`) ou `user-access` no script: 9 scripts antigo
 ## Conferir o arquivo de um script
 
 O resultado (zip) pode ser lido em memória pela página, sem baixar; a lista de execuções não atualiza sozinha; retorno com `chave=valor` é bloqueado no `javascript_tool`. Veja `conhecimento/_geral/licoes/2026-11-30-conferir-resultado-de-script-em-memoria.md`.
+
+## .jrxml sem `<detail>` é recusado pelo Studio
+
+Mesmo um relatório só com crosstab no `<summary>` precisa de `<detail><band height="0"/></detail>`. Veja `conhecimento/_geral/licoes/2026-11-30-jrxml-exige-secao-detail.md`. Para Excel com colunas variáveis, veja `2026-11-30-excel-com-colunas-dinamicas-crosstab.md`.

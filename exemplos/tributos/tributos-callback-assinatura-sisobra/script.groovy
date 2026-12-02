@@ -1,0 +1,1 @@
+ //Script criado somente para poder ter o retorno da assinatura

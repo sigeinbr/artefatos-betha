@@ -173,3 +173,17 @@ def test_redigir_senha_usuario_e_authorization():
     assert "11122233344" not in r and "abc123" not in r and "Xy12ab" not in r and "00000000-1111" not in r
     assert r.count("<REDIGIDO>") == 4
     assert "senha = Variavel.senha_DOM" in r  # referência a variável não é segredo
+
+
+def test_redigir_chave_integracao_e_bearer_concatenado():
+    codigo = (
+        "Http.servico(url).chaveIntegracao('00000000-1111-2222-3333-444444444444').GET()\n"
+        ".cabecalho('Authorization','Bearer ' + 'aaaabbbb-cccc-dddd-eeee-ffff00001111')\n"
+        "Http.servico(url).chaveIntegracao(Variavel.CHAVE).GET()\n"
+    )
+    from ficha import redigir_segredos
+
+    r = redigir_segredos(codigo)
+    assert "00000000-1111" not in r and "aaaabbbb-cccc" not in r
+    assert r.count("<REDIGIDO>") == 2
+    assert "chaveIntegracao(Variavel.CHAVE)" in r  # referência a variável não é segredo

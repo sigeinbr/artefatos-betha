@@ -84,6 +84,11 @@ Componentes da Folha (mesmo dia): 167 nomes importados levaram a 188 componentes
 
 **RH (2026-12-01):** sistema 75, base pequena: 34 relatórios, 22 scripts e 8 componentes, todos flexibilizados pela Betha (entidade 3890) ou próprios. Foram extraídos 61 e ignorados 3 (teste, fonte inacessível, código protegido). O JSON baixado chegou na pasta Downloads como `<uuid>.tmp`; reconheça-o pelo tamanho do blob (`b.size`). Se a aba travar no meio (CDP timeout), recarregue e refaça a coleta e o download num único `javascript_tool`, porque as variáveis `window.__*` se perdem.
 
+**Tributos (2026-12-02):** sistema 58. Ele só aparece no seletor de sistemas depois que o técnico tem permissão no Tributos da Custom; se o sistema não estiver na lista, peça a permissão em vez de procurar por outro. A API trouxe 189 relatórios (183 `DINAMICA_V2`, 5 `PADRAO`, 1 `DINAMICA_V1`) e 439 scripts (190 `JOB`, 180 fontes, 60 componentes, 9 críticas). Os flexibilizados vêm de duas organizações da Betha: 3890 (DIRETORIA DE PRODUTOS) e 7155 (DIRETORIA DE PRODUTOS EXTENSÕES); as duas valem. Ficaram 390 exemplos (172 relatórios, 180 scripts, 38 componentes) e 31 ignorados. Nas fontes, o `identificador` (não público) vem `null`: o vínculo relatório → fonte saiu todo pelo `identificadorPublico`.
+- **Importar sem parênteses:** a maioria dos scripts do Tributos escreve `importar "enumerador"` (ou `importar 'pixbb_v_2'`). Procure os componentes com `/importar\s*\(?\s*["']([^"']+)["']/`, não só `importar(`; na primeira passada isso deixou 34 componentes de fora.
+- **Segredos novos:** os scripts de ajuste pela API do Tributos passam a chave literal em `.chaveIntegracao('...')` ou em `'Bearer ' + '...'`. O `redigir` não pegava essas duas formas; os padrões foram acrescentados em `ferramentas/validar_repo.py` (`SEGREDOS`). Depois do `redigir`, procure ainda literais hexadecimais longos (`['\"][0-9a-fA-F-]{20,}['\"]`) e confira um a um.
+- O segundo download chegou como `<uuid>.tmp` (o primeiro veio com o nome certo). Reconheça o arquivo pelo tamanho do blob.
+
 O campo `natureza` vem `null` na API mesmo quando a tela mostra "Geral". Nesse caso a ficha fica sem natureza.
 
 ## Detalhes práticos (observados na extração de Patrimônio, 2026-11-26)

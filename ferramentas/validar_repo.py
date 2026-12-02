@@ -46,6 +46,10 @@ SEGREDOS = (
     (re.compile(r"(?i)(\busu[aá]rio\s*:\s*)\d{11}\b"), r"\1" + REDIGIDO),
     # chave de autorização literal em variável (pAuthorization = "uuid"), inclusive comentada
     (re.compile(r"(?i)(\b\w*authorization\w*\s*=\s*['\"])(?!<REDIGIDO>)[A-Za-z0-9+/=_.-]{16,}(['\"])"), r"\1" + REDIGIDO + r"\2"),
+    # token concatenado ao Bearer: 'Bearer ' + 'uuid'
+    (re.compile(r"(?i)(bearer\s*['\"]\s*\+\s*['\"])(?!<REDIGIDO>)[A-Za-z0-9+/=_.-]{16,}(['\"])"), r"\1" + REDIGIDO + r"\2"),
+    # chave de integração literal passada ao Http: .chaveIntegracao('uuid') (Service Layer do Tributos)
+    (re.compile(r"(?i)(chaveIntegracao\s*\(\s*['\"])(?!<REDIGIDO>)[A-Za-z0-9+/=_.-]{16,}(['\"])"), r"\1" + REDIGIDO + r"\2"),
     # chave de API do Google e key/token na URL (webhooks)
     (re.compile(r"AIza[0-9A-Za-z_\-]{30,}"), REDIGIDO),
     (re.compile(r"([?&](?:key|token)=)(?!<REDIGIDO>)[A-Za-z0-9_\-%.]{16,}"), r"\1" + REDIGIDO),

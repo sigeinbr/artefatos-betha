@@ -1,0 +1,78 @@
+---
+demanda: 2026-12-03-porto-real-bloqueios-desbloqueios
+veredito: aprovado
+conferido_em: 2026-12-03
+entidade_contexto: PREFEITURA MUNICIPAL DE PORTO REAL
+---
+
+# Conferência: Bloqueios e desbloqueios
+
+## Requisitos × entrega
+
+| # | Requisito (texto do pedido) | Onde é atendido (coluna/filtro/grupo) | Atendido? |
+|---|---|---|---|
+| 1 | Número do bloqueio | coluna `numeroBloqueio` (`bloqueio.id`) | sim |
+| 2 | Data bloqueio | coluna `dataBloqueio` (`bloqueio.data`) | sim |
+| 3 | Número despesa | coluna `numeroDespesa` (`bloqueio.despesa.numero`) | sim |
+| 4 | Número do recurso | coluna `recurso` (`recursoVinculo.recurso.numero` com máscara) | sim |
+| 5 | Dotação | coluna `dotacao` (organograma.função.subfunção.programa.ação.natureza) | sim |
+| 6 | Descrição do bloqueio | coluna `descricao` (`bloqueio.finalidade`) | sim |
+| 7 | Valor bloqueado | coluna `valorBloqueado` (`recursoVinculo.valor`) | sim |
+| 8 | Valor desbloqueado | coluna `valorDesbloqueado` (soma dos desbloqueios do bloqueio no recurso, até a data final) | sim |
+| 9 | Saldo | coluna `saldo` (bloqueado − desbloqueado) | sim |
+| 10 | Opção de agrupador por organograma | parâmetro `p_agrupar` + grupo "Organograma" com subtotal | sim |
+| 11 | Filtro entidade | `p_entidade` (lista múltipla de entidades da base, consolida) | sim |
+| 12 | Filtro exercício | `p_exercicio` (`bloqueio.exercicio.ano`) | sim |
+| 13 | Filtro número da despesa (lista múltipla) | `p_despesa` (`bloqueio.despesa.numero in (...)`) | sim |
+| 14 | Filtro número do recurso (lista múltipla) | `p_recurso` (`recursoVinculo.recurso.numero in (...)`) | sim |
+| 15 | Filtro natureza da despesa (lista múltipla, "começa com") | `p_natureza` (`natureza.numero like 'prefixo%'`, prefixo sem os níveis zerados) | sim |
+| 16 | Ordem: data, número do bloqueio | ordenação na fonte (organograma quando agrupado, data, nº do bloqueio, recurso) | sim |
+| 17 | Período (decisão com o técnico) | `p_dataInicial` / `p_dataFinal` sobre a data do bloqueio; data final também limita os desbloqueios | sim |
+
+## Totais
+
+Rodada 1: exercício 2026, sem outros filtros.
+
+| Medida | Relatório (agrupado e sem agrupar) | Consulta independente | Diferença |
+|---|---|---|---|
+| Número de registros | 216 | 216 linhas (213 bloqueios) | 0 |
+| Total bloqueado | 76.564.198,82 | 76.564.198,82 | 0 |
+| Total desbloqueado | 73.376.416,14 | 73.376.416,14 | 0 |
+| Saldo | 3.187.782,68 | 3.187.782,68 | 0 |
+
+Rodada 2: exercício 2026, data final 30/06/2026, natureza começando com 3.3.90.39.
+
+| Medida | Relatório (agrupado e sem agrupar) | Consulta independente | Diferença |
+|---|---|---|---|
+| Número de registros | 50 | 50 | 0 |
+| Total bloqueado | 28.371.713,99 | 28.371.713,99 | 0 |
+| Total desbloqueado | 21.586.042,39 | 21.586.042,39 | 0 |
+| Saldo | 6.785.671,60 | 6.785.671,60 | 0 |
+
+Consulta independente: `[AGENTE] Conferência - contabil` (script 9391999, versão 4), https://scripts.plataforma.betha.cloud/#/entidades/ZGF0YWJhc2U6NyxlbnRpdHk6MTU=/sistemas/68/script/9391999. Rota usada: soma direta de `recursos.bloqueios` e `recursos.desbloqueios`, sem a chave bloqueio|recurso da fonte. Na rodada 2, data e natureza foram filtradas em memória (comparação de texto), não no critério. O código está em `conferencia.groovy`.
+
+## Parâmetros testados
+
+| Parâmetro | Valor |
+|---|---|
+| Contexto | PREFEITURA MUNICIPAL DE PORTO REAL |
+| Entidades | em branco (todas as entidades da base) |
+| Exercício | 2025 (sem bloqueios: o PDF sai sem páginas) e 2026 |
+| Data inicial | em branco |
+| Data final | em branco; 30/06/2026 |
+| Agrupar por organograma | Sim; Não |
+| Natureza da despesa | em branco; 3.3.90.39.00.00.00.00 |
+| Número da despesa / do recurso | em branco (não testados com valor) |
+
+## Execuções
+
+- Fonte `[AGENTE] Fonte - Bloqueios e desbloqueios` versão 5: https://scripts.plataforma.betha.cloud/#/entidades/ZGF0YWJhc2U6NyxlbnRpdHk6MTU=/sistemas/68/script/9391765, Concluído
+- Relatório `[AGENTE] Bloqueios e desbloqueios` versão 4: https://relatorios.plataforma.betha.cloud/#/entidades/ZGF0YWJhc2U6NyxlbnRpdHk6MTU=/sistemas/68/relatorio/3192699, Concluído
+
+## Observações para o técnico
+
+- Na base de Porto Real só há bloqueios em 2026. Com exercício 2025, o relatório não tem linhas e o PDF sai em branco.
+- "Número do bloqueio" é o `id` do bloqueio, porque a fonte não tem um campo de número. Confira se é o número que aparece na tela de bloqueios do Contábil.
+- Os filtros de número da despesa e número do recurso compilam e montam um `in (...)` simples, mas não foram executados com valor.
+- A linha "Filtros" do cabeçalho mostrava as listas como JSON (`[{"valor":...,"descricao":...}]`). O jrxml agora limpa isso e mostra só a descrição.
+- Sem data final, o desbloqueado soma todos os desbloqueios do exercício.

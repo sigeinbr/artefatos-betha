@@ -81,3 +81,6 @@ Quando abrir outro sistema pela primeira vez (seletor de sistema no topo, ao lad
 - Abaixo vêm os parâmetros do artefato. Em relatórios, "Entidade" é obrigatório e "Data inicial/final" usa o modo "Data específica".
 - No rodapé ficam OPÇÕES (não altere "Pública" nem "Enviar por e-mail"), EXECUTAR e CANCELAR.
 - Depois de executar, a lista EXECUÇÕES mostra o status ("Concluído", com ou sem ⚠ ERRO) e a entidade de contexto.
+- **Lista que não fecha** (visto em 2026-12-03): depois de escolher numa lista múltipla longa, a lista "Entidades" abriu sozinha e não fechou com cliques no título nem nos rótulos. Fechou sem escolher nada com `jQuery(container).siblings('input,select').first().select2('close')` para cada `.select2-dropdown-open, .select2-container-active`. Nunca use Escape.
+- Lista dinâmica longa (ex.: naturezas da despesa): a busca digitada não filtra. Role `.select2-results` até o fim em laço (com espera de 0,8 s) até a opção aparecer e escolha com `__sel(regex, true)`.
+- Relatório sem linhas sai como PDF em branco (1 página, sem cabeçalho). Antes de suspeitar do jrxml, conte os registros com a conferência (visto com um exercício sem bloqueios).

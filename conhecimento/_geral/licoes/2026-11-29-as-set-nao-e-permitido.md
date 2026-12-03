@@ -27,3 +27,5 @@ Visto também em: 2026-12-01-pirai-vales-transporte-quebras (`matriculas = [] as
 Visto também em: 2026-12-01-pirai-siope-campos-adicionais (`[] as Set` na conferência da Folha; corrigido com mapas `x[id] = 1`).
 
 Visto também em: 2026-12-02-pinheiral-iptu-taxas-por-imovel (`idsImoveis = [] as Set` na conferência do Tributos; corrigido com `idsImoveis[id] = true` e `containsKey`).
+
+Visto também em: 2026-12-03-porto-real-bloqueios-desbloqueios (`ids = [] as Set` na conferência do Contábil, corrigido com `ids[id] = true` e `containsKey`). **`as Integer` também é bloqueado:** a fonte compilou e só quebrou quando o filtro de natureza foi usado, na linha `d = (nv.digitos ?: 0) as Integer`. A correção que funcionou foi o padrão do componente `utilitarios_contabil_cloud`: `d = Integer.valueOf("${nv.digitos ?: 0}")`. Teste cada caminho opcional da fonte: o erro só aparece no ramo que roda.

@@ -1,6 +1,6 @@
 ---
 name: registrar-aprendizado
-description: Ao fim de uma demanda, grava as lições aprendidas em conhecimento/<sistema>/licoes/, atualiza fontes.md/padroes.md com fatos confirmados, valida, commita no branch demanda/<slug>, faz push e mostra o link para o técnico abrir o PR. Use como último passo de nova-demanda.
+description: Ao fim de uma demanda, grava as lições aprendidas em conhecimento/<sistema>/licoes/, atualiza fontes.md/padroes.md com fatos confirmados, valida, commita no branch demanda/<slug>, faz push e abre o PR com o gh. Use como último passo de nova-demanda.
 ---
 
 # Registrar o aprendizado
@@ -30,16 +30,53 @@ Para cada `erro → causa → correção` e cada descoberta (campo, tema, padrã
 - `conhecimento/<sistema>/padroes.md`: acrescente um padrão só quando ele resolveu algo que vai se repetir.
 - `conhecimento/_geral/armadilhas.md`: acrescente quando a armadilha não for de um sistema só.
 
-## 3. Validar e enviar
+## 3. Validar, commitar e abrir o PR
+Este passo é obrigatório: a demanda só termina com o PR aberto.
+
 ```bash
 python ferramentas/validar_repo.py .
 ```
 Se falhar, corrija. **Não commite com o validador falhando.**
 
+Confira o branch (`git branch --show-current` deve ser `demanda/<slug>`; se estiver no `main`, crie o branch antes com `git switch -c demanda/<slug>`). Antes do `git add`, rode `git status` e confira que não entra `.pdf`, `.xls`, `.xlsx`, `.csv` nem `.json` de execução.
+
 ```bash
 git add conhecimento/ demandas/<pasta>/ .claude/skills/operar-studio/mapa-studio.md
 git commit -m "demanda: <título> (<cliente>)"
-git push -u origin <branch>
+git push -u origin demanda/<slug>
 ```
 
-Mostre ao técnico: "Abra o PR em https://github.com/sigeinbr/artefatos-betha/compare/main...<branch> e peça a revisão de outro técnico. Quando o artefato for renomeado e flexibilizado, rode `extrair-base` para ele virar exemplo."
+Abra o PR com o `gh` (já autenticado na conta do GitHub). Escreva o corpo num arquivo do scratchpad, não no repositório:
+
+```bash
+gh pr create --base main --head demanda/<slug> --title "demanda: <título> (<cliente>)" --body-file <scratchpad>/pr-body.md
+```
+
+Corpo do PR:
+
+```markdown
+## Demanda
+<pedido em uma ou duas frases> · sistema: <sistema> · pasta: `demandas/<pasta>/`
+
+## Artefatos [AGENTE]
+- <nome> — <link do detalhe no Studio>
+
+## Conferência
+<veredito> — <resumo: requisitos atendidos, totais comparados>
+
+## Lições
+- `conhecimento/<sistema>/licoes/<arquivo>.md` — <uma linha>
+- (fontes.md / padroes.md atualizados: <o quê>)
+
+## Para o revisor
+- [ ] As lições não têm dados de cliente
+- [ ] O técnico renomeou e flexibilizou o artefato (o agente não faz isso)
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+```
+
+- Se já existir PR para o branch (`gh pr view demanda/<slug> --json url`), só faça o push: o PR se atualiza sozinho.
+- Se o `gh` falhar (sem rede, sem login), não insista: mostre o link `https://github.com/sigeinbr/artefatos-betha/compare/main...demanda/<slug>` para o técnico abrir o PR.
+- **Nunca faça merge do PR** nem ligue auto-merge: a revisão é de outro técnico.
+
+Mostre ao técnico o link do PR e diga: "Peça a revisão de outro técnico. Quando o artefato for renomeado e flexibilizado, rode `extrair-base` para ele virar exemplo."

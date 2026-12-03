@@ -17,3 +17,5 @@ suspender("CONFERENCIA bens=${n} total=${t}")
 A execução aparece como ⚠ ERRO, e a mensagem do ERRO traz o texto: "Falha na execução do Script ... Detalhes: CONFERENCIA bens=385 total=421315.86". Use um script do tipo **Script** (não fonte dinâmica), sem parâmetros e com os filtros fixos no código, reescrito a cada demanda.
 
 **Limite de tamanho (visto também em: 2026-11-27-itatiaia-saldo-por-contrato):** a mensagem volta cortada no meio quando passa de uns 930 caracteres (o Studio mostra o começo, "..." e o fim). Mande só totais e contagens, arredonde com `Numeros.arredonda(v, 2)` e quebre a conferência em rodadas curtas.
+
+Visto também em: 2026-12-02-pinheiral-iptu-taxas-por-imovel (mensagem de sondagem cortada no meio; a conferência por receita coube em uma linha com ~600 caracteres).

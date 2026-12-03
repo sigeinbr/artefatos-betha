@@ -103,6 +103,8 @@ Contagem com um script Python (`python -I`) que tira comentários e soma o acess
 - Situações de débito vistas no critério: `ABERTO`, `PAGA`, `INSCRITA`, `PARCELADA`, `PAGA_PARCELAMENTO`, `ELIMINADA`, `CANCELADA`, `SIMULADA`, `ISENTA`, `SUSPENSA`, `PRESCRITA`, `REMIDA`, `ABAIXO_LIMITE`, `ENGLOBADA`, `INSCRITA_ENGLOBADA` (`acompanhamento-de-lancamentos-por-ano`, linha 40; `resumo-de-lancamentos-por-receita`, linha 23).
 - "Valor do lançamento" sem somar todas as formas de pagamento: o componente `valores` escolhe a forma principal (a única não vencida ou o parcelado de menor total) e devolve `vlLancamento`/`vlDescontoLancamento` só para ela (`componente-valores`, linhas 42–79). Somar todas as linhas de `debitos` de um lançamento conta a única **e** as parcelas.
 - `lancamentos` (8 exemplos) aparece em comparativos e na alteração de data (`lancamento.id`: `tributos-alteracao-da-data-de-lancamento-de-debito`).
+- `lancamentos`, usado com sucesso: critério `ano`, `simulado = 'NAO'`, `idCreditoTributario`, `dhCancelamento is null`; campos `id`, `idCalculoTributario`, `imovel(id, codigo, inscricaoImobiliariaFormatada)`. O sub-tema `lancamentos.receitas` só filtra por `lancamento.id` e traz `valorLancado`, `lancamento(id)` e `creditoReceita(receita(id, abreviatura, descricao))` (visto em 2026-12-02-pinheiral-iptu-taxas-por-imovel).
+- `imoveis.camposAdicionais`, usado com sucesso em massa: critério `campoAdicional.titulo = '...' and ano = N`; campos `idImovel`, `vlCampo` (visto em 2026-12-02-pinheiral-iptu-taxas-por-imovel).
 
 ### Dívida ativa: `dividas`
 

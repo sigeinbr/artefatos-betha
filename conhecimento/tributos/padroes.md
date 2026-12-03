@@ -116,6 +116,10 @@ Variantes: `tributos-extrato-do-contribuinte-v-2` e `extrato-do-contribuinte-rj`
 - `tributos-listagem-de-imoveis` busca só `id` com o critério montado (linha 253) e depois os detalhes; `tributos-listagem-de-economicos` (561 linhas) e `listagem-de-economicos-rj` leem campos adicionais e atividades.
 - Campos adicionais (BCI): `imovel.camposAdicionais.busca(parametros: [idImovel: id, ano: ano])` e use `campoAdicional.titulo` como chave (`componente-utilitarios-v2`, linhas 4–15).
 
+### Padrão: valores lançados por imóvel, uma coluna por receita (planilha)
+
+Uma linha por imóvel com IPTU e cada taxa em coluna, para exportar em XLSX: `lancamentos` do ano (sem simulado e sem cancelado) → `lancamentos.receitas` em lotes de 500 `lancamento.id` → mapa abreviatura da receita → coluna, com uma coluna "outras receitas" para o resto. Alíquota pelo campo adicional do imóvel no ano. Layout com `isIgnorePagination="true"` e as propriedades `net.sf.jasperreports.export.xls.*`. Veja `licoes/2026-12-02-valor-lancado-por-receita-e-imovel.md` e `licoes/2026-12-02-aliquota-do-iptu-em-campo-adicional-do-imovel.md` (demanda 2026-12-02-pinheiral-iptu-taxas-por-imovel).
+
 ### Cabeçalho da entidade
 
 `Dados.suite.licenciamento.v1.entidades.busca(criterio: "id = $contextoExecucao.idEntidade", campos: "id, endereco, bairro, cnpj, cep, numero, telefone, email, site, municipio(nome, estado(nome))")` (`tributos-listagem-de-imoveis`, linha 65; `tributos-simulacao-de-parcelamento`, linha 33). `pmi-alvara-de-licenca-provisorio` usa `Dados.compras.v1.entidades` (linha 70): não copie.

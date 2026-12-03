@@ -25,3 +25,5 @@ total = fora.size()
 Visto também em: 2026-12-01-pirai-vales-transporte-quebras (`matriculas = [] as Set` no script de conferência do RH; corrigido com `matriculas[id] = true`).
 
 Visto também em: 2026-12-01-pirai-siope-campos-adicionais (`[] as Set` na conferência da Folha; corrigido com mapas `x[id] = 1`).
+
+Visto também em: 2026-12-02-pinheiral-iptu-taxas-por-imovel (`idsImoveis = [] as Set` na conferência do Tributos; corrigido com `idsImoveis[id] = true` e `containsKey`).

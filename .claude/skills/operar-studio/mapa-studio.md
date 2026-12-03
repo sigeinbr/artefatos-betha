@@ -72,7 +72,7 @@ Quando abrir outro sistema pela primeira vez (seletor de sistema no topo, ao lad
 - Os botões da barra têm atributo `title`: Editar o script, Desfazer, Refazer, Localizar, Localizar e substituir, Formatar script, Tela cheia, **Descartar rascunho**, **Salvar**, **Publicar**, **Executar rascunho** (fica escondido em fontes dinâmicas na Custom; forçar dá erro 500), Editar parâmetros, Configurações, Editar dependências, Modo escuro.
 - **Explorar fontes de dados** (ícone de banco no canto direito): é o catálogo de `Dados.*` disponíveis.
 - Abas inferiores CONSOLE e EXECUÇÕES. Ao **Publicar**, o console mostra "Script compilado com sucesso." ou o erro de compilação.
-- Para fechar, use o × no canto superior direito do editor.
+- Para fechar, use o × no canto superior direito do editor. Pegue o `ref` dele com `find` ("close × button of the script editor"): clicar por coordenada perto do canto (1490,22) às vezes abre o menu do usuário (visto em 2026-12-02; feche com Escape).
 
 ### Executar (relatório ou script)
 - Diálogo "Executando relatório/script". No topo fica o interruptor **Executar no contexto de outra entidade**. Ao ligar, aparece "Selecione um entidade" (select2).

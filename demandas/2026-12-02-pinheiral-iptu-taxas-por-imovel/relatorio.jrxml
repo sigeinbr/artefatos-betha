@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="IptuTaxasPorImovel" pageWidth="870" pageHeight="842" orientation="Landscape" columnWidth="830" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" isIgnorePagination="true" whenResourceMissingType="Key">
+	<property name="net.sf.jasperreports.export.xls.detect.cell.type" value="true"/>
+	<property name="net.sf.jasperreports.export.xls.remove.empty.space.between.rows" value="true"/>
+	<property name="net.sf.jasperreports.export.xls.remove.empty.space.between.columns" value="true"/>
+	<property name="net.sf.jasperreports.export.xls.white.page.background" value="false"/>
+	<property name="net.sf.jasperreports.export.xls.one.page.per.sheet" value="false"/>
+	<property name="net.sf.jasperreports.export.xls.freeze.row" value="5"/>
+	<parameter name="p_ano" class="java.lang.Object"/>
+	<parameter name="RELATORIO_TITULO" class="java.lang.String"/>
+	<parameter name="RELATORIO_PARAMETROS" class="java.lang.String"/>
+	<parameter name="RELATORIO_PROTOCOLO_EXECUCAO" class="java.lang.String"/>
+	<parameter name="RELATORIO_VERSAO_NUM" class="java.lang.String"/>
+	<parameter name="RELATORIO_VERSAO_DATA" class="java.lang.String"/>
+	<parameter name="ENTIDADE_NOME" class="java.lang.String"/>
+	<parameter name="BTH_ENTIDADE_ESTADO" class="java.lang.String"/>
+	<parameter name="USUARIO_ID" class="java.lang.String"/>
+	<parameter name="SISTEMA_NOME" class="java.lang.String"/>
+	<parameter name="DESENVOLVEDOR_NOME" class="java.lang.String"/>
+	<field name="inscricaoImobiliaria" class="java.lang.String"/>
+	<field name="codigoImovel" class="java.lang.Long"/>
+	<field name="iptu" class="java.math.BigDecimal"/>
+	<field name="aliquota" class="java.math.BigDecimal"/>
+	<field name="taxaExpediente" class="java.math.BigDecimal"/>
+	<field name="taxaColeta" class="java.math.BigDecimal"/>
+	<field name="taxaLimpeza" class="java.math.BigDecimal"/>
+	<field name="contribuicaoIluminacao" class="java.math.BigDecimal"/>
+	<field name="outrasReceitas" class="java.math.BigDecimal"/>
+	<field name="total" class="java.math.BigDecimal"/>
+	<variable name="vIptu" class="java.math.BigDecimal" calculation="Sum"><variableExpression><![CDATA[$F{iptu}]]></variableExpression></variable>
+	<variable name="vExpediente" class="java.math.BigDecimal" calculation="Sum"><variableExpression><![CDATA[$F{taxaExpediente}]]></variableExpression></variable>
+	<variable name="vColeta" class="java.math.BigDecimal" calculation="Sum"><variableExpression><![CDATA[$F{taxaColeta}]]></variableExpression></variable>
+	<variable name="vLimpeza" class="java.math.BigDecimal" calculation="Sum"><variableExpression><![CDATA[$F{taxaLimpeza}]]></variableExpression></variable>
+	<variable name="vIluminacao" class="java.math.BigDecimal" calculation="Sum"><variableExpression><![CDATA[$F{contribuicaoIluminacao}]]></variableExpression></variable>
+	<variable name="vOutras" class="java.math.BigDecimal" calculation="Sum"><variableExpression><![CDATA[$F{outrasReceitas}]]></variableExpression></variable>
+	<variable name="vTotal" class="java.math.BigDecimal" calculation="Sum"><variableExpression><![CDATA[$F{total}]]></variableExpression></variable>
+	<title>
+		<band height="48" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="830" height="16"/>
+				<textElement><font fontName="Arial" size="12" isBold="true"/></textElement>
+				<textFieldExpression><![CDATA[$P{ENTIDADE_NOME} == null ? "" : $P{ENTIDADE_NOME}.toUpperCase()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="16" width="830" height="16"/>
+				<textElement><font fontName="Arial" size="10" isBold="true"/></textElement>
+				<textFieldExpression><![CDATA[$P{RELATORIO_TITULO}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="0" y="32" width="830" height="16"/>
+				<textElement><font fontName="Arial" size="9"/></textElement>
+				<textFieldExpression><![CDATA["Filtros: " + ($P{RELATORIO_PARAMETROS} == null ? "" : $P{RELATORIO_PARAMETROS}) + "    Valores lançados no exercício (sem desconto), lançamentos não cancelados. Alíquota: campo \"ALIQUOTA APLICADA\" gravado pelo cálculo do ano."]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="30" splitType="Stretch">
+			<staticText>
+				<reportElement mode="Opaque" x="0" y="0" width="140" height="30" backcolor="#DDDDDD"/>
+				<box leftPadding="2"><pen lineWidth="0.5"/></box>
+				<textElement verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
+				<text><![CDATA[INSCRIÇÃO IMOBILIÁRIA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="140" y="0" width="60" height="30" backcolor="#DDDDDD"/>
+				<box leftPadding="2"><pen lineWidth="0.5"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
+				<text><![CDATA[CÓDIGO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="200" y="0" width="80" height="30" backcolor="#DDDDDD"/>
+				<box rightPadding="2"><pen lineWidth="0.5"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
+				<text><![CDATA[IPTU PRATICADO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="280" y="0" width="60" height="30" backcolor="#DDDDDD"/>
+				<box rightPadding="2"><pen lineWidth="0.5"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
+				<text><![CDATA[ALÍQUOTA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="340" y="0" width="80" height="30" backcolor="#DDDDDD"/>
+				<box rightPadding="2"><pen lineWidth="0.5"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
+				<text><![CDATA[TAXA DE EXPEDIENTE]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="420" y="0" width="80" height="30" backcolor="#DDDDDD"/>
+				<box rightPadding="2"><pen lineWidth="0.5"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
+				<text><![CDATA[TAXA DE COLETA E REMOÇÃO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="500" y="0" width="80" height="30" backcolor="#DDDDDD"/>
+				<box rightPadding="2"><pen lineWidth="0.5"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
+				<text><![CDATA[TAXA DE LIMPEZA PÚBLICA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="580" y="0" width="80" height="30" backcolor="#DDDDDD"/>
+				<box rightPadding="2"><pen lineWidth="0.5"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
+				<text><![CDATA[CONTRIBUIÇÃO DE ILUMINAÇÃO PÚBLICA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="660" y="0" width="80" height="30" backcolor="#DDDDDD"/>
+				<box rightPadding="2"><pen lineWidth="0.5"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
+				<text><![CDATA[OUTRAS RECEITAS]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="740" y="0" width="90" height="30" backcolor="#DDDDDD"/>
+				<box rightPadding="2"><pen lineWidth="0.5"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
+				<text><![CDATA[TOTAL LANÇADO]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="15" splitType="Stretch">
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="140" height="15"/>
+				<box leftPadding="2"><pen lineWidth="0.5"/></box>
+				<textElement verticalAlignment="Middle"><font fontName="Arial" size="8"/></textElement>
+				<textFieldExpression><![CDATA[$F{inscricaoImobiliaria}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="140" y="0" width="60" height="15"/>
+				<box rightPadding="2"><pen lineWidth="0.5"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="8"/></textElement>
+				<textFieldExpression><![CDATA[$F{codigoImovel}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00;-#,##0.00" isBlankWhenNull="true">
+				<reportElement x="200" y="0" width="80" height="15"/>
+				<box rightPadding="2"><pen lineWidth="0.5"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
+				<textFieldExpression><![CDATA[$F{iptu}]]></textFieldExpression>
+			</textField>
+			<textField pattern="0.00%" isBlankWhenNull="true">
+				<reportElement x="280" y="0" width="60" height="15"/>
+				<box rightPadding="2"><pen lineWidth="0.5"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="8"/></textElement>
+				<textFieldExpression><![CDATA[$F{aliquota}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00;-#,##0.00" isBlankWhenNull="true">
+				<reportElement x="340" y="0" width="80" height="15"/>
+				<box rightPadding="2"><pen lineWidth="0.5"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="8"/></textElement>
+				<textFieldExpression><![CDATA[$F{taxaExpediente}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00;-#,##0.00" isBlankWhenNull="true">
+				<reportElement x="420" y="0" width="80" height="15"/>
+				<box rightPadding="2"><pen lineWidth="0.5"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="8"/></textElement>
+				<textFieldExpression><![CDATA[$F{taxaColeta}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00;-#,##0.00" isBlankWhenNull="true">
+				<reportElement x="500" y="0" width="80" height="15"/>
+				<box rightPadding="2"><pen lineWidth="0.5"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="8"/></textElement>
+				<textFieldExpression><![CDATA[$F{taxaLimpeza}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00;-#,##0.00" isBlankWhenNull="true">
+				<reportElement x="580" y="0" width="80" height="15"/>
+				<box rightPadding="2"><pen lineWidth="0.5"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="8"/></textElement>
+				<textFieldExpression><![CDATA[$F{contribuicaoIluminacao}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00;-#,##0.00" isBlankWhenNull="true">
+				<reportElement x="660" y="0" width="80" height="15"/>
+				<box rightPadding="2"><pen lineWidth="0.5"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="8"/></textElement>
+				<textFieldExpression><![CDATA[$F{outrasReceitas}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00;-#,##0.00" isBlankWhenNull="true">
+				<reportElement x="740" y="0" width="90" height="15"/>
+				<box rightPadding="2"><pen lineWidth="0.5"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
+				<textFieldExpression><![CDATA[$F{total}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<summary>
+		<band height="15" splitType="Stretch">
+			<textField>
+				<reportElement mode="Opaque" x="0" y="0" width="200" height="15" backcolor="#DDDDDD"/>
+				<box leftPadding="2"><pen lineWidth="0.5"/></box>
+				<textElement verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
+				<textFieldExpression><![CDATA["TOTAL (" + $V{REPORT_COUNT} + " imóveis)"]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00;-#,##0.00" isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="200" y="0" width="80" height="15" backcolor="#DDDDDD"/>
+				<box rightPadding="2"><pen lineWidth="0.5"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
+				<textFieldExpression><![CDATA[$V{vIptu}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Opaque" x="280" y="0" width="60" height="15" backcolor="#DDDDDD"/>
+				<box><pen lineWidth="0.5"/></box>
+				<text><![CDATA[]]></text>
+			</staticText>
+			<textField pattern="#,##0.00;-#,##0.00" isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="340" y="0" width="80" height="15" backcolor="#DDDDDD"/>
+				<box rightPadding="2"><pen lineWidth="0.5"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
+				<textFieldExpression><![CDATA[$V{vExpediente}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00;-#,##0.00" isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="420" y="0" width="80" height="15" backcolor="#DDDDDD"/>
+				<box rightPadding="2"><pen lineWidth="0.5"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
+				<textFieldExpression><![CDATA[$V{vColeta}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00;-#,##0.00" isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="500" y="0" width="80" height="15" backcolor="#DDDDDD"/>
+				<box rightPadding="2"><pen lineWidth="0.5"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
+				<textFieldExpression><![CDATA[$V{vLimpeza}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00;-#,##0.00" isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="580" y="0" width="80" height="15" backcolor="#DDDDDD"/>
+				<box rightPadding="2"><pen lineWidth="0.5"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
+				<textFieldExpression><![CDATA[$V{vIluminacao}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00;-#,##0.00" isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="660" y="0" width="80" height="15" backcolor="#DDDDDD"/>
+				<box rightPadding="2"><pen lineWidth="0.5"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
+				<textFieldExpression><![CDATA[$V{vOutras}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00;-#,##0.00" isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="740" y="0" width="90" height="15" backcolor="#DDDDDD"/>
+				<box rightPadding="2"><pen lineWidth="0.5"/></box>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="true"/></textElement>
+				<textFieldExpression><![CDATA[$V{vTotal}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

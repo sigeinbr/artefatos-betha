@@ -39,7 +39,7 @@ Atenção: no Studio, **clicar em "Editar" cria um rascunho na hora**. Para ler 
 - `nova-demanda`: **comece por aqui** para qualquer pedido de relatório ou script.
 - `operar-studio`: como navegar e agir no Studio pelo Chrome.
 - `escrever-fonte`, `montar-jrxml`, `conferir`: construção e conferência.
-- `registrar-aprendizado`: lições, commit, push e link do PR.
+- `registrar-aprendizado`: lições, commit, push e abertura do PR.
 - `extrair-base`: traz artefatos válidos do Studio para `exemplos/`.
 - `atualizar-referencia`: baixa de novo a central de ajuda.
 
@@ -47,4 +47,4 @@ Atenção: no Studio, **clicar em "Editar" cria um rascunho na hora**. Para ler 
 
 Rode `python ferramentas/validar_repo.py .`. Se falhar, não commite: corrija antes.
 
-O `gh` não está instalado. Depois do push, informe ao técnico o link `https://github.com/sigeinbr/artefatos-betha/compare/main...<branch>` para ele abrir o PR.
+Todo trabalho que muda o repositório (demanda, extração de base, atualização de referência) termina com commit, push e PR aberto pelo `gh pr create --base main` (o `gh` está instalado e autenticado). Mostre ao técnico o link do PR. Nunca faça merge nem ligue auto-merge: quem revisa e junta é outro técnico. Se o `gh` falhar, mostre o link `https://github.com/sigeinbr/artefatos-betha/compare/main...<branch>`.

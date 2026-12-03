@@ -48,6 +48,15 @@ Para cada artefato, leia o detalhe:
 
 9. **Segredos e catálogo.** Rode `python ferramentas/ficha.py redigir`. O `gravar` já mascara, mas confira. Depois rode `python ferramentas/catalogo_fontes.py <sistema>` para regenerar `conhecimento/<sistema>/fontes-observadas.md`.
 
+10. **Commit e PR.** Trabalhe no branch `base/<sistema>` (crie com `git switch -c base/<sistema>` a partir do `main` antes de começar a extração). No fim, com o validador passando e sem nenhum `.json` de download no `git status`:
+    ```bash
+    git add exemplos/ conhecimento/ .claude/skills/
+    git commit -m "feat: base de exemplos do <Sistema> (<N> artefatos válidos)"
+    git push -u origin base/<sistema>
+    gh pr create --base main --head base/<sistema> --title "feat: base de exemplos do <Sistema>" --body-file <scratchpad>/pr-body.md
+    ```
+    O corpo traz o resumo do passo 8 (extraídos, ignorados por motivo, lições criadas) e termina com `🤖 Generated with [Claude Code](https://claude.com/claude-code)`. Mostre o link do PR ao técnico. Nunca faça merge. Se o `gh` falhar, mostre `https://github.com/sigeinbr/artefatos-betha/compare/main...base/<sistema>`.
+
 ## Caminho rápido pela API (validado na extração do Compras, 2026-11-27)
 
 Em vez de abrir artefato por artefato, leia tudo pelas APIs que o próprio Studio usa, só com GET, de dentro de uma aba do Studio no sistema certo. O `$http` do Angular já manda a autenticação: `$http=angular.element(document.body).injector().get('$http')`.

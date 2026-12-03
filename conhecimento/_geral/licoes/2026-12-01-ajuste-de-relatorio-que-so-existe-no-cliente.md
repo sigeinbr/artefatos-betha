@@ -18,3 +18,5 @@ tags: [studio, ajuste, entidade-cliente, jrxml, seguranca]
 5. Na cópia `[AGENTE]` do relatório: PROPRIEDADES → "Script de fonte dinâmica" → escolha a fonte `[AGENTE]` (busca no select2 por JS). O mapeamento de FONTE DINÂMICA continua valendo quando os nomes dos parâmetros são iguais.
 
 **Entrega:** o técnico aplica no artefato do cliente a fonte e o .jrxml novos e confere o que o .jrxml do cliente tinha a mais (no caso, uma coluna de organograma).
+
+**Visto também em: 2026-12-03-frontin-extrato-parcela-complementar.** Caminho mais simples: o técnico copiou o "[<sigla>] ..." do cliente para a Custom, com a fonte junto. O agente copiou fonte e relatório como `[AGENTE]` (COPIAR, sem EDITAR no original), trocou o script em PROPRIEDADES e baixou o .jrxml da cópia `[AGENTE]`. Nesse caso, a fonte do cliente tinha `Notificacao.nova(...).enviar()` na validação do parâmetro obrigatório, e o `classificar.py` marcava `grava`. A cópia `[AGENTE]` deixou só o `suspender`.

@@ -406,8 +406,8 @@ Parâmetros de lista do exercício (categoria **Geral**, filtro avançado com o 
 
 | Parâmetro | Fonte da lista | Valor / descrição | Caminho do filtro avançado |
 |---|---|---|---|
-| Despesa | Listagem de despesas orçamentárias | `numero` / `numero` + `natureza.descricao` | `parametroOrcamentario.exercicio.ano` |
-| Recurso | Listagem de recursos | `numero` / `numeroFormatado` + `descricao` | `configuracao.exercicios` |
+| Despesa | **Caracter**, não lista: números separados por vírgula. A lista "Listagem de despesas orçamentárias" não busca pelo número digitado (`numero` é inteiro). Ver `_geral/licoes/2026-12-04-busca-digitada-em-lista-dinamica.md` | — | — |
+| Recurso | Listagem de recursos, campo "Filtro" = `descricao` + `numero` (busca pelo número sem pontos) | `numero` / `numeroFormatado` + `descricao` | `configuracao.exercicios` |
 | Natureza da despesa | Listagem de naturezas das despesas | `numero` / `numeroFormatado` + `descricao` | `configuracao.exercicios` |
 
 ```groovy

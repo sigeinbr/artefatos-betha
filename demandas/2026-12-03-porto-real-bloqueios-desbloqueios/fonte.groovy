@@ -22,7 +22,8 @@ p_entidade    = (parametros.p_entidade?.selecionados?.valor ?: []).findAll{ it !
 p_exercicio   = parametros.p_exercicio?.valor
 p_dataInicial = parametros.p_dataInicial?.valor ?: nulo
 p_dataFinal   = parametros.p_dataFinal?.valor ?: nulo
-p_despesa     = (parametros.p_despesa?.selecionados?.valor ?: []).findAll{ it != null && "${it}" != "" }
+// Despesa é texto: números separados por vírgula (a lista da plataforma não busca pelo número)
+p_despesa     = "${parametros.p_despesa?.valor ?: ''}".expressao(~/[^0-9]+/).substituirPor(",").tokenize(",").findAll{ it.size() > 0 }
 p_recurso     = (parametros.p_recurso?.selecionados?.valor ?: []).findAll{ it != null && "${it}" != "" }
 p_natureza    = (parametros.p_natureza?.selecionados?.valor ?: []).findAll{ it != null && "${it}" != "" }
 p_agrupar     = parametros.p_agrupar?.selecionado?.valor ?: 'N'

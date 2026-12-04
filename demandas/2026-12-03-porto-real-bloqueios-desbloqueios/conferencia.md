@@ -23,8 +23,8 @@ entidade_contexto: PREFEITURA MUNICIPAL DE PORTO REAL
 | 10 | Opção de agrupador por organograma | parâmetro `p_agrupar` + grupo "Organograma" com subtotal | sim |
 | 11 | Filtro entidade | `p_entidade` (lista múltipla de entidades da base, consolida) | sim |
 | 12 | Filtro exercício | `p_exercicio` (`bloqueio.exercicio.ano`) | sim |
-| 13 | Filtro número da despesa (lista múltipla) | `p_despesa` (`bloqueio.despesa.numero in (...)`) | sim |
-| 14 | Filtro número do recurso (lista múltipla) | `p_recurso` (`recursoVinculo.recurso.numero in (...)`) | sim |
+| 13 | Filtro número da despesa | `p_despesa` Caracter, números por vírgula (`bloqueio.despesa.numero in (...)`); a lista dinâmica não buscava pelo número | sim |
+| 14 | Filtro número do recurso (lista múltipla) | `p_recurso` (`recursoVinculo.recurso.numero in (...)`), busca pela descrição ou pelo número sem pontos | sim |
 | 15 | Filtro natureza da despesa (lista múltipla, "começa com") | `p_natureza` (`natureza.numero like 'prefixo%'`, prefixo sem os níveis zerados) | sim |
 | 16 | Ordem: data, número do bloqueio | ordenação na fonte (organograma quando agrupado, data, nº do bloqueio, recurso) | sim |
 | 17 | Período (decisão com o técnico) | `p_dataInicial` / `p_dataFinal` sobre a data do bloqueio; data final também limita os desbloqueios | sim |
@@ -49,7 +49,16 @@ Rodada 2: exercício 2026, data final 30/06/2026, natureza começando com 3.3.90
 | Total desbloqueado | 21.586.042,39 | 21.586.042,39 | 0 |
 | Saldo | 6.785.671,60 | 6.785.671,60 | 0 |
 
-Consulta independente: `[AGENTE] Conferência - contabil` (script 9391999, versão 4), https://scripts.plataforma.betha.cloud/#/entidades/ZGF0YWJhc2U6NyxlbnRpdHk6MTU=/sistemas/68/script/9391999. Rota usada: soma direta de `recursos.bloqueios` e `recursos.desbloqueios`, sem a chave bloqueio|recurso da fonte. Na rodada 2, data e natureza foram filtradas em memória (comparação de texto), não no critério. O código está em `conferencia.groovy`.
+Rodada 3 (2026-12-04, depois do ajuste das buscas): exercício 2026, despesa digitada `236, 69` e recurso achado digitando `1500` (1.500.0000.0000). A conferência escolheu sozinha as 2 despesas com mais linhas e o recurso mais comum nelas.
+
+| Medida | Relatório | Consulta independente | Diferença |
+|---|---|---|---|
+| Número de registros | 9 | 9 (9 bloqueios, 6 desbloqueios) | 0 |
+| Total bloqueado | 3.717.250,25 | 3.717.250,25 | 0 |
+| Total desbloqueado | 3.506.478,82 | 3.506.478,82 | 0 |
+| Saldo | 210.771,43 | 210.771,43 | 0 |
+
+Consulta independente: `[AGENTE] Conferência - contabil` (script 9391999, versão 4; versão 6 na rodada 3), https://scripts.plataforma.betha.cloud/#/entidades/ZGF0YWJhc2U6NyxlbnRpdHk6MTU=/sistemas/68/script/9391999. Rota usada: soma direta de `recursos.bloqueios` e `recursos.desbloqueios`, sem a chave bloqueio|recurso da fonte. Na rodada 2, data e natureza foram filtradas em memória (comparação de texto), não no critério. O código está em `conferencia.groovy`.
 
 ## Parâmetros testados
 
@@ -62,17 +71,19 @@ Consulta independente: `[AGENTE] Conferência - contabil` (script 9391999, vers�
 | Data final | em branco; 30/06/2026 |
 | Agrupar por organograma | Sim; Não |
 | Natureza da despesa | em branco; 3.3.90.39.00.00.00.00 |
-| Número da despesa / do recurso | em branco (não testados com valor) |
+| Número da despesa | em branco; `236, 69` (texto) |
+| Número do recurso | em branco; 1.500.0000.0000 (achado digitando `1500`) |
 
 ## Execuções
 
-- Fonte `[AGENTE] Fonte - Bloqueios e desbloqueios` versão 5: https://scripts.plataforma.betha.cloud/#/entidades/ZGF0YWJhc2U6NyxlbnRpdHk6MTU=/sistemas/68/script/9391765, Concluído
-- Relatório `[AGENTE] Bloqueios e desbloqueios` versão 4: https://relatorios.plataforma.betha.cloud/#/entidades/ZGF0YWJhc2U6NyxlbnRpdHk6MTU=/sistemas/68/relatorio/3192699, Concluído
+- Fonte `[AGENTE] Fonte - Bloqueios e desbloqueios` versão 6: https://scripts.plataforma.betha.cloud/#/entidades/ZGF0YWJhc2U6NyxlbnRpdHk6MTU=/sistemas/68/script/9391765, Concluído
+- Relatório `[AGENTE] Bloqueios e desbloqueios` versão 5: https://relatorios.plataforma.betha.cloud/#/entidades/ZGF0YWJhc2U6NyxlbnRpdHk6MTU=/sistemas/68/relatorio/3192699, Concluído
 
 ## Observações para o técnico
 
 - Na base de Porto Real só há bloqueios em 2026. Com exercício 2025, o relatório não tem linhas e o PDF sai em branco.
 - "Número do bloqueio" é o `id` do bloqueio, porque a fonte não tem um campo de número. Confira se é o número que aparece na tela de bloqueios do Contábil.
-- Os filtros de número da despesa e número do recurso compilam e montam um `in (...)` simples, mas não foram executados com valor.
+- Número da despesa virou campo de texto: o usuário digita os números separados por vírgula (ex.: `24, 25`). A lista da plataforma não buscava pelo número digitado.
+- Número do recurso: digite o número sem os pontos (`1704`) ou parte da descrição.
 - A linha "Filtros" do cabeçalho mostrava as listas como JSON (`[{"valor":...,"descricao":...}]`). O jrxml agora limpa isso e mostra só a descrição.
 - Sem data final, o desbloqueado soma todos os desbloqueios do exercício.

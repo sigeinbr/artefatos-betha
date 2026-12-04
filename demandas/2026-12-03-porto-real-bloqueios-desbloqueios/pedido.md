@@ -34,7 +34,7 @@ tecnico: elieltf
 | 11 | Entidade | filtro, lista múltipla | entidades da base; consolida |
 | 12 | Exercício | filtro obrigatório | |
 | 13 | Data inicial / data final | filtro | sobre a data do bloqueio; data final também limita os desbloqueios |
-| 14 | Número da despesa | filtro opcional, lista múltipla | |
+| 14 | Número da despesa | filtro opcional, texto com números por vírgula | a lista dinâmica não buscava pelo número (ajuste de 2026-12-04) |
 | 15 | Número do recurso | filtro opcional, lista múltipla | |
 | 16 | Natureza da despesa | filtro opcional, lista múltipla "começa com" | cada número digitado vira `like 'xxx%'` |
 | 17 | Total geral | total | bloqueado, desbloqueado, saldo (decisão do agente) |
@@ -47,3 +47,4 @@ tecnico: elieltf
 - Entidade → lista múltipla das entidades da base, consolidando (técnico).
 - Entidade de teste → PREFEITURA MUNICIPAL DE PORTO REAL (como nas demandas anteriores de Porto Real).
 - Número do bloqueio → `bloqueio.id` (decisão do agente; conferir com a tela de bloqueios).
+- Ajuste pedido em 2026-12-04: a busca do recurso deve achar pelo número (feito: campo "Filtro" com `numero`, digitar sem pontos); a despesa não buscava o número digitado → técnico escolheu campo de texto com números separados por vírgula.

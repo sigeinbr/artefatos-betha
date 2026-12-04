@@ -398,6 +398,25 @@ Parâmetros: `entidade`, `dataInicial`, `dataFinal`, `credor`, `recurso`, `p_tip
 - **Decreto** (`decreto-de-alteracoes-orcamentarias-rj`, C): emitido pela tela, `id` é o do crédito (`creditosOrcamentarios`, `id in`); emitido à mão, filtra `propostaOrcamentaria.dataSancao` e o número do ato. Texto do tipo de crédito por `switch(via)` (linhas 6–23). Parâmetros: `id`, `consolidado`, `p_entidadeId`, `dataInicial`, `dataFinal`, `numeroAtoAbertura`, `agrupar`, `codigoAssinatura`.
 - Formatação da dotação: `organograma(máscara).função(2).subfunção(3).programa(4).ação(4)` com `Caracteres.direita("00" + n, 2)` (`relatorio-de-alteracoes-orcamentarias-rj`, linhas 172–174).
 
+### Padrão: bloqueios e desbloqueios com saldo (validado)
+
+`[AGENTE] Fonte - Bloqueios e desbloqueios` (demanda 2026-12-03-porto-real-bloqueios-desbloqueios, conferida): primeiro soma os desbloqueios até a data final num mapa `"bloqueioId|recursoId"`, depois percorre `recursos.bloqueios` (uma linha por bloqueio × recurso) e calcula saldo = bloqueado − desbloqueado. Agrupar por organograma é um parâmetro estático `S`/`N`: a fonte manda `organograma` vazio quando é `N`, e o grupo do jrxml só imprime quando `agrupar = "S"`. A ordenação fica na fonte (organograma, data, id, recurso), sem `sortField`.
+
+Parâmetros de lista do exercício (categoria **Geral**, filtro avançado com o `p_exercicio`, como em `_geral/licoes/2026-11-27-lista-dependente-de-outro-parametro.md`):
+
+| Parâmetro | Fonte da lista | Valor / descrição | Caminho do filtro avançado |
+|---|---|---|---|
+| Despesa | **Caracter**, não lista: números separados por vírgula. A lista "Listagem de despesas orçamentárias" não busca pelo número digitado (`numero` é inteiro). Ver `_geral/licoes/2026-12-04-busca-digitada-em-lista-dinamica.md` | — | — |
+| Recurso | Listagem de recursos, campo "Filtro" = `descricao` + `numero` (busca pelo número sem pontos) | `numero` / `numeroFormatado` + `descricao` | `configuracao.exercicios` |
+| Natureza da despesa | Listagem de naturezas das despesas | `numero` / `numeroFormatado` + `descricao` | `configuracao.exercicios` |
+
+```groovy
+ano = parametros.p_exercicio?.valor
+retornar Criterio.onde('configuracao.exercicios').igual(ano ? Long.valueOf("${ano}") : Datas.ano(Datas.hoje()), [delimitador: ""])
+```
+
+Natureza "começa com": `licoes/2026-12-03-bloqueios-e-desbloqueios.md`.
+
 ### Padrão: arrecadação com ou sem integração
 
 `relacao-de-arrecadacao` (B): primeiro as ids das arrecadações e anulações do período que passam no filtro `p_integracao` (`S` = só integradas, `N` = só manuais), depois os valores por recurso em `recursos.receitas.arrecadacoes`, deduções e anulações (linhas 245–520). Emitida pela tela, `id` é da arrecadação e o exercício sai dela (linhas 81–90).

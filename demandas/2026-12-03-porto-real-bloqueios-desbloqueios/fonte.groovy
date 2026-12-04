@@ -25,8 +25,10 @@ p_dataFinal   = parametros.p_dataFinal?.valor ?: nulo
 // Despesa é texto: números separados por vírgula (a lista da plataforma não busca pelo número)
 p_despesa     = "${parametros.p_despesa?.valor ?: ''}".expressao(~/[^0-9]+/).substituirPor(",").tokenize(",").findAll{ it.size() > 0 }
 p_recurso     = (parametros.p_recurso?.selecionados?.valor ?: []).findAll{ it != null && "${it}" != "" }
-p_natureza    = (parametros.p_natureza?.selecionados?.valor ?: []).findAll{ it != null && "${it}" != "" }
+// Natureza: lista indefinida (digitada sem pontos, ex.: 339030); ? funciona como coringa de um dígito (ex.: ??01)
+p_natureza    = (parametros.p_natureza?.valor ?: []).join(',').collect{ "${it}".substituir("?","_").expressao(~/[^0-9_]/).substituirPor("") }.findAll{ it.size() > 0 }
 p_agrupar     = parametros.p_agrupar?.selecionado?.valor ?: 'N'
+p_somenteSaldo = parametros.p_somenteSaldo?.selecionado?.valor ?: 'N'
 
 se (p_exercicio == null) { p_exercicio = Datas.ano(Datas.hoje()) }
 se (p_dataInicial != null) { p_dataInicial = p_dataInicial.formatar("yyyy-MM-dd") }
@@ -70,7 +72,7 @@ filtroBloqueio = { pref ->
   se (p_entidade.size() > 0) { c += " and ${pref}bloqueio.entidade.id in (${p_entidade.join(',')})" }
   se (p_despesa.size() > 0) { c += " and ${pref}bloqueio.despesa.numero in (${p_despesa.join(',')})" }
   se (p_natureza.size() > 0) {
-    prefs = p_natureza.collect{ prefixoNatureza(it) }.findAll{ it.size() > 0 }
+    prefs = p_natureza
     se (prefs.size() > 0) { c += " and (" + prefs.collect{ "${pref}bloqueio.despesa.natureza.numero like '${it}%'" }.join(' or ') + ")" }
   }
   retornar c
@@ -124,6 +126,9 @@ percorrer (Dados.contabilidade.v1.recursos.bloqueios.busca(
     saldo: vBloq - vDesb
   ]
 }
+
+// Somente bloqueios com saldo (bloqueado - desbloqueado > 0)
+se (p_somenteSaldo == 'S') { linhas = linhas.findAll{ (it.saldo ?: 0) > 0 } }
 
 // Ordem: (organograma), data, número do bloqueio, recurso
 linhas.sort{ a, b2 ->

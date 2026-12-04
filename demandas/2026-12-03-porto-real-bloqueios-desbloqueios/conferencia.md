@@ -25,9 +25,10 @@ entidade_contexto: PREFEITURA MUNICIPAL DE PORTO REAL
 | 12 | Filtro exercício | `p_exercicio` (`bloqueio.exercicio.ano`) | sim |
 | 13 | Filtro número da despesa | `p_despesa` Caracter, números por vírgula (`bloqueio.despesa.numero in (...)`); a lista dinâmica não buscava pelo número | sim |
 | 14 | Filtro número do recurso (lista múltipla) | `p_recurso` (`recursoVinculo.recurso.numero in (...)`), busca pela descrição ou pelo número sem pontos | sim |
-| 15 | Filtro natureza da despesa (lista múltipla, "começa com") | `p_natureza` (`natureza.numero like 'prefixo%'`, prefixo sem os níveis zerados) | sim |
+| 15 | Filtro natureza da despesa (lista múltipla, "começa com") | `p_natureza` lista múltipla indefinida, digitada sem máscara, `?` coringa (`natureza.numero like 'valor%'`). Até a rodada 3 era lista dinâmica com prefixo pela máscara | sim (confirmado pelo técnico em 2026-12-04; sem rodada de totais) |
 | 16 | Ordem: data, número do bloqueio | ordenação na fonte (organograma quando agrupado, data, nº do bloqueio, recurso) | sim |
 | 17 | Período (decisão com o técnico) | `p_dataInicial` / `p_dataFinal` sobre a data do bloqueio; data final também limita os desbloqueios | sim |
+| 18 | Somente bloqueios com saldo (ajuste de 2026-12-04) | `p_somenteSaldo` (Sim/Não, padrão Não); com Sim, a fonte filtra `saldo > 0` antes de ordenar | não conferido com totais |
 
 ## Totais
 
@@ -60,6 +61,8 @@ Rodada 3 (2026-12-04, depois do ajuste das buscas): exercício 2026, despesa dig
 
 Consulta independente: `[AGENTE] Conferência - contabil` (script 9391999, versão 4; versão 6 na rodada 3), https://scripts.plataforma.betha.cloud/#/entidades/ZGF0YWJhc2U6NyxlbnRpdHk6MTU=/sistemas/68/script/9391999. Rota usada: soma direta de `recursos.bloqueios` e `recursos.desbloqueios`, sem a chave bloqueio|recurso da fonte. Na rodada 2, data e natureza foram filtradas em memória (comparação de texto), não no critério. O código está em `conferencia.groovy`.
 
+Ajuste de 2026-12-04 (tarde): **sem rodada de totais**. O agente não executou o relatório depois deste ajuste. A natureza no novo formato foi testada e confirmada pelo técnico. O filtro "Somente bloqueios com saldo" não foi executado. Com o padrão Não, ele não muda nada em relação às rodadas acima. Antes do merge, vale rodar a conferência com `p_somenteSaldo = Sim` (o total de linhas deve bater com as linhas de saldo > 0 da consulta independente) e com uma natureza digitada (ex.: `339039`, comparando com a rodada 2).
+
 ## Parâmetros testados
 
 | Parâmetro | Valor |
@@ -76,7 +79,7 @@ Consulta independente: `[AGENTE] Conferência - contabil` (script 9391999, vers�
 
 ## Execuções
 
-- Fonte `[AGENTE] Fonte - Bloqueios e desbloqueios` versão 6: https://scripts.plataforma.betha.cloud/#/entidades/ZGF0YWJhc2U6NyxlbnRpdHk6MTU=/sistemas/68/script/9391765, Concluído
+- Fonte `[AGENTE] Fonte - Bloqueios e desbloqueios` publicada em 2026-12-04 com os ajustes da tarde (o `fonte.groovy` desta pasta é igual, linha a linha, à versão publicada). Versão 6, das rodadas 1 a 3: https://scripts.plataforma.betha.cloud/#/entidades/ZGF0YWJhc2U6NyxlbnRpdHk6MTU=/sistemas/68/script/9391765, Concluído
 - Relatório `[AGENTE] Bloqueios e desbloqueios` versão 5: https://relatorios.plataforma.betha.cloud/#/entidades/ZGF0YWJhc2U6NyxlbnRpdHk6MTU=/sistemas/68/relatorio/3192699, Concluído
 
 ## Observações para o técnico

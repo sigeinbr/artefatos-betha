@@ -1,0 +1,787 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Report_8832" pageWidth="842" pageHeight="595" orientation="Landscape" whenNoDataType="NoDataSection" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" scriptletClass="ar.com.fdvs.dj.core.DJDefaultScriptlet" whenResourceMissingType="Key" uuid="529eaa27-6b95-4e25-925d-de4652bd5670">
+	<property name="com.jaspersoft.studio.unit." value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
+	<style name="campo1"/>
+	<style name="Crosstab_CH" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Crosstab_CG" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Crosstab_CT" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Crosstab_CD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<subDataset name="Campos" uuid="d8e0f461-1c13-45aa-945e-6f3a08c819db">
+		<parameter name="codigoMatricula" class="java.lang.String"/>
+		<parameter name="pessoaNome" class="java.lang.String"/>
+		<queryString>
+			<![CDATA[]]>
+		</queryString>
+		<field name="tipo" class="java.lang.String"/>
+		<field name="descricaoCampo" class="java.lang.String"/>
+		<field name="valorCampo" class="java.lang.String"/>
+	</subDataset>
+	<parameter name="organograma_map" class="java.util.Map"/>
+	<parameter name="ordem" class="java.lang.String"/>
+	<parameter name="pAvancaPagina" class="java.lang.String"/>
+	<parameter name="grupoFuncional_map" class="java.util.Map"/>
+	<parameter name="cargos_map" class="java.util.Map"/>
+	<parameter name="selecaoAvancada_map" class="java.util.Map"/>
+	<parameter name="pAssinatura_map" class="java.util.Map"/>
+	<parameter name="situacao_map" class="java.util.Map"/>
+	<parameter name="campos_map" class="java.util.Map"/>
+	<parameter name="pParametros" class="java.lang.String"/>
+	<parameter name="quebra" class="java.lang.String"/>
+	<parameter name="competencia" class="java.time.YearMonth"/>
+	<parameter name="matriculaSelecao_map" class="java.util.Map"/>
+	<parameter name="pOrdemQuebra" class="java.lang.String"/>
+	<parameter name="SUB_REPORT_JASPERS" class="java.util.Map"/>
+	<parameter name="SUB_REPORT_DATA_SOURCES" class="java.util.Map"/>
+	<parameter name="RELATORIO_TITULO" class="java.lang.String"/>
+	<parameter name="RELATORIO_PARAMETROS" class="java.lang.String"/>
+	<parameter name="RELATORIO_PROTOCOLO_EXECUCAO" class="java.lang.String"/>
+	<parameter name="RELATORIO_FORMATO_EXPORTACAO" class="java.lang.String"/>
+	<parameter name="RELATORIO_VERSAO_NUM" class="java.lang.String"/>
+	<parameter name="RELATORIO_VERSAO_DATA" class="java.lang.String"/>
+	<parameter name="ENTIDADE_NOME" class="java.lang.String"/>
+	<parameter name="ENTIDADE_BRASAO" class="java.awt.Image"/>
+	<parameter name="BTH_ENTIDADE" class="java.util.Map"/>
+	<parameter name="BTH_ENTIDADE_ESTADO" class="java.lang.String"/>
+	<parameter name="USUARIO_ID" class="java.lang.String"/>
+	<parameter name="USUARIO_NOME" class="java.lang.String"/>
+	<parameter name="USUARIO_EMAIL" class="java.lang.String"/>
+	<parameter name="SISTEMA_NOME" class="java.lang.String"/>
+	<parameter name="DESENVOLVEDOR_NOME" class="java.lang.String"/>
+	<field name="codigoMatricula" class="java.lang.String"/>
+	<field name="pessoaNome" class="java.lang.String"/>
+	<field name="listaCampos" class="java.util.List"/>
+	<field name="listaEsquerda" class="java.util.List"/>
+	<field name="listaDireita" class="java.util.List"/>
+	<field name="quebraDescricao" class="java.lang.String"/>
+	<field name="assinanteNome" class="java.lang.String"/>
+	<field name="assinanteCargo" class="java.lang.String"/>
+	<group name="GrupoAssinatura" footerPosition="StackAtBottom">
+		<groupFooter>
+			<band height="119">
+				<printWhenExpression><![CDATA[$P{pAssinatura_map} != null]]></printWhenExpression>
+				<textField isStretchWithOverflow="true">
+					<reportElement positionType="Float" x="0" y="15" width="370" height="12" uuid="e6535c8d-c5de-4fa9-8430-7226d2f5836b">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<box leftPadding="3" rightPadding="3">
+						<bottomPen lineWidth="0.0"/>
+					</box>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font fontName="Arial" size="9"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$P{BTH_ENTIDADE}.get("municipio.nome") == null ? DATEFORMAT(NOW() ,"dd 'de' MMMM 'de' yyyy'.'") : 
+
+$P{BTH_ENTIDADE}.get("sigla") == null ? ($P{BTH_ENTIDADE}.get("municipio.nome")) +  ", "+ DATEFORMAT(NOW() ,"dd 'de' MMMM 'de' yyyy'.'") :
+
+($P{BTH_ENTIDADE}.get("municipio.nome")) + "/" + $P{BTH_ENTIDADE}.get("sigla") +  ", "+ DATEFORMAT(NOW() ,"dd 'de' MMMM 'de' yyyy'.'")]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true">
+					<reportElement positionType="Float" x="0" y="66" width="802" height="12" uuid="9fa02795-e744-475a-8657-d06a108e2377">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<box leftPadding="0" rightPadding="0">
+						<bottomPen lineWidth="0.0"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial" size="9"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{assinanteNome}]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true">
+					<reportElement positionType="Float" x="0" y="78" width="802" height="12" uuid="71c5bacc-82d1-4d49-b837-e778df13b9f3">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<box leftPadding="0" rightPadding="0">
+						<bottomPen lineWidth="0.0"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial" size="9"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{assinanteCargo}]]></textFieldExpression>
+				</textField>
+				<line>
+					<reportElement x="286" y="66" width="230" height="1" uuid="a7a929ec-b6c8-4089-bc87-ac82d47da38d">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<graphicElement>
+						<pen lineWidth="1.0" lineStyle="Solid"/>
+					</graphicElement>
+				</line>
+			</band>
+		</groupFooter>
+	</group>
+	<group name="GrupoTotal">
+		<groupFooter>
+			<band height="12">
+				<textField isStretchWithOverflow="true">
+					<reportElement positionType="Float" x="640" y="0" width="101" height="12" uuid="c2caff49-b494-46bd-9b1c-3e43df98b0da">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<box leftPadding="0" rightPadding="0">
+						<bottomPen lineWidth="0.0"/>
+					</box>
+					<textElement textAlignment="Right" verticalAlignment="Middle" markup="html">
+						<font fontName="Arial" size="9" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Total Geral:"]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true">
+					<reportElement positionType="Float" x="741" y="0" width="61" height="12" uuid="82916a5d-0686-4495-995c-f0343ea14e8d">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<box leftPadding="0" rightPadding="0">
+						<bottomPen lineWidth="0.0"/>
+					</box>
+					<textElement textAlignment="Right" verticalAlignment="Middle" markup="html">
+						<font fontName="Arial" size="9" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{GrupoTotal_COUNT}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupFooter>
+	</group>
+	<group name="grupoQuebra" minHeightToStartNewPage="55">
+		<groupExpression><![CDATA[$F{quebraDescricao}]]></groupExpression>
+		<groupHeader>
+			<band height="23">
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<printWhenExpression><![CDATA[$P{quebra}.length() > 0]]></printWhenExpression>
+				<textField>
+					<reportElement x="0" y="1" width="800" height="14" uuid="59cfc7d5-98be-45d2-b9cb-40154cef39dd">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<box leftPadding="0" rightPadding="3">
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Left">
+						<font fontName="Arial" size="11" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{quebraDescricao}]]></textFieldExpression>
+				</textField>
+				<break>
+					<reportElement x="0" y="0" width="100" height="1" uuid="8acb34ef-4297-4912-bf56-889b0c131418">
+						<printWhenExpression><![CDATA[$P{pAvancaPagina}.equals("S") && $V{GrupoTotal_COUNT} > 0]]></printWhenExpression>
+					</reportElement>
+				</break>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="12">
+				<textField isStretchWithOverflow="true">
+					<reportElement positionType="Float" x="640" y="0" width="101" height="12" uuid="88becd01-10d8-4faa-a0f7-f44a30be449e">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<box leftPadding="0" rightPadding="0">
+						<bottomPen lineWidth="0.0"/>
+					</box>
+					<textElement textAlignment="Right" verticalAlignment="Middle" markup="html">
+						<font fontName="Arial" size="9" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Total Quebra:"]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true">
+					<reportElement positionType="Float" x="741" y="0" width="61" height="12" uuid="3297f12e-d2bb-4a14-b622-f0c9e0cab0d1">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<box leftPadding="0" rightPadding="0">
+						<bottomPen lineWidth="0.0"/>
+					</box>
+					<textElement textAlignment="Right" verticalAlignment="Middle" markup="html">
+						<font fontName="Arial" size="9" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{grupoQuebra_COUNT}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupFooter>
+	</group>
+	<group name="grupoGeral">
+		<groupHeader>
+			<band>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			</band>
+		</groupHeader>
+	</group>
+	<pageHeader>
+		<band height="71" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+			<textField>
+				<reportElement x="60" y="0" width="530" height="17" uuid="d6e8ec31-a5bb-4d41-a072-9d066c040ef8">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Arial" size="14"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{BTH_ENTIDADE_ESTADO}.toUpperCase()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="60" y="17" width="530" height="15" uuid="9a59547d-348d-4770-b1a4-c01a04d1bb48">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{ENTIDADE_NOME}.toUpperCase()]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="748" y="14" width="54" height="12" uuid="94898ae4-c85b-4af7-8167-39755ba993fb">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="752" y="0" width="22" height="12" uuid="4deeb654-a5f8-462a-b671-e508777d03d9">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="719" y="14" width="22" height="12" uuid="5a8b712a-4a4c-469b-8aa8-09a356f38509">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<text><![CDATA[Data:]]></text>
+			</staticText>
+			<textField evaluationTime="Report">
+				<reportElement x="780" y="0" width="22" height="12" uuid="8a1aaab0-08ca-4440-8425-69ed5a25d4f2">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="774" y="0" width="10" height="12" uuid="68e5bbf0-a7af-4449-afe4-83433d2cda16">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<text><![CDATA[/]]></text>
+			</staticText>
+			<image>
+				<reportElement x="4" y="5" width="50" height="50" uuid="e9831725-3114-4fb6-a8dc-75bc05ca92b1"/>
+				<imageExpression><![CDATA[$P{ENTIDADE_BRASAO}]]></imageExpression>
+			</image>
+			<textField>
+				<reportElement x="60" y="32" width="530" height="15" uuid="817deee7-e996-405f-9a5a-6cb9cdedbeb2">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font fontName="Arial" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{RELATORIO_TITULO}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="719" y="0" width="33" height="12" uuid="48216cb5-9bff-495b-9f81-1620e96ee3db">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<text><![CDATA[Página:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="60" y="47" width="47" height="11" uuid="58d69f95-0183-4e89-9de5-52980cea599a">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pParametros}.equals("S") && !$P{RELATORIO_PARAMETROS}.isEmpty()]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Top">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<text><![CDATA[Parâmetros:]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="107" y="47" width="609" height="24" uuid="2dc6e880-8396-472e-9ef8-d33debf4e709">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pParametros}.equals("S") && !$P{RELATORIO_PARAMETROS}.isEmpty()]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Top">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{RELATORIO_PARAMETROS}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="36">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[!EQUALS($P{RELATORIO_FORMATO_EXPORTACAO},"CSV")]]></printWhenExpression>
+			<break>
+				<reportElement x="0" y="0" width="100" height="1" uuid="e84f4cc1-c86f-48e4-91f1-d251891db8cf">
+					<printWhenExpression><![CDATA[$V{REPORT_COUNT} > 1 && !($V{grupoQuebra_COUNT} == 1 && $P{pAvancaPagina}.equals("S"))]]></printWhenExpression>
+				</reportElement>
+			</break>
+			<textField isStretchWithOverflow="true">
+				<reportElement positionType="Float" x="0" y="2" width="802" height="16" uuid="b2d87c95-c421-4fb8-9e94-89508097e2fa">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box leftPadding="0" rightPadding="0">
+					<bottomPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{codigoMatricula} + " - " + $F{pessoaNome}]]></textFieldExpression>
+			</textField>
+			<componentElement>
+				<reportElement positionType="Float" x="0" y="20" width="395" height="13" isRemoveLineWhenBlank="true" uuid="2420e07c-22e8-4b82-8f2e-639ba5a90f62"/>
+				<jr:list xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" printOrder="Vertical">
+					<datasetRun subDataset="Campos" uuid="7fb9bb6b-7142-4014-b980-dd47d72ff128">
+						<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{listaEsquerda})]]></dataSourceExpression>
+					</datasetRun>
+					<jr:listContents height="13" width="395">
+						<textField isStretchWithOverflow="true">
+							<reportElement positionType="Float" x="0" y="0" width="395" height="13" uuid="3b42f529-dd25-4a4f-abe4-893c40bbd261">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<printWhenExpression><![CDATA["T".equals($F{tipo})]]></printWhenExpression>
+							</reportElement>
+							<box leftPadding="0" rightPadding="0">
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="10" isBold="true"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{descricaoCampo}]]></textFieldExpression>
+						</textField>
+						<textField isStretchWithOverflow="true">
+							<reportElement positionType="Float" x="0" y="0" width="395" height="13" uuid="1897fdcc-5fad-4ecd-b3e6-e5577514be81">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<printWhenExpression><![CDATA["C".equals($F{tipo})]]></printWhenExpression>
+							</reportElement>
+							<box leftPadding="14" rightPadding="0">
+								<bottomPen lineWidth="0.0"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle" markup="html">
+								<font fontName="Arial" size="9"/>
+							</textElement>
+							<textFieldExpression><![CDATA["<b>"+$F{descricaoCampo}+":</b> " + $F{valorCampo}]]></textFieldExpression>
+						</textField>
+					</jr:listContents>
+				</jr:list>
+			</componentElement>
+			<componentElement>
+				<reportElement positionType="Float" x="407" y="20" width="395" height="13" isRemoveLineWhenBlank="true" uuid="01c3973b-3b50-4d1c-bbc2-fa135819c91f"/>
+				<jr:list xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" printOrder="Vertical">
+					<datasetRun subDataset="Campos" uuid="0181fdbc-9cb5-42ac-8ebd-a66c45bc4a18">
+						<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{listaDireita})]]></dataSourceExpression>
+					</datasetRun>
+					<jr:listContents height="13" width="395">
+						<textField isStretchWithOverflow="true">
+							<reportElement positionType="Float" x="0" y="0" width="395" height="13" uuid="2b59dcc8-e271-407f-b7f3-11840f08c7b7">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<printWhenExpression><![CDATA["T".equals($F{tipo})]]></printWhenExpression>
+							</reportElement>
+							<box leftPadding="0" rightPadding="0">
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="10" isBold="true"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{descricaoCampo}]]></textFieldExpression>
+						</textField>
+						<textField isStretchWithOverflow="true">
+							<reportElement positionType="Float" x="0" y="0" width="395" height="13" uuid="189ce7fa-64a5-42ee-ae8c-7569f11daf56">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<printWhenExpression><![CDATA["C".equals($F{tipo})]]></printWhenExpression>
+							</reportElement>
+							<box leftPadding="14" rightPadding="0">
+								<bottomPen lineWidth="0.0"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle" markup="html">
+								<font fontName="Arial" size="9"/>
+							</textElement>
+							<textFieldExpression><![CDATA["<b>"+$F{descricaoCampo}+":</b> " + $F{valorCampo}]]></textFieldExpression>
+						</textField>
+					</jr:listContents>
+				</jr:list>
+			</componentElement>
+		</band>
+		<band height="24">
+			<printWhenExpression><![CDATA[EQUALS($P{RELATORIO_FORMATO_EXPORTACAO},"CSV")]]></printWhenExpression>
+			<crosstab>
+				<reportElement positionType="Float" x="0" y="12" width="802" height="12" uuid="533d15aa-3b3d-42b2-bb50-32f105b9305d">
+					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+					<property name="com.jaspersoft.studio.crosstab.style.header" value="Crosstab 1_CH"/>
+					<property name="com.jaspersoft.studio.crosstab.style.group" value="Crosstab 1_CG"/>
+					<property name="com.jaspersoft.studio.crosstab.style.total" value="Crosstab 1_CT"/>
+					<property name="com.jaspersoft.studio.crosstab.style.detail" value="Crosstab 1_CD"/>
+				</reportElement>
+				<crosstabParameter name="Parameter1"/>
+				<crosstabDataset>
+					<dataset>
+						<datasetRun subDataset="Campos" uuid="abedc9ff-4e9f-4113-b75e-8bd9b2961217">
+							<datasetParameter name="codigoMatricula">
+								<datasetParameterExpression><![CDATA[$F{codigoMatricula}]]></datasetParameterExpression>
+							</datasetParameter>
+							<datasetParameter name="pessoaNome">
+								<datasetParameterExpression><![CDATA[$F{pessoaNome}]]></datasetParameterExpression>
+							</datasetParameter>
+							<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{listaCampos})]]></dataSourceExpression>
+						</datasetRun>
+					</dataset>
+				</crosstabDataset>
+				<rowGroup name="codigoMatricula" width="26">
+					<bucket class="java.lang.String">
+						<bucketExpression><![CDATA[$P{codigoMatricula}]]></bucketExpression>
+					</bucket>
+					<crosstabRowHeader>
+						<cellContents mode="Opaque" style="campo1">
+							<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							<frame>
+								<reportElement x="0" y="0" width="26" height="12" uuid="99914f46-6e41-439b-a1ad-ac462cbce509"/>
+								<textField>
+									<reportElement x="0" y="0" width="13" height="12" uuid="e7f19aa4-ea40-4406-ab37-0fa2a8c008cc">
+										<property name="com.jaspersoft.studio.unit.width" value="px"/>
+										<property name="com.jaspersoft.studio.unit.height" value="px"/>
+									</reportElement>
+									<textElement verticalAlignment="Middle">
+										<font fontName="Arial" size="9"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$V{codigoMatricula2}]]></textFieldExpression>
+								</textField>
+								<textField>
+									<reportElement x="13" y="0" width="13" height="12" uuid="d940675b-5d41-4bd8-8fcf-8e81477de824">
+										<property name="com.jaspersoft.studio.unit.width" value="px"/>
+										<property name="com.jaspersoft.studio.unit.height" value="px"/>
+									</reportElement>
+									<textElement verticalAlignment="Middle">
+										<font fontName="Arial" size="9"/>
+									</textElement>
+									<textFieldExpression><![CDATA[$V{pessoaNome2}]]></textFieldExpression>
+								</textField>
+							</frame>
+						</cellContents>
+					</crosstabRowHeader>
+					<crosstabTotalRowHeader>
+						<cellContents>
+							<staticText>
+								<reportElement x="0" y="0" width="-2147483648" height="-2147483648" uuid="2d62e59d-4f9d-44a8-952c-7c001de0f092"/>
+								<text><![CDATA[Total codigoMatricula]]></text>
+							</staticText>
+						</cellContents>
+					</crosstabTotalRowHeader>
+				</rowGroup>
+				<columnGroup name="descricaoCampo" height="0">
+					<bucket order="None" class="java.lang.String">
+						<bucketExpression><![CDATA[$F{descricaoCampo}]]></bucketExpression>
+					</bucket>
+					<crosstabColumnHeader>
+						<cellContents mode="Opaque" style="campo1">
+							<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+							<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							<textField>
+								<reportElement x="0" y="0" width="13" height="0" uuid="1c40597c-3472-4005-b62a-0789617b3c69"/>
+								<textFieldExpression><![CDATA[$V{descricaoCampo}]]></textFieldExpression>
+							</textField>
+						</cellContents>
+					</crosstabColumnHeader>
+					<crosstabTotalColumnHeader>
+						<cellContents>
+							<staticText>
+								<reportElement x="0" y="0" width="-2147483648" height="-2147483648" uuid="cb68203c-7c05-4a13-a994-f653b734e080"/>
+								<text><![CDATA[Total descricaoCampo]]></text>
+							</staticText>
+						</cellContents>
+					</crosstabTotalColumnHeader>
+				</columnGroup>
+				<measure name="valorCampo_MEASURE" class="java.lang.String">
+					<measureExpression><![CDATA[$F{valorCampo}]]></measureExpression>
+				</measure>
+				<measure name="pessoaNome" class="java.lang.String">
+					<measureExpression><![CDATA[$P{pessoaNome}]]></measureExpression>
+				</measure>
+				<measure name="codigoMatricula2" class="java.lang.String">
+					<measureExpression><![CDATA[$P{codigoMatricula}]]></measureExpression>
+				</measure>
+				<measure name="pessoaNome2" class="java.lang.String">
+					<measureExpression><![CDATA[$P{pessoaNome}]]></measureExpression>
+				</measure>
+				<crosstabCell width="13" height="12">
+					<cellContents mode="Opaque">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<textField>
+							<reportElement x="0" y="0" width="13" height="12" uuid="a6465e92-4ca8-47d8-9ee3-e8475524058e"/>
+							<textElement verticalAlignment="Middle">
+								<font fontName="Arial" size="9"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$V{valorCampo_MEASURE}]]></textFieldExpression>
+						</textField>
+					</cellContents>
+				</crosstabCell>
+			</crosstab>
+			<crosstab>
+				<reportElement x="0" y="0" width="802" height="12" uuid="9f3760d7-ea73-4a86-8611-8d799293010e">
+					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+					<property name="com.jaspersoft.studio.crosstab.style.header" value="Crosstab_CH"/>
+					<property name="com.jaspersoft.studio.crosstab.style.group" value="Crosstab_CG"/>
+					<property name="com.jaspersoft.studio.crosstab.style.total" value="Crosstab_CT"/>
+					<property name="com.jaspersoft.studio.crosstab.style.detail" value="Crosstab_CD"/>
+					<printWhenExpression><![CDATA[$V{grupoGeral_COUNT} == 1]]></printWhenExpression>
+				</reportElement>
+				<crosstabDataset>
+					<dataset>
+						<datasetRun subDataset="Campos" uuid="78c818da-f64b-44a0-b04e-798de430a30a">
+							<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{listaCampos})]]></dataSourceExpression>
+						</datasetRun>
+					</dataset>
+				</crosstabDataset>
+				<rowGroup name="MASTER_TOTAL_PAGES" width="26">
+					<bucket order="None" class="java.lang.Integer">
+						<bucketExpression><![CDATA[$V{MASTER_TOTAL_PAGES}]]></bucketExpression>
+					</bucket>
+					<crosstabRowHeader>
+						<cellContents mode="Opaque" style="campo1">
+							<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							<frame>
+								<reportElement x="0" y="0" width="26" height="12" uuid="d9f394e9-ff1c-485f-a4f0-549a03c5823f"/>
+								<textField>
+									<reportElement x="0" y="0" width="13" height="12" uuid="afd2c23c-f206-4ae0-bef7-a0fa0ae9ad84">
+										<property name="com.jaspersoft.studio.unit.width" value="px"/>
+										<property name="com.jaspersoft.studio.unit.height" value="px"/>
+									</reportElement>
+									<textElement verticalAlignment="Middle">
+										<font fontName="Arial" size="9"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Matrícula"]]></textFieldExpression>
+								</textField>
+								<textField>
+									<reportElement x="13" y="0" width="13" height="12" uuid="535e565b-aa0f-4904-8ba2-8d97f4fd7411">
+										<property name="com.jaspersoft.studio.unit.width" value="px"/>
+										<property name="com.jaspersoft.studio.unit.height" value="px"/>
+									</reportElement>
+									<textElement verticalAlignment="Middle">
+										<font fontName="Arial" size="9"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Nome"]]></textFieldExpression>
+								</textField>
+							</frame>
+						</cellContents>
+					</crosstabRowHeader>
+					<crosstabTotalRowHeader>
+						<cellContents>
+							<staticText>
+								<reportElement x="0" y="0" width="-2147483648" height="-2147483648" uuid="332ddc0b-4099-4fc6-951f-53e697887434"/>
+								<text><![CDATA[Total MASTER_TOTAL_PAGES]]></text>
+							</staticText>
+						</cellContents>
+					</crosstabTotalRowHeader>
+				</rowGroup>
+				<columnGroup name="descricaoCampo" height="0">
+					<bucket order="None" class="java.lang.String">
+						<bucketExpression><![CDATA[$F{descricaoCampo}]]></bucketExpression>
+					</bucket>
+					<crosstabColumnHeader>
+						<cellContents mode="Opaque" style="Crosstab_CH">
+							<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							<textField>
+								<reportElement x="0" y="0" width="13" height="0" uuid="ae0477be-0222-475e-b78b-5d0787047463"/>
+								<textFieldExpression><![CDATA[$V{descricaoCampo}]]></textFieldExpression>
+							</textField>
+						</cellContents>
+					</crosstabColumnHeader>
+					<crosstabTotalColumnHeader>
+						<cellContents>
+							<staticText>
+								<reportElement x="0" y="0" width="-2147483648" height="-2147483648" uuid="8d2276eb-0822-4a96-bb33-9b455790e102"/>
+								<text><![CDATA[Total descricaoCampo]]></text>
+							</staticText>
+						</cellContents>
+					</crosstabTotalColumnHeader>
+				</columnGroup>
+				<measure name="descricaoCampo_MEASURE" class="java.lang.String">
+					<measureExpression><![CDATA[$F{descricaoCampo}]]></measureExpression>
+				</measure>
+				<crosstabCell width="13" height="12">
+					<cellContents mode="Opaque" style="campo1">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<textField>
+							<reportElement x="0" y="0" width="13" height="12" uuid="431f5168-d103-497c-b4c9-7c7f8f472b24"/>
+							<textFieldExpression><![CDATA[$V{descricaoCampo_MEASURE}]]></textFieldExpression>
+						</textField>
+					</cellContents>
+				</crosstabCell>
+			</crosstab>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="18">
+			<textField>
+				<reportElement x="40" y="9" width="762" height="9" uuid="6be173ba-3af2-4655-be96-993aebfd5f86">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Desenvolvedor: " +  $P{DESENVOLVEDOR_NOME} + "    " + "Sistema: " + $P{SISTEMA_NOME}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="40" y="0" width="762" height="9" uuid="1099ac3b-df61-4461-831b-1b451926aca5">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Protocolo: " +  $P{RELATORIO_PROTOCOLO_EXECUCAO} + "    " + "Usuário: " + $P{USUARIO_ID} + "    " + "Versão: " + $P{RELATORIO_VERSAO_NUM} + " de " + $P{RELATORIO_VERSAO_DATA}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<noData>
+		<band height="169">
+			<textField>
+				<reportElement x="60" y="0" width="530" height="17" uuid="08d7d49f-2641-4154-91aa-d489705336d7">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Arial" size="14"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{BTH_ENTIDADE_ESTADO}.toUpperCase()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="60" y="17" width="530" height="15" uuid="31d28225-efda-46df-9749-82478dbef763">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{ENTIDADE_NOME}.toUpperCase()]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="745" y="19" width="54" height="12" uuid="eda5dfc5-0616-4a34-9f28-e2d8ec7e6465">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="749" y="5" width="22" height="12" uuid="3afaded9-8890-4aa9-afe2-792563704507">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="716" y="19" width="22" height="12" uuid="33205d3a-cc5a-4038-b17d-1ffa4f8cee09">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<text><![CDATA[Data:]]></text>
+			</staticText>
+			<textField evaluationTime="Report">
+				<reportElement x="777" y="5" width="22" height="12" uuid="532411d9-d5d2-4dc6-a090-c91f8f99046c">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="771" y="5" width="10" height="12" uuid="1787ed33-4ec7-4d41-b5ba-76a5df6dbbb4">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<text><![CDATA[/]]></text>
+			</staticText>
+			<image>
+				<reportElement x="4" y="5" width="50" height="50" uuid="6ef99c14-c2fc-4da3-9e27-b7319b2b36ac"/>
+				<imageExpression><![CDATA[$P{ENTIDADE_BRASAO}]]></imageExpression>
+			</image>
+			<textField>
+				<reportElement x="60" y="32" width="530" height="15" uuid="65e6a4e0-c4be-4227-9e32-ef60fb92804e">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font fontName="Arial" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{RELATORIO_TITULO}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="716" y="5" width="33" height="12" uuid="25a6ddcb-cf67-4b91-a4b8-49699c1a1875">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<text><![CDATA[Página:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="0" y="119" width="802" height="50" uuid="b94e7846-8ce0-4c62-b74d-9f9f0558d9d0"/>
+				<textElement textAlignment="Center">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Não há dados para emissão com os parâmetros selecionados"]]></textFieldExpression>
+			</textField>
+		</band>
+	</noData>
+</jasperReport>

@@ -25,3 +25,5 @@ tags: [studio, copiar, flexibilizado, relatorio, fonte-dinamica, select2, parame
 - **Chips da Descrição de lista dinâmica:** remova pelo `.select2-search-choice-close` (`click` por JS). Às vezes só um chip sai por vez: confira a lista depois.
 - **Entidade do cliente no seletor:** o nome digitado pelo técnico pode estar diferente do cadastro (ITAPREV × `ITAPREVI - ...`). Busque por parte do nome e leia a lista antes de escolher.
 - **Resultado em PDF:** a última página tem o "Total Geral"; o PDF vem com uma página a mais que os registros quando o layout é uma página por registro. Para ir à última página, digite o número no campo de página (a tecla End não rola).
+
+Visto também em: `demandas/2026-12-10-itaprev-listagem-pensionistas-dinamica/relatorio.jrxml` — o .jrxml baixado de um relatório copiado vira ponto de partida: troque a banda de detalhe e suba pelo diálogo RELATÓRIO. Todo campo novo da fonte precisa de `<field>` no .jrxml (senão: "Field not found"). Duas colunas = dois `jr:list` lado a lado sobre o mesmo subDataset; quebra de página por registro = `<break>` com `REPORT_COUNT > 1`.

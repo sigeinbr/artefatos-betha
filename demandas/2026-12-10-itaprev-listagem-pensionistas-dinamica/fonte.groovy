@@ -11,6 +11,17 @@ esquema = [
   jornadaTrabalhoDesc: Esquema.caracter,
   jornadaTrabalhoCod: Esquema.caracter,
   listaCampos: Esquema.objeto([
+    tipo: Esquema.caracter,
+    descricaoCampo: Esquema.caracter,
+    valorCampo: Esquema.caracter,
+  ]),
+  listaEsquerda: Esquema.objeto([
+    tipo: Esquema.caracter,
+    descricaoCampo: Esquema.caracter,
+    valorCampo: Esquema.caracter,
+  ]),
+  listaDireita: Esquema.objeto([
+    tipo: Esquema.caracter,
     descricaoCampo: Esquema.caracter,
     valorCampo: Esquema.caracter,
   ])
@@ -213,20 +224,29 @@ for (itemHistorico in dadosHistoricoMatricula) {
     respEndereco: getEndereco(resp?.endereco)
   ]
 
-  // Campos agrupados por seção, na ordem fixa; o título da seção só aparece se algum campo dela foi marcado
+  // Campos agrupados por seção, na ordem fixa. O título da seção só aparece se algum campo dela foi marcado.
+  // tipo: T = título da seção, C = campo, E = linha em branco entre seções.
+  // Seções de pessoa/matrícula vão na coluna da esquerda; instituidor e responsável, na da direita.
   def listaCampos = []
+  def listaEsquerda = []
+  def listaDireita = []
   gruposCampos().each { grupo ->
     def marcados = grupo.campos.findAll { selecaoCampos.contains(it) }
     if (marcados) {
-      listaCampos << [descricaoCampo: grupo.titulo.toUpperCase(), valorCampo: " "]
+      def destino = grupo.lado == 'D' ? listaDireita : listaEsquerda
+      if (destino) { destino << [tipo: "E", descricaoCampo: " ", valorCampo: " "] }
+      destino << [tipo: "T", descricaoCampo: grupo.titulo.toUpperCase(), valorCampo: " "]
       marcados.each { campo ->
-        listaCampos << [
+        destino << [
+          tipo: "C",
           descricaoCampo: formataTitulo(campo),
           valorCampo: dadosEnvio."${campo}"?.toString() ?: "-"
         ]
       }
     }
   }
+  listaCampos.addAll(listaEsquerda)
+  listaCampos.addAll(listaDireita)
 
   mapDados[matriculaId] = [
     codigoMatricula: dadosEnvio.codigoMatricula,
@@ -234,6 +254,8 @@ for (itemHistorico in dadosHistoricoMatricula) {
     jornadaTrabalhoDesc: "-",
     jornadaTrabalhoCod: "-",
     listaCampos: listaCampos,
+    listaEsquerda: listaEsquerda,
+    listaDireita: listaDireita,
     ordenacao: ordenacao,
     quebraDescricao: quebraDescricao,
     quebraCodigo: quebraCodigo,
@@ -324,10 +346,10 @@ def getContaBancaria(item, titular) {
 
 def gruposCampos() {
   return [
-    [titulo: 'Dados cadastrais', campos: ['cpf', 'dtNascimento', 'idade', 'sexo', 'condicao']],
-    [titulo: 'Dados da matrícula', campos: ['situacao', 'parentesco', 'tipoBeneficio', 'numeroBeneficio', 'situacaoBeneficio', 'duracao', 'motivoInicio', 'dtInicio', 'dtCessacao', 'cota', 'salario', 'formaPagamento', 'contaBancaria', 'organograma']],
-    [titulo: 'Informações do instituidor', campos: ['instMatricula', 'instNome', 'instCpf', 'instMatriculaOrigem', 'instOrgaoOrigem', 'instCargo', 'instOrganograma', 'dtObito']],
-    [titulo: 'Informações do responsável', campos: ['respNome', 'respCpf', 'respRg', 'respNascimento', 'respSexo', 'respTelefone', 'respEmail', 'respEndereco']]
+    [titulo: 'Dados cadastrais', lado: 'E', campos: ['cpf', 'dtNascimento', 'idade', 'sexo', 'condicao']],
+    [titulo: 'Dados da matrícula', lado: 'E', campos: ['situacao', 'parentesco', 'tipoBeneficio', 'numeroBeneficio', 'situacaoBeneficio', 'duracao', 'motivoInicio', 'dtInicio', 'dtCessacao', 'cota', 'salario', 'formaPagamento', 'contaBancaria', 'organograma']],
+    [titulo: 'Informações do instituidor', lado: 'D', campos: ['instMatricula', 'instNome', 'instCpf', 'instMatriculaOrigem', 'instOrgaoOrigem', 'instCargo', 'instOrganograma', 'dtObito']],
+    [titulo: 'Informações do responsável', lado: 'D', campos: ['respNome', 'respCpf', 'respRg', 'respNascimento', 'respSexo', 'respTelefone', 'respEmail', 'respEndereco']]
   ]
 }
 

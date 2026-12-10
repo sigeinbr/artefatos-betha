@@ -55,3 +55,8 @@ O resultado (zip) pode ser lido em memória pela página, sem baixar; a lista de
 ## .jrxml sem `<detail>` é recusado pelo Studio
 
 Mesmo um relatório só com crosstab no `<summary>` precisa de `<detail><band height="0"/></detail>`. Veja `conhecimento/_geral/licoes/2026-11-30-jrxml-exige-secao-detail.md`. Para Excel com colunas variáveis, veja `2026-11-30-excel-com-colunas-dinamicas-crosstab.md`.
+
+## `retornar` dentro de `se { }` não sai da função
+
+No BFC, um `retornar` dentro de `se (...) { }` não encerra a função em volta: a execução continua depois do `se`. Escreva funções com um único `retornar`, no fim, e o resultado numa variável. `retornar [chave: valor]` não compila (guarde o mapa numa variável antes), e `se { } else if` também não (use `if { } else if` ou `se { } senao { }`).
+Lição: `conhecimento/_geral/licoes/2026-12-10-retornar-dentro-de-se-nao-sai-da-funcao.md`.

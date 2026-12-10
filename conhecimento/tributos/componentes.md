@@ -290,7 +290,7 @@ Serviços tratados em `validarDados` (linha 186): `powernumbers`, `empresasalvar
 | `integracaocontabil.busca_id_origem` | código protegido (422) | `tributos-integracao-contabil-cancelamentos-de-debitos-lancados` (linha 3) |
 | `integracaocontabil.entidades` | não está na lista de componentes do Tributos na Custom (provável: de outro sistema ou removido) | `tributos-integracao-contabil-lancamentos-de-debitos` (15), `tributos-integracao-contabil-arrecadacao-estorno` (28), `tributos-integracao-contabil-lancamento-da-divida-ativa` (39), `tributos-ajusta-divergencia-...-por-lote` (37), `-por-periodo` (44) |
 | `configpixbb`, `configpixbb_v_2` | não encontrados na lista (idem). Importados por `pixbb`/`pixbb_v_2` e pelas fontes PIX | `tributos-carne-febraban-pix` (262) e 9 fontes PIX (ver `pixbb_v_2`) |
-| `busca_receitas_simples` | não encontrado | `tributos-baixa-do-simples-nacional` (11), `tributos-inscobra-dividas-do-simples-nacional` (23) |
+| `busca_receitas_simples` | não está na lista de componentes; provável: é o script `tributos-cria-configuracao-de-receitas-para-o-simples-nacional-inscobra-e-baixa` (exporta `existeTabela`, que **cria** a tabela auxiliar, e `abreviaturaReceita`, que **envia notificação** se faltar configuração). Trate como "grava" (`licoes/2026-12-10-daf607-cpf-cnpj-alfanumerico.md`) | `tributos-baixa-do-simples-nacional` (11), `tributos-inscobra-dividas-do-simples-nacional` (23) |
 | `cobranca_filtros` | não encontrado | `tributos-cobranca-registrada` (18) |
 | `envio_service_layer` | não encontrado; o `importar` está **comentado** | `unificacao-rj` (linha 33) |
 | `anexos_regin_v4` | componente que cria a tabela "Tabela de anexos - Regin"; a tabela de dados não foi guardada | `tributos-regin-arquivo-xml` (linha 17) |

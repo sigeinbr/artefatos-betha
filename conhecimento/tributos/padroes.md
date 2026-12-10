@@ -271,4 +271,4 @@ O classificador não segue `importar`. No Tributos isso esconde efeitos em quatr
 
 - Se `situacao` e `situacaoDivida` em `dividas` são campos diferentes ou sinônimos (`fontes.md`, "Dívida ativa").
 - Se `acrescimos.*.calcula` grava alguma coisa (memória de cálculo, log).
-- O que fazem os componentes que não estão na base: `cobranca_filtros`, `configpixbb_v_2`, `anexos_regin_v4`, `busca_receitas_simples`, `leiaute_simples_nacional`, `envio_service_layer`, `integracaocontabil.entidades`, `utilitarios_contabil_cloud`.
+- O que fazem os componentes que não estão na base: `cobranca_filtros`, `configpixbb_v_2`, `anexos_regin_v4`, `leiaute_simples_nacional`, `envio_service_layer`, `integracaocontabil.entidades`, `utilitarios_contabil_cloud`.

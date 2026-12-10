@@ -19,6 +19,7 @@
 		<parameter name="numeroTelefone" class="java.lang.String"/>
 		<parameter name="pessoaJuridica_optanteSimplesNacional_descricao" class="java.lang.String"/>
 		<parameter name="pessoaJuridica_porteEmpresa_descricao" class="java.lang.String"/>
+		<parameter name="nfseAutorizado" class="java.lang.String"/>
 		<parameter name="regimeCobrancaIss_descricao" class="java.lang.String"/>
 		<parameter name="regimeCobrancaIss_valor" class="java.lang.String"/>
 		<parameter name="idContador" class="java.lang.String"/>
@@ -48,6 +49,7 @@
 		<parameter name="numeroTelefone" class="java.lang.String"/>
 		<parameter name="pessoaJuridica_optanteSimplesNacional_descricao" class="java.lang.String"/>
 		<parameter name="pessoaJuridica_porteEmpresa_descricao" class="java.lang.String"/>
+		<parameter name="nfseAutorizado" class="java.lang.String"/>
 		<parameter name="regimeCobrancaIss_descricao" class="java.lang.String"/>
 		<parameter name="regimeCobrancaIss_valor" class="java.lang.String"/>
 		<parameter name="idContador" class="java.lang.String"/>
@@ -77,6 +79,7 @@
 		<parameter name="numeroTelefone" class="java.lang.String"/>
 		<parameter name="pessoaJuridica_optanteSimplesNacional_descricao" class="java.lang.String"/>
 		<parameter name="pessoaJuridica_porteEmpresa_descricao" class="java.lang.String"/>
+		<parameter name="nfseAutorizado" class="java.lang.String"/>
 		<parameter name="regimeCobrancaIss_descricao" class="java.lang.String"/>
 		<parameter name="regimeCobrancaIss_valor" class="java.lang.String"/>
 		<parameter name="idContador" class="java.lang.String"/>
@@ -108,6 +111,7 @@
 		<parameter name="numeroTelefone" class="java.lang.String"/>
 		<parameter name="pessoaJuridica_optanteSimplesNacional_descricao" class="java.lang.String"/>
 		<parameter name="pessoaJuridica_porteEmpresa_descricao" class="java.lang.String"/>
+		<parameter name="nfseAutorizado" class="java.lang.String"/>
 		<parameter name="regimeCobrancaIss_descricao" class="java.lang.String"/>
 		<parameter name="regimeCobrancaIss_valor" class="java.lang.String"/>
 		<parameter name="idContador" class="java.lang.String"/>
@@ -188,6 +192,7 @@
 	<field name="regimeCobrancaIss_descricao" class="java.lang.String"/>
 	<field name="pessoaJuridica_optanteSimplesNacional_descricao" class="java.lang.String"/>
 	<field name="pessoaJuridica_porteEmpresa_descricao" class="java.lang.String"/>
+	<field name="nfseAutorizado" class="java.lang.String"/>
 	<field name="numeroTelefone" class="java.lang.String"/>
 	<field name="atividade" class="java.util.List"/>
 	<field name="atividadeSecundaria" class="java.util.List"/>
@@ -446,6 +451,20 @@
 					</textElement>
 					<text><![CDATA[Porte da empresa:]]></text>
 				</staticText>
+				<staticText>
+					<reportElement x="312" y="64" width="106" height="10" uuid="4941cd5a-bc2c-443a-aaf5-83763887c99c"/>
+					<textElement>
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Autorizado a emitir NFS-e:]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="418" y="64" width="40" height="10" uuid="987d414f-9428-4084-817c-a67f50b53d7e"/>
+					<textElement>
+						<font fontName="Arial" size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{nfseAutorizado} != null ? $F{nfseAutorizado} : ""]]></textFieldExpression>
+				</textField>
 				<staticText>
 					<reportElement x="397" y="51" width="40" height="10" uuid="fd87b1d3-f470-4877-8ceb-97088ad33710"/>
 					<textElement>
@@ -905,6 +924,13 @@
 				<text><![CDATA[Atividades principais/Atividades secundárias]]></text>
 			</staticText>
 			<staticText>
+				<reportElement positionType="Float" x="180" y="0" width="10" height="12" forecolor="#0066FF" uuid="7f6537d4-7cfd-4334-86d7-9d683c26b6cb"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Autorizado a emitir NFS-e]]></text>
+			</staticText>
+			<staticText>
 				<reportElement positionType="Float" x="0" y="0" width="10" height="12" forecolor="#0066FF" uuid="b25b6b8f-0590-4efe-b10f-415d9a18a1f8"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="Arial" size="8" isBold="true"/>
@@ -994,6 +1020,9 @@
 						</datasetParameter>
 						<datasetParameter name="pessoaJuridica_porteEmpresa_descricao">
 							<datasetParameterExpression><![CDATA[$F{pessoaJuridica_porteEmpresa_descricao}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="nfseAutorizado">
+							<datasetParameterExpression><![CDATA[$F{nfseAutorizado}]]></datasetParameterExpression>
 						</datasetParameter>
 						<datasetParameter name="regimeCobrancaIss_descricao">
 							<datasetParameterExpression><![CDATA[$F{regimeCobrancaIss_descricao}]]></datasetParameterExpression>
@@ -1192,6 +1221,18 @@
 							<textFieldExpression><![CDATA[$P{pessoaJuridica_porteEmpresa_descricao}  != null ? $P{pessoaJuridica_porteEmpresa_descricao} : ""]]></textFieldExpression>
 						</textField>
 						<textField>
+							<reportElement positionType="Float" x="180" y="0" width="10" height="12" forecolor="#0066FF" uuid="abd5eea1-9f84-42f9-93fb-5c59cfb57beb">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{nfseAutorizado} != null ? $P{nfseAutorizado} : ""]]></textFieldExpression>
+						</textField>
+						<textField>
 							<reportElement positionType="Float" x="150" y="0" width="10" height="12" forecolor="#0066FF" uuid="e4b68ccb-7047-4ec3-a48f-55fa628ead20">
 								<property name="com.jaspersoft.studio.unit.height" value="px"/>
 							</reportElement>
@@ -1294,6 +1335,9 @@
 						</datasetParameter>
 						<datasetParameter name="pessoaJuridica_porteEmpresa_descricao">
 							<datasetParameterExpression><![CDATA[$F{pessoaJuridica_porteEmpresa_descricao}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="nfseAutorizado">
+							<datasetParameterExpression><![CDATA[$F{nfseAutorizado}]]></datasetParameterExpression>
 						</datasetParameter>
 						<datasetParameter name="regimeCobrancaIss_descricao">
 							<datasetParameterExpression><![CDATA[$F{regimeCobrancaIss_descricao}]]></datasetParameterExpression>
@@ -1492,6 +1536,18 @@
 							<textFieldExpression><![CDATA[$P{pessoaJuridica_porteEmpresa_descricao}  != null ? $P{pessoaJuridica_porteEmpresa_descricao} : ""]]></textFieldExpression>
 						</textField>
 						<textField>
+							<reportElement positionType="Float" x="180" y="0" width="10" height="12" forecolor="#0066FF" uuid="13b71fec-4030-4544-b0f4-fcfd55c75f04">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{nfseAutorizado} != null ? $P{nfseAutorizado} : ""]]></textFieldExpression>
+						</textField>
+						<textField>
 							<reportElement positionType="Float" x="150" y="0" width="10" height="12" forecolor="#0066FF" uuid="71def09a-4b06-4c06-914b-926da9054833">
 								<property name="com.jaspersoft.studio.unit.height" value="px"/>
 							</reportElement>
@@ -1588,6 +1644,9 @@
 						</datasetParameter>
 						<datasetParameter name="pessoaJuridica_porteEmpresa_descricao">
 							<datasetParameterExpression><![CDATA[$F{pessoaJuridica_porteEmpresa_descricao}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="nfseAutorizado">
+							<datasetParameterExpression><![CDATA[$F{nfseAutorizado}]]></datasetParameterExpression>
 						</datasetParameter>
 						<datasetParameter name="regimeCobrancaIss_descricao">
 							<datasetParameterExpression><![CDATA[$F{regimeCobrancaIss_descricao}]]></datasetParameterExpression>
@@ -1786,6 +1845,18 @@
 							<textFieldExpression><![CDATA[$P{pessoaJuridica_porteEmpresa_descricao}  != null ? $P{pessoaJuridica_porteEmpresa_descricao} : ""]]></textFieldExpression>
 						</textField>
 						<textField>
+							<reportElement positionType="Float" x="180" y="0" width="10" height="12" forecolor="#0066FF" uuid="e20bc5ab-49e6-4b61-9de1-45016e74d71a">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{nfseAutorizado} != null ? $P{nfseAutorizado} : ""]]></textFieldExpression>
+						</textField>
+						<textField>
 							<reportElement positionType="Float" x="150" y="0" width="10" height="12" forecolor="#0066FF" uuid="26b3fa0b-09dd-40fe-a983-ff4c22448c5c">
 								<property name="com.jaspersoft.studio.unit.height" value="px"/>
 							</reportElement>
@@ -1882,6 +1953,9 @@
 						</datasetParameter>
 						<datasetParameter name="pessoaJuridica_porteEmpresa_descricao">
 							<datasetParameterExpression><![CDATA[$F{pessoaJuridica_porteEmpresa_descricao}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="nfseAutorizado">
+							<datasetParameterExpression><![CDATA[$F{nfseAutorizado}]]></datasetParameterExpression>
 						</datasetParameter>
 						<datasetParameter name="regimeCobrancaIss_descricao">
 							<datasetParameterExpression><![CDATA[$F{regimeCobrancaIss_descricao}]]></datasetParameterExpression>
@@ -2078,6 +2152,18 @@
 								<font fontName="Arial" size="8" isBold="false"/>
 							</textElement>
 							<textFieldExpression><![CDATA[$P{pessoaJuridica_porteEmpresa_descricao}  != null ? $P{pessoaJuridica_porteEmpresa_descricao} : ""]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="180" y="0" width="10" height="12" forecolor="#0066FF" uuid="fe8def51-89ea-49fd-a0dc-095d5058011c">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{nfseAutorizado} != null ? $P{nfseAutorizado} : ""]]></textFieldExpression>
 						</textField>
 						<textField>
 							<reportElement positionType="Float" x="150" y="0" width="10" height="12" forecolor="#0066FF" uuid="4d04d76b-37aa-4929-9a1d-0784360848b9">

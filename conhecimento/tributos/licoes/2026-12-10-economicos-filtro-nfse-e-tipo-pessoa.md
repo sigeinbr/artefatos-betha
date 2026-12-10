@@ -26,3 +26,13 @@ se (pTipoPessoa) {
 ```
 
 O valor lido do econômico é igual ao de `Dados.tributos.v2.contribuintes` (conferido em 3.542 registros).
+
+**Mostrar a marcação no relatório:** como a leitura não serve, monte um mapa pelo critério e use-o na linha (Sim / Não / vazio). Em Sapucaia, "Em Atividade + Jurídica + Sim" mostrou "Sim" nos 325:
+
+```groovy
+mapNfse = [:]
+['SIM', 'NAO'].each { v ->
+  fonteEconomicos.busca(criterio: (criterio ? criterio + ' and ' : '') + "nfseAutorizado = '${v}'", campos: "id").each { mapNfse[it.id.toString()] = v }
+}
+// na linha: mapNfse[economico.id.toString()] == 'SIM' ? 'Sim' : (mapNfse[...] == 'NAO' ? 'Não' : '')
+```

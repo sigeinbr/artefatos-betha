@@ -22,6 +22,7 @@ esquema = [
   regimeCobrancaIss : enumerador.esquema,
   enderecoFormatado : Esquema.caracter,
   numeroTelefone : Esquema.caracter,
+  nfseAutorizado : Esquema.caracter,
   nomeContador : Esquema.caracter,
   listMovimentos : Esquema.objeto([
     situacaoMov : Esquema.caracter,
@@ -299,6 +300,13 @@ se (pTipoPessoa) {
   dadosEconomicos = dadosEconomicos.findAll{ "${it.contribuinte?.tipoPessoa?.valor}" == "${pTipoPessoa}" }
 }
 
+// [AGENTE] Autorizado a emitir NFS-e: a leitura do campo devolve SIM mesmo sem marcação; a marcação real vem pelo critério
+mapNfse = [:]
+['SIM', 'NAO'].each { valorNfse ->
+  criterioNfse = (criterioEconomico != '' ? criterioEconomico + ' and ' : '') + "nfseAutorizado = '${valorNfse}'"
+  fonteEconomicos.busca(criterio: criterioNfse, campos: "id").each { mapNfse[it.id.toString()] = valorNfse }
+}
+
 mapAverbacoes = [:]
 mapMovimentos = [:]
 mapSituacaoPeriodo = [:]
@@ -537,6 +545,7 @@ dadosEconomicos.each{ economico ->
     nomeContador : nomeContador,
     pessoaJuridica : pessoaJuridica,
     numeroTelefone : numeroTelefone,
+    nfseAutorizado : mapNfse[economico.id.toString()] == 'SIM' ? 'Sim' : (mapNfse[economico.id.toString()] == 'NAO' ? 'Não' : ''),
     atividade : atividade,
     atividadeSecundaria : atividadeSecundaria,
     servico : servico,

@@ -14,6 +14,7 @@ entidade_contexto: PREFEITURA MUNICIPAL SAPUCAIA
 | 1 | No relatório [Tributos] Listagem de econômicos | cópia `[AGENTE]` do relatório 95628 com a fonte `[AGENTE]` copiada da 66744; layout igual (o cabeçalho já imprime os parâmetros usados) | sim |
 | 2 | Filtro Tipo de Pessoa (Física ou Jurídica) | parâmetro "Tipo de pessoa"; filtra `contribuinte.tipoPessoa` depois da busca (o campo não é filtrável no critério) | sim |
 | 3 | Filtro Autorizado a emitir NFS-e (Sim ou Não) | parâmetro "Autorizado a emitir NFS-e"; entra no critério como `nfseAutorizado = 'SIM'/'NAO'` | sim |
+| 4 | Mostrar a autorização de NFS-e no relatório | campo `nfseAutorizado` (Sim/Não/vazio) na fonte, lido pela marcação real (duas buscas `id` com o critério SIM e NAO); no PDF ao lado de "Porte da empresa", no CSV como última coluna | sim |
 
 ## Totais
 
@@ -38,10 +39,13 @@ Execuções no contexto de Sapucaia. Conferência pelo script `[AGENTE] Conferê
 ## Execuções
 
 - Fonte `[AGENTE] Fonte - Listagem de econômicos`: https://scripts.plataforma.betha.cloud/#/entidades/ZGF0YWJhc2U6NyxlbnRpdHk6MTU=/sistemas/58/script/9393385
-- Relatório `[AGENTE] Listagem de econômicos` (versão 2): https://relatorios.plataforma.betha.cloud/#/entidades/ZGF0YWJhc2U6NyxlbnRpdHk6MTU=/sistemas/58/relatorio/3193188
-  - Em Atividade, Jurídica, Sim: Concluído (1 min 01 s), 83 páginas
-  - Em Atividade, sem filtros novos: Concluído (11 min 30 s), 988 páginas
-  - Suspenso, Física: Concluído (15 s), 25 páginas
+- Relatório `[AGENTE] Listagem de econômicos` (versão 3, com o campo de NFS-e): https://relatorios.plataforma.betha.cloud/#/entidades/ZGF0YWJhc2U6NyxlbnRpdHk6MTU=/sistemas/58/relatorio/3193188
+  - versão 3, Suspenso, Física: Concluído (15 s), 75 econômicos, NFS-e em branco (sem marcação)
+  - versão 3, Em Atividade, Jurídica, Sim: Concluído (1 min 02 s), 325 econômicos, "Autorizado a emitir NFS-e: Sim" na primeira e na última página
+  - versão 2 (só os filtros):
+    - Em Atividade, Jurídica, Sim: Concluído (1 min 01 s), 83 páginas
+    - Em Atividade, sem filtros novos: Concluído (11 min 30 s), 988 páginas
+    - Suspenso, Física: Concluído (15 s), 25 páginas
 
 ## Observações para o técnico
 

@@ -21,3 +21,5 @@ se ("${d.recurso?.numero}".toString() == rec) { ... }
 ```
 
 `.toString()` funciona no script e na fonte. No **filtro avançado** de parâmetro, ele não existe (ver `2026-11-27-lista-dependente-de-outro-parametro.md`).
+
+Visto também em: 2026-12-10-porto-real-maiores-devedores. `tipos = (parametros.tipo?.selecionados?.valor ?: []).collect{ "${it}" }` seguido de `tipos.contains("DEBITOS")` deu falso para as três opções marcadas. O filtro virou `valorDebitos = 0 and valorDividas = 0 and valorParcelamentos = 0`, e o relatório saiu em branco, sem erro. Correção usada: sem o `collect`, `tipos.find{ it == "DEBITOS" } != nulo` (o `==` do Groovy compara o conteúdo).

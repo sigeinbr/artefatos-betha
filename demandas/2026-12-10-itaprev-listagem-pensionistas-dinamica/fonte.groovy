@@ -128,7 +128,7 @@ def instituidoresIds = dadosHistoricoMatricula.collect { it.pensionista?.matricu
 instituidoresIds.collate(100).each { lote ->
   fonteMatriculas.busca(
     criterio: "id in (${lote.join(',')})",
-    campos: "id, codigoMatricula(numero, contrato), pessoa(nome, cpf), organograma(descricao), funcionario(cargo(descricao))"
+    campos: "id, codigoMatricula(numero, contrato), pessoa(nome, cpf), organograma(numero, descricao), funcionario(cargo(descricao))"
   ).each { mi ->
     mapInstituidor[mi.id] = mi
   }
@@ -197,7 +197,7 @@ for (itemHistorico in dadosHistoricoMatricula) {
     parentesco: pens?.dependenciaInstituidor ? (pens.$dependenciaInstituidor?.descricao ?: pens.dependenciaInstituidor.toString()) : "-",
     tipoBeneficio: pens?.tipoDeBeneficio ? (pens.$tipoDeBeneficio?.descricao ?: pens.tipoDeBeneficio.toString()) : "-",
     numeroBeneficio: pens?.numeroBeneficio ?: "-",
-    situacaoBeneficio: pens?.situacaoBeneficio ? (pens.$situacaoBeneficio?.descricao ?: pens.situacaoBeneficio.toString()) : "-",
+    situacaoBeneficio: pens?.situacaoBeneficio ? formataSituacaoBeneficio(pens) : "-",
     condicao: condicao,
     duracao: pens?.duracaoBeneficio ? (pens.$duracaoBeneficio?.descricao ?: pens.duracaoBeneficio.toString()) : "-",
     motivoInicio: pens?.motivoInicioBeneficio ? (pens.$motivoInicioBeneficio?.descricao ?: pens.motivoInicioBeneficio.toString()) : "-",
@@ -208,14 +208,14 @@ for (itemHistorico in dadosHistoricoMatricula) {
     salario: formataSalario(itemHistorico.rendimentoMensal ?: 0),
     formaPagamento: itemHistorico.formaPagamento?.toString()?.replaceAll("_", " ") ?: "-",
     contaBancaria: getContaBancaria(itemHistorico, pessoaNome),
-    organograma: organogramaNome ?: "-",
+    organograma: formataOrganograma(itemHistorico.organograma),
     instMatricula: instMatricula,
     instNome: instNome,
     instCpf: formataCpfCnpj(instCpf),
     instMatriculaOrigem: pens?.matriculaEmpresaOrigem ?: "-",
     instOrgaoOrigem: pens?.entidadeOrigemDescricao ?: "-",
     instCargo: instituidor?.funcionario?.cargo?.descricao ?: "-",
-    instOrganograma: instituidor?.organograma?.descricao ?: "-",
+    instOrganograma: formataOrganograma(instituidor?.organograma),
     respNome: resp?.nome ?: "-",
     respCpf: formataCpfCnpj(resp?.cpf),
     respRg: rgResp,
@@ -282,6 +282,21 @@ valoresOrdenados.sort { a, b ->
 
 valoresOrdenados.each { valor ->
   fonte.inserirLinha(valor)
+}
+
+def formataOrganograma(org) {
+  if (!org) { return "-" }
+  def numero = org.numero?.toString()
+  def descricao = org.descricao ?: ""
+  return numero ? (descricao ? "${numero} - ${descricao}" : numero) : (descricao ?: "-")
+}
+
+// Situação do benefício com o código do enum (1 = concedido pelo próprio órgão declarante, 2 = transferido de outro órgão)
+def formataSituacaoBeneficio(pens) {
+  def descricao = pens.$situacaoBeneficio?.descricao ?: pens.situacaoBeneficio.toString()
+  def codigos = ['BENEFICIO_CONCEDIDO_PELO_PROPRIO_ORGAO_DECLARANTE': 1, 'BENEFICIO_TRANSFERIDO_DE_OUTRO_ORGAO': 2]
+  def codigo = codigos[pens.situacaoBeneficio.toString()]
+  return codigo ? "${codigo} - ${descricao}" : descricao
 }
 
 def formataMatricula(cod) {

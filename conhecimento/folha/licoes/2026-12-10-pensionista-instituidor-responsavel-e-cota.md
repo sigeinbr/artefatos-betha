@@ -20,7 +20,7 @@ tags: [pensionista, instituidor, responsavel, camposAdicionais, matriculas, meta
 
 **Não existem no sistema:** tipo de vínculo do responsável (mãe, tutor), documento de representação, "responsável principal", vigência da responsabilidade, prazo de duração e data prevista de término do benefício.
 
-**Condição válido/inválido:** só existe como grau de deficiência da pessoa (`pessoa.deficiencias(tipo, grau)`, `grau` = `PARCIAL`/`TOTAL`/`NAOINVALIDO`). A fonte trata PARCIAL ou TOTAL como "Inválido".
+**Condição válido/inválido:** só existe como grau de deficiência da pessoa (`pessoa.deficiencias(tipo, grau)`, `grau` = `PARCIAL`/`TOTAL`/`NAOINVALIDO`). A fonte trata PARCIAL ou TOTAL como "Inválido". O **nome da invalidez** (motivo) é o tipo da deficiência: `d.$tipo?.descricao` devolve "Auditiva", "Física", "Mental"... (validado numa base de teste: `TOTAL/Auditiva`). A fonte mostra "Inválido (Total) - Auditiva".
 
 **Como descobrir os campos:** API de metadados (`conhecimento/_geral/licoes/2026-11-29-campos-das-fontes-pela-api-de-metadados.md`), tipo `Pensionista` dentro de `types` de `pessoal.matriculas.busca`. Os valores dos enums estão em `enums`.
 

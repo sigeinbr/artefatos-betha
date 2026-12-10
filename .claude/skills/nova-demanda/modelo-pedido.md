@@ -1,7 +1,7 @@
 ---
 cliente: <nome do cliente, ex.: Prefeitura de Porto Real>
 entidade: <nome exato da entidade no Studio, ex.: PREFEITURA MUNICIPAL DE PORTO REAL>
-sistema: <pasta: contabil|compras|patrimonio|folha|tributos|procuradoria|educacao|saude|almoxarifado>
+sistema: <pasta: contabil|compras|patrimonio|folha|tributos|procuradoria|educacao|saude|almoxarifado|contratos|tesouraria|rh|nota-eletronica>
 tipo: <relatorio|script_leitura|script_grava>
 recebido_em: AAAA-MM-DD
 tecnico: <usuário do técnico que pediu>

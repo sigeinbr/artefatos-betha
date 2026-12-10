@@ -1,0 +1,778 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="rel_notasfiscais" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="808" leftMargin="17" rightMargin="17" topMargin="17" bottomMargin="17" uuid="41bf3e04-e38d-405f-9c60-2bfd85901c48">
+	<property name="ireport.zoom" value="1.6500000000000064"/>
+	<property name="ireport.x" value="102"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="dtSubstituicaoFinal" class="java.lang.String"/>
+	<parameter name="codigosItemListaServico" class="java.lang.String"/>
+	<parameter name="sortFilter" class="java.lang.String"/>
+	<parameter name="dtCancelamentoInicial" class="java.lang.String"/>
+	<parameter name="dtCancelamentoFinal" class="java.lang.String"/>
+	<parameter name="cartaCorrecao" class="java.lang.String"/>
+	<parameter name="contidaGuia" class="java.lang.String"/>
+	<parameter name="originadaRps" class="java.lang.String"/>
+	<parameter name="nroRps" class="java.lang.String"/>
+	<parameter name="dtSubstituicaoInicial" class="java.lang.String"/>
+	<parameter name="idsItemListaServico" class="java.lang.String"/>
+	<parameter name="idsCnaes" class="java.lang.String"/>
+	<parameter name="condicoesPagamento" class="java.lang.String"/>
+	<parameter name="idsPaisServico" class="java.lang.String"/>
+	<parameter name="seriesRps" class="java.lang.String"/>
+	<parameter name="nroLoteRps" class="java.lang.String"/>
+	<parameter name="idContribuinte" class="java.lang.String"/>
+	<parameter name="modalidadesIss" class="java.lang.String"/>
+	<parameter name="tiposTomador" class="java.lang.String"/>
+	<parameter name="optanteSimples" class="java.lang.String"/>
+	<parameter name="idsMunicipioServico" class="java.lang.String"/>
+	<parameter name="situacoesGuia" class="java.lang.String"/>
+	<parameter name="dtFatoGeradorFinal" class="java.lang.String"/>
+	<parameter name="nroNotas" class="java.lang.String"/>
+	<parameter name="situacoes" class="java.lang.String"/>
+	<parameter name="naturezasOperacoes" class="java.lang.String"/>
+	<parameter name="idsTomadores" class="java.lang.String"/>
+	<parameter name="dtEmissaoInicial" class="java.lang.String"/>
+	<parameter name="portesEmpresa" class="java.lang.String"/>
+	<parameter name="statusVencimentoGuia" class="java.lang.String"/>
+	<parameter name="situacoesTributarias" class="java.lang.String"/>
+	<parameter name="servicoDescontado" class="java.lang.String"/>
+	<parameter name="assinadaDigitalmente" class="java.lang.String"/>
+	<parameter name="utilizaAliquotaMunicipal" class="java.lang.String"/>
+	<parameter name="idsPrestadores" class="java.lang.String"/>
+	<parameter name="dtEmissaoFinal" class="java.lang.String"/>
+	<parameter name="dtFatoGeradorInicial" class="java.lang.String"/>
+	<parameter name="SUB_REPORT_JASPERS" class="java.util.Map"/>
+	<parameter name="SUB_REPORT_DATA_SOURCES" class="java.util.Map"/>
+	<parameter name="RELATORIO_TITULO" class="java.lang.String"/>
+	<parameter name="RELATORIO_PARAMETROS" class="java.lang.String"/>
+	<parameter name="RELATORIO_PROTOCOLO_EXECUCAO" class="java.lang.String"/>
+	<parameter name="RELATORIO_FORMATO_EXPORTACAO" class="java.lang.String"/>
+	<parameter name="RELATORIO_VERSAO_NUM" class="java.lang.String"/>
+	<parameter name="RELATORIO_VERSAO_DATA" class="java.lang.String"/>
+	<parameter name="ENTIDADE_NOME" class="java.lang.String"/>
+	<parameter name="ENTIDADE_BRASAO" class="java.awt.Image"/>
+	<parameter name="BTH_ENTIDADE" class="java.util.Map"/>
+	<parameter name="BTH_ENTIDADE_ESTADO" class="java.lang.String"/>
+	<parameter name="USUARIO_ID" class="java.lang.String"/>
+	<parameter name="USUARIO_NOME" class="java.lang.String"/>
+	<parameter name="USUARIO_EMAIL" class="java.lang.String"/>
+	<parameter name="SISTEMA_NOME" class="java.lang.String"/>
+	<parameter name="DESENVOLVEDOR_NOME" class="java.lang.String"/>
+	<field name="id" class="java.lang.Long"/>
+	<field name="prestadorNome" class="java.lang.String"/>
+	<field name="prestadorInscricao" class="java.lang.String"/>
+	<field name="idCompetencia" class="java.lang.Long"/>
+	<field name="competenciaDescricao" class="java.lang.String"/>
+	<field name="nroNota" class="java.lang.Long"/>
+	<field name="dhEmissao" class="java.util.Date"/>
+	<field name="naturezaOperacao" class="java.lang.String"/>
+	<field name="situacaoTributaria" class="java.lang.String"/>
+	<field name="situacao" class="java.lang.String"/>
+	<field name="tomadorNome" class="java.lang.String"/>
+	<field name="tomadorInscricao" class="java.lang.String"/>
+	<field name="tomadorTipo" class="java.lang.String"/>
+	<field name="vlTotalServicos" class="java.math.BigDecimal"/>
+	<field name="vlTotalBaseCalculo" class="java.math.BigDecimal"/>
+	<field name="vlTotalIss" class="java.math.BigDecimal"/>
+	<field name="situacaoGuia" class="java.lang.String"/>
+	<field name="nroBaixaGuia" class="java.lang.Long"/>
+	<field name="dhCancelamento" class="java.util.Date"/>
+	<field name="motivoCancelamento" class="java.lang.String"/>
+	<field name="dhSubstituicao" class="java.util.Date"/>
+	<field name="motivoSubstituicao" class="java.lang.String"/>
+	<field name="filtros" class="java.lang.String"/>
+	<field name="prestadorUnico" class="java.lang.Boolean"/>
+	<variable name="prestadorInscricaoFormatada" class="java.lang.String" resetType="None">
+		<variableExpression><![CDATA[$F{prestadorInscricao}.length() == 14 ? ($F{prestadorInscricao}.substring(0, 2) + "." + $F{prestadorInscricao}.substring(2, 5) + "." + $F{prestadorInscricao}.substring(5, 8) + "/" + $F{prestadorInscricao}.substring(8, 12) + "-" + $F{prestadorInscricao}.substring(12, 14)) :
+			$F{prestadorInscricao}.length() == 11 ? ($F{prestadorInscricao}.substring(0, 3) + "." + $F{prestadorInscricao}.substring(3, 6) + "." + $F{prestadorInscricao}.substring(6, 9) + "-" + $F{prestadorInscricao}.substring(9, 11)) :
+			$F{prestadorInscricao}]]></variableExpression>
+	</variable>
+	<variable name="tomadorInscricaoFormatada" class="java.lang.String" resetType="None">
+		<variableExpression><![CDATA[($F{tomadorInscricao}.length() == 14 && $F{tomadorTipo} != "Estrangeiro") ? ($F{tomadorInscricao}.substring(0, 2) + "." + $F{tomadorInscricao}.substring(2, 5) + "." + $F{tomadorInscricao}.substring(5, 8) + "/" + $F{tomadorInscricao}.substring(8, 12) + "-" + $F{tomadorInscricao}.substring(12, 14)) :
+			($F{tomadorInscricao}.length() == 11 && $F{tomadorTipo} != "Estrangeiro") ? ($F{tomadorInscricao}.substring(0, 3) + "." + $F{tomadorInscricao}.substring(3, 6) + "." + $F{tomadorInscricao}.substring(6, 9) + "-" + $F{tomadorInscricao}.substring(9, 11)) :
+			$F{tomadorInscricao}]]></variableExpression>
+	</variable>
+	<variable name="countNotasPrestador" class="java.lang.Integer" resetType="Group" resetGroup="prestador" calculation="Count">
+		<variableExpression><![CDATA[$F{id}]]></variableExpression>
+	</variable>
+	<variable name="vlIssPrestador" class="java.math.BigDecimal" resetType="Group" resetGroup="prestador" calculation="Sum">
+		<variableExpression><![CDATA[$F{vlTotalIss}.setScale(2 , java.math.RoundingMode.HALF_UP)]]></variableExpression>
+	</variable>
+	<variable name="vlServicoPrestador" class="java.math.BigDecimal" resetType="Group" resetGroup="prestador" calculation="Sum">
+		<variableExpression><![CDATA[$F{vlTotalServicos}]]></variableExpression>
+	</variable>
+	<variable name="vlBaseCalculoPrestador" class="java.math.BigDecimal" resetType="Group" resetGroup="prestador" calculation="Sum">
+		<variableExpression><![CDATA[$F{vlTotalBaseCalculo}]]></variableExpression>
+	</variable>
+	<variable name="countNotasCompetencia" class="java.lang.Integer" resetType="Group" resetGroup="competencia" calculation="Count">
+		<variableExpression><![CDATA[$F{id}]]></variableExpression>
+	</variable>
+	<variable name="vlServicoCompetencia" class="java.math.BigDecimal" resetType="Group" resetGroup="competencia" calculation="Sum">
+		<variableExpression><![CDATA[$F{vlTotalServicos}]]></variableExpression>
+	</variable>
+	<variable name="vlBaseCalculoCompetencia" class="java.math.BigDecimal" resetType="Group" resetGroup="competencia" calculation="Sum">
+		<variableExpression><![CDATA[$F{vlTotalBaseCalculo}]]></variableExpression>
+	</variable>
+	<variable name="vlIssCompetencia" class="java.math.BigDecimal" resetType="Group" resetGroup="competencia" calculation="Sum">
+		<variableExpression><![CDATA[$F{vlTotalIss}.setScale(2 , java.math.RoundingMode.HALF_UP)]]></variableExpression>
+	</variable>
+	<variable name="countNotasNormais" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA["Normal".equals($F{situacao}) ? $F{id} : null]]></variableExpression>
+	</variable>
+	<variable name="vlServicoNormais" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA["Normal".equals($F{situacao}) ? $F{vlTotalServicos} : BigDecimal.ZERO]]></variableExpression>
+	</variable>
+	<variable name="vlBaseCalculoNormais" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA["Normal".equals($F{situacao}) ? $F{vlTotalBaseCalculo} : BigDecimal.ZERO]]></variableExpression>
+	</variable>
+	<variable name="vlIssNormais" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA["Normal".equals($F{situacao}) ? $F{vlTotalIss}.setScale(2 , java.math.RoundingMode.HALF_UP) : BigDecimal.ZERO]]></variableExpression>
+	</variable>
+	<variable name="countNotasCanceladas" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA["Cancelada".equals($F{situacao}) ? $F{id} : null]]></variableExpression>
+	</variable>
+	<variable name="vlServicoCanceladas" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA["Cancelada".equals($F{situacao}) ? $F{vlTotalServicos} : BigDecimal.ZERO]]></variableExpression>
+	</variable>
+	<variable name="vlBaseCalculoCanceladas" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA["Cancelada".equals($F{situacao}) ? $F{vlTotalBaseCalculo} : BigDecimal.ZERO]]></variableExpression>
+	</variable>
+	<variable name="vlIssCanceladas" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA["Cancelada".equals($F{situacao}) ? $F{vlTotalIss}.setScale(2 , java.math.RoundingMode.HALF_UP) : BigDecimal.ZERO]]></variableExpression>
+	</variable>
+	<variable name="countNotasSubstituidas" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA["Substituída".equals($F{situacao}) ? $F{id} : null]]></variableExpression>
+	</variable>
+	<variable name="vlServicoSubstituidas" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA["Substituída".equals($F{situacao}) ? $F{vlTotalServicos} : BigDecimal.ZERO]]></variableExpression>
+	</variable>
+	<variable name="vlBaseCalculoSubstituidas" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA["Substituída".equals($F{situacao}) ? $F{vlTotalBaseCalculo} : BigDecimal.ZERO]]></variableExpression>
+	</variable>
+	<variable name="vlIssSubstituidas" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA["Substituída".equals($F{situacao}) ? $F{vlTotalIss}.setScale(2 , java.math.RoundingMode.HALF_UP) : BigDecimal.ZERO]]></variableExpression>
+	</variable>
+	<variable name="countNotasTotal" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$F{id}]]></variableExpression>
+	</variable>
+	<variable name="vlIssTotal" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{vlTotalIss}.setScale(2 , java.math.RoundingMode.HALF_UP)]]></variableExpression>
+	</variable>
+	<variable name="vlServicoTotal" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{vlTotalServicos}]]></variableExpression>
+	</variable>
+	<variable name="vlBaseCalculoTotal" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{vlTotalBaseCalculo}]]></variableExpression>
+	</variable>
+	<group name="prestador" isReprintHeaderOnEachPage="true">
+		<groupExpression><![CDATA[$F{prestadorInscricao}]]></groupExpression>
+		<groupHeader>
+			<band height="20">
+				<staticText>
+					<reportElement x="1" y="6" width="39" height="13" uuid="eb0f6cb8-4e61-4370-87a0-213371d8da85"/>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial" size="8" isBold="false"/>
+					</textElement>
+					<text><![CDATA[Prestador:]]></text>
+				</staticText>
+				<textField isBlankWhenNull="true">
+					<reportElement x="42" y="6" width="766" height="13" uuid="58f03236-ff5a-4fa8-a553-25466b8c0e11"/>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial" size="8" isBold="false"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{prestadorNome} + " (" + $V{prestadorInscricaoFormatada} + ")"]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="27">
+				<printWhenExpression><![CDATA[!Boolean.TRUE.equals($F{prestadorUnico})]]></printWhenExpression>
+				<textField isBlankWhenNull="true">
+					<reportElement x="139" y="3" width="68" height="13" uuid="fef69c5a-e87c-4081-aac7-589b4fb76545"/>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial" size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{countNotasPrestador}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="7" y="3" width="129" height="13" uuid="f11e4154-3023-4569-929b-4d1107b1bfbc"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial" size="8"/>
+					</textElement>
+					<text><![CDATA[Total de notas do prestador:]]></text>
+				</staticText>
+				<textField pattern="#,##0.00" isBlankWhenNull="true">
+					<reportElement x="640" y="3" width="56" height="13" uuid="ffc97426-aa64-4089-b14b-963964a5ce60"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial" size="7"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{vlIssPrestador}]]></textFieldExpression>
+				</textField>
+				<textField pattern="#,##0.00" isBlankWhenNull="true">
+					<reportElement x="511" y="3" width="67" height="13" uuid="6d66c51c-8bcb-4a8c-80c4-f39e5caf20d9"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial" size="7"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{vlServicoPrestador}]]></textFieldExpression>
+				</textField>
+				<textField pattern="#,##0.00" isBlankWhenNull="true">
+					<reportElement x="578" y="3" width="61" height="13" uuid="53c5a6d8-723c-4dc3-837e-d2fb87c79840"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial" size="7"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{vlBaseCalculoPrestador}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupFooter>
+	</group>
+	<group name="competencia" isReprintHeaderOnEachPage="true">
+		<groupExpression><![CDATA[$F{idCompetencia}]]></groupExpression>
+		<groupHeader>
+			<band height="31" splitType="Prevent">
+				<staticText>
+					<reportElement x="0" y="16" width="67" height="13" uuid="0abae777-9349-45b6-97de-b7e99298e4ae"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial" size="8"/>
+					</textElement>
+					<text><![CDATA[Número da nota]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="331" y="16" width="180" height="13" uuid="50cc298f-42dd-4b2b-b2a8-9569beb10fa8"/>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial" size="8"/>
+					</textElement>
+					<text><![CDATA[Tomador]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="511" y="16" width="67" height="13" uuid="af164c67-5b49-48a3-8636-bdcd47379883"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial" size="8"/>
+					</textElement>
+					<text><![CDATA[Valor do serviço]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="639" y="16" width="57" height="13" uuid="264fe576-8b69-4551-93df-69588784cc17"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial" size="8"/>
+					</textElement>
+					<text><![CDATA[Valor do ISS]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="68" y="16" width="41" height="13" uuid="cf9d5579-c5be-4d76-b0d6-731a00f5dde7"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial" size="8"/>
+					</textElement>
+					<text><![CDATA[Emissão]]></text>
+				</staticText>
+				<line>
+					<reportElement x="0" y="30" width="808" height="1" uuid="9b69d61b-e0e3-40fb-baa2-c48a629ad28c"/>
+				</line>
+				<staticText>
+					<reportElement x="110" y="16" width="111" height="13" uuid="531882a4-7af6-43fa-a40b-326c1852f9cf"/>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial" size="8"/>
+					</textElement>
+					<text><![CDATA[Natureza da operação]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="746" y="16" width="61" height="13" uuid="0a5cc944-72ef-4455-834a-f09688b368dc"/>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial" size="8"/>
+					</textElement>
+					<text><![CDATA[Situação guia]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="697" y="16" width="48" height="13" uuid="5b16a1e0-dcb3-454b-b496-9a0b75bcee4a"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial" size="8"/>
+					</textElement>
+					<text><![CDATA[Guia]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="222" y="16" width="62" height="13" uuid="93a2b97e-a300-46d0-a3d0-27a1ae3da80a"/>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial" size="8"/>
+					</textElement>
+					<text><![CDATA[Tributária]]></text>
+				</staticText>
+				<textField isBlankWhenNull="true">
+					<reportElement x="54" y="3" width="163" height="13" uuid="91b53d14-2f7a-44ca-bf35-e3d83cd025ad"/>
+					<textElement verticalAlignment="Top">
+						<font fontName="Arial" size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{competenciaDescricao}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="285" y="16" width="44" height="13" uuid="39c3c2a5-aa6e-4b47-b4af-553a6bdd8107"/>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial" size="8"/>
+					</textElement>
+					<text><![CDATA[Nota]]></text>
+				</staticText>
+				<line>
+					<reportElement x="222" y="9" width="36" height="1" uuid="de32efe7-f11d-44e0-84ce-4746470de4bf"/>
+				</line>
+				<line>
+					<reportElement x="327" y="9" width="1" height="7" uuid="c1a10bd1-de85-4e87-9232-b698bff1eade"/>
+				</line>
+				<line>
+					<reportElement x="222" y="9" width="1" height="7" uuid="0f69861c-12ba-4c28-9824-8691340d4689"/>
+				</line>
+				<staticText>
+					<reportElement x="258" y="3" width="33" height="13" uuid="ee51cfa6-948f-4f88-9ebc-af64a843512c"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Arial" size="8"/>
+					</textElement>
+					<text><![CDATA[Situação]]></text>
+				</staticText>
+				<line>
+					<reportElement x="291" y="9" width="38" height="1" uuid="3227a657-e870-456b-bc02-338104b91fd4"/>
+				</line>
+				<staticText>
+					<reportElement x="577" y="16" width="62" height="13" uuid="168da03c-f32d-4236-824f-75dd264d6af9"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial" size="8"/>
+					</textElement>
+					<text><![CDATA[Base cálculo]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="1" y="3" width="51" height="13" uuid="de588e16-370f-4e97-90a8-f8115f6062ac"/>
+					<textElement verticalAlignment="Top">
+						<font fontName="Arial" size="8" isBold="false"/>
+					</textElement>
+					<text><![CDATA[Competência:]]></text>
+				</staticText>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="20">
+				<staticText>
+					<reportElement x="7" y="3" width="129" height="13" uuid="ac8874ab-3ec2-4d87-b9af-e2ff45c4e04b"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial" size="8"/>
+					</textElement>
+					<text><![CDATA[Total de notas na competência:]]></text>
+				</staticText>
+				<textField isBlankWhenNull="true">
+					<reportElement x="139" y="3" width="68" height="13" uuid="7a58f274-bd53-4421-953f-d140dd22f0d6"/>
+					<textElement verticalAlignment="Middle">
+						<font fontName="Arial" size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{countNotasCompetencia}]]></textFieldExpression>
+				</textField>
+				<textField pattern="#,##0.00" isBlankWhenNull="true">
+					<reportElement x="511" y="3" width="67" height="13" uuid="b892de8a-2dac-4e95-80f6-bdd564fc3c92"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial" size="7"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{vlServicoCompetencia}]]></textFieldExpression>
+				</textField>
+				<textField pattern="#,##0.00" isBlankWhenNull="true">
+					<reportElement x="640" y="3" width="56" height="13" uuid="bf615d10-39cf-40f3-9ff0-e4ebcfc3a13f"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial" size="7"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{vlIssCompetencia}]]></textFieldExpression>
+				</textField>
+				<textField pattern="#,##0.00" isBlankWhenNull="true">
+					<reportElement x="578" y="3" width="61" height="13" uuid="73840f3f-ed12-44d7-9710-21409cbb83e5"/>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font fontName="Arial" size="7"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$V{vlBaseCalculoCompetencia}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupFooter>
+	</group>
+	<group name="notasfiscais">
+		<groupExpression><![CDATA[$F{id}]]></groupExpression>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<pageHeader>
+		<band height="85" splitType="Stretch">
+			<textField isBlankWhenNull="false">
+				<reportElement key="cab_estado" x="58" y="1" width="395" height="16" uuid="09a4d256-51cb-45e8-b343-f9221f9644b6"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{BTH_ENTIDADE_ESTADO}.toUpperCase()]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement key="cab_titulo" x="58" y="34" width="395" height="13" uuid="2e98005c-b76d-4879-8419-4f3b48e181dd"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Relatório de Notas Fiscais - Padrão"]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="736" y="15" width="72" height="13" uuid="c025f47d-deb3-4e97-9fa7-709ec4ccd624"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Data: " + new SimpleDateFormat("dd/MM/yyyy").format(new java.util.Date())]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="false">
+				<reportElement key="cab_cliente" x="58" y="18" width="395" height="16" uuid="ec4265b0-e996-4d7e-a1dc-ec16014eb954"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{ENTIDADE_NOME}.toUpperCase()]]></textFieldExpression>
+			</textField>
+			<image>
+				<reportElement key="cab_figura" x="1" y="1" width="53" height="45" uuid="c0491830-1578-4141-ac7e-43c7fe06caed"/>
+				<imageExpression><![CDATA[$P{ENTIDADE_BRASAO}]]></imageExpression>
+			</image>
+			<textField>
+				<reportElement x="736" y="1" width="49" height="13" uuid="ed2f49bf-3fc3-4341-bf30-d3dda6c959f1"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Página "+$V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement x="785" y="1" width="22" height="13" uuid="12645084-ae66-4254-91eb-b2bb4dd1b214"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["/" + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="1" y="54" width="119" height="10" uuid="80de38fd-9a5e-46ad-8fee-bca9688ea7b0"/>
+				<textElement>
+					<font fontName="Arial" size="8" isUnderline="true"/>
+				</textElement>
+				<text><![CDATA[Filtros aplicados pelo usuário]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="1" y="68" width="805" height="10" uuid="a161d6dc-9644-41c0-8248-d3d6dd27a72c"/>
+				<textElement>
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{filtros}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="13">
+			<textField isBlankWhenNull="true">
+				<reportElement x="331" y="0" width="180" height="13" uuid="0208a990-f154-4557-b62e-7f0754d88025">
+					<printWhenExpression><![CDATA[$V{tomadorInscricaoFormatada} != null]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tomadorNome} + " (" + $V{tomadorInscricaoFormatada} + ")"]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Group" evaluationGroup="notasfiscais" pattern="#,##0.00" isBlankWhenNull="true">
+				<reportElement x="511" y="0" width="67" height="13" uuid="35ce85db-437f-4ff5-adbf-b0f3b22c7573"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{vlTotalServicos}]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Group" evaluationGroup="notasfiscais" pattern="#,##0.00" isBlankWhenNull="true">
+				<reportElement x="639" y="0" width="57" height="13" uuid="e95df5e2-128d-4af3-81da-b5659899e054"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{vlTotalIss}.setScale(2 , java.math.RoundingMode.HALF_UP)]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
+				<reportElement x="68" y="0" width="41" height="13" uuid="9736ee94-4bd0-454e-b134-7465b7aba33f"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dhEmissao}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="110" y="0" width="111" height="13" uuid="abe096bd-1e4e-4a70-b9f6-303233721045"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{naturezaOperacao}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="222" y="0" width="62" height="13" uuid="49c5d6de-d368-472c-9f33-7a8c43e7f33b"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{situacaoTributaria}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="697" y="0" width="48" height="13" uuid="d4f41d07-4237-4397-b278-b8c746429d80"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nroBaixaGuia}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true" hyperlinkType="Reference">
+				<reportElement x="0" y="0" width="67" height="13" uuid="31c2f2ca-fa98-46cb-a8c7-6ae87d020f3f"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nroNota}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="285" y="0" width="44" height="13" uuid="e5c66d0b-b5f3-47fb-b273-14623900d530"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{situacao}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00" isBlankWhenNull="true">
+				<reportElement x="578" y="0" width="61" height="13" uuid="b02ac64f-4653-4497-944c-1f28be25a247"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{vlTotalBaseCalculo}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="746" y="0" width="61" height="13" uuid="5bd1e0ae-e6ee-4383-ab99-dc8a16dd9a67"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{situacaoGuia}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="13">
+			<printWhenExpression><![CDATA["Cancelada".equals($F{situacao})]]></printWhenExpression>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="410" y="0" width="258" height="13" uuid="726f8c39-24b8-4844-99e4-a51986fad3de"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{motivoCancelamento}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="329" y="0" width="80" height="13" uuid="20ed5b5f-7b0c-457b-83c5-10494c384d70"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<text><![CDATA[Motivo do cancelamento:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="180" y="0" width="75" height="13" uuid="e3e47666-d678-40f4-9c2c-3cd035ecc382"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<text><![CDATA[Data do cancelamento:]]></text>
+			</staticText>
+			<textField pattern="dd/MM/yyyy HH:mm">
+				<reportElement x="256" y="0" width="70" height="13" uuid="3fd18e89-ecfd-415b-8898-dedfdc3a752e"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dhCancelamento}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="13">
+			<printWhenExpression><![CDATA["Substituída".equals($F{situacao})]]></printWhenExpression>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="410" y="0" width="258" height="13" uuid="37d39bb8-36e9-4885-97ef-dada97b98cac"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{motivoSubstituicao}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="329" y="0" width="80" height="13" uuid="e2d2568a-7bc8-41c1-a18c-1258bdc100bd"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<text><![CDATA[Motivo da substituição:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="180" y="0" width="75" height="13" uuid="54248be5-a66a-4bc8-b792-4c0898b1663a"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<text><![CDATA[Data da substituição:]]></text>
+			</staticText>
+			<textField pattern="dd/MM/yyyy HH:mm">
+				<reportElement x="256" y="0" width="70" height="13" uuid="97ca43e5-6e76-4094-aaf8-175c73bd8cb8"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dhSubstituicao}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="20" splitType="Stretch">
+			<textField pattern="HH.mm">
+				<reportElement x="654" y="8" width="153" height="12" uuid="d4ad4a77-422c-42ed-b30a-e5432a7b9736"/>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Hora: " + new SimpleDateFormat("HH:mm:ss").format(new java.util.Date())]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="106">
+			<staticText>
+				<reportElement x="7" y="53" width="129" height="13" uuid="a952f2aa-3edf-43d2-9c86-f91bcf5f0df7"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Total geral de notas:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="139" y="53" width="68" height="13" uuid="b1cf5a12-7337-4b76-8112-e5fd84f6fd32"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{countNotasTotal}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00" isBlankWhenNull="true">
+				<reportElement x="640" y="53" width="56" height="13" uuid="95070e8b-963c-4df4-bcbd-38832f43806a"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{vlIssTotal}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00" isBlankWhenNull="true">
+				<reportElement x="511" y="53" width="67" height="13" uuid="83e6c94f-da9f-4930-8dbd-28d371d39879"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{vlServicoTotal}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="7" y="23" width="129" height="13" uuid="9b3ea35a-b37e-4fcc-8020-5101d21dac9b"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Total de notas substituídas:]]></text>
+			</staticText>
+			<textField pattern="" isBlankWhenNull="true">
+				<reportElement mode="Transparent" x="139" y="37" width="68" height="13" forecolor="#000000" backcolor="#FFFFFF" uuid="6344ca73-4d9d-4e38-b063-eaa2037143e4"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle" rotation="None" markup="none">
+					<font fontName="Arial" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{countNotasCanceladas}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="7" y="37" width="129" height="13" uuid="4dc67384-184f-48fd-8e27-b875f475f59d"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Total de notas canceladas:]]></text>
+			</staticText>
+			<textField pattern="" isBlankWhenNull="true">
+				<reportElement mode="Transparent" x="139" y="9" width="68" height="13" forecolor="#000000" backcolor="#FFFFFF" uuid="1bda3d86-70b4-43b1-8853-e6d162c6367b"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle" rotation="None" markup="none">
+					<font fontName="Arial" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{countNotasNormais}]]></textFieldExpression>
+			</textField>
+			<textField pattern="" isBlankWhenNull="true">
+				<reportElement mode="Transparent" x="139" y="23" width="68" height="13" forecolor="#000000" backcolor="#FFFFFF" uuid="4223812f-e6b8-4009-9471-4d0ec436f09c"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle" rotation="None" markup="none">
+					<font fontName="Arial" size="8" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Helvetica" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{countNotasSubstituidas}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="7" y="9" width="129" height="13" uuid="a73f3f9f-c9b3-492a-895f-998c915ae52f"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Total de notas normais:]]></text>
+			</staticText>
+			<textField pattern="#,##0.00" isBlankWhenNull="true">
+				<reportElement x="511" y="37" width="67" height="13" uuid="c53b12ad-33c4-4e0a-9f0f-96a394d3acc0"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{vlServicoCanceladas}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00" isBlankWhenNull="true">
+				<reportElement x="511" y="23" width="67" height="13" uuid="9a8a8236-b946-4d16-81a9-11884a2b54a1"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{vlServicoSubstituidas}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00" isBlankWhenNull="true">
+				<reportElement x="511" y="9" width="67" height="13" uuid="f1f1f261-658f-475f-beed-de9c9945b03a"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{vlServicoNormais}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00" isBlankWhenNull="true">
+				<reportElement x="640" y="37" width="56" height="13" uuid="e3183ff3-6239-4373-8865-08c578446df1"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{vlIssCanceladas}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00" isBlankWhenNull="true">
+				<reportElement x="640" y="23" width="56" height="13" uuid="31993f03-a60d-407e-ae35-7d8bf27f90c3"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{vlIssSubstituidas}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00" isBlankWhenNull="true">
+				<reportElement x="640" y="9" width="56" height="13" uuid="f4b6b3a3-9bbf-4b9f-b38d-4bd34c4fc5a8"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{vlIssNormais}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="0" y="51" width="808" height="1" uuid="8a60096e-f555-4d74-9a6e-b92b941872a1"/>
+				<graphicElement>
+					<pen lineWidth="1.0"/>
+				</graphicElement>
+			</line>
+			<line>
+				<reportElement x="0" y="7" width="808" height="1" uuid="39fa97da-c4c1-4288-9a95-2ecd7ffbc431"/>
+				<graphicElement>
+					<pen lineWidth="1.0"/>
+				</graphicElement>
+			</line>
+			<textField pattern="#,##0.00" isBlankWhenNull="true">
+				<reportElement x="578" y="9" width="61" height="13" uuid="18254ddc-9190-4202-b326-63d5c21e04f5"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{vlBaseCalculoNormais}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00" isBlankWhenNull="true">
+				<reportElement x="578" y="23" width="61" height="13" uuid="441b3239-64e2-499a-8011-1966a962153c"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{vlBaseCalculoSubstituidas}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00" isBlankWhenNull="true">
+				<reportElement x="578" y="37" width="61" height="13" uuid="042e0b11-150b-41ee-a44c-3526c7114782"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{vlBaseCalculoCanceladas}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00" isBlankWhenNull="true">
+				<reportElement x="578" y="53" width="62" height="13" uuid="be25305f-2dbf-4f51-ba25-cad668da9336"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{vlBaseCalculoTotal}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="10" y="88" width="786" height="13" uuid="e2ec5f46-40c1-4bbc-96b0-0e1b5f014083"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[As informações da guia de pagamento relacionadas às notas fiscais, como Retenção ou Substituição Tributária, foram geradas pela Declaração de Serviços Tomados no Livro Eletrônico.]]></text>
+			</staticText>
+		</band>
+	</summary>
+</jasperReport>

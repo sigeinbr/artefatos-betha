@@ -54,3 +54,4 @@ Não testados: matrícula específica, seleção avançada, quebras, assinatura,
 - Layout herdado do modelo 3: uma página por pensionista (310 páginas). Se a cliente quiser uma linha por pensionista, é preciso outro .jrxml.
 - A situação só aceita as opções da lista copiada do modelo 3 (inclui PENSIONISTA, CESSADO, BENEFICIO_SUSPENSO). Sem situação marcada, o parâmetro é obrigatório no relatório.
 - O relatório foi copiado de um relatório flexibilizado pela Betha; o .jrxml é o do modelo 3 (não baixado para o repositório).
+- Layout (2026-12-10, ajuste pedido pelo técnico): campos agrupados em quatro seções (Dados cadastrais, Dados da matrícula, Informações do instituidor, Informações do responsável), na ordem fixa; o título da seção só aparece se algum campo dela estiver marcado. Os prefixos "Instituidor -"/"Responsável -" saíram dos rótulos. Reexecutado: Concluído, 1 pensionista por página.

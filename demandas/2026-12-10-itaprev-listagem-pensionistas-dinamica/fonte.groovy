@@ -213,11 +213,19 @@ for (itemHistorico in dadosHistoricoMatricula) {
     respEndereco: getEndereco(resp?.endereco)
   ]
 
-  def listaCampos = selecaoCampos.collect { campo ->
-    [
-      descricaoCampo: formataTitulo(campo),
-      valorCampo: dadosEnvio."${campo}"?.toString() ?: "-"
-    ]
+  // Campos agrupados por seção, na ordem fixa; o título da seção só aparece se algum campo dela foi marcado
+  def listaCampos = []
+  gruposCampos().each { grupo ->
+    def marcados = grupo.campos.findAll { selecaoCampos.contains(it) }
+    if (marcados) {
+      listaCampos << [descricaoCampo: grupo.titulo.toUpperCase(), valorCampo: " "]
+      marcados.each { campo ->
+        listaCampos << [
+          descricaoCampo: formataTitulo(campo),
+          valorCampo: dadosEnvio."${campo}"?.toString() ?: "-"
+        ]
+      }
+    }
   }
 
   mapDados[matriculaId] = [
@@ -314,6 +322,15 @@ def getContaBancaria(item, titular) {
   return "-"
 }
 
+def gruposCampos() {
+  return [
+    [titulo: 'Dados cadastrais', campos: ['cpf', 'dtNascimento', 'idade', 'sexo', 'condicao']],
+    [titulo: 'Dados da matrícula', campos: ['situacao', 'parentesco', 'tipoBeneficio', 'numeroBeneficio', 'situacaoBeneficio', 'duracao', 'motivoInicio', 'dtInicio', 'dtCessacao', 'cota', 'salario', 'formaPagamento', 'contaBancaria', 'organograma']],
+    [titulo: 'Informações do instituidor', campos: ['instMatricula', 'instNome', 'instCpf', 'instMatriculaOrigem', 'instOrgaoOrigem', 'instCargo', 'instOrganograma', 'dtObito']],
+    [titulo: 'Informações do responsável', campos: ['respNome', 'respCpf', 'respRg', 'respNascimento', 'respSexo', 'respTelefone', 'respEmail', 'respEndereco']]
+  ]
+}
+
 def formataTitulo(item) {
   def titulos = [
     'codigoMatricula': 'Matrícula',
@@ -338,21 +355,21 @@ def formataTitulo(item) {
     'formaPagamento': 'Forma de pagamento',
     'contaBancaria': 'Dados bancários',
     'organograma': 'Organograma',
-    'instMatricula': 'Instituidor - Matrícula',
-    'instNome': 'Instituidor - Nome',
-    'instCpf': 'Instituidor - CPF',
-    'instMatriculaOrigem': 'Instituidor - Matrícula de origem',
-    'instOrgaoOrigem': 'Instituidor - Ente/órgão de origem',
-    'instCargo': 'Instituidor - Cargo de origem',
-    'instOrganograma': 'Instituidor - Organograma',
-    'respNome': 'Responsável - Nome',
-    'respCpf': 'Responsável - CPF',
-    'respRg': 'Responsável - RG',
-    'respNascimento': 'Responsável - Data de nascimento',
-    'respSexo': 'Responsável - Sexo',
-    'respTelefone': 'Responsável - Telefone',
-    'respEmail': 'Responsável - E-mail',
-    'respEndereco': 'Responsável - Endereço'
+    'instMatricula': 'Matrícula',
+    'instNome': 'Nome do instituidor',
+    'instCpf': 'CPF do instituidor',
+    'instMatriculaOrigem': 'Matrícula de origem',
+    'instOrgaoOrigem': 'Ente/órgão de origem',
+    'instCargo': 'Cargo de origem',
+    'instOrganograma': 'Organograma',
+    'respNome': 'Nome do responsável',
+    'respCpf': 'CPF do responsável',
+    'respRg': 'RG',
+    'respNascimento': 'Data de nascimento',
+    'respSexo': 'Sexo',
+    'respTelefone': 'Telefone',
+    'respEmail': 'E-mail',
+    'respEndereco': 'Endereço'
   ]
   return titulos[item] ?: item
 }

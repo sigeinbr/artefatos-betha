@@ -163,7 +163,9 @@ for (itemHistorico in dadosHistoricoMatricula) {
   // Condição: inválido quando há deficiência com grau PARCIAL ou TOTAL
   def graus = itemHistorico.pessoa?.deficiencias?.collect { it.grau?.toString() }?.findAll { it } ?: []
   def grauInvalidez = graus.find { it == 'TOTAL' } ?: graus.find { it == 'PARCIAL' }
-  def condicao = grauInvalidez ? "Inválido (${grauInvalidez == 'TOTAL' ? 'Total' : 'Parcial'})" : "Válido"
+  // Motivo da invalidez = tipo da deficiência (autismo, física, mental...) das deficiências com grau TOTAL ou PARCIAL
+  def motivosInvalidez = itemHistorico.pessoa?.deficiencias?.findAll { it.grau?.toString() in ['TOTAL', 'PARCIAL'] }?.collect { it.$tipo?.descricao ?: it.tipo?.toString() }?.findAll { it }?.unique() ?: []
+  def condicao = grauInvalidez ? "Inválido (${grauInvalidez == 'TOTAL' ? 'Total' : 'Parcial'})" + (motivosInvalidez ? " - " + motivosInvalidez.join(", ") : "") : "Válido"
 
   // Cota (campo adicional do pensionista)
   def cotaBruta = pens?.camposAdicionais?.padrao?.cota_rateio
@@ -231,7 +233,7 @@ for (itemHistorico in dadosHistoricoMatricula) {
   def listaEsquerda = []
   def listaDireita = []
   gruposCampos().each { grupo ->
-    def marcados = grupo.campos.findAll { selecaoCampos.contains(it) }
+    def marcados = grupo.campos.findAll { selecaoCampos.contains(it) || it in ['codigoMatricula', 'pessoaNome'] }
     if (marcados) {
       def destino = grupo.lado == 'D' ? listaDireita : listaEsquerda
       if (destino) { destino << [tipo: "E", descricaoCampo: " ", valorCampo: " "] }
@@ -346,7 +348,7 @@ def getContaBancaria(item, titular) {
 
 def gruposCampos() {
   return [
-    [titulo: 'Dados cadastrais', lado: 'E', campos: ['cpf', 'dtNascimento', 'idade', 'sexo', 'condicao']],
+    [titulo: 'Dados cadastrais', lado: 'E', campos: ['codigoMatricula', 'pessoaNome', 'cpf', 'dtNascimento', 'idade', 'sexo', 'condicao']],
     [titulo: 'Dados da matrícula', lado: 'E', campos: ['situacao', 'parentesco', 'tipoBeneficio', 'numeroBeneficio', 'situacaoBeneficio', 'duracao', 'motivoInicio', 'dtInicio', 'dtCessacao', 'cota', 'salario', 'formaPagamento', 'contaBancaria', 'organograma']],
     [titulo: 'Informações do instituidor', lado: 'D', campos: ['instMatricula', 'instNome', 'instCpf', 'instMatriculaOrigem', 'instOrgaoOrigem', 'instCargo', 'instOrganograma', 'dtObito']],
     [titulo: 'Informações do responsável', lado: 'D', campos: ['respNome', 'respCpf', 'respRg', 'respNascimento', 'respSexo', 'respTelefone', 'respEmail', 'respEndereco']]

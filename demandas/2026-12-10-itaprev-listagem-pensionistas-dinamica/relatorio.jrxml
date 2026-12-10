@@ -358,7 +358,7 @@ $P{BTH_ENTIDADE}.get("sigla") == null ? ($P{BTH_ENTIDADE}.get("municipio.nome"))
 		</band>
 	</pageHeader>
 	<detail>
-		<band height="36">
+		<band height="16">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<printWhenExpression><![CDATA[!EQUALS($P{RELATORIO_FORMATO_EXPORTACAO},"CSV")]]></printWhenExpression>
 			<break>
@@ -366,20 +366,8 @@ $P{BTH_ENTIDADE}.get("sigla") == null ? ($P{BTH_ENTIDADE}.get("municipio.nome"))
 					<printWhenExpression><![CDATA[$V{REPORT_COUNT} > 1 && !($V{grupoQuebra_COUNT} == 1 && $P{pAvancaPagina}.equals("S"))]]></printWhenExpression>
 				</reportElement>
 			</break>
-			<textField isStretchWithOverflow="true">
-				<reportElement positionType="Float" x="0" y="2" width="802" height="16" uuid="b2d87c95-c421-4fb8-9e94-89508097e2fa">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<box leftPadding="0" rightPadding="0">
-					<bottomPen lineWidth="0.0"/>
-				</box>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Arial" size="11" isBold="true"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{codigoMatricula} + " - " + $F{pessoaNome}]]></textFieldExpression>
-			</textField>
 			<componentElement>
-				<reportElement positionType="Float" x="0" y="20" width="395" height="13" isRemoveLineWhenBlank="true" uuid="2420e07c-22e8-4b82-8f2e-639ba5a90f62"/>
+				<reportElement positionType="Float" x="0" y="2" width="395" height="13" isRemoveLineWhenBlank="true" uuid="2420e07c-22e8-4b82-8f2e-639ba5a90f62"/>
 				<jr:list xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" printOrder="Vertical">
 					<datasetRun subDataset="Campos" uuid="7fb9bb6b-7142-4014-b980-dd47d72ff128">
 						<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{listaEsquerda})]]></dataSourceExpression>
@@ -415,7 +403,7 @@ $P{BTH_ENTIDADE}.get("sigla") == null ? ($P{BTH_ENTIDADE}.get("municipio.nome"))
 				</jr:list>
 			</componentElement>
 			<componentElement>
-				<reportElement positionType="Float" x="407" y="20" width="395" height="13" isRemoveLineWhenBlank="true" uuid="01c3973b-3b50-4d1c-bbc2-fa135819c91f"/>
+				<reportElement positionType="Float" x="407" y="2" width="395" height="13" isRemoveLineWhenBlank="true" uuid="01c3973b-3b50-4d1c-bbc2-fa135819c91f"/>
 				<jr:list xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" printOrder="Vertical">
 					<datasetRun subDataset="Campos" uuid="0181fdbc-9cb5-42ac-8ebd-a66c45bc4a18">
 						<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{listaDireita})]]></dataSourceExpression>

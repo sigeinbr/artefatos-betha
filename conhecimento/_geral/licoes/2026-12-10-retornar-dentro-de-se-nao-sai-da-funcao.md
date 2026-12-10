@@ -12,6 +12,7 @@ tags: [bfc, retornar, se, closure, sintaxe]
 1. Uma função com `se (cond) { retornar x }` seguiu executando depois do `se`. A execução parou num `suspender` mais abaixo, que só podia ser alcançado se o `retornar` tivesse falhado. O valor de entrada estava certo (conferido no texto do `suspender`).
 2. `retornar [documento: d, tipo: t];` → "Há um erro de sintaxe" na coluna do primeiro `:`.
 3. `se (a) { ... } else if (b) { ... }` → "Há um erro de sintaxe" no `else if`.
+4. `retornar` **sem valor** dentro de `busca(...).each { e -> ... }` (para pular o item, como um `continue`) → execução: "A propriedade retornar não existe. (Linha: N)" (`demandas/2026-12-10-porto-real-cnpjs-meios-pagamento-sefaz`, versão 1). Use `se { } senao { }` para não processar o item, sem `retornar`.
 
 **Causa:** o `se { }` do BFC se comporta como um bloco à parte. O `retornar` dentro dele não encerra a função em volta (o comportamento é o de um `return` dentro de uma closure). `retornar [` é lido como acesso por índice. O `se` só aceita `senao`.
 

@@ -88,6 +88,7 @@ Contagem com um script Python (`python -I`) que tira comentários e soma o acess
 - Filtros vistos: `id = X`, `codigo = N`, `contribuinte.id = X`, `contribuinte.id = X and principal = 'SIM'` (`tributos-baixa-do-simples-nacional`, linha 206). Campos: `codigo`, `idEconomico`, `nome`, `descricao`, `situacao`, `tipoMovimentacao`, `dhMovimentacao`, `nroProcesso`, `atividade(codigoCnae, descricao)`, `contribuinte(nome, cpfCnpj)` (`fontes-observadas.md`).
 - Atividades: `economicos.atividades.busca(criterio: "idEconomico in (...)")` (5 exemplos; `tributos-extrato-do-contribuinte`, linha 336) e `economico.atividades` na certidão (`tributos-certidao-negativa-de-debitos`, linha 169); `principal`, `atividade(codigoCnae, descricao)`, `servico(itemLista, descricao)`.
 - Campos adicionais por data: `economico.camposAdicionais.busca(criterio: "dtBase <= ...", parametros: [idEconomico: id, ano: ano], ordenacao: "dtBase desc")` (`componente-utilitarios-v2`, linha 52; `tributos-grafica-economicos`, linha 23).
+- Início de atividade: `dhInicioAtividade` (LocalDateTime) é filtrável: `criterio: "dhInicioAtividade >= 'AAAA-MM-DDT00:00:00'"` deu o mesmo resultado que filtrar no código (Porto Real, 6.053 = 6.053). Todos os 9.181 econômicos de Porto Real têm a data preenchida (`licoes/2026-12-10-cnpjs-economicos-para-sefaz.md`).
 - Baixados por data de abertura: `Dados.arrecadacao.v1.economicosMovimentacoes` (`tributos-relacao-de-economicos-baixados-por-data-de-abertura`, linha 7).
 
 ### Créditos tributários e receitas

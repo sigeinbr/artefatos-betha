@@ -1,0 +1,2221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Blank_A4" pageWidth="595" pageHeight="842" whenNoDataType="NoDataSection" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="5b5c5fdf-c57c-4a0c-b088-ea668f945fb4">
+	<subDataset name="DatasetSecundarios" uuid="79b700d6-f50c-46dc-8fc2-091f5b589767">
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+		<parameter name="codigo" class="java.lang.Long"/>
+		<parameter name="nomeFantasia" class="java.lang.String"/>
+		<parameter name="contribuinte_nomeContribuinte" class="java.lang.String"/>
+		<parameter name="contribuinte_cpfCnpjContribuinte" class="java.lang.String"/>
+		<parameter name="situacao_descricao" class="java.lang.String"/>
+		<parameter name="logradouro_tipoLogradouroDescricao" class="java.lang.String"/>
+		<parameter name="logradouro_nomeLogradouro" class="java.lang.String"/>
+		<parameter name="numero" class="java.lang.String"/>
+		<parameter name="bairro_nomeBairro" class="java.lang.String"/>
+		<parameter name="cep" class="java.lang.String"/>
+		<parameter name="apartamento" class="java.lang.String"/>
+		<parameter name="bloco" class="java.lang.String"/>
+		<parameter name="distrito_nomeDistrito" class="java.lang.String"/>
+		<parameter name="condominio_nomeCondominio" class="java.lang.String"/>
+		<parameter name="numeroTelefone" class="java.lang.String"/>
+		<parameter name="pessoaJuridica_optanteSimplesNacional_descricao" class="java.lang.String"/>
+		<parameter name="pessoaJuridica_porteEmpresa_descricao" class="java.lang.String"/>
+		<parameter name="regimeCobrancaIss_descricao" class="java.lang.String"/>
+		<parameter name="regimeCobrancaIss_valor" class="java.lang.String"/>
+		<parameter name="idContador" class="java.lang.String"/>
+		<parameter name="nomeContador_nomeContador" class="java.lang.String"/>
+		<queryString>
+			<![CDATA[]]>
+		</queryString>
+		<field name="cnae" class="java.lang.String"/>
+		<field name="descricaoAtividade" class="java.lang.String"/>
+	</subDataset>
+	<subDataset name="DataSetServicos" uuid="8e987a7f-90ee-485d-8154-93c5339c052a">
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+		<parameter name="codigo" class="java.lang.Long"/>
+		<parameter name="nomeFantasia" class="java.lang.String"/>
+		<parameter name="contribuinte_nomeContribuinte" class="java.lang.String"/>
+		<parameter name="contribuinte_cpfCnpjContribuinte" class="java.lang.String"/>
+		<parameter name="situacao_descricao" class="java.lang.String"/>
+		<parameter name="logradouro_tipoLogradouroDescricao" class="java.lang.String"/>
+		<parameter name="logradouro_nomeLogradouro" class="java.lang.String"/>
+		<parameter name="numero" class="java.lang.String"/>
+		<parameter name="bairro_nomeBairro" class="java.lang.String"/>
+		<parameter name="cep" class="java.lang.String"/>
+		<parameter name="apartamento" class="java.lang.String"/>
+		<parameter name="bloco" class="java.lang.String"/>
+		<parameter name="distrito_nomeDistrito" class="java.lang.String"/>
+		<parameter name="condominio_nomeCondominio" class="java.lang.String"/>
+		<parameter name="numeroTelefone" class="java.lang.String"/>
+		<parameter name="pessoaJuridica_optanteSimplesNacional_descricao" class="java.lang.String"/>
+		<parameter name="pessoaJuridica_porteEmpresa_descricao" class="java.lang.String"/>
+		<parameter name="regimeCobrancaIss_descricao" class="java.lang.String"/>
+		<parameter name="regimeCobrancaIss_valor" class="java.lang.String"/>
+		<parameter name="idContador" class="java.lang.String"/>
+		<parameter name="nomeContador_nomeContador" class="java.lang.String"/>
+		<queryString>
+			<![CDATA[]]>
+		</queryString>
+		<field name="itemLista" class="java.lang.String"/>
+		<field name="descricaoServico" class="java.lang.String"/>
+	</subDataset>
+	<subDataset name="DatasetMovimentos" uuid="2ddf66c1-7772-4575-8443-4bdd95cbfe7c">
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+		<parameter name="codigo" class="java.lang.Long"/>
+		<parameter name="nomeFantasia" class="java.lang.String"/>
+		<parameter name="contribuinte_nomeContribuinte" class="java.lang.String"/>
+		<parameter name="contribuinte_cpfCnpjContribuinte" class="java.lang.String"/>
+		<parameter name="situacao_descricao" class="java.lang.String"/>
+		<parameter name="logradouro_tipoLogradouroDescricao" class="java.lang.String"/>
+		<parameter name="logradouro_nomeLogradouro" class="java.lang.String"/>
+		<parameter name="numero" class="java.lang.String"/>
+		<parameter name="bairro_nomeBairro" class="java.lang.String"/>
+		<parameter name="cep" class="java.lang.String"/>
+		<parameter name="apartamento" class="java.lang.String"/>
+		<parameter name="bloco" class="java.lang.String"/>
+		<parameter name="distrito_nomeDistrito" class="java.lang.String"/>
+		<parameter name="condominio_nomeCondominio" class="java.lang.String"/>
+		<parameter name="numeroTelefone" class="java.lang.String"/>
+		<parameter name="pessoaJuridica_optanteSimplesNacional_descricao" class="java.lang.String"/>
+		<parameter name="pessoaJuridica_porteEmpresa_descricao" class="java.lang.String"/>
+		<parameter name="regimeCobrancaIss_descricao" class="java.lang.String"/>
+		<parameter name="regimeCobrancaIss_valor" class="java.lang.String"/>
+		<parameter name="idContador" class="java.lang.String"/>
+		<parameter name="nomeContador_nomeContador" class="java.lang.String"/>
+		<queryString>
+			<![CDATA[]]>
+		</queryString>
+		<field name="situacaoMov" class="java.lang.String"/>
+		<field name="data" class="java.lang.String"/>
+		<field name="codigoProcesso" class="java.lang.String"/>
+		<field name="observacao" class="java.lang.String"/>
+	</subDataset>
+	<subDataset name="DatasetAverbacoes" uuid="d8921bb2-e16a-4228-b86a-70c7452e8846">
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+		<parameter name="codigo" class="java.lang.Long"/>
+		<parameter name="nomeFantasia" class="java.lang.String"/>
+		<parameter name="contribuinte_nomeContribuinte" class="java.lang.String"/>
+		<parameter name="contribuinte_cpfCnpjContribuinte" class="java.lang.String"/>
+		<parameter name="situacao_descricao" class="java.lang.String"/>
+		<parameter name="logradouro_tipoLogradouroDescricao" class="java.lang.String"/>
+		<parameter name="logradouro_nomeLogradouro" class="java.lang.String"/>
+		<parameter name="numero" class="java.lang.String"/>
+		<parameter name="bairro_nomeBairro" class="java.lang.String"/>
+		<parameter name="cep" class="java.lang.String"/>
+		<parameter name="apartamento" class="java.lang.String"/>
+		<parameter name="bloco" class="java.lang.String"/>
+		<parameter name="distrito_nomeDistrito" class="java.lang.String"/>
+		<parameter name="condominio_nomeCondominio" class="java.lang.String"/>
+		<parameter name="numeroTelefone" class="java.lang.String"/>
+		<parameter name="pessoaJuridica_optanteSimplesNacional_descricao" class="java.lang.String"/>
+		<parameter name="pessoaJuridica_porteEmpresa_descricao" class="java.lang.String"/>
+		<parameter name="regimeCobrancaIss_descricao" class="java.lang.String"/>
+		<parameter name="regimeCobrancaIss_valor" class="java.lang.String"/>
+		<parameter name="idContador" class="java.lang.String"/>
+		<parameter name="nomeContador_nomeContador" class="java.lang.String"/>
+		<queryString>
+			<![CDATA[]]>
+		</queryString>
+		<field name="codigoProcesso" class="java.lang.String"/>
+		<field name="averbacao" class="java.lang.String"/>
+		<field name="data" class="java.lang.String"/>
+	</subDataset>
+	<parameter name="classificacao" class="java.lang.String"/>
+	<parameter name="averbacoes" class="java.lang.String"/>
+	<parameter name="logradouro_map" class="java.util.Map"/>
+	<parameter name="bairro_map" class="java.util.Map"/>
+	<parameter name="optanteSimples" class="java.lang.String"/>
+	<parameter name="listaServico_map" class="java.util.Map"/>
+	<parameter name="contribuinte_map" class="java.util.Map"/>
+	<parameter name="porteEmpresa" class="java.lang.String"/>
+	<parameter name="ordenacao" class="java.lang.String"/>
+	<parameter name="periodo" class="java.lang.String"/>
+	<parameter name="dataMovimentacaoFinal" class="org.threeten.bp.LocalDate"/>
+	<parameter name="movimento" class="java.lang.String"/>
+	<parameter name="cnae_map" class="java.util.Map"/>
+	<parameter name="situacao" class="java.lang.String"/>
+	<parameter name="dataMovimentacaoInicial" class="org.threeten.bp.LocalDate"/>
+	<parameter name="economicoDe" class="java.lang.Long"/>
+	<parameter name="economicoAte" class="java.lang.Long"/>
+	<parameter name="idEconomico_map" class="java.util.Map"/>
+	<parameter name="atividadeSecundaria" class="java.lang.String"/>
+	<parameter name="contador_map" class="java.util.Map"/>
+	<parameter name="regimeISSQN" class="java.lang.String"/>
+	<parameter name="tipoPessoa" class="java.lang.String"/>
+	<parameter name="nfseAutorizado" class="java.lang.String"/>
+	<parameter name="SUB_REPORT_JASPERS" class="java.util.Map"/>
+	<parameter name="SUB_REPORT_DATA_SOURCES" class="java.util.Map"/>
+	<parameter name="RELATORIO_TITULO" class="java.lang.String"/>
+	<parameter name="RELATORIO_PARAMETROS" class="java.lang.String"/>
+	<parameter name="RELATORIO_PROTOCOLO_EXECUCAO" class="java.lang.String"/>
+	<parameter name="RELATORIO_FORMATO_EXPORTACAO" class="java.lang.String"/>
+	<parameter name="RELATORIO_VERSAO_NUM" class="java.lang.String"/>
+	<parameter name="RELATORIO_VERSAO_DATA" class="java.lang.String"/>
+	<parameter name="ENTIDADE_NOME" class="java.lang.String"/>
+	<parameter name="ENTIDADE_BRASAO" class="java.awt.Image"/>
+	<parameter name="BTH_ENTIDADE" class="java.util.Map"/>
+	<parameter name="BTH_ENTIDADE_ESTADO" class="java.lang.String"/>
+	<parameter name="USUARIO_ID" class="java.lang.String"/>
+	<parameter name="USUARIO_NOME" class="java.lang.String"/>
+	<parameter name="USUARIO_EMAIL" class="java.lang.String"/>
+	<parameter name="SISTEMA_NOME" class="java.lang.String"/>
+	<parameter name="DESENVOLVEDOR_NOME" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="id" class="java.lang.Long"/>
+	<field name="codigo" class="java.lang.Long"/>
+	<field name="apartamento" class="java.lang.String"/>
+	<field name="bloco" class="java.lang.String"/>
+	<field name="cep" class="java.lang.String"/>
+	<field name="complemento" class="java.lang.String"/>
+	<field name="numero" class="java.lang.String"/>
+	<field name="contribuinte_idContribuinte" class="java.lang.Long"/>
+	<field name="contribuinte_codigoContribuinte" class="java.lang.Integer"/>
+	<field name="contribuinte_nomeContribuinte" class="java.lang.String"/>
+	<field name="contribuinte_cpfCnpjContribuinte" class="java.lang.String"/>
+	<field name="contribuinte_tipoPessoa" class="java.lang.String"/>
+	<field name="contribuinte_situacaoContribuinte" class="java.lang.String"/>
+	<field name="situacao_valor" class="java.lang.String"/>
+	<field name="situacao_descricao" class="java.lang.String"/>
+	<field name="enderecoFormatado" class="java.lang.String"/>
+	<field name="bairro_nomeBairro" class="java.lang.String"/>
+	<field name="condominio_nomeCondominio" class="java.lang.String"/>
+	<field name="distrito_nomeDistrito" class="java.lang.String"/>
+	<field name="logradouro_tipoLogradouroDescricao" class="java.lang.String"/>
+	<field name="logradouro_nomeLogradouro" class="java.lang.String"/>
+	<field name="loteamento_nomeLoteamento" class="java.lang.String"/>
+	<field name="nomeFantasia" class="java.lang.String"/>
+	<field name="regimeCobrancaIss_descricao" class="java.lang.String"/>
+	<field name="pessoaJuridica_optanteSimplesNacional_descricao" class="java.lang.String"/>
+	<field name="pessoaJuridica_porteEmpresa_descricao" class="java.lang.String"/>
+	<field name="numeroTelefone" class="java.lang.String"/>
+	<field name="atividade" class="java.util.List"/>
+	<field name="atividadeSecundaria" class="java.util.List"/>
+	<field name="servico" class="java.util.List"/>
+	<field name="servicoSecundario" class="java.util.List"/>
+	<field name="nomeContador_nomeContador" class="java.lang.String"/>
+	<field name="idContador" class="java.lang.String"/>
+	<field name="regimeCobrancaIss_valor" class="java.lang.String"/>
+	<field name="listMovimentos" class="java.util.List"/>
+	<field name="listAverbacoes" class="java.util.List"/>
+	<group name="Geral">
+		<groupExpression><![CDATA[$F{codigo}]]></groupExpression>
+		<groupHeader>
+			<band height="132">
+				<printWhenExpression><![CDATA[!EQUALS($P{RELATORIO_FORMATO_EXPORTACAO},"CSV")]]></printWhenExpression>
+				<frame>
+					<reportElement x="4" y="2" width="546" height="130" uuid="6903ce74-ee26-41ef-9ba1-2daffefa56e6"/>
+					<box>
+						<topPen lineWidth="1.0"/>
+						<leftPen lineWidth="1.0"/>
+						<rightPen lineWidth="1.0"/>
+					</box>
+					<componentElement>
+						<reportElement positionType="Float" x="101" y="115" width="440" height="15" uuid="e940fce0-eeda-49ff-8582-d9a74214521a">
+							<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+							<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						</reportElement>
+						<jr:list xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" printOrder="Vertical">
+							<datasetRun subDataset="DataSetServicos" uuid="139345f3-f40c-4b64-a6ba-80b5dfa65005">
+								<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{servico})]]></dataSourceExpression>
+							</datasetRun>
+							<jr:listContents height="15" width="440">
+								<textField isStretchWithOverflow="true">
+									<reportElement x="0" y="0" width="430" height="13" uuid="daf55b65-3e14-4d85-ad66-ce3ab232bf5b"/>
+									<textElement>
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Serviço: " + $F{itemLista}  +" - "+ $F{descricaoServico}]]></textFieldExpression>
+								</textField>
+							</jr:listContents>
+						</jr:list>
+					</componentElement>
+					<componentElement>
+						<reportElement x="101" y="102" width="440" height="13" uuid="f6ffa3fe-f154-4d59-ab0c-d9b39f1e4d96">
+							<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						</reportElement>
+						<jr:list xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" printOrder="Vertical">
+							<datasetRun subDataset="DatasetSecundarios" uuid="af56f00f-08d9-44fb-b9e9-9e1b0a1359fd">
+								<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{atividade})]]></dataSourceExpression>
+							</datasetRun>
+							<jr:listContents height="13" width="440">
+								<textField isStretchWithOverflow="true">
+									<reportElement x="0" y="0" width="430" height="13" uuid="35a3b2da-a48f-4268-951a-740db107f0f8"/>
+									<textElement>
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Cnae: " + $F{cnae}  +" - "+  $F{descricaoAtividade}]]></textFieldExpression>
+								</textField>
+							</jr:listContents>
+						</jr:list>
+					</componentElement>
+				</frame>
+				<staticText>
+					<reportElement x="7" y="9" width="47" height="10" uuid="6db2e525-3454-4d49-83d1-8a2a0527d78e"/>
+					<textElement>
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Econômico:]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="312" y="9" width="53" height="10" uuid="7a029a45-aa21-4280-a65d-15f03fb52408"/>
+					<textElement>
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Contribuinte:]]></text>
+				</staticText>
+				<textField isStretchWithOverflow="true">
+					<reportElement x="56" y="9" width="253" height="10" uuid="44f44a66-89b8-4788-92ed-9e1c91defedf"/>
+					<textElement>
+						<font fontName="Arial" size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{codigo} + " " + ($F{nomeFantasia}  != null  ?  $F{nomeFantasia}  : "")]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="365" y="9" width="180" height="10" uuid="3a05a25b-7329-4d71-b4c6-6e171c01698c"/>
+					<textElement>
+						<font fontName="Arial" size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{contribuinte_nomeContribuinte}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="7" y="25" width="40" height="10" uuid="6d3e4e66-44cb-4ace-83f3-46ad47bea5e9"/>
+					<textElement>
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Cpf/Cnpj:]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="312" y="25" width="55" height="10" uuid="47953471-cfed-488f-bed3-857336202f3f"/>
+					<textElement>
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Situação:]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="48" y="25" width="181" height="10" uuid="b807da19-931a-44d8-9743-72a3d23cc482"/>
+					<textElement>
+						<font fontName="Arial" size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[(($F{contribuinte_cpfCnpjContribuinte}==null || $F{contribuinte_cpfCnpjContribuinte}.isEmpty()?"": $F{contribuinte_cpfCnpjContribuinte}.length() == 11 ? $F{contribuinte_cpfCnpjContribuinte}.substring(0, 3)+ "." + $F{contribuinte_cpfCnpjContribuinte}.substring(3, 6)+ "."+ $F{contribuinte_cpfCnpjContribuinte}.substring(6, 9)+ "-"+ $F{contribuinte_cpfCnpjContribuinte}.substring(9, 11) : ($F{contribuinte_cpfCnpjContribuinte}.length() == 14 ? $F{contribuinte_cpfCnpjContribuinte}.substring(0, 2)+ "." + $F{contribuinte_cpfCnpjContribuinte}.substring(2, 5)+ "."+ $F{contribuinte_cpfCnpjContribuinte}.substring(5, 8)+ "/"+ $F{contribuinte_cpfCnpjContribuinte}.substring(8, 12)+ "-"+ $F{contribuinte_cpfCnpjContribuinte}.substring(12, 14): $F{contribuinte_cpfCnpjContribuinte})))]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="352" y="25" width="193" height="10" uuid="41ca44e0-ef2a-4967-89fe-f645a85df397"/>
+					<textElement>
+						<font fontName="Arial" size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{situacao_descricao}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="7" y="38" width="49" height="10" uuid="61e5cea5-a1c4-4b3c-a4de-fe1426de9c94"/>
+					<textElement>
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Logradouro: ]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="7" y="51" width="35" height="10" uuid="fc339cd0-f6cf-461d-b631-e63cfcf00a9f"/>
+					<textElement>
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Distrito: ]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="189" y="51" width="50" height="10" uuid="72a11183-d0fb-4bf5-98f7-b943bc822876"/>
+					<textElement>
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Condominio: ]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="236" y="38" width="30" height="10" uuid="56931d09-2310-43f1-af62-bca245fba4b6"/>
+					<textElement>
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Bairro: ]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="440" y="38" width="23" height="10" uuid="9ec435f1-2345-49a9-a070-dcba8cdf7db6"/>
+					<textElement>
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Apto: ]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="492" y="38" width="27" height="10" uuid="a058b380-6fcf-4e1a-bc25-7a2b08e5a458"/>
+					<textElement>
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Bloco:]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="58" y="38" width="135" height="10" uuid="dd776c5e-cb73-417e-a409-d10bcde6b9d0"/>
+					<textElement>
+						<font fontName="Arial" size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{logradouro_tipoLogradouroDescricao} +" "+$F{logradouro_nomeLogradouro}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="266" y="38" width="102" height="10" uuid="0b04b781-b523-4791-a18a-a4296fd4997e"/>
+					<textElement>
+						<font fontName="Arial" size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{bairro_nomeBairro}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="463" y="38" width="26" height="10" uuid="438e5168-e172-4369-8d38-0aade1cd2aa9"/>
+					<textElement>
+						<font fontName="Arial" size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{apartamento}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="519" y="38" width="26" height="10" uuid="e9562c81-d239-417c-9d72-2a7b48c83cf2"/>
+					<textElement>
+						<font fontName="Arial" size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{bloco}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="372" y="38" width="20" height="10" uuid="030ef99e-2026-46c2-a2fd-b1356ea8de0d"/>
+					<textElement>
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Cep:]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="195" y="38" width="15" height="10" uuid="7feb3ae9-b9c5-41fa-b500-e1343217e390"/>
+					<textElement>
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[N°:]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="393" y="38" width="46" height="10" uuid="aabdbc56-2b17-48e9-a045-bce583e4e138"/>
+					<textElement>
+						<font fontName="Arial" size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{cep}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="210" y="38" width="24" height="10" uuid="76e0dc7d-dbf6-42aa-87d6-edd3326c7002"/>
+					<textElement>
+						<font fontName="Arial" size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{numero}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="42" y="51" width="103" height="10" uuid="9550857d-3d40-4910-8852-41c4fc1a6d4f"/>
+					<textElement>
+						<font fontName="Arial" size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{distrito_nomeDistrito}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="242" y="51" width="87" height="10" uuid="1ed4104e-2f75-4dfc-9945-3f64b81f2e50"/>
+					<textElement>
+						<font fontName="Arial" size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{condominio_nomeCondominio}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="7" y="104" width="97" height="10" uuid="21f77f7b-31cc-42c4-a95b-e979dad70201"/>
+					<textElement textAlignment="Left">
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Atividades principais:]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="7" y="90" width="40" height="10" uuid="a3066ebd-645f-46c2-bd34-c3d479b516ff"/>
+					<textElement>
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Contador:]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="7" y="77" width="122" height="10" uuid="d790d995-5684-4f1e-be02-1e7ebdfb4947"/>
+					<textElement>
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Regime de cobrança do ISSQN:]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="110" y="64" width="72" height="10" uuid="77b625e7-b08f-41aa-8796-59a63d0ed34a"/>
+					<textElement>
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Porte da empresa:]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="397" y="51" width="40" height="10" uuid="fd87b1d3-f470-4877-8ceb-97088ad33710"/>
+					<textElement>
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Telefone:]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="7" y="64" width="80" height="10" uuid="5c77180f-d452-44d4-bb77-5b5d20b56fa4"/>
+					<textElement>
+						<font fontName="Arial" size="8" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Optante do simples:]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="130" y="77" width="309" height="10" uuid="ab44a27f-30af-45c2-b8fe-4a8ce4a311f4"/>
+					<textElement>
+						<font fontName="Arial" size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{regimeCobrancaIss_descricao} != null ? $F{regimeCobrancaIss_descricao} : ""]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="181" y="64" width="128" height="10" uuid="fec58942-88e3-454b-b7ab-ce63a87c9b41"/>
+					<textElement>
+						<font fontName="Arial" size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{pessoaJuridica_porteEmpresa_descricao}  != null ? $F{pessoaJuridica_porteEmpresa_descricao} : ""]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="88" y="64" width="20" height="10" uuid="21a9f499-9daf-4107-9147-fcc23a8fabbe"/>
+					<textElement>
+						<font fontName="Arial" size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{pessoaJuridica_optanteSimplesNacional_descricao} != null ? $F{pessoaJuridica_optanteSimplesNacional_descricao} :""]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="437" y="51" width="58" height="10" uuid="0b565694-cf68-4bb6-b2d6-58fab626756a"/>
+					<textElement>
+						<font fontName="Arial" size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[(($F{numeroTelefone}  == null || $F{numeroTelefone} .isEmpty() ?  "" : $F{numeroTelefone} .length() == 11 ?  "(" + $F{numeroTelefone}.substring(0, 2) + ")" + $F{numeroTelefone}.substring(2, 7) + "-" + $F{numeroTelefone}.substring(7, 11) :
+($F{numeroTelefone} .length() == 10 ?  "(" + $F{numeroTelefone}.substring(0, 2) + ")" + $F{numeroTelefone}.substring(2, 6) + "-" + $F{numeroTelefone}.substring(6, 10) : $F{numeroTelefone} )))]]></textFieldExpression>
+				</textField>
+				<line>
+					<reportElement x="4" y="35" width="546" height="1" uuid="b0885dc6-d21f-4a26-bbf3-e62773ef32bf"/>
+				</line>
+				<textField>
+					<reportElement x="86" y="90" width="201" height="10" uuid="76b4440f-d96e-44f1-b292-9c6f251d0e60"/>
+					<textElement>
+						<font fontName="Arial" size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{nomeContador_nomeContador} != null ?  $F{nomeContador_nomeContador} : ""]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="48" y="90" width="37" height="10" uuid="9f3b838b-a756-4619-bde0-fd8e0cd15507"/>
+					<textElement>
+						<font fontName="Arial" size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{idContador}.equals("0")  ?  "" :  $F{idContador} +  " - "]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="441" y="77" width="104" height="10" uuid="7627ebab-c045-45ab-95c7-4eeec9274364"/>
+					<textElement>
+						<font fontName="Arial" size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{regimeCobrancaIss_valor} != null ?  $F{regimeCobrancaIss_valor} : ""]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="14">
+				<printWhenExpression><![CDATA[!EQUALS($P{RELATORIO_FORMATO_EXPORTACAO},"CSV")]]></printWhenExpression>
+				<frame>
+					<reportElement x="4" y="0" width="546" height="1" uuid="538634df-2e4e-4ead-b808-059e3f2696c5">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+				</frame>
+			</band>
+		</groupFooter>
+	</group>
+	<group name="AtividadeSecundaria">
+		<groupHeader>
+			<band height="33">
+				<printWhenExpression><![CDATA[!$F{atividadeSecundaria}.isEmpty() && !EQUALS($P{RELATORIO_FORMATO_EXPORTACAO},"CSV")]]></printWhenExpression>
+				<frame>
+					<reportElement x="4" y="0" width="546" height="33" uuid="954eead4-a326-4033-88be-8c93f57cfcb8"/>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<staticText>
+						<reportElement x="4" y="5" width="96" height="10" uuid="a12e8c78-4ff6-4f77-85d7-b8a8bfa3b32e"/>
+						<textElement textAlignment="Left">
+							<font fontName="Arial" size="8" isBold="true"/>
+						</textElement>
+						<text><![CDATA[Atividades secundárias:]]></text>
+					</staticText>
+					<componentElement>
+						<reportElement x="101" y="5" width="440" height="13" uuid="9c79579a-4c49-4695-b4b2-e68059126535">
+							<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						</reportElement>
+						<jr:list xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" printOrder="Vertical">
+							<datasetRun subDataset="DatasetSecundarios" uuid="17efb8a9-4785-455d-a1bf-cbae37378087">
+								<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{atividadeSecundaria})]]></dataSourceExpression>
+							</datasetRun>
+							<jr:listContents height="13" width="440">
+								<textField isStretchWithOverflow="true">
+									<reportElement x="0" y="0" width="430" height="13" uuid="b012f116-d86f-4f46-9bba-e0b90acd9ecc"/>
+									<textElement>
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Cnae: " + $F{cnae}  +" - "+  $F{descricaoAtividade}]]></textFieldExpression>
+								</textField>
+							</jr:listContents>
+						</jr:list>
+					</componentElement>
+					<componentElement>
+						<reportElement positionType="Float" x="101" y="18" width="440" height="15" uuid="7e8a793d-24d5-423e-b417-d19a8577355e">
+							<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+							<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						</reportElement>
+						<jr:list xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" printOrder="Vertical">
+							<datasetRun subDataset="DataSetServicos" uuid="bd6edaaf-c197-4c3d-9177-de1af83b9634">
+								<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{servicoSecundario})]]></dataSourceExpression>
+							</datasetRun>
+							<jr:listContents height="15" width="440">
+								<textField isStretchWithOverflow="true">
+									<reportElement x="0" y="0" width="430" height="13" uuid="916df94e-d0c7-4e73-b1f1-615720b709a4"/>
+									<box topPadding="0"/>
+									<textElement>
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Serviço: " + $F{itemLista}  +" - "+ $F{descricaoServico}]]></textFieldExpression>
+								</textField>
+							</jr:listContents>
+						</jr:list>
+					</componentElement>
+				</frame>
+			</band>
+		</groupHeader>
+	</group>
+	<group name="Historico Movimentos">
+		<groupHeader>
+			<band height="33">
+				<printWhenExpression><![CDATA[!$F{listMovimentos}.isEmpty() && !EQUALS($P{RELATORIO_FORMATO_EXPORTACAO},"CSV")]]></printWhenExpression>
+				<frame>
+					<reportElement x="4" y="0" width="546" height="33" uuid="cdc326a8-d117-44e3-9691-35143c262c1d"/>
+					<box leftPadding="0" rightPadding="0">
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<staticText>
+						<reportElement x="0" y="5" width="546" height="10" uuid="9c903f60-476e-40ba-8316-b0f487fd6aed"/>
+						<box>
+							<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+							<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+							<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+							<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						</box>
+						<textElement textAlignment="Center">
+							<font fontName="Arial" size="8" isBold="true"/>
+						</textElement>
+						<text><![CDATA[Histórico de Movimentos:]]></text>
+					</staticText>
+					<componentElement>
+						<reportElement x="6" y="20" width="535" height="13" uuid="5a2e8eb2-2092-44ff-bb2d-bf8e8aeeb348">
+							<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							<property name="com.jaspersoft.studio.unit.y" value="px"/>
+						</reportElement>
+						<jr:list xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" printOrder="Vertical">
+							<datasetRun subDataset="DatasetMovimentos" uuid="3b256eac-44f2-421b-a651-b06a6303f36d">
+								<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{listMovimentos})]]></dataSourceExpression>
+							</datasetRun>
+							<jr:listContents height="13" width="535">
+								<textField isStretchWithOverflow="true">
+									<reportElement x="0" y="0" width="70" height="10" uuid="c24d736a-5e2b-4643-b7b6-314830afb1ad"/>
+									<textElement>
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Data: " + $F{data}]]></textFieldExpression>
+								</textField>
+								<textField isStretchWithOverflow="true">
+									<reportElement x="250" y="0" width="120" height="10" uuid="2a6f296f-a21b-48f6-a8ac-bf284090fa19"/>
+									<textElement>
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Código do Processo: " + $F{codigoProcesso}]]></textFieldExpression>
+								</textField>
+								<textField isStretchWithOverflow="true">
+									<reportElement x="80" y="0" width="160" height="10" uuid="6bd6ecae-2488-4b78-a4be-89f0eab12c06"/>
+									<textElement>
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Situação: " + $F{situacaoMov}]]></textFieldExpression>
+								</textField>
+								<textField isStretchWithOverflow="true">
+									<reportElement x="380" y="0" width="155" height="10" uuid="4ac7b89d-c700-4879-9c4b-26f771bf5634"/>
+									<textElement>
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Observação: " + $F{observacao}]]></textFieldExpression>
+								</textField>
+							</jr:listContents>
+						</jr:list>
+					</componentElement>
+				</frame>
+			</band>
+		</groupHeader>
+	</group>
+	<group name="Historico Averbacoes">
+		<groupHeader>
+			<band height="28">
+				<printWhenExpression><![CDATA[!$F{listAverbacoes}.isEmpty() && !EQUALS($P{RELATORIO_FORMATO_EXPORTACAO},"CSV")]]></printWhenExpression>
+				<frame>
+					<reportElement x="4" y="0" width="546" height="28" uuid="6717ba06-a939-49bd-ac91-06fefd993539"/>
+					<box leftPadding="0" rightPadding="0">
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<staticText>
+						<reportElement x="0" y="0" width="546" height="10" uuid="7399dbc9-422f-4ef1-977f-0e6d5379768f"/>
+						<box>
+							<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+							<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+							<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+							<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						</box>
+						<textElement textAlignment="Center">
+							<font fontName="Arial" size="8" isBold="true"/>
+						</textElement>
+						<text><![CDATA[Histórico de Averbações:]]></text>
+					</staticText>
+					<componentElement>
+						<reportElement x="6" y="15" width="535" height="13" uuid="b4168000-8aed-48b2-a8a0-1c123b0b7f1e">
+							<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+						</reportElement>
+						<jr:list xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" printOrder="Vertical">
+							<datasetRun subDataset="DatasetAverbacoes" uuid="210cfd62-c730-4c9d-825c-22135ee7e529">
+								<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{listAverbacoes})]]></dataSourceExpression>
+							</datasetRun>
+							<jr:listContents height="13" width="535">
+								<textField isStretchWithOverflow="true">
+									<reportElement x="0" y="0" width="70" height="10" uuid="e2318f0e-4b12-4f81-a187-d4ad1b7b2298"/>
+									<textElement>
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Data: " + $F{data}]]></textFieldExpression>
+								</textField>
+								<textField isStretchWithOverflow="true">
+									<reportElement x="80" y="0" width="120" height="10" uuid="ff89d018-8cfe-4a6d-88ca-a019ebc83e6d"/>
+									<textElement>
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Código do Processo: " + $F{codigoProcesso}]]></textFieldExpression>
+								</textField>
+								<textField isStretchWithOverflow="true">
+									<reportElement x="210" y="0" width="325" height="10" uuid="a38297d0-f680-4a5c-9647-c3e2834ebd28"/>
+									<textElement>
+										<font fontName="Arial" size="8"/>
+									</textElement>
+									<textFieldExpression><![CDATA["Averbação: " + $F{averbacao}]]></textFieldExpression>
+								</textField>
+							</jr:listContents>
+						</jr:list>
+					</componentElement>
+				</frame>
+			</band>
+		</groupHeader>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<pageHeader>
+		<band height="69" splitType="Stretch">
+			<textField>
+				<reportElement x="56" y="6" width="319" height="17" uuid="7906ab01-c47b-4fc2-86e5-0a20908403b2">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Arial" size="14"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{BTH_ENTIDADE_ESTADO}.toUpperCase()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="56" y="28" width="320" height="15" uuid="eda31379-10da-4cd2-a1df-f6a286105431">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{ENTIDADE_NOME}.toUpperCase()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="57" y="49" width="318" height="15" uuid="57d3d210-4bfc-423f-bc00-46ab8b006668">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Relação de econômicos"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="425" y="49" width="125" height="14" uuid="6bd52abf-b2a2-429b-8900-4d305b738abf">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Right" verticalAlignment="Bottom">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Usuário: " + $P{USUARIO_ID}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="490" y="23" width="60" height="12" uuid="2f8c9289-1af6-40f6-a7f2-63530101e54b">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="466" y="23" width="22" height="12" uuid="cfe5dbfb-27bb-49fe-8088-78f1e79fff52">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<text><![CDATA[Data:]]></text>
+			</staticText>
+			<textField>
+				<reportElement positionType="Float" x="466" y="9" width="62" height="12" forecolor="#050504" uuid="bcb5af28-4197-4e7f-95be-ad33670c1942">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Página: " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<image>
+				<reportElement x="0" y="6" width="50" height="58" uuid="5f08cd44-ec22-46d5-a031-fa3d6e26ab57"/>
+				<imageExpression><![CDATA[$P{ENTIDADE_BRASAO}]]></imageExpression>
+			</image>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="12">
+			<printWhenExpression><![CDATA[EQUALS($P{RELATORIO_FORMATO_EXPORTACAO},"CSV")]]></printWhenExpression>
+			<staticText>
+				<reportElement positionType="Float" x="40" y="0" width="10" height="12" forecolor="#0066FF" uuid="703a886b-b9bf-427f-84d6-800c32ce15bc"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Logradouro]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="50" y="0" width="10" height="12" forecolor="#0066FF" uuid="a7646819-3159-4181-a479-ac4d962bb8a8"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[N°]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="60" y="0" width="10" height="12" forecolor="#0066FF" uuid="38e5b69c-81f9-411a-a90a-8e43a69b362b"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Bairro]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="70" y="0" width="10" height="12" forecolor="#0066FF" uuid="c97fe953-628a-4961-bccd-cda05585a747"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Cep]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="80" y="0" width="10" height="12" forecolor="#0066FF" uuid="246c8bc9-e591-41cf-8e0b-a1688da81e10"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Apto]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="90" y="0" width="10" height="12" forecolor="#0066FF" uuid="6d656230-61e2-40af-bd48-8d93f590f88d"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Bloco]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="100" y="0" width="10" height="12" forecolor="#0066FF" uuid="62e06f58-b0e3-41bb-bcfd-025b9841673b"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Distrito]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="110" y="0" width="10" height="12" forecolor="#0066FF" uuid="2f23ae0a-1998-446c-8a39-d9cc61b3e0fb"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Condominio]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="120" y="0" width="10" height="12" forecolor="#0066FF" uuid="b939ac22-b311-49bc-ad36-16a77ce0eda2"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Telefone]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="130" y="0" width="10" height="12" forecolor="#0066FF" uuid="51988fae-e54c-4b4d-bf54-61e96fe028a5"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Optante do simples]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="140" y="0" width="10" height="12" forecolor="#0066FF" uuid="9afb6a01-910a-46ee-a4fb-79f74716f42f"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Porte da empresa]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="150" y="0" width="10" height="12" forecolor="#0066FF" uuid="d8bbe314-174c-49a7-bc69-43709bc6703a"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Regime de cobrança do ISSQN]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="160" y="0" width="10" height="12" forecolor="#0066FF" uuid="9c6221d5-0bc4-487b-980c-400500afd0da"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Contador]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="170" y="0" width="10" height="12" forecolor="#0066FF" uuid="b6ff15ae-48a6-4fd6-b7a0-dcad651b307c"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Atividades principais/Atividades secundárias]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="0" y="0" width="10" height="12" forecolor="#0066FF" uuid="b25b6b8f-0590-4efe-b10f-415d9a18a1f8"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Econômico]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="10" y="0" width="10" height="12" forecolor="#0066FF" uuid="01eeab8d-c716-451f-8cae-e7fadab5c10b"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Contribuinte]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="20" y="0" width="10" height="12" forecolor="#0066FF" uuid="89fbbc3b-6a79-42e4-8a9d-64048474ab48"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Cpf/Cnpj]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="30" y="0" width="10" height="12" forecolor="#0066FF" uuid="dbb0bfed-5fb3-4337-9659-d70f4f6bdb4a"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Situação]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="58">
+			<printWhenExpression><![CDATA[EQUALS($P{RELATORIO_FORMATO_EXPORTACAO},"CSV")]]></printWhenExpression>
+			<componentElement>
+				<reportElement x="0" y="0" width="555" height="12" uuid="9137666d-69b7-46b5-b73b-2c8ec42d9934">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<jr:list xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" printOrder="Vertical">
+					<datasetRun subDataset="DatasetSecundarios" uuid="643accbf-0511-4cf1-987e-cfbf5a7abd9d">
+						<datasetParameter name="codigo">
+							<datasetParameterExpression><![CDATA[$F{codigo}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="nomeFantasia">
+							<datasetParameterExpression><![CDATA[$F{nomeFantasia}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="contribuinte_nomeContribuinte">
+							<datasetParameterExpression><![CDATA[$F{contribuinte_nomeContribuinte}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="contribuinte_cpfCnpjContribuinte">
+							<datasetParameterExpression><![CDATA[$F{contribuinte_cpfCnpjContribuinte}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="situacao_descricao">
+							<datasetParameterExpression><![CDATA[$F{situacao_descricao}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="logradouro_tipoLogradouroDescricao">
+							<datasetParameterExpression><![CDATA[$F{logradouro_tipoLogradouroDescricao}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="logradouro_nomeLogradouro">
+							<datasetParameterExpression><![CDATA[$F{logradouro_nomeLogradouro}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="numero">
+							<datasetParameterExpression><![CDATA[$F{numero}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="bairro_nomeBairro">
+							<datasetParameterExpression><![CDATA[$F{bairro_nomeBairro}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="cep">
+							<datasetParameterExpression><![CDATA[$F{cep}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="apartamento">
+							<datasetParameterExpression><![CDATA[$F{apartamento}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="bloco">
+							<datasetParameterExpression><![CDATA[$F{bloco}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="distrito_nomeDistrito">
+							<datasetParameterExpression><![CDATA[$F{distrito_nomeDistrito}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="condominio_nomeCondominio">
+							<datasetParameterExpression><![CDATA[$F{condominio_nomeCondominio}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="numeroTelefone">
+							<datasetParameterExpression><![CDATA[$F{numeroTelefone}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="pessoaJuridica_optanteSimplesNacional_descricao">
+							<datasetParameterExpression><![CDATA[$F{pessoaJuridica_optanteSimplesNacional_descricao}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="pessoaJuridica_porteEmpresa_descricao">
+							<datasetParameterExpression><![CDATA[$F{pessoaJuridica_porteEmpresa_descricao}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="regimeCobrancaIss_descricao">
+							<datasetParameterExpression><![CDATA[$F{regimeCobrancaIss_descricao}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="regimeCobrancaIss_valor">
+							<datasetParameterExpression><![CDATA[$F{regimeCobrancaIss_valor}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="idContador">
+							<datasetParameterExpression><![CDATA[$F{idContador}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="nomeContador_nomeContador">
+							<datasetParameterExpression><![CDATA[$F{nomeContador_nomeContador}]]></datasetParameterExpression>
+						</datasetParameter>
+						<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{atividade})]]></dataSourceExpression>
+					</datasetRun>
+					<jr:listContents height="12" width="555">
+						<textField>
+							<reportElement positionType="Float" x="0" y="0" width="10" height="12" forecolor="#0066FF" uuid="65b44833-442a-429b-9ee0-f29cf63d0a3f">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{codigo} + "             " + $P{nomeFantasia}  != null  ?  $P{nomeFantasia}  : ""]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="10" y="0" width="10" height="12" forecolor="#0066FF" uuid="534f62cf-f35c-4c39-827a-d90b93f94ca7">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{contribuinte_nomeContribuinte}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="20" y="0" width="10" height="12" forecolor="#0066FF" uuid="2de2f996-3177-40d4-9ca3-80ce9633928b">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[(($P{contribuinte_cpfCnpjContribuinte}==null || $P{contribuinte_cpfCnpjContribuinte}.isEmpty()?"": $P{contribuinte_cpfCnpjContribuinte}.length() == 11 ? $P{contribuinte_cpfCnpjContribuinte}.substring(0, 3)+ "." + $P{contribuinte_cpfCnpjContribuinte}.substring(3, 6)+ "."+ $P{contribuinte_cpfCnpjContribuinte}.substring(6, 9)+ "-"+ $P{contribuinte_cpfCnpjContribuinte}.substring(9, 11) : ($P{contribuinte_cpfCnpjContribuinte}.length() == 14 ? $P{contribuinte_cpfCnpjContribuinte}.substring(0, 2)+ "." + $P{contribuinte_cpfCnpjContribuinte}.substring(2, 5)+ "."+ $P{contribuinte_cpfCnpjContribuinte}.substring(5, 8)+ "/"+ $P{contribuinte_cpfCnpjContribuinte}.substring(8, 12)+ "-"+ $P{contribuinte_cpfCnpjContribuinte}.substring(12, 14): $P{contribuinte_cpfCnpjContribuinte})))]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="30" y="0" width="10" height="12" forecolor="#0066FF" uuid="e151a0b1-6158-4277-9e6f-02bbc836f703">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{situacao_descricao}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="40" y="0" width="10" height="12" forecolor="#0066FF" uuid="b5686b5c-7fc0-42d8-b0d7-c7e4cb70bbfa">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{logradouro_tipoLogradouroDescricao} +" "+$P{logradouro_nomeLogradouro}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="50" y="0" width="10" height="12" forecolor="#0066FF" uuid="d18d635e-5eb6-4181-b4f7-c43940a6cd4b">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{numero}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="60" y="0" width="10" height="12" forecolor="#0066FF" uuid="1a0b386d-85d7-410e-9faa-68f4543daaef">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{bairro_nomeBairro}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="70" y="0" width="10" height="12" forecolor="#0066FF" uuid="5e9d1ca3-2e67-4e1d-ae8e-2a7ae5ba4838">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{cep}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="80" y="0" width="10" height="12" forecolor="#0066FF" uuid="26b1bf52-13e4-473a-b5dd-2541ac6792d7">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{apartamento}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="90" y="0" width="10" height="12" forecolor="#0066FF" uuid="aacdae0a-8459-4e5b-ac69-0a17e647538d">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{bloco}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="100" y="0" width="10" height="12" forecolor="#0066FF" uuid="fb951ea6-493f-4986-95ab-bd4e02040c3c">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{distrito_nomeDistrito}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="110" y="0" width="10" height="12" forecolor="#0066FF" uuid="de11a505-78df-4a04-9f2c-5215f776359e">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{condominio_nomeCondominio}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="120" y="0" width="10" height="12" forecolor="#0066FF" uuid="7709e37f-d23b-4fb1-bb98-9a04d9ab1c6b">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[(($P{numeroTelefone}  == null || $P{numeroTelefone} .isEmpty() ?  "" : $P{numeroTelefone} .length() == 11 ?  "(" + $P{numeroTelefone}.substring(0, 2) + ")" + $P{numeroTelefone}.substring(2, 7) + "-" + $P{numeroTelefone}.substring(7, 11) :
+($P{numeroTelefone} .length() == 10 ?  "(" + $P{numeroTelefone}.substring(0, 2) + ")" + $P{numeroTelefone}.substring(2, 6) + "-" + $P{numeroTelefone}.substring(6, 10) : $P{numeroTelefone} )))]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="130" y="0" width="10" height="12" forecolor="#0066FF" uuid="3dae5461-5aef-4664-9c67-528581650ab4">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{pessoaJuridica_optanteSimplesNacional_descricao} != null ? $P{pessoaJuridica_optanteSimplesNacional_descricao} :""]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="140" y="0" width="10" height="12" forecolor="#0066FF" uuid="9820e2f6-9896-4d58-9134-fdfb3d86aad2">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{pessoaJuridica_porteEmpresa_descricao}  != null ? $P{pessoaJuridica_porteEmpresa_descricao} : ""]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="150" y="0" width="10" height="12" forecolor="#0066FF" uuid="e4b68ccb-7047-4ec3-a48f-55fa628ead20">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{regimeCobrancaIss_descricao} + " - " + $P{regimeCobrancaIss_valor}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="160" y="0" width="10" height="12" forecolor="#0066FF" uuid="460e695d-642a-4bde-81aa-0be655907a85">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{idContador}.equals("0")  ?  "" :  $P{idContador} + " - " +$P{nomeContador_nomeContador}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="170" y="0" width="10" height="12" forecolor="#0066FF" uuid="fd311869-e96c-46ec-ae6d-c423e27e5caa">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA["Cnae: " + $F{cnae}  +" - "+  $F{descricaoAtividade} + " - " + "Atividades principais"]]></textFieldExpression>
+						</textField>
+						<staticText>
+							<reportElement x="180" y="0" width="80" height="12" forecolor="#0066FF" uuid="3740f337-df8a-4b38-b38e-fe861e864bc3"/>
+							<textElement verticalAlignment="Middle">
+								<font fontName="Arial" size="8"/>
+							</textElement>
+							<text><![CDATA[]]></text>
+						</staticText>
+					</jr:listContents>
+				</jr:list>
+			</componentElement>
+			<componentElement>
+				<reportElement x="0" y="12" width="555" height="12" uuid="850d98a8-1da6-418b-b86a-07e36ddf5ba4">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<jr:list xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" printOrder="Vertical">
+					<datasetRun subDataset="DataSetServicos" uuid="afb994c8-ef68-4596-a910-648773b99656">
+						<datasetParameter name="codigo">
+							<datasetParameterExpression><![CDATA[$F{codigo}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="nomeFantasia">
+							<datasetParameterExpression><![CDATA[$F{nomeFantasia}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="contribuinte_nomeContribuinte">
+							<datasetParameterExpression><![CDATA[$F{contribuinte_nomeContribuinte}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="contribuinte_cpfCnpjContribuinte">
+							<datasetParameterExpression><![CDATA[$F{contribuinte_cpfCnpjContribuinte}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="situacao_descricao">
+							<datasetParameterExpression><![CDATA[$F{situacao_descricao}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="logradouro_tipoLogradouroDescricao">
+							<datasetParameterExpression><![CDATA[$F{logradouro_tipoLogradouroDescricao}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="logradouro_nomeLogradouro">
+							<datasetParameterExpression><![CDATA[$F{logradouro_nomeLogradouro}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="numero">
+							<datasetParameterExpression><![CDATA[$F{numero}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="bairro_nomeBairro">
+							<datasetParameterExpression><![CDATA[$F{bairro_nomeBairro}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="cep">
+							<datasetParameterExpression><![CDATA[$F{cep}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="apartamento">
+							<datasetParameterExpression><![CDATA[$F{apartamento}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="bloco">
+							<datasetParameterExpression><![CDATA[$F{bloco}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="distrito_nomeDistrito">
+							<datasetParameterExpression><![CDATA[$F{distrito_nomeDistrito}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="condominio_nomeCondominio">
+							<datasetParameterExpression><![CDATA[$F{condominio_nomeCondominio}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="numeroTelefone">
+							<datasetParameterExpression><![CDATA[$F{numeroTelefone}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="pessoaJuridica_optanteSimplesNacional_descricao">
+							<datasetParameterExpression><![CDATA[$F{pessoaJuridica_optanteSimplesNacional_descricao}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="pessoaJuridica_porteEmpresa_descricao">
+							<datasetParameterExpression><![CDATA[$F{pessoaJuridica_porteEmpresa_descricao}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="regimeCobrancaIss_descricao">
+							<datasetParameterExpression><![CDATA[$F{regimeCobrancaIss_descricao}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="regimeCobrancaIss_valor">
+							<datasetParameterExpression><![CDATA[$F{regimeCobrancaIss_valor}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="idContador">
+							<datasetParameterExpression><![CDATA[$F{idContador}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="nomeContador_nomeContador">
+							<datasetParameterExpression><![CDATA[$F{nomeContador_nomeContador}]]></datasetParameterExpression>
+						</datasetParameter>
+						<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{servico})]]></dataSourceExpression>
+					</datasetRun>
+					<jr:listContents height="12" width="555">
+						<textField>
+							<reportElement positionType="Float" x="0" y="0" width="10" height="12" forecolor="#0066FF" uuid="dcf7d473-2624-4e2e-8aa4-64e8a252eb13">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{codigo} + "             " + $P{nomeFantasia}  != null  ?  $P{nomeFantasia}  : ""]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="10" y="0" width="10" height="12" forecolor="#0066FF" uuid="8f8e56ca-8cb2-461d-b50d-29ae447eee69">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{contribuinte_nomeContribuinte}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="20" y="0" width="10" height="12" forecolor="#0066FF" uuid="82dfd066-b0f1-4270-af47-b7618f578b78">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[(($P{contribuinte_cpfCnpjContribuinte}==null || $P{contribuinte_cpfCnpjContribuinte}.isEmpty()?"": $P{contribuinte_cpfCnpjContribuinte}.length() == 11 ? $P{contribuinte_cpfCnpjContribuinte}.substring(0, 3)+ "." + $P{contribuinte_cpfCnpjContribuinte}.substring(3, 6)+ "."+ $P{contribuinte_cpfCnpjContribuinte}.substring(6, 9)+ "-"+ $P{contribuinte_cpfCnpjContribuinte}.substring(9, 11) : ($P{contribuinte_cpfCnpjContribuinte}.length() == 14 ? $P{contribuinte_cpfCnpjContribuinte}.substring(0, 2)+ "." + $P{contribuinte_cpfCnpjContribuinte}.substring(2, 5)+ "."+ $P{contribuinte_cpfCnpjContribuinte}.substring(5, 8)+ "/"+ $P{contribuinte_cpfCnpjContribuinte}.substring(8, 12)+ "-"+ $P{contribuinte_cpfCnpjContribuinte}.substring(12, 14): $P{contribuinte_cpfCnpjContribuinte})))]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="30" y="0" width="10" height="12" forecolor="#0066FF" uuid="cff1020a-be0d-46ef-adad-7871d6666b81">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{situacao_descricao}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="40" y="0" width="10" height="12" forecolor="#0066FF" uuid="5522059d-8893-4ac9-b2fd-df68727114a8">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{logradouro_tipoLogradouroDescricao} +" "+$P{logradouro_nomeLogradouro}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="50" y="0" width="10" height="12" forecolor="#0066FF" uuid="1ba8ca4a-8cd7-40c4-9f06-d2b6e681b18c">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{numero}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="60" y="0" width="10" height="12" forecolor="#0066FF" uuid="9584fc57-7a09-45dd-b571-50cdda29e54f">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{bairro_nomeBairro}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="70" y="0" width="10" height="12" forecolor="#0066FF" uuid="7ef710a0-8761-4b8d-9922-e180e07292e4">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{cep}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="80" y="0" width="10" height="12" forecolor="#0066FF" uuid="e3f9a320-1d58-4923-ad7c-602f28eb5e47">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{apartamento}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="90" y="0" width="10" height="12" forecolor="#0066FF" uuid="3f5776a9-43f9-47bc-b31e-d2bdb2513351">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{bloco}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="100" y="0" width="10" height="12" forecolor="#0066FF" uuid="daf1cea6-f106-48b3-afe8-b68b4f54a5d8">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{distrito_nomeDistrito}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="110" y="0" width="10" height="12" forecolor="#0066FF" uuid="f0dbcd4a-808a-4111-a0b6-3e522222c8af">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{condominio_nomeCondominio}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="120" y="0" width="10" height="12" forecolor="#0066FF" uuid="470ec41a-539e-4e5f-8f3d-fa9796466b64">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[(($P{numeroTelefone}  == null || $P{numeroTelefone} .isEmpty() ?  "" : $P{numeroTelefone} .length() == 11 ?  "(" + $P{numeroTelefone}.substring(0, 2) + ")" + $P{numeroTelefone}.substring(2, 7) + "-" + $P{numeroTelefone}.substring(7, 11) :
+($P{numeroTelefone} .length() == 10 ?  "(" + $P{numeroTelefone}.substring(0, 2) + ")" + $P{numeroTelefone}.substring(2, 6) + "-" + $P{numeroTelefone}.substring(6, 10) : $P{numeroTelefone} )))]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="130" y="0" width="10" height="12" forecolor="#0066FF" uuid="4af1cee3-fcf2-4f3e-9b47-a2a7370ce5ad">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{pessoaJuridica_optanteSimplesNacional_descricao} != null ? $P{pessoaJuridica_optanteSimplesNacional_descricao} :""]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="140" y="0" width="10" height="12" forecolor="#0066FF" uuid="e64c671a-3283-46ce-bdd9-739a5b425b02">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{pessoaJuridica_porteEmpresa_descricao}  != null ? $P{pessoaJuridica_porteEmpresa_descricao} : ""]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="150" y="0" width="10" height="12" forecolor="#0066FF" uuid="71def09a-4b06-4c06-914b-926da9054833">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{regimeCobrancaIss_descricao}  + " - " + $P{regimeCobrancaIss_valor}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="160" y="0" width="10" height="12" forecolor="#0066FF" uuid="02c48852-465b-4530-9e9b-b5d07170229e">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{idContador}.equals("0")  ?  "" :  $P{idContador} + $P{nomeContador_nomeContador}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="170" y="0" width="10" height="12" forecolor="#0066FF" uuid="c1de4d14-f88d-4625-8465-cdf307ada941">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA["Serviço: " + $F{itemLista}  +" - "+ $F{descricaoServico} + " - " + "Atividades principais"]]></textFieldExpression>
+						</textField>
+					</jr:listContents>
+				</jr:list>
+			</componentElement>
+			<componentElement>
+				<reportElement x="0" y="24" width="555" height="12" uuid="d8a13172-a042-44b7-9a60-74756513eb4e">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[!$F{atividadeSecundaria}.isEmpty()]]></printWhenExpression>
+				</reportElement>
+				<jr:list xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" printOrder="Vertical">
+					<datasetRun subDataset="DatasetSecundarios" uuid="781ae6a8-b502-4319-a4ae-7071f1310a45">
+						<datasetParameter name="codigo">
+							<datasetParameterExpression><![CDATA[$F{codigo}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="nomeFantasia">
+							<datasetParameterExpression><![CDATA[$F{nomeFantasia}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="contribuinte_nomeContribuinte">
+							<datasetParameterExpression><![CDATA[$F{contribuinte_nomeContribuinte}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="contribuinte_cpfCnpjContribuinte">
+							<datasetParameterExpression><![CDATA[$F{contribuinte_cpfCnpjContribuinte}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="situacao_descricao">
+							<datasetParameterExpression><![CDATA[$F{situacao_descricao}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="logradouro_tipoLogradouroDescricao">
+							<datasetParameterExpression><![CDATA[$F{logradouro_tipoLogradouroDescricao}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="logradouro_nomeLogradouro">
+							<datasetParameterExpression><![CDATA[$F{logradouro_nomeLogradouro}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="numero">
+							<datasetParameterExpression><![CDATA[$F{numero}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="bairro_nomeBairro">
+							<datasetParameterExpression><![CDATA[$F{bairro_nomeBairro}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="cep">
+							<datasetParameterExpression><![CDATA[$F{cep}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="apartamento">
+							<datasetParameterExpression><![CDATA[$F{apartamento}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="bloco">
+							<datasetParameterExpression><![CDATA[$F{bloco}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="distrito_nomeDistrito">
+							<datasetParameterExpression><![CDATA[$F{distrito_nomeDistrito}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="condominio_nomeCondominio">
+							<datasetParameterExpression><![CDATA[$F{condominio_nomeCondominio}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="numeroTelefone">
+							<datasetParameterExpression><![CDATA[$F{numeroTelefone}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="pessoaJuridica_optanteSimplesNacional_descricao">
+							<datasetParameterExpression><![CDATA[$F{pessoaJuridica_optanteSimplesNacional_descricao}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="pessoaJuridica_porteEmpresa_descricao">
+							<datasetParameterExpression><![CDATA[$F{pessoaJuridica_porteEmpresa_descricao}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="regimeCobrancaIss_descricao">
+							<datasetParameterExpression><![CDATA[$F{regimeCobrancaIss_descricao}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="regimeCobrancaIss_valor">
+							<datasetParameterExpression><![CDATA[$F{regimeCobrancaIss_valor}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="idContador">
+							<datasetParameterExpression><![CDATA[$F{idContador}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="nomeContador_nomeContador">
+							<datasetParameterExpression><![CDATA[$F{nomeContador_nomeContador}]]></datasetParameterExpression>
+						</datasetParameter>
+						<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{atividadeSecundaria})]]></dataSourceExpression>
+					</datasetRun>
+					<jr:listContents height="12" width="555">
+						<textField>
+							<reportElement positionType="Float" x="0" y="0" width="10" height="12" forecolor="#0066FF" uuid="cac72d77-3819-4c2d-a7b8-af634d48baad">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{codigo} + "             " + $P{nomeFantasia}  != null  ?  $P{nomeFantasia}  : ""]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="10" y="0" width="10" height="12" forecolor="#0066FF" uuid="0dc6e184-4804-4875-aaab-88bb6df7f4d1">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{contribuinte_nomeContribuinte}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="20" y="0" width="10" height="12" forecolor="#0066FF" uuid="5f229279-efdb-4a7b-8dbc-0777900f8f67">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[(($P{contribuinte_cpfCnpjContribuinte}==null || $P{contribuinte_cpfCnpjContribuinte}.isEmpty()?"": $P{contribuinte_cpfCnpjContribuinte}.length() == 11 ? $P{contribuinte_cpfCnpjContribuinte}.substring(0, 3)+ "." + $P{contribuinte_cpfCnpjContribuinte}.substring(3, 6)+ "."+ $P{contribuinte_cpfCnpjContribuinte}.substring(6, 9)+ "-"+ $P{contribuinte_cpfCnpjContribuinte}.substring(9, 11) : ($P{contribuinte_cpfCnpjContribuinte}.length() == 14 ? $P{contribuinte_cpfCnpjContribuinte}.substring(0, 2)+ "." + $P{contribuinte_cpfCnpjContribuinte}.substring(2, 5)+ "."+ $P{contribuinte_cpfCnpjContribuinte}.substring(5, 8)+ "/"+ $P{contribuinte_cpfCnpjContribuinte}.substring(8, 12)+ "-"+ $P{contribuinte_cpfCnpjContribuinte}.substring(12, 14): $P{contribuinte_cpfCnpjContribuinte})))]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="30" y="0" width="10" height="12" forecolor="#0066FF" uuid="76a1f5b3-6c86-4f4b-a2fe-e1aa713402ae">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{situacao_descricao}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="40" y="0" width="10" height="12" forecolor="#0066FF" uuid="55197320-6b8e-409c-88c9-8017ca7e836e">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{logradouro_tipoLogradouroDescricao} +" "+$P{logradouro_nomeLogradouro}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="50" y="0" width="10" height="12" forecolor="#0066FF" uuid="e3727c71-dbc4-4584-aafa-a917d5916466">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{numero}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="60" y="0" width="10" height="12" forecolor="#0066FF" uuid="6715cd30-c5be-4c87-8cba-c92812847522">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{bairro_nomeBairro}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="70" y="0" width="10" height="12" forecolor="#0066FF" uuid="97e9e50a-50fb-440f-959a-54807f175e29">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{cep}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="80" y="0" width="10" height="12" forecolor="#0066FF" uuid="db4ecc98-21a4-48fd-ac66-b5f5305d2cfc">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{apartamento}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="90" y="0" width="10" height="12" forecolor="#0066FF" uuid="61600aae-1770-4d8e-a50f-c8e33d456aae">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{bloco}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="100" y="0" width="10" height="12" forecolor="#0066FF" uuid="4d231202-2e54-4f8a-9399-45c7386970bd">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{distrito_nomeDistrito}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="110" y="0" width="10" height="12" forecolor="#0066FF" uuid="f7fd8071-a23b-4e06-a80f-e3cd87367b05">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{condominio_nomeCondominio}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="120" y="0" width="10" height="12" forecolor="#0066FF" uuid="a48f949a-2288-4887-b064-872e617dcd4f">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[(($P{numeroTelefone}  == null || $P{numeroTelefone} .isEmpty() ?  "" : $P{numeroTelefone} .length() == 11 ?  "(" + $P{numeroTelefone}.substring(0, 2) + ")" + $P{numeroTelefone}.substring(2, 7) + "-" + $P{numeroTelefone}.substring(7, 11) :
+($P{numeroTelefone} .length() == 10 ?  "(" + $P{numeroTelefone}.substring(0, 2) + ")" + $P{numeroTelefone}.substring(2, 6) + "-" + $P{numeroTelefone}.substring(6, 10) : $P{numeroTelefone} )))]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="130" y="0" width="10" height="12" forecolor="#0066FF" uuid="6ec3fa70-ab84-45d3-b2d0-7d07e2c33819">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{pessoaJuridica_optanteSimplesNacional_descricao} != null ? $P{pessoaJuridica_optanteSimplesNacional_descricao} :""]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="140" y="0" width="10" height="12" forecolor="#0066FF" uuid="6c319285-ca1c-460b-b684-a78f99f1c95f">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{pessoaJuridica_porteEmpresa_descricao}  != null ? $P{pessoaJuridica_porteEmpresa_descricao} : ""]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="150" y="0" width="10" height="12" forecolor="#0066FF" uuid="26b3fa0b-09dd-40fe-a983-ff4c22448c5c">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{regimeCobrancaIss_descricao} + " - " + $P{regimeCobrancaIss_valor}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="160" y="0" width="10" height="12" forecolor="#0066FF" uuid="01a5aacb-e130-4142-94d9-f6ebe975802d">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{idContador}.equals("0")  ?  "" :  $P{idContador} + " - " +$P{nomeContador_nomeContador}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="170" y="0" width="10" height="12" forecolor="#0066FF" uuid="bf3a34be-93bf-4ac5-bf46-4b79f658b8c1">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA["Cnae: " + $F{cnae}  +" - "+  $F{descricaoAtividade} + " - " + "Atividades secundárias"]]></textFieldExpression>
+						</textField>
+					</jr:listContents>
+				</jr:list>
+			</componentElement>
+			<componentElement>
+				<reportElement x="0" y="36" width="555" height="12" uuid="4f0ccf72-1855-49b3-84c0-867031ef7973">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[!$F{atividadeSecundaria}.isEmpty()]]></printWhenExpression>
+				</reportElement>
+				<jr:list xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" printOrder="Vertical">
+					<datasetRun subDataset="DataSetServicos" uuid="9ee750f1-de7a-4cc1-bd20-7273af23886b">
+						<datasetParameter name="codigo">
+							<datasetParameterExpression><![CDATA[$F{codigo}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="nomeFantasia">
+							<datasetParameterExpression><![CDATA[$F{nomeFantasia}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="contribuinte_nomeContribuinte">
+							<datasetParameterExpression><![CDATA[$F{contribuinte_nomeContribuinte}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="contribuinte_cpfCnpjContribuinte">
+							<datasetParameterExpression><![CDATA[$F{contribuinte_cpfCnpjContribuinte}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="situacao_descricao">
+							<datasetParameterExpression><![CDATA[$F{situacao_descricao}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="logradouro_tipoLogradouroDescricao">
+							<datasetParameterExpression><![CDATA[$F{logradouro_tipoLogradouroDescricao}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="logradouro_nomeLogradouro">
+							<datasetParameterExpression><![CDATA[$F{logradouro_nomeLogradouro}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="numero">
+							<datasetParameterExpression><![CDATA[$F{numero}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="bairro_nomeBairro">
+							<datasetParameterExpression><![CDATA[$F{bairro_nomeBairro}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="cep">
+							<datasetParameterExpression><![CDATA[$F{cep}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="apartamento">
+							<datasetParameterExpression><![CDATA[$F{apartamento}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="bloco">
+							<datasetParameterExpression><![CDATA[$F{bloco}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="distrito_nomeDistrito">
+							<datasetParameterExpression><![CDATA[$F{distrito_nomeDistrito}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="condominio_nomeCondominio">
+							<datasetParameterExpression><![CDATA[$F{condominio_nomeCondominio}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="numeroTelefone">
+							<datasetParameterExpression><![CDATA[$F{numeroTelefone}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="pessoaJuridica_optanteSimplesNacional_descricao">
+							<datasetParameterExpression><![CDATA[$F{pessoaJuridica_optanteSimplesNacional_descricao}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="pessoaJuridica_porteEmpresa_descricao">
+							<datasetParameterExpression><![CDATA[$F{pessoaJuridica_porteEmpresa_descricao}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="regimeCobrancaIss_descricao">
+							<datasetParameterExpression><![CDATA[$F{regimeCobrancaIss_descricao}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="regimeCobrancaIss_valor">
+							<datasetParameterExpression><![CDATA[$F{regimeCobrancaIss_valor}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="idContador">
+							<datasetParameterExpression><![CDATA[$F{idContador}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="nomeContador_nomeContador">
+							<datasetParameterExpression><![CDATA[$F{nomeContador_nomeContador}]]></datasetParameterExpression>
+						</datasetParameter>
+						<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{servicoSecundario})]]></dataSourceExpression>
+					</datasetRun>
+					<jr:listContents height="12" width="555">
+						<textField>
+							<reportElement positionType="Float" x="0" y="0" width="10" height="12" forecolor="#0066FF" uuid="4f0fc507-80d3-48e2-97df-64bf0715cda7">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{codigo} + "             " + $P{nomeFantasia}  != null  ?  $P{nomeFantasia}  : ""]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="10" y="0" width="10" height="12" forecolor="#0066FF" uuid="fa50a8b0-88ce-4ddb-a24f-127c41b07835">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{contribuinte_nomeContribuinte}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="20" y="0" width="10" height="12" forecolor="#0066FF" uuid="7232ff97-6b23-4cb3-bb95-ceac75a3c542">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[(($P{contribuinte_cpfCnpjContribuinte}==null || $P{contribuinte_cpfCnpjContribuinte}.isEmpty()?"": $P{contribuinte_cpfCnpjContribuinte}.length() == 11 ? $P{contribuinte_cpfCnpjContribuinte}.substring(0, 3)+ "." + $P{contribuinte_cpfCnpjContribuinte}.substring(3, 6)+ "."+ $P{contribuinte_cpfCnpjContribuinte}.substring(6, 9)+ "-"+ $P{contribuinte_cpfCnpjContribuinte}.substring(9, 11) : ($P{contribuinte_cpfCnpjContribuinte}.length() == 14 ? $P{contribuinte_cpfCnpjContribuinte}.substring(0, 2)+ "." + $P{contribuinte_cpfCnpjContribuinte}.substring(2, 5)+ "."+ $P{contribuinte_cpfCnpjContribuinte}.substring(5, 8)+ "/"+ $P{contribuinte_cpfCnpjContribuinte}.substring(8, 12)+ "-"+ $P{contribuinte_cpfCnpjContribuinte}.substring(12, 14): $P{contribuinte_cpfCnpjContribuinte})))]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="30" y="0" width="10" height="12" forecolor="#0066FF" uuid="48753edf-5de1-43f0-9d4c-13718e6fe163">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{situacao_descricao}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="40" y="0" width="10" height="12" forecolor="#0066FF" uuid="e2c7fe4a-04ab-40c2-aaf0-cc03c4305c80">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{logradouro_tipoLogradouroDescricao} +" "+$P{logradouro_nomeLogradouro}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="50" y="0" width="10" height="12" forecolor="#0066FF" uuid="48f2ba14-05f7-44fc-a71b-6f5d308a1885">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{numero}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="60" y="0" width="10" height="12" forecolor="#0066FF" uuid="4c08aa20-9b89-4c15-8ba2-310be8426f3c">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{bairro_nomeBairro}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="70" y="0" width="10" height="12" forecolor="#0066FF" uuid="717a25bc-5fa1-43e1-9687-f616e078b9bc">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{cep}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="80" y="0" width="10" height="12" forecolor="#0066FF" uuid="6561b470-f833-4b67-80ab-de8089ca1ad6">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{apartamento}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="90" y="0" width="10" height="12" forecolor="#0066FF" uuid="900e0726-a94c-439f-bd7c-04dbc821f44d">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{bloco}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="100" y="0" width="10" height="12" forecolor="#0066FF" uuid="0e635923-fefe-4ace-8269-7bf247370003">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{distrito_nomeDistrito}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="110" y="0" width="10" height="12" forecolor="#0066FF" uuid="9ea659e2-749b-4f85-93f8-5c09886c53b4">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{condominio_nomeCondominio}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="120" y="0" width="10" height="12" forecolor="#0066FF" uuid="8bb5fc6a-fcbd-4b25-92fb-f363dc73bd3d">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[(($P{numeroTelefone}  == null || $P{numeroTelefone} .isEmpty() ?  "" : $P{numeroTelefone} .length() == 11 ?  "(" + $P{numeroTelefone}.substring(0, 2) + ")" + $P{numeroTelefone}.substring(2, 7) + "-" + $P{numeroTelefone}.substring(7, 11) :
+($P{numeroTelefone} .length() == 10 ?  "(" + $P{numeroTelefone}.substring(0, 2) + ")" + $P{numeroTelefone}.substring(2, 6) + "-" + $P{numeroTelefone}.substring(6, 10) : $P{numeroTelefone} )))]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="130" y="0" width="10" height="12" forecolor="#0066FF" uuid="f3f0123c-a156-4dc4-9d67-87c7ad44299d">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{pessoaJuridica_optanteSimplesNacional_descricao} != null ? $P{pessoaJuridica_optanteSimplesNacional_descricao} :""]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="140" y="0" width="10" height="12" forecolor="#0066FF" uuid="c9e240bb-9284-4b8a-bf3d-d9eb0054c72a">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{pessoaJuridica_porteEmpresa_descricao}  != null ? $P{pessoaJuridica_porteEmpresa_descricao} : ""]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="150" y="0" width="10" height="12" forecolor="#0066FF" uuid="4d04d76b-37aa-4929-9a1d-0784360848b9">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{regimeCobrancaIss_descricao}  + " - " + $P{regimeCobrancaIss_valor}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="160" y="0" width="10" height="12" forecolor="#0066FF" uuid="adddfef9-5fbc-4392-8432-7cc3a8f1367b">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$P{idContador}.equals("0")  ?  "" :  $P{idContador} + $P{nomeContador_nomeContador}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement positionType="Float" x="170" y="0" width="10" height="12" forecolor="#0066FF" uuid="0381332a-5fda-40c1-9e25-c8ccb4461507">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							</reportElement>
+							<box padding="1">
+								<pen lineWidth="0.0" lineStyle="Solid"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="8" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA["Serviço: " + $F{itemLista}  +" - "+ $F{descricaoServico} + " - " + "Atividades secundárias"]]></textFieldExpression>
+						</textField>
+					</jr:listContents>
+				</jr:list>
+			</componentElement>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="6" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="15">
+			<printWhenExpression><![CDATA[!EQUALS($P{RELATORIO_FORMATO_EXPORTACAO},"CSV")]]></printWhenExpression>
+			<textField>
+				<reportElement x="425" y="2" width="125" height="12" uuid="b3cf7727-aba9-4d7b-bdc3-6129de904fb0"/>
+				<textElement>
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Total de econômicos : " + $V{REPORT_COUNT}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+	<noData>
+		<band height="131">
+			<textField>
+				<reportElement x="60" y="0" width="370" height="17" uuid="3bb74f73-b632-423c-93b3-a9beb075188e">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="14"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{BTH_ENTIDADE_ESTADO}.toUpperCase()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="60" y="18" width="370" height="15" uuid="9006649d-4a25-4730-8197-dc9d408a8ccd">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{ENTIDADE_NOME}.toUpperCase()]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="501" y="0" width="54" height="12" uuid="53234960-29e8-4771-a942-4283f51b4cd1">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="479" y="0" width="22" height="12" uuid="a7c2b625-38e9-4181-8c94-900948c94b3f">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<text><![CDATA[Data:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="60" y="47" width="40" height="10" uuid="81dbbf39-1a4a-4a99-a191-df92ad02e996">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[!$P{RELATORIO_PARAMETROS}.isEmpty()]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<text><![CDATA[Parâmetros:]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="100" y="47" width="441" height="10" uuid="1776a494-a18c-4f53-ba61-0ccf22ad3535">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{RELATORIO_PARAMETROS}]]></textFieldExpression>
+			</textField>
+			<image>
+				<reportElement x="4" y="5" width="50" height="50" uuid="dded4066-fdbe-407f-89a0-bc257d9982cf"/>
+				<imageExpression><![CDATA[$P{ENTIDADE_BRASAO}]]></imageExpression>
+			</image>
+			<textField>
+				<reportElement x="60" y="34" width="370" height="13" uuid="bbabd701-7d1e-4542-9cfc-e677ddce8566">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{RELATORIO_TITULO}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="90" width="555" height="41" uuid="91bfabb6-598f-4104-a3f6-c59c4a53a544">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[!$P{RELATORIO_PARAMETROS}.isEmpty()]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="16" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Não há dados para emissão com os parâmetros selecionados]]></text>
+			</staticText>
+		</band>
+	</noData>
+</jasperReport>

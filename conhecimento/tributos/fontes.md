@@ -88,6 +88,7 @@ Contagem com um script Python (`python -I`) que tira comentários e soma o acess
 - Filtros vistos: `id = X`, `codigo = N`, `contribuinte.id = X`, `contribuinte.id = X and principal = 'SIM'` (`tributos-baixa-do-simples-nacional`, linha 206). Campos: `codigo`, `idEconomico`, `nome`, `descricao`, `situacao`, `tipoMovimentacao`, `dhMovimentacao`, `nroProcesso`, `atividade(codigoCnae, descricao)`, `contribuinte(nome, cpfCnpj)` (`fontes-observadas.md`).
 - Atividades: `economicos.atividades.busca(criterio: "idEconomico in (...)")` (5 exemplos; `tributos-extrato-do-contribuinte`, linha 336) e `economico.atividades` na certidão (`tributos-certidao-negativa-de-debitos`, linha 169); `principal`, `atividade(codigoCnae, descricao)`, `servico(itemLista, descricao)`.
 - Campos adicionais por data: `economico.camposAdicionais.busca(criterio: "dtBase <= ...", parametros: [idEconomico: id, ano: ano], ordenacao: "dtBase desc")` (`componente-utilitarios-v2`, linha 52; `tributos-grafica-economicos`, linha 23).
+- `nfseAutorizado` (SIM/NAO) é filtrável no critério, mas a leitura do campo devolve `SIM` mesmo sem marcação: filtre pelo critério. `contribuinte.tipoPessoa` vem na busca mas não é filtrável: filtre depois (`licoes/2026-12-10-economicos-filtro-nfse-e-tipo-pessoa.md`).
 - Baixados por data de abertura: `Dados.arrecadacao.v1.economicosMovimentacoes` (`tributos-relacao-de-economicos-baixados-por-data-de-abertura`, linha 7).
 
 ### Créditos tributários e receitas

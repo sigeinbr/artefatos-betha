@@ -29,6 +29,7 @@ description: Gera o layout .jrxml (JasperReports) de um relatório Betha a parti
 8. **Remova** os comentários de instrução do modelo.
    - O Studio exige a seção `<detail>`, mesmo vazia (`<band height="0"/>`), inclusive em layout só com crosstab.
    - Para Excel com uma coluna por item variável (eventos, meses...), use crosstab: `conhecimento/_geral/licoes/2026-11-30-excel-com-colunas-dinamicas-crosstab.md`.
+   - Para a planilha (XLS/XLSX) sair só com a tabela, sem cabeçalho, rodapé nem total, declare `exclude.origin` com os prefixos `xls` **e** `xlsx`: `conhecimento/_geral/licoes/2026-12-11-xlsx-exclude-origin-prefixo.md`.
 9. Valide: `python -c "import xml.etree.ElementTree as E; E.parse('demandas/<pasta>/relatorio.jrxml')"` → sem erro.
 
 ## No Studio

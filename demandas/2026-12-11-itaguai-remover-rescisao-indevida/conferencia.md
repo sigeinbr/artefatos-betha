@@ -26,5 +26,5 @@ O script grava dados (DELETE no Service Layer). A conferência foi feita **só n
 Matrícula 33778: `TRABALHANDO`, rescisão 7594724 (01/02/2022), sem afastamento de demissão, resultado `SIMULACAO`. O técnico leu o CSV e confirmou os dados.
 
 ## Limites
-- Exclusão real, endpoint `/rescisao` e espera do lote ficam para o técnico executar (ver `instrucoes-tecnico.md`).
+- **Execução real (2026-12-11):** o técnico executou o script real em Itaguaí com `p_confirmar = SIM` e informou que deu certo. Isso confirma a exclusão, o endpoint `/rescisao` e a espera do lote.
 - Não foi testada matrícula com situação diferente de TRABALHANDO, com afastamento de demissão nem com folha de rescisão calculada (o resultado da última simulação, com a trava, ficou para o técnico conferir no RESULTADO da execução da versão 9).

@@ -1,7 +1,7 @@
 ---
 data: '2026-12-11'
 sistema: folha
-status: nao_validada
+status: validada
 origem: 2026-12-11-itaguai-remover-rescisao-indevida
 tags: [rescisao, reintegracao, service-layer, delete, script-padrao]
 ---
@@ -16,4 +16,4 @@ tags: [rescisao, reintegracao, service-layer, delete, script-padrao]
 
 **Resposta do DELETE (técnico):** vem sempre HTTP 200, então `resposta.sucesso()` não serve. O corpo é o lote: `{id, operacao: "REMOVER", situacao, retorno: [{idIntegracao, idGerado, situacao, mensagem}]}`; `situacao` é `EXECUTADO`, `EXECUTANDO` ou `ERRO` (no lote e em cada item). O DELETE é um **lote** e não executa em tempo real: a resposta costuma vir `EXECUTANDO` ou aguardando. Espere ~5 s e consulte `.../pessoa/lotes/{id}` até `EXECUTADO` ou `ERRO`; trate qualquer outro status como em andamento (o nome exato do status de espera não foi confirmado).
 
-**Script pronto:** `demandas/2026-12-11-itaguai-remover-rescisao-indevida/script.groovy` (e `script-simulacao.groovy`, só leitura). Reuse em vez de fazer outro. A simulação foi validada em Itaguaí; a **exclusão real e o endpoint `/rescisao` ainda não foram executados** (por isso `nao_validada`).
+**Script pronto:** `demandas/2026-12-11-itaguai-remover-rescisao-indevida/script.groovy` (e `script-simulacao.groovy`, só leitura). Reuse em vez de fazer outro. A simulação foi validada em Itaguaí e o técnico executou o script real (`p_confirmar = SIM`) em 2026-12-11: deu certo (endpoint `/rescisao` e espera do lote confirmados).

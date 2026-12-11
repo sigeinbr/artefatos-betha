@@ -27,6 +27,7 @@ Para conferir em qual entidade você está, olhe o primeiro botão do topo (abai
 | RH | `rh` | 75 |
 | Tesouraria | `tesouraria` | 67 |
 | Tributos | `tributos` | 58 |
+| e-Nota (Nota Fiscal Eletrônica) | `tributos` (não tem pasta própria) | 122 |
 
 Quando abrir outro sistema pela primeira vez (seletor de sistema no topo, ao lado da entidade), anote aqui o id que aparece na URL (`/sistemas/<id>/`).
 

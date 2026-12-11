@@ -1,0 +1,144 @@
+// [AGENTE] Empresas sem emissão de NFS-e no período (CSV)
+// Versão Tributos: mesma lógica do script do e-Nota, mas as notas vêm do Monitor DF-e
+// (Dados.monitorDfe.v1.nfs), porque o Tributos não enxerga a fonte de notas do e-Nota.
+// Empresas (cadastro econômico do Tributos, pessoa jurídica) ativas no período
+// que não emitiram nenhuma NFS-e entre a data inicial e a final.
+// Colunas: nome, CNPJ, telefone, e-mail e se é optante do Simples Nacional na data final.
+// Só leitura: não grava nada no sistema.
+
+dataInicial = parametros.dataInicial?.valor
+dataFinal = parametros.dataFinal?.valor
+filtroSimples = parametros.optanteSimples?.selecionado?.valor ?: 'TODOS'
+
+se (!dataInicial || !dataFinal) {
+  suspender "Informe a data inicial e a data final."
+}
+se (dataInicial.format('yyyyMMdd') > dataFinal.format('yyyyMMdd')) {
+  suspender "A data inicial é maior que a data final."
+}
+
+// No critério em texto da fonte de notas, a data vai sem aspas e sem hora (com hora dá erro).
+// "dhEmissao < dia seguinte à data final" pega o dia final inteiro.
+ini = dataInicial.format('yyyy-MM-dd')
+fimExclusivo = Datas.adicionaDias(dataFinal, 1).format('yyyy-MM-dd')
+fimTexto = dataFinal.format('yyyy-MM-dd')
+
+// Situações do econômico (Tributos) que contam como "em atividade"
+SITUACOES_ATIVAS = ['ATIVADO', 'INICIO', 'REINICIO', 'PROVISORIO', 'REGULAR', 'IRREGULAR']
+
+soDocumento = { t ->
+  doc = "${t ?: ''}".replaceAll('[^0-9A-Za-z]', '').toUpperCase()
+  retornar doc
+}
+textoCsv = { t ->
+  txt = "${t ?: ''}".replaceAll('[;\\r\\n]+', ' ').trim()
+  retornar txt
+}
+// As datas chegam como objeto de data: compara em texto yyyy-MM-dd
+dataTexto = { d ->
+  txt = d ? d.format('yyyy-MM-dd') : ''
+  retornar txt
+}
+
+// 1. CNPJs que emitiram nota no período (Monitor DF-e, NFS-e). Toda situação conta como emitida.
+emitiu = [:]
+totalNotas = 0
+Dados.monitorDfe.v1.nfs.busca(criterio: "dataHoraEmissao >= ${ini} and dataHoraEmissao < ${fimExclusivo}", campos: "id, prestador(cpf_cnpj)").each { nota ->
+  totalNotas++
+  doc = soDocumento(nota.prestador?.cpf_cnpj)
+  se (doc) {
+    emitiu[doc] = true
+  }
+}
+
+// 2. Simples Nacional na data final: último movimento do Tributos com data de efeito até ela.
+//    Sem movimento, vale o "optante do Simples" atual do econômico.
+simplesPorCnpj = [:]
+Dados.tributos.v2.movimentacoesSimples.busca(campos: "id, dtEfeito, optante, contribuinte(cpfCnpj)").each { mov ->
+  efeito = dataTexto(mov.dtEfeito)
+  doc = soDocumento(mov.contribuinte?.cpfCnpj)
+  se (doc && efeito && efeito <= fimTexto) {
+    atual = simplesPorCnpj[doc]
+    se (!atual || efeito > atual.efeito || (efeito == atual.efeito && mov.id > atual.id)) {
+      simplesPorCnpj[doc] = [efeito: efeito, id: mov.id, optante: mov.optante?.valor]
+    }
+  }
+}
+
+// 3. Econômicos pessoa jurídica ativos no período, sem nota no período (um por CNPJ)
+//    Ativo no período = início de atividade até a data final e
+//    situação ativa, ou situação de encerramento (baixado/suspenso/cancelado) com data depois da data final.
+empresas = [:]
+totalEconomicos = 0
+foraPessoaFisica = 0
+foraInativo = 0
+foraEmitiu = 0
+foraSimples = 0
+Dados.tributos.v2.economicos.busca(campos: "id, codigo, situacao, dtSituacao, dhInicioAtividade, optanteSimples, contribuinte(nome, cpfCnpj, tipoPessoa, email, telefone)", ordenacao: "codigo").each { e ->
+  totalEconomicos++
+  doc = soDocumento(e.contribuinte?.cpfCnpj)
+  se (e.contribuinte?.tipoPessoa?.valor != 'JURIDICA' || doc.length() != 14) {
+    foraPessoaFisica++
+  } senao {
+    situacao = e.situacao?.valor
+    inicio = dataTexto(e.dhInicioAtividade)
+    dtSit = dataTexto(e.dtSituacao)
+    ativo = SITUACOES_ATIVAS.contains(situacao) || (dtSit && dtSit > fimTexto)
+    se (!ativo || (inicio && inicio > fimTexto)) {
+      foraInativo++
+    } senao {
+      se (emitiu[doc]) {
+        foraEmitiu++
+      } senao {
+        mov = simplesPorCnpj[doc]
+        optante = (mov ? mov.optante : e.optanteSimples?.valor) == 'SIM' ? 'SIM' : 'NAO'
+        se (filtroSimples != 'TODOS' && filtroSimples != optante) {
+          foraSimples++
+        } senao {
+          se (!empresas[doc]) {
+            empresas[doc] = [nome: e.contribuinte?.nome, cnpj: doc, optante: optante, telefone: textoCsv(e.contribuinte?.telefone), email: textoCsv(e.contribuinte?.email)]
+          }
+        }
+      }
+    }
+  }
+}
+
+// 4. CSV
+nomeBase = "EMPRESAS_SEM_NFSE_${dataInicial.format('yyyyMMdd')}_${dataFinal.format('yyyyMMdd')}"
+csv = Arquivo.novo("${nomeBase}.csv", 'txt', [encoding: 'iso-8859-1', lineSeparator: 'Windows'])
+csv.escrever('NOME;CNPJ;TELEFONE;EMAIL;OPTANTE_SIMPLES')
+csv.novaLinha()
+semTelefone = 0
+semEmail = 0
+optantes = 0
+empresas.values().sort { "${it.nome}" }.each { emp ->
+  se (!emp.telefone) { semTelefone++ }
+  se (!emp.email) { semEmail++ }
+  se (emp.optante == 'SIM') { optantes++ }
+  csv.escrever("${textoCsv(emp.nome)};${emp.cnpj};${emp.telefone};${emp.email};${emp.optante}")
+  csv.novaLinha()
+}
+
+linhasResumo = [
+  "Período: ${dataInicial.format('dd/MM/yyyy')} a ${dataFinal.format('dd/MM/yyyy')} | Optante do Simples: ${filtroSimples}",
+  "Notas consideradas no período: ${totalNotas} (CNPJs que emitiram: ${emitiu.size()})",
+  "Econômicos lidos: ${totalEconomicos}",
+  "Fora por pessoa física ou sem CNPJ: ${foraPessoaFisica}",
+  "Fora por não estarem ativos no período: ${foraInativo}",
+  "Fora por terem emitido nota no período: ${foraEmitiu}",
+  "Fora pelo filtro do Simples: ${foraSimples}",
+  "Empresas no arquivo (um por CNPJ): ${empresas.size()} (optantes: ${optantes}; sem telefone: ${semTelefone}; sem e-mail: ${semEmail})",
+  "CNPJs com movimento do Simples até a data final: ${simplesPorCnpj.size()}"
+]
+resumo = Arquivo.novo('RESUMO.txt', 'txt', [encoding: 'iso-8859-1', lineSeparator: 'Windows'])
+linhasResumo.each { l ->
+  resumo.escrever(l)
+  resumo.novaLinha()
+  imprimir l
+}
+
+Resultado.arquivo(csv, "${nomeBase}.csv")
+Resultado.arquivo(resumo, 'RESUMO.txt')
+Resultado.nome("${nomeBase}.zip")
+// 2026-12-11

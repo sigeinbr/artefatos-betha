@@ -236,3 +236,18 @@ Os campos enum chegam como objeto com `valor` e `descricao` (`receita.debito.uni
 - **Variável com nome errado:** `guia-de-pagamento-iptu-rj` (linha 256) e `guia-de-pagamento-iptu-pix-rj` (linha 267) buscam o econômico com `"id = $idImovel"`. Provável: no ramo `ECONOMICOS` a variável `idImovel` guarda o id do econômico; leia o laço antes de reaproveitar.
 - **`receitaDiversa.lancamentos` pede `parametros: [idReceitaDiversa: X]`.** Só no critério dá erro na execução, e a busca não pode rodar para débitos sem receita diversa (`licoes/2026-12-03-receita-diversa-lancamentos-exige-parametro.md`).
 - `Dados.tributosRelease.v2` é canal de teste (ver "Ativos usados"). `extrato-do-contribuinte-rj`, linha 221, o usa em produção.
+
+## e-Nota (Nota Fiscal Eletrônica, sistema 122 no Studio)
+
+Scripts do e-Nota enxergam `Dados.notaEletronica.v1`, `Dados.notaEletronicaParc.v1` e também `Dados.tributos.v2`. Usados com sucesso (execução Concluído) em `2026-12-10-porto-real-empresas-sem-nfse`:
+
+| Tema | Uso | Observação |
+|---|---|---|
+| `notaEletronicaParc.v1.notasFiscais` | notas por período: `criterio: "dhEmissao >= 2026-11-01 and dhEmissao < 2026-12-01"`, `campos: "id, homolog, situacao, dadosPrestador(inscricao)"` | data sem aspas e sem hora; enums em **texto** (`"${nota.situacao}"`) |
+| `tributos.v2.economicos` | universo de empresas: `situacao`, `dtSituacao`, `dhInicioAtividade`, `optanteSimples`, `contribuinte(nome, cpfCnpj, tipoPessoa, email, telefone)` | `criterio: "situacao in ('ATIVADO', ...)"` funciona |
+| `tributos.v2.movimentacoesSimples` | histórico do Simples: `dtEfeito`, `optante.valor`, `contribuinte(cpfCnpj)` | poucos registros em Porto Real |
+| `notaEletronica.v1.pessoas` | `pessoasTelefones(telefone)`, `pessoasEmails(email)`, filtro `id in (...)` | sem o campo `principal` dentro de `pessoas` |
+
+Não serviram: `notaEletronica.v1.notasFiscais` com filtro de data ("Erro interno do servidor"); a situação/autorização de `notaEletronicaParc.v1.contribuintes` (quase toda vazia). Detalhes em `licoes/2026-12-10-enota-notas-emitidas-e-empresas-ativas.md`.
+
+**Tributos (sistema 58) não enxerga `notaEletronica`/`notaEletronicaParc`.** E `monitorDfe.v1.nfs`, a única fonte de NFS-e que o Tributos vê, deu erro em todas as tentativas em script (`licoes/2026-12-11-tributos-nao-le-notas-do-enota.md`). Cruzamento de nota emitida com cadastro do Tributos: faça no e-Nota.

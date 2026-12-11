@@ -691,3 +691,5 @@ As fontes de relatório da Folha importam ainda (também sem exemplo): `dados_hi
 - Se `z-fora-de-mercado-integracao-contabil-escrituracao` grava (depende de `integracao_contabil_service.consolidar/finalizar`, que não está na base).
 - Se o CAGED com `busca(filtro:)` ignora o filtro (linha 281).
 - Se `implantacao-migrar-formulas-dos-eventos` compila (linha 83).
+
+- **Nível, classe/referência e telefone numa extração por remuneração:** campos `funcionario.nivelSalarial` e `funcionario.classeReferencia` na própria busca; telefone por `pessoaFisica.buscaTelefone` (visto em `2026-12-11-itaguai-eventos-horizontal-nivel-referencia`; lição `2026-12-11-nivel-classe-referencia-telefone-na-remuneracao`).

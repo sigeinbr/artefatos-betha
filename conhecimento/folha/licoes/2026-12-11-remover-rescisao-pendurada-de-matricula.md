@@ -1,0 +1,17 @@
+---
+data: '2026-12-11'
+sistema: folha
+status: nao_validada
+origem: 2026-12-11-itaguai-remover-rescisao-indevida
+tags: [rescisao, reintegracao, service-layer, delete, script-padrao]
+---
+
+# Matrícula reintegrada com rescisão pendurada: script padrão para excluir a rescisão
+
+**Sintoma (ticket Movidesk 71228, Betha CI-99860):** a matrícula voltou a "Trabalhando" depois da reintegração, mas segue com data de saída e o cálculo acusa folha de rescisão que não aparece. Na lista de matrículas a data de saída fica preenchida.
+
+**Causa:** o registro de rescisão continua ligado à matrícula (`rescisao.id` no `GET https://pessoal.betha.cloud/service-layer/v1/api/matricula/<id>`; o `content` da tela não traz).
+
+**Correção:** excluir a rescisão: `DELETE .../v1/api/rescisao` com `[{"idIntegracao":"<id>","idGerado":<id>,"conteudo":{"id":<id>}}]` e `Variavel.TOKEN_FOLHA`. Só se a situação for TRABALHANDO; se for DEMITIDO, a rescisão pode ser legítima e a situação precisa ser ajustada antes. Informar também os afastamentos de demissão da matrícula. **Trava:** nunca excluir se houver folha de rescisão calculada: `Dados.folha.v1.remuneracoes.busca(campos: "id", criterio: "matricula.id = ${m.id} and tipoProcessamento = 'RESCISAO' and subTipoProcessamento = 'INTEGRAL'")` com algum resultado (regra do técnico).
+
+**Script pronto:** `demandas/2026-12-11-itaguai-remover-rescisao-indevida/script.groovy` (e `script-simulacao.groovy`, só leitura). Reuse em vez de fazer outro. A simulação foi validada em Itaguaí; a **exclusão real e o endpoint `/rescisao` ainda não foram executados** (por isso `nao_validada`).

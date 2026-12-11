@@ -81,27 +81,33 @@ percorrer(numeros) { numero ->
     imprimir "DELETE rescisao $rescisaoId - payload: $corpo"
     resposta = Http.servico(urlBase + "rescisao").chaveIntegracao(token).DELETE(corpo, Http.JSON)
     resposta.imprimir()
-    // O Service Layer responde 200 mesmo quando falha: o que vale e a situacao do lote (EXECUTADO, EXECUTANDO ou ERRO) e de cada item do retorno
+    // O Service Layer responde 200 e o DELETE e um LOTE: nao executa em tempo real. Aguarda e consulta o lote ate chegar em
+    // EXECUTADO ou ERRO. Qualquer outro status (EXECUTANDO, aguardando...) conta como em andamento.
     lote = resposta.json()
     loteId = lote?.id
+    se (loteId == nulo) {
+      registrar(numero, m.id, m.situacao, rescisaoId, rescisaoData, textoAfast, 'ERRO', "Sem lote na resposta: ${resposta.conteudo()}")
+      continuar()
+    }
+    situacaoLote = lote.situacao
     tentativas = 0
-    while (lote != nulo && lote.situacao == "EXECUTANDO" && tentativas < 20) {
-      sleep(3000)
+    while (tentativas < 20 && situacaoLote != "EXECUTADO" && situacaoLote != "ERRO") {
+      sleep(5000)
       tentativas = tentativas + 1
       r = Http.servico(urlBase + "pessoa/lotes/${loteId}").chaveIntegracao(token).GET()
       se (r.sucesso()) {
         lote = r.json()
+        situacaoLote = lote?.situacao
       }
     }
-    situacaoLote = lote?.situacao
     item = lote?.retorno ? lote.retorno[0] : nulo
-    se (situacaoLote == "EXECUTANDO") {
-      registrar(numero, m.id, m.situacao, rescisaoId, rescisaoData, textoAfast, 'PROCESSANDO', "Lote $loteId ainda executando; confira depois")
+    se (situacaoLote == "EXECUTADO" && (item == nulo || item.situacao == "EXECUTADO")) {
+      registrar(numero, m.id, m.situacao, rescisaoId, rescisaoData, textoAfast, 'EXCLUIDA', "Rescisao excluida (lote $loteId)")
     } senao {
-      se (situacaoLote == "EXECUTADO" && (item == nulo || item.situacao == "EXECUTADO")) {
-        registrar(numero, m.id, m.situacao, rescisaoId, rescisaoData, textoAfast, 'EXCLUIDA', "Rescisao excluida (lote $loteId)")
-      } senao {
+      se (situacaoLote == "EXECUTADO" || situacaoLote == "ERRO") {
         registrar(numero, m.id, m.situacao, rescisaoId, rescisaoData, textoAfast, 'ERRO', item?.mensagem ?: "Lote $loteId com situacao $situacaoLote")
+      } senao {
+        registrar(numero, m.id, m.situacao, rescisaoId, rescisaoData, textoAfast, 'PROCESSANDO', "Lote $loteId ainda em $situacaoLote apos aguardar; confira depois")
       }
     }
   }

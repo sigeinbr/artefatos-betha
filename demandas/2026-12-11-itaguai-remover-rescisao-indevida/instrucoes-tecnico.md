@@ -7,7 +7,7 @@ Para cada matrícula informada, na entidade em que roda:
 1. Busca a matrícula (`Dados.pessoal.v2.matriculas`, filtro `codigoMatricula.numero = 'N'`) e lê `situacao` e `rescisao(id, data)`. É o mesmo dado do `GET .../matricula/{id}`.
 2. Busca os afastamentos da matrícula e **informa** (não exclui) os de demissão.
 3. **Trava de segurança:** se existir folha de rescisão calculada (`Dados.folha.v1.remuneracoes` com `tipoProcessamento = 'RESCISAO'` e `subTipoProcessamento = 'INTEGRAL'` para a matrícula), **não exclui** e avisa "Nao pode excluir a rescisao enquanto houver folha de rescisao calculada". Nesse caso, exclua antes a folha calculada.
-4. Se a situação for **TRABALHANDO**, sem folha de rescisão calculada, e houver rescisão: com `p_confirmar = SIM`, faz `DELETE https://pessoal.betha.cloud/service-layer/v1/api/rescisao` com `[{"idIntegracao":"<id>","idGerado":<id>,"conteudo":{"id":<id>}}]` (token `Variavel.TOKEN_FOLHA`) e espera o lote terminar. O Service Layer responde 200 mesmo quando falha: o script decide pela `situacao` do lote e do item do `retorno` (`EXECUTADO` = `EXCLUIDA`, `EXECUTANDO` = `PROCESSANDO`, qualquer outra = `ERRO` com a mensagem).
+4. Se a situação for **TRABALHANDO**, sem folha de rescisão calculada, e houver rescisão: com `p_confirmar = SIM`, faz `DELETE https://pessoal.betha.cloud/service-layer/v1/api/rescisao` com `[{"idIntegracao":"<id>","idGerado":<id>,"conteudo":{"id":<id>}}]` (token `Variavel.TOKEN_FOLHA`) e espera o lote terminar. O DELETE é um **lote** e o Service Layer responde 200 mesmo quando falha: o script espera 5 s e consulta o lote até 20 vezes, até a `situacao` ser `EXECUTADO` (e o item do `retorno` também) = `EXCLUIDA`, ou `ERRO` = `ERRO` com a mensagem. Qualquer outro status (`EXECUTANDO`, aguardando...) conta como em andamento e, se passar de ~100 s, o resultado é `PROCESSANDO`.
 5. Situação diferente de TRABALHANDO: **não exclui** e avisa (a situação precisa ser ajustada antes; o script não altera a situação).
 6. Gera `retorno_rescisao.csv` (matrícula, id, situação, id e data da rescisão, afastamentos de demissão, resultado, mensagem). Resultados: `SIMULACAO`, `EXCLUIDA`, `NAO_EXCLUIDA`, `SEM_RESCISAO`, `NAO_ENCONTRADA`, `PROCESSANDO`, `ERRO`.
 
@@ -30,7 +30,7 @@ Situação TRABALHANDO, rescisão 7594724 de 01/02/2022, nenhum afastamento de d
 
 ## Pontos a conferir (não testados)
 - O recurso `/rescisao` do Service Layer para o DELETE vem do padrão dos exemplos e do corpo informado pelo técnico; a exclusão real **não foi executada** pelo agente.
-- A espera do lote usa `.../pessoa/lotes/{id}` (o endpoint de lote é único nos exemplos). A resposta do DELETE já traz `situacao` e `retorno`; o GET do lote só roda se vier `EXECUTANDO`. Se terminar como `PROCESSANDO`, confira na tela depois.
+- A espera do lote usa `.../pessoa/lotes/{id}` (o endpoint de lote é único nos exemplos). A resposta do DELETE é só o lote recém-criado (em geral ainda `EXECUTANDO` ou aguardando); o resultado vem do GET do lote. Se terminar como `PROCESSANDO`, confira na tela depois.
 
 ## Como desfazer
 Não há desfazer automático: a exclusão apaga o registro de rescisão. Se precisar, cadastre a rescisão de novo pelo sistema. Antes de executar, guarde o `retorno_rescisao.csv` da simulação (tem o id e a data da rescisão).

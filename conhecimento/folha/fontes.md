@@ -90,6 +90,10 @@ fonteMatriculas.busca(criterio: filtroMatriculas, campos: camposMatriculas,
 | `funcionario.unidadePagamento`, `quantidadeHorasMes` | unidade de pagamento (ler a descrição com `.$unidadePagamento`) e horas/mês | `contracheque-rj` (linhas 147–153) |
 | `aposentado.previdencias.tipo`, `pensionista.previdencias.tipo`, `aposentado(tipoDeBeneficio, situacaoBeneficio)`, `pensionista(dataObito, duracaoBeneficio)` | previdência e benefício de inativos | `listagem-de-encargos-da-previdencia-municipal-detalhada-rj` (catálogo) |
 
+### Pensionista: benefício, instituidor, responsável e cota
+
+**Confirmado** em `2026-12-10-itaprev-listagem-pensionistas-dinamica` (execução "Concluído" no ITAPREVI): `pessoal.v2.historicoMatricula.buscaHistoricoMatricula` com `pensionista(numeroBeneficio, tipoDeBeneficio, situacaoBeneficio, duracaoBeneficio, motivoInicioBeneficio, dependenciaInstituidor, dataObito, dataCessacaoBeneficio, matriculaOrigemId, nomeMatriculaOrigem, cpfMatriculaOrigem, matriculaEmpresaOrigem, entidadeOrigemDescricao, camposAdicionais(padrao(cota_rateio)), responsavel(id, nome, cpf, dataNascimento, sexo, endereco(...), telefone(numero), email(endereco)))`. O instituidor é a matrícula `pensionista.matriculaOrigemId` (não o `origem.id`). Detalhes e o que não existe no sistema: `licoes/2026-12-10-pensionista-instituidor-responsavel-e-cota.md`.
+
 ### Organograma
 
 - A matrícula traz `organograma(id, numero, descricao, nivel)`. `numero` é a máscara sem separadores.

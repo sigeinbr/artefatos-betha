@@ -10,6 +10,7 @@ O `<id>` da URL é o base64 de `database:N,entity:M`.
 | CAMARA MUNICIPAL DE PORTO REAL (cliente, **não usar para criar nada**) | `database:296,entity:555` | `ZGF0YWJhc2U6Mjk2LGVudGl0eTo1NTU=` |
 | PREFEITURA MUNICIPAL DE PORTO REAL (cliente) | `database:296,entity:2904` | `ZGF0YWJhc2U6Mjk2LGVudGl0eToyOTA0` |
 | PREFEITURA MUNICIPAL DE PIRAI (cliente) | `database:6812,entity:7183` | `ZGF0YWJhc2U6NjgxMixlbnRpdHk6NzE4Mw==` |
+| ITAPREVI - INSTITUTO DE PREVIDENCIA DE ITAGUAI (cliente, "ITAPREVI" com I no fim) | só pelo seletor "Executar no contexto de outra entidade" | — |
 | PREFEITURA MUNICIPAL DE ENGENHEIRO PAULO FRONTIN (cliente, "PM Frontin", sigla PMEPF) | só pelo seletor "Executar no contexto de outra entidade" | — |
 
 Para conferir em qual entidade você está, olhe o primeiro botão do topo (abaixo da barra preta): ele mostra o nome da entidade. Se não for "CUSTOM INFORMATICA LTDA", pare.

@@ -28,7 +28,7 @@ Situação TRABALHANDO, rescisão 7594724 de 01/02/2022, nenhum afastamento de d
 3. Repita com `p_confirmar = SIM`.
 4. Confira no Folha: a data de saída some da matrícula e o cálculo deixa de acusar folha de rescisão.
 
-## Pontos a conferir (não testados)
+## Pontos a conferir (confirmados na execução real de 2026-12-11)
 - O recurso `/rescisao` do Service Layer para o DELETE vem do padrão dos exemplos e do corpo informado pelo técnico; a exclusão real **não foi executada** pelo agente.
 - A espera do lote usa `.../pessoa/lotes/{id}` (o endpoint de lote é único nos exemplos). A resposta do DELETE é só o lote recém-criado (em geral ainda `EXECUTANDO` ou aguardando); o resultado vem do GET do lote. Se terminar como `PROCESSANDO`, confira na tela depois.
 

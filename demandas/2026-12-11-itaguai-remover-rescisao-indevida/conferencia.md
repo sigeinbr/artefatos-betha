@@ -19,7 +19,7 @@ O script grava dados (DELETE no Service Layer). A conferência foi feita **só n
 | 4 | Só excluir se TRABALHANDO | `m.situacao != 'TRABALHANDO'` gera `NAO_EXCLUIDA` | sim (código; caso de simulação só com TRABALHANDO) |
 | 5 | Informar afastamento de demissão | coluna "Afastamentos de demissão" e aviso no log | sim (nenhum encontrado na matrícula testada) |
 | 6 | Nunca excluir se houver folha de rescisão calculada (`remuneracoes`, RESCISAO + INTEGRAL, da matrícula) | bloco `folhaRescisao` antes do DELETE: resultado `NAO_EXCLUIDA` com a mensagem | sim (a busca executou "Concluído" em Itaguaí; o caso com folha calculada não foi visto) |
-| 7 | Excluir com o corpo `[{idIntegracao, idGerado, conteudo:{id}}]` | `Http...DELETE(corpo, Http.JSON)` com `Variavel.TOKEN_FOLHA` | **não executado** |
+| 7 | Excluir com o corpo `[{idIntegracao, idGerado, conteudo:{id}}]` | `Http...DELETE(corpo, Http.JSON)` com `Variavel.TOKEN_FOLHA` | sim (executado pelo técnico em 2026-12-11, deu certo) |
 | 8 | Reutilizável | parâmetros por matrícula; `p_confirmar` NAO por padrão | sim |
 
 ## Simulação em Itaguaí

@@ -81,34 +81,27 @@ percorrer(numeros) { numero ->
     imprimir "DELETE rescisao $rescisaoId - payload: $corpo"
     resposta = Http.servico(urlBase + "rescisao").chaveIntegracao(token).DELETE(corpo, Http.JSON)
     resposta.imprimir()
-    se (!resposta.sucesso()) {
-      registrar(numero, m.id, m.situacao, rescisaoId, rescisaoData, textoAfast, 'ERRO', resposta.conteudo())
-      continuar()
-    }
-
-    loteId = resposta.json()?.id
-    lote = nulo
+    // O Service Layer responde 200 mesmo quando falha: o que vale e a situacao do lote (EXECUTADO, EXECUTANDO ou ERRO) e de cada item do retorno
+    lote = resposta.json()
+    loteId = lote?.id
     tentativas = 0
-    terminou = false
-    while (tentativas < 20 && !terminou) {
+    while (lote != nulo && lote.situacao == "EXECUTANDO" && tentativas < 20) {
       sleep(3000)
       tentativas = tentativas + 1
       r = Http.servico(urlBase + "pessoa/lotes/${loteId}").chaveIntegracao(token).GET()
       se (r.sucesso()) {
         lote = r.json()
-        se (lote.situacao != "EXECUTANDO") {
-          terminou = true
-        }
       }
     }
+    situacaoLote = lote?.situacao
     item = lote?.retorno ? lote.retorno[0] : nulo
-    se (lote == nulo || lote.situacao == "EXECUTANDO") {
+    se (situacaoLote == "EXECUTANDO") {
       registrar(numero, m.id, m.situacao, rescisaoId, rescisaoData, textoAfast, 'PROCESSANDO', "Lote $loteId ainda executando; confira depois")
     } senao {
-      se (item?.situacao == "ERRO") {
-        registrar(numero, m.id, m.situacao, rescisaoId, rescisaoData, textoAfast, 'ERRO', item.mensagem)
-      } senao {
+      se (situacaoLote == "EXECUTADO" && (item == nulo || item.situacao == "EXECUTADO")) {
         registrar(numero, m.id, m.situacao, rescisaoId, rescisaoData, textoAfast, 'EXCLUIDA', "Rescisao excluida (lote $loteId)")
+      } senao {
+        registrar(numero, m.id, m.situacao, rescisaoId, rescisaoData, textoAfast, 'ERRO', item?.mensagem ?: "Lote $loteId com situacao $situacaoLote")
       }
     }
   }

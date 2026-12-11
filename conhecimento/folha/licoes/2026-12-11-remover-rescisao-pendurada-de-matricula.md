@@ -14,4 +14,6 @@ tags: [rescisao, reintegracao, service-layer, delete, script-padrao]
 
 **Correção:** excluir a rescisão: `DELETE .../v1/api/rescisao` com `[{"idIntegracao":"<id>","idGerado":<id>,"conteudo":{"id":<id>}}]` e `Variavel.TOKEN_FOLHA`. Só se a situação for TRABALHANDO; se for DEMITIDO, a rescisão pode ser legítima e a situação precisa ser ajustada antes. Informar também os afastamentos de demissão da matrícula. **Trava:** nunca excluir se houver folha de rescisão calculada: `Dados.folha.v1.remuneracoes.busca(campos: "id", criterio: "matricula.id = ${m.id} and tipoProcessamento = 'RESCISAO' and subTipoProcessamento = 'INTEGRAL'")` com algum resultado (regra do técnico).
 
+**Resposta do DELETE (técnico):** vem sempre HTTP 200, então `resposta.sucesso()` não serve. O corpo é o lote: `{id, operacao: "REMOVER", situacao, retorno: [{idIntegracao, idGerado, situacao, mensagem}]}`; `situacao` é `EXECUTADO`, `EXECUTANDO` ou `ERRO` (no lote e em cada item). Decida por isso.
+
 **Script pronto:** `demandas/2026-12-11-itaguai-remover-rescisao-indevida/script.groovy` (e `script-simulacao.groovy`, só leitura). Reuse em vez de fazer outro. A simulação foi validada em Itaguaí; a **exclusão real e o endpoint `/rescisao` ainda não foram executados** (por isso `nao_validada`).

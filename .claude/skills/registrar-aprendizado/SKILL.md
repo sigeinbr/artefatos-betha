@@ -76,7 +76,8 @@ Corpo do PR:
 ```
 
 - Se já existir PR para o branch (`gh pr view demanda/<slug> --json url`), só faça o push: o PR se atualiza sozinho.
-- Se o `gh` falhar (sem rede, sem login), não insista: mostre o link `https://github.com/sigeinbr/artefatos-betha/compare/main...demanda/<slug>` para o técnico abrir o PR.
-- **Nunca faça merge do PR** nem ligue auto-merge: a revisão é de outro técnico.
+- Confira que o PR ficou aberto: `gh pr view demanda/<slug> --json url,state` deve mostrar `OPEN`. Push sem PR não conta como entregue.
+- Se o `gh` falhar (sem rede, sem login), não insista: mostre o link `https://github.com/sigeinbr/artefatos-betha/compare/main...demanda/<slug>` e diga ao técnico que o PR ainda não existe e que ele precisa abri-lo por esse link.
+- **Nunca faça merge do PR** nem ligue auto-merge.
 
-Mostre ao técnico o link do PR e diga: "Peça a revisão de outro técnico. Quando o artefato for renomeado e flexibilizado, rode `extrair-base` para ele virar exemplo."
+Mostre ao técnico o link do PR e diga: "PR aberto: <link>. Ele precisa ser revisado antes de entrar no main. Quando o artefato for renomeado e flexibilizado, rode `extrair-base` para ele virar exemplo."

@@ -1,6 +1,6 @@
 // [AGENTE] Fonte - Auto de infração e intimação
 // Baseada no "Script do auto de infração" (Betha, 471476), SEM a geração/armazenamento de numeração (numeracao.gerar/armazenar gravam).
-// Relato = descrição do auto (aba DESCRIÇÃO). Exigências = penalidade das infrações do auto. Dispositivo legal = legislação das infrações.
+// Relato = descrição do auto (aba DESCRIÇÃO). Exigências = penalidade das infrações do auto. Dispositivo legal = nome (descrição) das infrações do auto.
 
 identificadorEmissao = parametros.identificadorEmissao?.valor;
 se (identificadorEmissao == nulo || identificadorEmissao == "") {
@@ -115,6 +115,10 @@ se (auto.dataLimiteRecurso != nulo && Datas.formatar(auto.dataLimiteRecurso, 'yy
   dataLimite = auto.dataLimiteRecurso;
 }
 
+// Auto sem descrição vem com o texto padrão do sistema: trata como vazio
+relato = txt(auto.descricao);
+se (relato.toLowerCase() == "descrição da auto de infração" || relato.toLowerCase() == "descrição do auto de infração") { relato = ""; }
+
 linha = [
   numeroAuto: numeroAuto,
   nomeContribuinte: txt(auto.contribuinte.nome),
@@ -127,10 +131,10 @@ linha = [
   local: local,
   dataHoraAuto: auto.dhAuto,
   dataLimiteRecurso: dataLimite,
-  relato: txt(auto.descricao),
+  relato: relato,
   infracoes: juntar(descricoes, "\n"),
   exigencias: juntar(penalidades, "\n"),
-  dispositivoLegal: juntar(legislacoes, "\n"),
+  dispositivoLegal: juntar(descricoes, "\n"),
   valorTotal: valorTotal,
   autuantes: juntar(fiscais, " / "),
   processoAdministrativo: txt(auto.processoAdministrativo)

@@ -41,11 +41,13 @@ Consulta independente: `[AGENTE] Conferência - gestao-fiscal` (script 9393872),
 ## Execuções
 
 - Fonte `[AGENTE] Fonte - Auto de infração` versão 1: https://scripts.plataforma.betha.cloud/#/entidades/ZGF0YWJhc2U6NyxlbnRpdHk6MTU=/sistemas/125/script/9393862 , Concluído (2,2 s)
+- Ajuste 2: fonte republicada; relatório executado de novo → Concluído (3,0 s), OCORRÊNCIA em branco e Dispositivo Legal com o nome da infração.
 - Relatório `[AGENTE] Auto de infração` versão 3 (ajuste 1), Concluído (2,5 s); versão 2: https://relatorios.plataforma.betha.cloud/#/entidades/ZGF0YWJhc2U6NyxlbnRpdHk6MTU=/sistemas/125/relatorio/3193381 , Concluído (1,9 s), PDF de 1 página
 - Conferência `[AGENTE] Conferência - gestao-fiscal` versão 1: https://scripts.plataforma.betha.cloud/#/entidades/ZGF0YWJhc2U6NyxlbnRpdHk6MTU=/sistemas/125/script/9393872 , Concluído com a mensagem da conferência
 
 ## Observações para o técnico
 
+- **Ajuste 2:** Dispositivo Legal = nome da infração (`infracao.descricao`), não mais a legislação. O texto "Descrição da Auto de Infração" é o padrão que o sistema grava quando o fiscal não escreve nada; a fonte o trata como vazio.
 - **Ajuste 1:** o auto impresso com esse identificador é o FISS-5/2026, e nele a descrição gravada é "Descrição da Auto de Infração" (29 caracteres, conferido pela consulta). O print enviado com a descrição vazia é do FISS-4. Auto sem descrição → o quadro OCORRÊNCIA sai em branco.
 
 - **O identificador informado não é do auto nº 10.** A emissão `6ab3d48f…` aponta para o auto FISS-5/2026 (criado em 23/09/2026); o relatório imprimiu esse auto, com Relato, Exigências e Dispositivo legal preenchidos. Para ver o FISS-10, adicione o termo pela aba TERMOS do auto 10 (isso gera um identificador novo) ou passe o identificador dessa emissão. O FISS-10 está com a **Descrição vazia**, então o Relato dele sai em branco até a descrição ser preenchida.

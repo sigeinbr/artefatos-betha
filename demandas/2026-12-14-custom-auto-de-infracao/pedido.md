@@ -25,9 +25,9 @@ tecnico: gabriel.maia
 | 3 | Cabeçalho do PDF | layout | brasão + nome da entidade + "Fiscalização Tributária / Serviço de Fiscalização" + "Auto de infração e intimação Nº: SIGLA-código/ano" |
 | 4 | IDENTIFICAÇÃO | layout | nome/razão social, CNPJ/CPF, endereço, bairro, atividade (CNAE/serviço do contribuinte), telefone; Contato e Cargo em branco para preencher |
 | 5 | ~~OCORRÊNCIA: local, data e hora~~ | — | retirado no ajuste de 2026-12-14 (pedido do técnico) |
-| 6 | **OCORRÊNCIA = só a Descrição do auto** | coluna | `relato` = `autoInfracao.descricao`, ocupando o quadro inteiro, sem rótulos nem linhas; auto sem descrição → quadro em branco |
+| 6 | **OCORRÊNCIA = só a Descrição do auto** | coluna | `relato` = `autoInfracao.descricao`, ocupando o quadro inteiro, sem rótulos nem linhas; auto sem descrição → quadro em branco; o texto padrão "Descrição da Auto de Infração" é tratado como vazio |
 | 7 | **AUTUAÇÃO: exigências = Penalidade** | coluna | `exigencias` = `infracao.penalidade` das infrações do auto (uma por linha); sem sublinhado, fonte 9 |
-| 8 | Dispositivo legal | coluna | `dispositivoLegal` = `infracao.legislacao`; sem sublinhado, fonte 9 |
+| 8 | Dispositivo legal = nome da infração | coluna | `dispositivoLegal` = `infracao.descricao` (o nome mostrado na aba INFRAÇÕES do auto); sem sublinhado, fonte 9 |
 | 9 | OBS. prazo de recurso | coluna | data limite de recurso do auto quando existe; sem ela, lacunas para preencher |
 | 10 | Autuante, data e ciência | coluna | autoridades fiscais do auto + data do auto; bloco "Declaro estar ciente" em branco |
 
@@ -38,3 +38,4 @@ tecnico: gabriel.maia
 - (do agente) Contato e Cargo do autuado não existem no Gestão Fiscal: ficam em branco.
 - (do agente) Rodapé com endereço/telefone da prefeitura não foi reproduzido: as fontes do Gestão Fiscal não trazem o endereço da entidade.
 - (técnico, 2026-12-14, ajuste 1) "esse campo aqui ta errado, deixe-o completamente preenchido com o que tiver na descrição do auto [...] também tire os sublinhados e diminua um pouco a fonte na parte indicada no autuação" → quadro OCORRÊNCIA só com a descrição do auto (sem Local/Data/Hora/Relato, infrações e processo); exigências e dispositivo legal sem sublinhado e em fonte 9.
+- (técnico, 2026-12-14, ajuste 2) "no dispositivo legal deve trazer o nome da infração [...] e na ocorrência caso não tenha nada na descrição não traga esse texto padrão" → dispositivo legal passa a ser a descrição (nome) da infração; descrição igual ao texto padrão do sistema vira vazio.

@@ -86,6 +86,7 @@ Contagem com um script Python (`python -I`) que tira comentários e soma o acess
 ### Econômicos (`economicos`, `economico`)
 
 - Filtros vistos: `id = X`, `codigo = N`, `contribuinte.id = X`, `contribuinte.id = X and principal = 'SIM'` (`tributos-baixa-do-simples-nacional`, linha 206). Campos: `codigo`, `idEconomico`, `nome`, `descricao`, `situacao`, `tipoMovimentacao`, `dhMovimentacao`, `nroProcesso`, `atividade(codigoCnae, descricao)`, `contribuinte(nome, cpfCnpj)` (`fontes-observadas.md`).
+- Endereço do estabelecimento na própria linha do `economicos`: `enderecoFormatado`, `logradouro(...)`, `numero`, `complemento`, `bairro`, `cep`, `municipio(nome, uf, codigoIBGE)` (visto em 2026-12-14-porto-real-empresas-sem-nfse-municipio; lição `licoes/2026-12-14-municipio-do-economico.md`).
 - Atividades: `economicos.atividades.busca(criterio: "idEconomico in (...)")` (5 exemplos; `tributos-extrato-do-contribuinte`, linha 336) e `economico.atividades` na certidão (`tributos-certidao-negativa-de-debitos`, linha 169); `principal`, `atividade(codigoCnae, descricao)`, `servico(itemLista, descricao)`.
 - Campos adicionais por data: `economico.camposAdicionais.busca(criterio: "dtBase <= ...", parametros: [idEconomico: id, ano: ano], ordenacao: "dtBase desc")` (`componente-utilitarios-v2`, linha 52; `tributos-grafica-economicos`, linha 23).
 - Baixados por data de abertura: `Dados.arrecadacao.v1.economicosMovimentacoes` (`tributos-relacao-de-economicos-baixados-por-data-de-abertura`, linha 7).

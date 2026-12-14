@@ -186,6 +186,16 @@ Contagem com um script Python (`python -I`) que tira comentários e soma o acess
 
 - Só nos 31 scripts de integração. Padrão: `configIntegracoes.busca(primeiro: true)` dá `disponivel` e `autorizacao`; `controleIntegracoes` guarda a data da última integração por serviço (`dhUltimaIntegracao`); os temas `*Cw` (`imoveisCw`, `debitosCw`, `dividasCw`, `receitasCw`...) devolvem os registros alterados desde então. O lote é enviado por `POST` ao serviço do Cidadão Web e o controle é atualizado com `controleIntegracoes.atualiza(conteudo: ...)` (`tributos-14-cw-imoveis`, linhas 1–60). Todos gravam.
 
+### Gestão Fiscal / Fiscalização do ISS (`Dados.gestaoFiscal.v1`, sistema 125 no Studio)
+Usados com sucesso (execução "Concluído") em `demandas/2026-12-14-custom-auto-de-infracao`:
+- `autoDeInfracao.emitir.busca(parametros: ["id": identificadorEmissao], primeiro: true)` → `AutoDocumento`: `id`, `ano`, `idAuto`, `idAcaoFiscal`, `texto`, `protocoloExecucao`. É o que liga o termo emitido pela tela ao auto.
+- `autoInfracao.busca(criterio: "id = <idAuto>")` → `Auto`: `sigla`, `codigo`, `ano` (número "FISS-10/2026" = sigla-codigo/ano), `descricao` (aba DESCRIÇÃO, até 4000), `dhAuto`, `dataLimiteRecurso` (1800-01-01 = vazio), `processoAdministrativo`, `contribuinte(id, codigo, nome, cpfCnpj, inscricaoMunicipal, telefone)`, `acaoFiscal`, `notificacaoFiscal`, `situacao`. Filtra também por `codigo = N`.
+- `autoInfracao.infracoes.busca(parametros: [idAuto: id])` → `AutoInfracao`: `valor`, `quantidade`, `percentual`, `agravante`, `atenuante`, `valorDesconto`, `valorTotal`, `valorTotalComDesconto`, `infracao(descricao, detalhamento, penalidade, legislacao, valorMonetario, percentual)`. `infracao.penalidade` é o campo "Penalidade" de "Cadastros de procedimento fiscal".
+- `autoInfracao.autoridadesFiscais.busca(parametros: [idAuto: id])` → `fiscal(nome, matricula, usuario, ...)`.
+- `pessoa.enderecos.busca(parametros: [idPessoa: id], criterio: "principal = 'SIM'")` → `logradouro(nome, tipoLogradouroAbreviatura)`, `numero`, `complemento`, `bairro.nome`, `municipio(nome, uf)`, `cep`.
+- `pessoa.servicos.busca(parametros: [idPessoa: id])` → `cnae(codigo, descricao)`, `servico(codigo, descricao)`, `ordem`.
+- **Gravam (não usar em fonte):** `numeracao.gerar` e `numeracao.armazenar` (numeração do documento do termo), além de `*.cria`, `*.criar`, `*.inserir`, `numerobaixa.usar`.
+
 ### Entidade e contexto
 
 - Entidade: `Dados.suite.licenciamento.v1.entidades.busca(criterio: "id = $contextoExecucao.idEntidade", campos: "id, endereco, bairro, cnpj, cep, numero, telefone, email, site, municipio(nome, estado(nome))")` (`tributos-listagem-de-imoveis`, linha 65). Em scripts, `entidade.nome`/`entidade.codigo` também aparecem.

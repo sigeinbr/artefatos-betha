@@ -226,6 +226,8 @@ resposta = Http.servico("https://tributos.betha.cloud/service-layer-tributos/api
               .PATCH(lote, Http.JSON)
 ```
 
+**Pedidos de Service Layer do técnico gabriel.maia vão para um script só por sistema**: `[AGENTE] Mordomo de API do Maia` (Tributos: script 9393997). A cada pedido novo, publique o rascunho que houver nele e grave a nova versão do código ali mesmo. Não execute: o técnico valida. PATCH/PUT levam só o `idGerado` e o campo pedido. Documentação dos recursos: `conhecimento/tributos/licoes/2026-12-14-service-layer-manutencoes-calculos.md`.
+
 Visto em: `custom-altera-situacao-da-parcela-do-parcelamento` (linhas 1–40). Variações: autenticação por `.chaveIntegracao(Variavel.token)` (16 usos), `Variavel.CHAVE_INTEGRACAO`, ou token digitado no parâmetro `token`/`tokenTributos`/`auth`; `POST` para inserir; recurso da Procuradoria (`.../service-layer-procuradoria/api/...`); `componente-postsl`/`componente-pathsl` (`registrar`) enviam e consultam o lote até `PROCESSADO` com `esperar 5.segundo`. Todos **gravam** e quase todos foram feitos para um ticket de um cliente (ids e filtros fixos).
 
 ### Padrão: extração em planilha (só leitura)

@@ -19,7 +19,7 @@ entidade_contexto: CUSTOM INFORMATICA LTDA (sem contexto de outra entidade)
 | 6 | Exigências e dispositivo legal sem sublinhado, fonte menor (ajuste 1) | textFields sem borda inferior, fonte 9 | sim |
 | 7 | Exigências = Penalidade | `exigencias` ← `autoInfracao.infracoes[].infracao.penalidade` | sim |
 | 8 | Dispositivo legal | `dispositivoLegal` ← `infracao.legislacao` | sim |
-| 9 | OBS. de prazo de recurso | `dataLimiteRecurso` (ou lacunas) | sim |
+| 9 | OBS. de prazo de recurso | texto fixo "20 (vinte) dias úteis" (ajuste 3) | sim |
 | 10 | Autuante, data, ciência | `autuantes` ← `autoInfracao.autoridadesFiscais[].fiscal.nome`; bloco de ciência em branco | sim |
 
 ## Totais
@@ -41,6 +41,7 @@ Consulta independente: `[AGENTE] Conferência - gestao-fiscal` (script 9393872),
 ## Execuções
 
 - Fonte `[AGENTE] Fonte - Auto de infração` versão 1: https://scripts.plataforma.betha.cloud/#/entidades/ZGF0YWJhc2U6NyxlbnRpdHk6MTU=/sistemas/125/script/9393862 , Concluído (2,2 s)
+- Ajuste 3: relatório versão 4 (OBS com 20 dias fixos), Concluído (2,9 s), PDF conferido.
 - Ajuste 2: fonte republicada; relatório executado de novo → Concluído (3,0 s), OCORRÊNCIA em branco e Dispositivo Legal com o nome da infração.
 - Relatório `[AGENTE] Auto de infração` versão 3 (ajuste 1), Concluído (2,5 s); versão 2: https://relatorios.plataforma.betha.cloud/#/entidades/ZGF0YWJhc2U6NyxlbnRpdHk6MTU=/sistemas/125/relatorio/3193381 , Concluído (1,9 s), PDF de 1 página
 - Conferência `[AGENTE] Conferência - gestao-fiscal` versão 1: https://scripts.plataforma.betha.cloud/#/entidades/ZGF0YWJhc2U6NyxlbnRpdHk6MTU=/sistemas/125/script/9393872 , Concluído com a mensagem da conferência

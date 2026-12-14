@@ -15,8 +15,8 @@ entidade_contexto: CUSTOM INFORMATICA LTDA (sem contexto de outra entidade)
 | 2 | Aparecer como modelo na tela de termos | natureza "Auto de infração" + parâmetro `identificadorEmissao` | sim (natureza conferida no detalhe; a tela de termos não foi aberta pelo agente) |
 | 3 | Cabeçalho | `$P{ENTIDADE_BRASAO}`, `$P{ENTIDADE_NOME}`, `numeroAuto` | sim |
 | 4 | Identificação do autuado | `nomeContribuinte`, `cpfCnpj`, `endereco`, `bairro`, `atividade`, `telefone` | sim (Contato/Cargo em branco: não existem no sistema) |
-| 5 | Ocorrência: local, data, hora | `local`, `dataHoraAuto` | sim |
-| 6 | Relato = Descrição do auto | `relato` ← `autoInfracao.descricao` | sim |
+| 5 | Quadro OCORRÊNCIA só com a descrição do auto (ajuste 1) | `relato` ← `autoInfracao.descricao`, sem rótulos | sim |
+| 6 | Exigências e dispositivo legal sem sublinhado, fonte menor (ajuste 1) | textFields sem borda inferior, fonte 9 | sim |
 | 7 | Exigências = Penalidade | `exigencias` ← `autoInfracao.infracoes[].infracao.penalidade` | sim |
 | 8 | Dispositivo legal | `dispositivoLegal` ← `infracao.legislacao` | sim |
 | 9 | OBS. de prazo de recurso | `dataLimiteRecurso` (ou lacunas) | sim |
@@ -41,10 +41,12 @@ Consulta independente: `[AGENTE] Conferência - gestao-fiscal` (script 9393872),
 ## Execuções
 
 - Fonte `[AGENTE] Fonte - Auto de infração` versão 1: https://scripts.plataforma.betha.cloud/#/entidades/ZGF0YWJhc2U6NyxlbnRpdHk6MTU=/sistemas/125/script/9393862 , Concluído (2,2 s)
-- Relatório `[AGENTE] Auto de infração` versão 2: https://relatorios.plataforma.betha.cloud/#/entidades/ZGF0YWJhc2U6NyxlbnRpdHk6MTU=/sistemas/125/relatorio/3193381 , Concluído (1,9 s), PDF de 1 página
+- Relatório `[AGENTE] Auto de infração` versão 3 (ajuste 1), Concluído (2,5 s); versão 2: https://relatorios.plataforma.betha.cloud/#/entidades/ZGF0YWJhc2U6NyxlbnRpdHk6MTU=/sistemas/125/relatorio/3193381 , Concluído (1,9 s), PDF de 1 página
 - Conferência `[AGENTE] Conferência - gestao-fiscal` versão 1: https://scripts.plataforma.betha.cloud/#/entidades/ZGF0YWJhc2U6NyxlbnRpdHk6MTU=/sistemas/125/script/9393872 , Concluído com a mensagem da conferência
 
 ## Observações para o técnico
+
+- **Ajuste 1:** o auto impresso com esse identificador é o FISS-5/2026, e nele a descrição gravada é "Descrição da Auto de Infração" (29 caracteres, conferido pela consulta). O print enviado com a descrição vazia é do FISS-4. Auto sem descrição → o quadro OCORRÊNCIA sai em branco.
 
 - **O identificador informado não é do auto nº 10.** A emissão `6ab3d48f…` aponta para o auto FISS-5/2026 (criado em 23/09/2026); o relatório imprimiu esse auto, com Relato, Exigências e Dispositivo legal preenchidos. Para ver o FISS-10, adicione o termo pela aba TERMOS do auto 10 (isso gera um identificador novo) ou passe o identificador dessa emissão. O FISS-10 está com a **Descrição vazia**, então o Relato dele sai em branco até a descrição ser preenchida.
 - A fonte original da Betha **grava** a numeração do documento (`numeracao.gerar` + `numeracao.armazenar`). A `[AGENTE]` não grava e usa o número do auto. Veja "Decisões" no `pedido.md`.

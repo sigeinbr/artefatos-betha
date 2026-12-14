@@ -5,20 +5,18 @@ idEmissao = parametros.identificadorEmissao?.valor;
 emissoes = gf.autoDeInfracao.emitir.busca(parametros: ["id": idEmissao]);
 qtdEmissoes = 0;
 idsEmissao = "";
+idAuto = nulo;
+textoEmissao = "";
 percorrer (emissoes) {
   qtdEmissoes = qtdEmissoes + 1;
+  idAuto = item.idAuto;
+  textoEmissao = item.texto ?: "";
   idsEmissao = idsEmissao + " [" + item.id + " auto=" + item.idAuto + " ano=" + item.ano + "]";
 }
 
-auto10 = gf.autoInfracao.busca(criterio: "codigo = 10", primeiro: true);
-infr10 = 0; pen10 = 0; leg10 = 0;
-se (auto10 != nulo) {
-  percorrer (gf.autoInfracao.infracoes.busca(parametros: [idAuto: auto10.id])) {
-    infr10 = infr10 + 1;
-    se ((item.infracao?.penalidade ?: "").trim() != "") { pen10 = pen10 + 1; }
-    se ((item.infracao?.legislacao ?: "").trim() != "") { leg10 = leg10 + 1; }
-  }
-}
+a = gf.autoInfracao.busca(criterio: "id = " + idAuto, primeiro: true);
+mostra = { v -> _m = "${v ?: ''}"; retornar "(" + _m.length() + ")'" + (_m.length() > 60 ? _m.substring(0, 60) : _m) + "'" }
 
-suspender("CONFERENCIA emissoes=" + qtdEmissoes + idsEmissao + " | auto10 id=" + auto10?.id + " sigla=" + auto10?.sigla + " codigo=" + auto10?.codigo + " ano=" + auto10?.ano + " descricaoTam=" + (auto10?.descricao ?: "").length() + " infracoes=" + infr10 + " comPenalidade=" + pen10 + " comLegislacao=" + leg10);
+suspender("CONFERENCIA emissoes=" + qtdEmissoes + idsEmissao + " | auto sigla=" + a?.sigla + " codigo=" + a?.codigo + " ano=" + a?.ano + " descricao=" + mostra(a?.descricao) + " motivo=" + mostra(a?.motivoGeracaoAuto) + " identificacao=" + mostra(a?.identificacaoAuto) + " textoEmissao=" + mostra(textoEmissao));
 // 2026-12-14
+ 

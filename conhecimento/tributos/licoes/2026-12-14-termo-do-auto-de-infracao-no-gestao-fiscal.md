@@ -20,6 +20,8 @@ tags: [gestao-fiscal, auto-de-infracao, termo, natureza, identificadorEmissao, c
 - Relato (aba DESCRIÇÃO do auto) = `auto.descricao`.
 - Penalidade (cadastro da infração, "Cadastros de procedimento fiscal") = `autoInfracao.infracoes[].infracao.penalidade`; Legislação = `infracao.legislacao`.
 
+**Preferência do técnico (Custom):** no quadro OCORRÊNCIA vai só a descrição do auto, ocupando o quadro, sem Local/Data/Hora nem rótulo "Relato"; textos longos (penalidade, legislação) sem sublinhado e em fonte 9.
+
 **Identificador de emissão:** cada termo adicionado na tela gera uma emissão nova. Um identificador antigo continua válido e imprime o auto daquela emissão, que pode não ser o auto aberto na tela. Antes de concluir que a fonte trouxe o auto errado, liste a emissão (`emitir.busca` sem `primeiro`) e veja o `idAuto`.
 
 **Não validado:** a exibição do modelo `[AGENTE]` na lista da tela de termos (o agente não opera o Gestão Fiscal).

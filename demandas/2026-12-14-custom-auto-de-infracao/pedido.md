@@ -24,10 +24,10 @@ tecnico: gabriel.maia
 | 2 | Aparecer na tela de termos do auto | natureza + parâmetro | natureza **Auto de infração** (vem na cópia) e parâmetro `identificadorEmissao` (Caracter), que a tela preenche |
 | 3 | Cabeçalho do PDF | layout | brasão + nome da entidade + "Fiscalização Tributária / Serviço de Fiscalização" + "Auto de infração e intimação Nº: SIGLA-código/ano" |
 | 4 | IDENTIFICAÇÃO | layout | nome/razão social, CNPJ/CPF, endereço, bairro, atividade (CNAE/serviço do contribuinte), telefone; Contato e Cargo em branco para preencher |
-| 5 | OCORRÊNCIA: local, data e hora | coluna | local = bairro, município, UF do endereço principal; data/hora = `dhAuto` |
-| 6 | **Relato = Descrição do auto** | coluna | `relato` = `autoInfracao.descricao`; abaixo, a descrição das infrações; processo administrativo se houver |
-| 7 | **AUTUAÇÃO: exigências = Penalidade** | coluna | `exigencias` = `infracao.penalidade` das infrações do auto (uma por linha) |
-| 8 | Dispositivo legal | coluna | `dispositivoLegal` = `infracao.legislacao` |
+| 5 | ~~OCORRÊNCIA: local, data e hora~~ | — | retirado no ajuste de 2026-12-14 (pedido do técnico) |
+| 6 | **OCORRÊNCIA = só a Descrição do auto** | coluna | `relato` = `autoInfracao.descricao`, ocupando o quadro inteiro, sem rótulos nem linhas; auto sem descrição → quadro em branco |
+| 7 | **AUTUAÇÃO: exigências = Penalidade** | coluna | `exigencias` = `infracao.penalidade` das infrações do auto (uma por linha); sem sublinhado, fonte 9 |
+| 8 | Dispositivo legal | coluna | `dispositivoLegal` = `infracao.legislacao`; sem sublinhado, fonte 9 |
 | 9 | OBS. prazo de recurso | coluna | data limite de recurso do auto quando existe; sem ela, lacunas para preencher |
 | 10 | Autuante, data e ciência | coluna | autoridades fiscais do auto + data do auto; bloco "Declaro estar ciente" em branco |
 
@@ -37,3 +37,4 @@ tecnico: gabriel.maia
 - (do agente) Prazos "cumprir no prazo de __ dias úteis" e "__ dias úteis para recurso" não existem como número no cadastro do auto: o primeiro fica em branco (como no PDF, preenchido à mão); o segundo usa a data limite de recurso quando o auto tem.
 - (do agente) Contato e Cargo do autuado não existem no Gestão Fiscal: ficam em branco.
 - (do agente) Rodapé com endereço/telefone da prefeitura não foi reproduzido: as fontes do Gestão Fiscal não trazem o endereço da entidade.
+- (técnico, 2026-12-14, ajuste 1) "esse campo aqui ta errado, deixe-o completamente preenchido com o que tiver na descrição do auto [...] também tire os sublinhados e diminua um pouco a fonte na parte indicada no autuação" → quadro OCORRÊNCIA só com a descrição do auto (sem Local/Data/Hora/Relato, infrações e processo); exigências e dispositivo legal sem sublinhado e em fonte 9.

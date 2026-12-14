@@ -21,7 +21,7 @@ tecnico: gabriel.maia
 |---|---|---|---|
 | 1 | Partir do modelo 2682312 ("Emissão da Notificação Fiscal - Auto de Infração", Betha) | origem | COPIAR → 3193395; natureza **Notificações Fiscais - Auto de Infração** e parâmetro `idNotificacaoFiscal` (Inteiro) vêm da cópia, então o modelo aparece no mesmo lugar da tela |
 | 2 | Layout do PDF | layout | caixas, rótulos e posições do PDF; rodapé com o endereço do PDF nas duas páginas |
-| 3 | PROCESSO | coluna | `processo` = processo administrativo do auto |
+| 3 | PROCESSO | coluna | `processo` = "Nº processo administrativo" do auto (tela Visualizando auto de infração); sem processo, em branco |
 | 4 | Nº | coluna | `numeroNotificacao` = número/ano da notificação |
 | 5 | Empresa/Nome, CNPJ/CPF, Endereço | coluna | contribuinte do auto (sem auto: da ação fiscal ou da guia); endereço principal |
 | 6 | Atividade principal e código | coluna | CNAE (ou serviço) de menor ordem do contribuinte |
@@ -29,7 +29,9 @@ tecnico: gabriel.maia
 | 8 | **Dispositivo legal = nome da infração** | coluna | `dispositivoLegal` = `infracao.descricao` das infrações do auto (sem auto: as da notificação) |
 | 9 | **Técnico / Cargo / Matrícula = fiscal autuante** | coluna | `fiscalNome`, `fiscalMatricula` das autoridades fiscais do auto; Cargo fixo "FISCAL AMBIENTAL" (como no PDF; o cadastro do fiscal não tem cargo) |
 | 10 | Data | coluna | `dataAuto` = data do auto |
-| 11 | Contato/Cargo, Local, Assinatura, Nome/Cargo (recebedor), página 2 | layout | em branco, para preencher à mão |
+| 11 | Contato/Cargo, Local, Assinatura, Nome/Cargo (recebedor), Data/Assinatura do recebimento | layout | em branco, para preencher à mão |
+| 12 | Tudo numa página só (ajuste 1) | layout | o quadro Data/Assinatura e a linha das vias, que estavam na página 2, foram para o fim da página 1 |
+| 13 | Título "Descrição:" no quadro grande (ajuste 1) | layout | rótulo "DESCRIÇÃO:" no canto do quadro, como os outros campos |
 
 ## Decisões sobre ambiguidades
 
@@ -38,3 +40,4 @@ tecnico: gabriel.maia
 - (do agente) Cargo do técnico fica fixo "FISCAL AMBIENTAL", como no PDF.
 - (do agente) Rodapé com o endereço fixo do PDF (Av. Renato Monteiro, nº 2000...).
 - (do agente) O quadro da descrição tem altura fixa (cerca de 20 linhas em fonte 10); texto maior é cortado.
+- (técnico, 2026-12-14, ajuste 1) "o PROCESSO vem daqui [Nº processo administrativo do auto], caso não tenha é em branco mesmo, e aqueles campos de data e assinatura no final, traz pra primeira pagina, melhorar o espaço tudo numa pagina só, e na parte da descrição [...] bota um titulo antes ali 'Descrição:'" → Processo já vinha de `auto.processoAdministrativo` (sem mudança na fonte); Data/Assinatura e vias na página 1 (caixas de Data/Assinatura e Nome/Cargo um pouco mais baixas); rótulo DESCRIÇÃO: no quadro.

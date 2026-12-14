@@ -16,6 +16,7 @@ entidade_contexto: PREFEITURA MUNICIPAL DE PORTO REAL
 | 3 | Descrição do auto no espaço grande do centro | `descricaoAuto` ← `autoInfracao.descricao` | sim |
 | 4 | Dispositivo legal = nome da infração | `dispositivoLegal` ← `autoInfracao.infracoes[].infracao.descricao` | sim |
 | 5 | Técnico e campos à direita = fiscal autuante | `fiscalNome`, `fiscalMatricula` ← `autoInfracao.autoridadesFiscais[].fiscal`; Cargo "FISCAL AMBIENTAL" fixo | sim |
+| 7 | Ajuste 1: Processo do auto, tudo em uma página, título "Descrição:" | `processo` ← `auto.processoAdministrativo` (em branco no auto testado, que não tem processo); PDF com 1 página; rótulo DESCRIÇÃO: | sim |
 | 6 | Demais campos do PDF (processo, nº, empresa, CNPJ, atividade, endereço, data) | `processo`, `numeroNotificacao`, `nomeContribuinte`, `cpfCnpj`, `atividadePrincipal`, `codigoAtividade`, `endereco`, `dataAuto` | sim (atividade sai em branco quando o contribuinte não tem CNAE/serviço, caso da notificação testada) |
 
 ## Totais
@@ -39,7 +40,8 @@ Consulta independente: `[AGENTE] Conferência - notificação ambiental` (script
 ## Execuções
 
 - Fonte `[AGENTE] Fonte - Notificação - Controle e Fiscalização Ambiental` versão 1: https://scripts.plataforma.betha.cloud/#/entidades/ZGF0YWJhc2U6NyxlbnRpdHk6MTU=/sistemas/125/script/9393902 , Concluído (pela execução do relatório)
-- Relatório `[AGENTE] Notificação - Controle e Fiscalização Ambiental` versão 2: https://relatorios.plataforma.betha.cloud/#/entidades/ZGF0YWJhc2U6NyxlbnRpdHk6MTU=/sistemas/125/relatorio/3193395 , Concluído em Porto Real, PDF de 2 páginas
+- Relatório `[AGENTE] Notificação - Controle e Fiscalização Ambiental` versão 3 (ajuste 1): Concluído em Porto Real (2,3 s), PDF de **1 página**
+- Relatório versão 2: https://relatorios.plataforma.betha.cloud/#/entidades/ZGF0YWJhc2U6NyxlbnRpdHk6MTU=/sistemas/125/relatorio/3193395 , Concluído em Porto Real, PDF de 2 páginas
 
 ## Observações para o técnico
 

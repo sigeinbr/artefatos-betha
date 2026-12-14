@@ -1,0 +1,39 @@
+---
+cliente: Custom Informática (interno/teste)
+entidade: CUSTOM INFORMATICA LTDA
+sistema: tributos (Gestão Fiscal Cloud, id 125 no Studio)
+tipo: relatorio
+recebido_em: 2026-12-14
+tecnico: gabriel.maia
+---
+
+# Termo "Auto de infração" no layout do auto de infração e intimação
+
+## Pedido do cliente (texto original)
+
+> No Gestão Fiscal, em Fiscalização > Auto de infração > aba TERMOS > "Adicionando termo do auto de infração", existe o modelo de termo "Auto de infração". Pegue esse modelo e crie um novo relatório na entidade Custom, com layout nos moldes do PDF enviado (Auto de Infração e intimação: cabeçalho, Identificação, Ocorrência com Relato, Autuação, Dispositivo legal, Autuante, ciência).
+> O campo "Relato" vem do campo Descrição do auto de infração (aba DESCRIÇÃO). As exigências da seção AUTUAÇÃO vêm do campo Penalidade do cadastro da infração (tela "Cadastros de procedimento fiscal").
+
+(Veio com três prints: diálogo de termos com o modelo "Auto de infração", aba DESCRIÇÃO do auto e o campo Penalidade do cadastro, e um PDF de auto de infração de outro órgão como modelo de layout. O PDF tem dados de terceiros e não foi copiado para cá.)
+
+## Requisitos
+
+| # | Requisito | Tipo | Observação |
+|---|---|---|---|
+| 1 | Partir do modelo "Auto de infração" da tela de termos | origem | relatório 376404 (Betha, natureza **Auto de infração**), fonte "Script do auto de infração" 471476; copiado por COPIAR, sem editar o original |
+| 2 | Aparecer na tela de termos do auto | natureza + parâmetro | natureza **Auto de infração** (vem na cópia) e parâmetro `identificadorEmissao` (Caracter), que a tela preenche |
+| 3 | Cabeçalho do PDF | layout | brasão + nome da entidade + "Fiscalização Tributária / Serviço de Fiscalização" + "Auto de infração e intimação Nº: SIGLA-código/ano" |
+| 4 | IDENTIFICAÇÃO | layout | nome/razão social, CNPJ/CPF, endereço, bairro, atividade (CNAE/serviço do contribuinte), telefone; Contato e Cargo em branco para preencher |
+| 5 | OCORRÊNCIA: local, data e hora | coluna | local = bairro, município, UF do endereço principal; data/hora = `dhAuto` |
+| 6 | **Relato = Descrição do auto** | coluna | `relato` = `autoInfracao.descricao`; abaixo, a descrição das infrações; processo administrativo se houver |
+| 7 | **AUTUAÇÃO: exigências = Penalidade** | coluna | `exigencias` = `infracao.penalidade` das infrações do auto (uma por linha) |
+| 8 | Dispositivo legal | coluna | `dispositivoLegal` = `infracao.legislacao` |
+| 9 | OBS. prazo de recurso | coluna | data limite de recurso do auto quando existe; sem ela, lacunas para preencher |
+| 10 | Autuante, data e ciência | coluna | autoridades fiscais do auto + data do auto; bloco "Declaro estar ciente" em branco |
+
+## Decisões sobre ambiguidades
+
+- (do agente) A fonte original grava: chama `numeracao.gerar` e `numeracao.armazenar` (registra o número do documento do termo). A fonte `[AGENTE]` não faz isso e usa o número do próprio auto (sigla-código/ano). Se o técnico quiser o número de documento do termo, a parte de numeração precisa voltar, e aí a fonte passa a gravar (não é executada pelo agente).
+- (do agente) Prazos "cumprir no prazo de __ dias úteis" e "__ dias úteis para recurso" não existem como número no cadastro do auto: o primeiro fica em branco (como no PDF, preenchido à mão); o segundo usa a data limite de recurso quando o auto tem.
+- (do agente) Contato e Cargo do autuado não existem no Gestão Fiscal: ficam em branco.
+- (do agente) Rodapé com endereço/telefone da prefeitura não foi reproduzido: as fontes do Gestão Fiscal não trazem o endereço da entidade.

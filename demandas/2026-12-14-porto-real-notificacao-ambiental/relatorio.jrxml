@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="NotificacaoFiscalizacaoAmbiental" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="26965741-8b7d-408e-8697-6f04c3bb57ad">
+	<parameter name="idNotificacaoFiscal" class="java.lang.Long"/>
+	<parameter name="ENTIDADE_NOME" class="java.lang.String"/>
+	<parameter name="ENTIDADE_BRASAO" class="java.awt.Image"/>
+	<queryString><![CDATA[]]></queryString>
+	<field name="numeroNotificacao" class="java.lang.String"/>
+	<field name="processo" class="java.lang.String"/>
+	<field name="numeroAuto" class="java.lang.String"/>
+	<field name="nomeContribuinte" class="java.lang.String"/>
+	<field name="cpfCnpj" class="java.lang.String"/>
+	<field name="atividadePrincipal" class="java.lang.String"/>
+	<field name="codigoAtividade" class="java.lang.String"/>
+	<field name="endereco" class="java.lang.String"/>
+	<field name="descricaoAuto" class="java.lang.String"/>
+	<field name="dispositivoLegal" class="java.lang.String"/>
+	<field name="fiscalNome" class="java.lang.String"/>
+	<field name="fiscalMatricula" class="java.lang.String"/>
+	<field name="dataAuto" class="java.util.Date"/>
+	<detail>
+		<band height="700" splitType="Prevent">
+			<image scaleImage="RetainShape" hAlign="Center" vAlign="Middle" onErrorType="Blank">
+				<reportElement x="0" y="0" width="50" height="50" uuid="a104abc5-1435-40d9-93d1-8f1b7bdd3721"/>
+				<imageExpression><![CDATA[$P{ENTIDADE_BRASAO}]]></imageExpression>
+			</image>
+			<textField isBlankWhenNull="true">
+				<reportElement x="58" y="15" width="497" height="20" uuid="cd78d8c1-abf5-4516-b756-9df62e485b0c"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="Arial" size="12" isBold="true"/></textElement>
+				<textFieldExpression><![CDATA[$P{ENTIDADE_NOME} == null ? "" : $P{ENTIDADE_NOME}.toUpperCase()]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement mode="Transparent" x="0" y="66" width="150" height="44" uuid="3cd279b4-144f-4dd4-a8ae-fb96f238d2d5"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#000000"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="4" y="68" width="142" height="10" uuid="a3c4fe14-5eae-4531-ada1-05c230cfa91b"/>
+				<textElement textAlignment="Left" verticalAlignment="Top"><font fontName="Arial" size="8"/></textElement>
+				<text><![CDATA[PROCESSO]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="4" y="82" width="142" height="26" uuid="5a2ed4f4-d43e-4e03-8d7c-b3af4d0646e6"/>
+				<textElement textAlignment="Left" verticalAlignment="Top"><font fontName="Arial" size="9"/></textElement>
+				<textFieldExpression><![CDATA[$F{processo}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="155" y="68" width="245" height="24" uuid="c6304dac-f51c-44cc-a9da-0487cb87f506"/>
+				<textElement textAlignment="Center" verticalAlignment="Top"><font fontName="Arial" size="18"/></textElement>
+				<text><![CDATA[NOTIFICAÇÃO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="155" y="94" width="245" height="12" uuid="1a409219-5bb5-45aa-af48-c8c50ef9e6e4"/>
+				<textElement textAlignment="Center" verticalAlignment="Top"><font fontName="Arial" size="8"/></textElement>
+				<text><![CDATA[CONTROLE E FISCALIZAÇÃO AMBIENTAL]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement mode="Transparent" x="405" y="66" width="150" height="44" uuid="f28e1270-bf0d-41f0-9e7d-59b3c2a843f1"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#000000"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="409" y="68" width="142" height="10" uuid="773a29fe-3978-4747-9f20-9f3b1201fb9b"/>
+				<textElement textAlignment="Left" verticalAlignment="Top"><font fontName="Arial" size="8"/></textElement>
+				<text><![CDATA[Nº:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="409" y="82" width="142" height="26" uuid="cf4cdf1c-46c0-4f66-a033-feeb955a87e1"/>
+				<textElement textAlignment="Center" verticalAlignment="Top"><font fontName="Arial" size="11" isBold="true"/></textElement>
+				<textFieldExpression><![CDATA[$F{numeroNotificacao}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement mode="Transparent" x="0" y="126" width="400" height="30" uuid="472f6932-c47a-4961-a483-5c10bc73998b"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#000000"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="4" y="128" width="392" height="10" uuid="a2df3a79-2186-452a-9127-c242e21214be"/>
+				<textElement textAlignment="Left" verticalAlignment="Top"><font fontName="Arial" size="8"/></textElement>
+				<text><![CDATA[EMPRESA/NOME:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="4" y="138" width="392" height="16" uuid="cc01b55d-22f6-4427-883f-c6ee85ebc14a"/>
+				<textElement textAlignment="Left" verticalAlignment="Top"><font fontName="Arial" size="9"/></textElement>
+				<textFieldExpression><![CDATA[$F{nomeContribuinte}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement mode="Transparent" x="400" y="126" width="155" height="30" uuid="d0df829d-8ddf-4a61-ac04-4e8f870416f8"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#000000"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="404" y="128" width="147" height="10" uuid="d5992dde-1a15-471b-93d9-6358f834198a"/>
+				<textElement textAlignment="Left" verticalAlignment="Top"><font fontName="Arial" size="8"/></textElement>
+				<text><![CDATA[CNPJ/CPF:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="404" y="138" width="147" height="16" uuid="6fa94bfd-1d45-495b-bf28-d7c7726f8d00"/>
+				<textElement textAlignment="Left" verticalAlignment="Top"><font fontName="Arial" size="9"/></textElement>
+				<textFieldExpression><![CDATA[$F{cpfCnpj}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement mode="Transparent" x="0" y="156" width="400" height="30" uuid="23ca1a83-4874-4ba3-8300-9b542877bbe0"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#000000"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="4" y="158" width="392" height="10" uuid="d79419f5-b873-4c2a-b973-7625e22ede82"/>
+				<textElement textAlignment="Left" verticalAlignment="Top"><font fontName="Arial" size="8"/></textElement>
+				<text><![CDATA[ATIVIDADE PRINCIPAL:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="4" y="168" width="392" height="16" uuid="427033a0-52eb-4cdb-a465-7b31d4e1f109"/>
+				<textElement textAlignment="Left" verticalAlignment="Top"><font fontName="Arial" size="8"/></textElement>
+				<textFieldExpression><![CDATA[$F{atividadePrincipal}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement mode="Transparent" x="400" y="156" width="155" height="30" uuid="b5e1302e-44af-4b99-8ede-5445375de8ac"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#000000"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="404" y="158" width="147" height="10" uuid="038b1cd3-a2e3-47d1-8fb9-c5f720546983"/>
+				<textElement textAlignment="Left" verticalAlignment="Top"><font fontName="Arial" size="8"/></textElement>
+				<text><![CDATA[CÓDIGO DA ATIVIDADE]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="404" y="168" width="147" height="16" uuid="c285d3cd-3e13-42f4-b1ea-932f10cc04b6"/>
+				<textElement textAlignment="Left" verticalAlignment="Top"><font fontName="Arial" size="9"/></textElement>
+				<textFieldExpression><![CDATA[$F{codigoAtividade}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement mode="Transparent" x="0" y="186" width="555" height="30" uuid="91aab7cb-6b2b-415b-9cfd-d3fa7f1b11fa"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#000000"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="4" y="188" width="547" height="10" uuid="4138c1b3-3980-4b16-a65a-93221f4b456e"/>
+				<textElement textAlignment="Left" verticalAlignment="Top"><font fontName="Arial" size="8"/></textElement>
+				<text><![CDATA[ENDEREÇO:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="4" y="198" width="547" height="16" uuid="b2f2511a-a982-46b4-93e7-7fc7c9d925c2"/>
+				<textElement textAlignment="Left" verticalAlignment="Top"><font fontName="Arial" size="9"/></textElement>
+				<textFieldExpression><![CDATA[$F{endereco}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement mode="Transparent" x="0" y="216" width="260" height="30" uuid="9c73afa5-d42b-48a3-86ae-a9e320a99ab5"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#000000"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="4" y="218" width="252" height="10" uuid="8e1e791c-e27e-4fd8-8d29-5b66f9f96bd6"/>
+				<textElement textAlignment="Left" verticalAlignment="Top"><font fontName="Arial" size="8"/></textElement>
+				<text><![CDATA[CONTATO/CARGO]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement mode="Transparent" x="260" y="216" width="295" height="30" uuid="2feefe17-0d9a-41e1-bb72-d82a2bb64453"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#000000"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="264" y="218" width="287" height="10" uuid="93a56ba2-d965-4c3b-bd8a-611f2fed835d"/>
+				<textElement textAlignment="Left" verticalAlignment="Top"><font fontName="Arial" size="8"/></textElement>
+				<text><![CDATA[LOCAL]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement mode="Transparent" x="0" y="246" width="555" height="252" uuid="64102102-c485-4375-b365-89e31325db16"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#000000"/></graphicElement>
+			</rectangle>
+			<textField isBlankWhenNull="true">
+				<reportElement x="6" y="252" width="543" height="240" uuid="54203472-ec2b-4744-9498-9c319a3d2520"/>
+				<textElement textAlignment="Left" verticalAlignment="Top"><font fontName="Arial" size="10"/></textElement>
+				<textFieldExpression><![CDATA[$F{descricaoAuto}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement mode="Transparent" x="0" y="498" width="555" height="40" uuid="d9b3f72b-a8e2-4f61-b4bf-679a723f7551"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#000000"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="4" y="500" width="547" height="10" uuid="b36e2834-7a71-4a93-9889-dfe34fee92bc"/>
+				<textElement textAlignment="Left" verticalAlignment="Top"><font fontName="Arial" size="8"/></textElement>
+				<text><![CDATA[DISPOSITIVO LEGAL:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="4" y="510" width="547" height="26" uuid="9253217e-011d-4dd3-bfa6-005634d3c697"/>
+				<textElement textAlignment="Left" verticalAlignment="Top"><font fontName="Arial" size="8"/></textElement>
+				<textFieldExpression><![CDATA[$F{dispositivoLegal}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement mode="Transparent" x="0" y="538" width="200" height="30" uuid="ffbf85b5-bd92-474a-abd5-e6e66ecef164"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#000000"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="4" y="540" width="192" height="10" uuid="4d61afbe-ac05-4622-bddf-93674674c61b"/>
+				<textElement textAlignment="Left" verticalAlignment="Top"><font fontName="Arial" size="8"/></textElement>
+				<text><![CDATA[TÉCNICO:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="4" y="550" width="192" height="16" uuid="ab96fe0a-5d45-48cc-8d3f-8001fe7bdeaa"/>
+				<textElement textAlignment="Left" verticalAlignment="Top"><font fontName="Arial" size="8"/></textElement>
+				<textFieldExpression><![CDATA[$F{fiscalNome}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement mode="Transparent" x="200" y="538" width="165" height="30" uuid="8fa80310-7b51-4beb-82f6-17574d3d42e4"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#000000"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="204" y="540" width="157" height="10" uuid="5922febf-cfb3-4875-9182-7a077355d72f"/>
+				<textElement textAlignment="Left" verticalAlignment="Top"><font fontName="Arial" size="8"/></textElement>
+				<text><![CDATA[CARGO:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="204" y="551" width="157" height="12" uuid="fb6de444-6f90-45bc-ae57-4199d826776e"/>
+				<textElement textAlignment="Left" verticalAlignment="Top"><font fontName="Arial" size="8"/></textElement>
+				<text><![CDATA[FISCAL AMBIENTAL]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement mode="Transparent" x="365" y="538" width="190" height="30" uuid="066ff112-3acb-40cc-808a-dd17d79d26cc"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#000000"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="369" y="540" width="182" height="10" uuid="a1461abb-c1bc-43fe-bb00-9a381a10d42d"/>
+				<textElement textAlignment="Left" verticalAlignment="Top"><font fontName="Arial" size="8"/></textElement>
+				<text><![CDATA[MATRÍCULA:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="369" y="550" width="182" height="16" uuid="6fcaac21-a1ea-4ab6-ab55-dd66bd32d7e4"/>
+				<textElement textAlignment="Left" verticalAlignment="Top"><font fontName="Arial" size="8"/></textElement>
+				<textFieldExpression><![CDATA[$F{fiscalMatricula}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement mode="Transparent" x="0" y="568" width="250" height="58" uuid="b3c4ae69-159e-4450-81d5-cfdf03af7eaf"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#000000"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="4" y="570" width="242" height="10" uuid="6a87c81c-a984-4689-9aa6-b5ecdc7e5b4a"/>
+				<textElement textAlignment="Left" verticalAlignment="Top"><font fontName="Arial" size="8"/></textElement>
+				<text><![CDATA[DATA:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true" pattern="dd/MM/yyyy">
+				<reportElement x="4" y="582" width="242" height="14" uuid="dd0cb37f-5f99-4612-b6da-a4fb51e305e6"/>
+				<textElement textAlignment="Left" verticalAlignment="Top"><font fontName="Arial" size="9"/></textElement>
+				<textFieldExpression><![CDATA[$F{dataAuto}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement mode="Transparent" x="250" y="568" width="305" height="58" uuid="dd405303-67e6-4107-856d-6626d0f1a9e2"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#000000"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="254" y="570" width="297" height="10" uuid="510ce820-dd88-47be-b57f-5d0b3c34589d"/>
+				<textElement textAlignment="Left" verticalAlignment="Top"><font fontName="Arial" size="8"/></textElement>
+				<text><![CDATA[ASSINATURA]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement mode="Transparent" x="0" y="626" width="250" height="44" uuid="50c8f01c-29ea-42e7-85db-803356b5392e"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#000000"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="4" y="628" width="242" height="10" uuid="7c68105e-454d-4143-af63-d48f5ce58f83"/>
+				<textElement textAlignment="Left" verticalAlignment="Top"><font fontName="Arial" size="8"/></textElement>
+				<text><![CDATA[NOME]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement mode="Transparent" x="250" y="626" width="305" height="44" uuid="6fa63499-2b91-4ec2-9fe2-0712c90d77cf"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#000000"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="254" y="628" width="297" height="10" uuid="fe66b751-c634-44fa-9c2d-de5cb8a600c0"/>
+				<textElement textAlignment="Left" verticalAlignment="Top"><font fontName="Arial" size="8"/></textElement>
+				<text><![CDATA[CARGO]]></text>
+			</staticText>
+		</band>
+		<band height="110" splitType="Prevent">
+			<rectangle>
+				<reportElement mode="Transparent" x="0" y="1" width="190" height="72" uuid="1efd4aa7-ac44-4499-aafe-1aca698980ca"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#000000"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="4" y="3" width="182" height="10" uuid="0c1e0e91-f105-4e7e-b9b4-90f82971900f"/>
+				<textElement textAlignment="Left" verticalAlignment="Top"><font fontName="Arial" size="8"/></textElement>
+				<text><![CDATA[DATA]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement mode="Transparent" x="190" y="1" width="365" height="72" uuid="d4e82668-0a68-44c5-a161-4e81dd7e6a2c"/>
+				<graphicElement><pen lineWidth="0.75" lineColor="#000000"/></graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="194" y="3" width="357" height="10" uuid="596e788a-542b-4d95-9e0b-d7d9e8b1f305"/>
+				<textElement textAlignment="Left" verticalAlignment="Top"><font fontName="Arial" size="8"/></textElement>
+				<text><![CDATA[ASSINATURA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="76" width="555" height="12" uuid="fc96af22-7834-4a19-b720-9ee0017e6249"/>
+				<textElement textAlignment="Center" verticalAlignment="Top"><font fontName="Arial" size="8"/></textElement>
+				<text><![CDATA[1º Via – Autuação / 2º via – Processo Administrativo / 3º Via - Fiscalização]]></text>
+			</staticText>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="22">
+			<staticText>
+				<reportElement x="0" y="6" width="555" height="12" uuid="c30f4add-dbba-4ecc-b6a8-7d244ab5c66b"/>
+				<textElement textAlignment="Center" verticalAlignment="Top"><font fontName="Arial" size="7"/></textElement>
+				<text><![CDATA[Av. Renato Monteiro, nº 2000, Bairro Novo Horizonte, CEP: 27500-000]]></text>
+			</staticText>
+		</band>
+	</pageFooter>
+</jasperReport>

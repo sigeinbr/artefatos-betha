@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Report_6717" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" scriptletClass="ar.com.fdvs.dj.core.DJDefaultScriptlet" whenResourceMissingType="Key" uuid="529eaa27-6b95-4e25-925d-de4652bd5670">
+	<property name="com.jaspersoft.studio.unit." value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
+	<parameter name="ordem" class="java.lang.String"/>
+	<parameter name="agrupador" class="java.lang.String"/>
+	<parameter name="situacaoSelecao_map" class="java.util.Map"/>
+	<parameter name="dataHistorico" class="org.threeten.bp.LocalDate"/>
+	<parameter name="dataHistoricoFinal" class="org.threeten.bp.LocalDate"/>
+	<parameter name="CC_map" class="java.util.Map"/>
+	<parameter name="organogramaSelecao_map" class="java.util.Map"/>
+	<parameter name="SUB_REPORT_JASPERS" class="java.util.Map"/>
+	<parameter name="SUB_REPORT_DATA_SOURCES" class="java.util.Map"/>
+	<parameter name="RELATORIO_TITULO" class="java.lang.String"/>
+	<parameter name="RELATORIO_PARAMETROS" class="java.lang.String"/>
+	<parameter name="RELATORIO_PROTOCOLO_EXECUCAO" class="java.lang.String"/>
+	<parameter name="RELATORIO_FORMATO_EXPORTACAO" class="java.lang.String"/>
+	<parameter name="RELATORIO_VERSAO_NUM" class="java.lang.String"/>
+	<parameter name="RELATORIO_VERSAO_DATA" class="java.lang.String"/>
+	<parameter name="ENTIDADE_NOME" class="java.lang.String"/>
+	<parameter name="ENTIDADE_BRASAO" class="java.awt.Image"/>
+	<parameter name="BTH_ENTIDADE" class="java.util.Map"/>
+	<parameter name="BTH_ENTIDADE_ESTADO" class="java.lang.String"/>
+	<parameter name="USUARIO_ID" class="java.lang.String"/>
+	<parameter name="USUARIO_NOME" class="java.lang.String"/>
+	<parameter name="USUARIO_EMAIL" class="java.lang.String"/>
+	<parameter name="SISTEMA_NOME" class="java.lang.String"/>
+	<parameter name="DESENVOLVEDOR_NOME" class="java.lang.String"/>
+	<field name="matricula" class="java.lang.String"/>
+	<field name="nome" class="java.lang.String"/>
+	<field name="vinculo" class="java.lang.String"/>
+	<field name="cargoeEfetivo" class="java.lang.String"/>
+	<field name="cargoComissionado" class="java.lang.String"/>
+	<field name="dtAdmissao" class="java.lang.String"/>
+	<field name="dtRescisao" class="java.lang.String"/>
+	<field name="dtRescisaoRetroativa" class="java.lang.String"/>
+	<field name="organograma" class="java.lang.String"/>
+	<field name="organogramaNumero" class="java.lang.String"/>
+	<field name="dthistorico" class="java.lang.String"/>
+	<field name="lotacaoFisica" class="java.lang.String"/>
+	<pageHeader>
+		<band height="128" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+			<textField>
+				<reportElement x="60" y="0" width="370" height="17" uuid="d6e8ec31-a5bb-4d41-a072-9d066c040ef8">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Arial" size="14"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{BTH_ENTIDADE_ESTADO}.toUpperCase()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="60" y="22" width="370" height="15" uuid="9a59547d-348d-4770-b1a4-c01a04d1bb48">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{ENTIDADE_NOME}.toUpperCase()]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="501" y="14" width="54" height="12" uuid="94898ae4-c85b-4af7-8167-39755ba993fb">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="505" y="0" width="22" height="12" uuid="4deeb654-a5f8-462a-b671-e508777d03d9">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="472" y="14" width="22" height="12" uuid="5a8b712a-4a4c-469b-8aa8-09a356f38509">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<text><![CDATA[Data:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="60" y="64" width="50" height="12" uuid="dc113404-d3fa-461e-9cb5-0aa4f0ea5b1b">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<printWhenExpression><![CDATA[!$P{RELATORIO_PARAMETROS}.isEmpty()]]></printWhenExpression>
+				</reportElement>
+				<textElement>
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<text><![CDATA[Parâmetros:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="113" y="64" width="441" height="12" uuid="78de859a-fddb-4542-9412-acf4929cd9b3"/>
+				<textElement>
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{RELATORIO_PARAMETROS}]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement x="533" y="0" width="22" height="12" uuid="8a1aaab0-08ca-4440-8425-69ed5a25d4f2">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="527" y="0" width="10" height="12" uuid="68e5bbf0-a7af-4449-afe4-83433d2cda16">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<text><![CDATA[/]]></text>
+			</staticText>
+			<image>
+				<reportElement x="4" y="5" width="50" height="50" uuid="e9831725-3114-4fb6-a8dc-75bc05ca92b1"/>
+				<imageExpression><![CDATA[$P{ENTIDADE_BRASAO}]]></imageExpression>
+			</image>
+			<textField>
+				<reportElement x="61" y="43" width="370" height="15" uuid="817deee7-e996-405f-9a5a-6cb9cdedbeb2">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font fontName="Arial" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{RELATORIO_TITULO}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="472" y="0" width="33" height="12" uuid="48216cb5-9bff-495b-9f81-1620e96ee3db">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<text><![CDATA[Página:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="0" y="107" width="61" height="16" uuid="c95a9088-655d-4730-91b5-582eaf6d0331"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Matricula"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="61" y="107" width="159" height="16" uuid="3ac4457e-0d88-423c-957c-db52e7d90e95"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Nome"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="220" y="107" width="92" height="16" uuid="e83b4849-6b0e-4e67-9a13-d9635efb5e80"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Vinculo"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="312" y="107" width="201" height="16" uuid="fe915566-667c-4f1a-b9c5-97b9b62ab06a"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Cargo Efetivo"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="513" y="107" width="179" height="16" uuid="87b41937-bfae-4dd6-911c-2fc81d1ed14e"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Cargo Comissionado"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="692" y="107" width="110" height="16" uuid="5a75786c-8d06-42d1-a042-7e52e0ea26e0"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Organograma"]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band/>
+	</columnHeader>
+	<detail>
+		<band height="60">
+			<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+			<textField>
+				<reportElement x="0" y="0" width="61" height="20" uuid="3794e40d-7b3d-4c1d-94d7-6efaced5e412"/>
+				<textFieldExpression><![CDATA[$F{matricula}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="61" y="0" width="159" height="20" uuid="95e08a31-b45c-4c05-9b59-75a617deccf5"/>
+				<textFieldExpression><![CDATA[$F{nome}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="220" y="0" width="92" height="20" uuid="c210c3c8-b32c-4964-8384-5fa2feecafba"/>
+				<textFieldExpression><![CDATA[$F{vinculo}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="312" y="0" width="201" height="20" uuid="bdae5285-8531-45f6-b442-b6f949c26790"/>
+				<textFieldExpression><![CDATA[$F{cargoeEfetivo}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="513" y="0" width="179" height="20" uuid="689ea170-2b82-4c24-aae0-47a2e822ede1"/>
+				<textFieldExpression><![CDATA[$F{cargoComissionado}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="462" y="20" width="170" height="20" uuid="1b67a650-d7ab-4b48-b634-74b00db5562a"/>
+				<textFieldExpression><![CDATA["Data de Admis. : " + $F{dtAdmissao}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="632" y="20" width="170" height="20" uuid="53e10a8b-0458-4ab2-beb9-2045dabdbac8">
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+				</reportElement>
+				<textFieldExpression><![CDATA["Data de Resc. : " + $F{dtRescisao}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="632" y="40" width="170" height="15" uuid="7d1c2e5a-3b64-4f0e-9a51-2c8d6b9e4f10">
+					<printWhenExpression><![CDATA[$F{dtRescisaoRetroativa} != null && !$F{dtRescisaoRetroativa}.isEmpty()]]></printWhenExpression>
+				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Deslig. retroativo eSocial: " + $F{dtRescisaoRetroativa}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="692" y="0" width="110" height="20" uuid="db85075b-274f-4a87-88f6-267a7047de9d"/>
+				<textFieldExpression><![CDATA[$F{organograma}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="292" y="20" width="170" height="20" uuid="19a26b51-b321-4202-acac-faf343b907a9">
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+				</reportElement>
+				<textFieldExpression><![CDATA["Data de Hist. : " + $F{dthistorico}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="20" y="20" width="272" height="20" uuid="10c5eacb-6213-416f-839a-518e0f030f75"/>
+				<textFieldExpression><![CDATA["Lotação: " + $F{lotacaoFisica}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="24">
+			<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+			<textField>
+				<reportElement x="40" y="0" width="515" height="12" uuid="4dd07145-fc8e-4a55-96bb-00aa049c38cb">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Protocolo: " +  $P{RELATORIO_PROTOCOLO_EXECUCAO} + "    " + "Usuário: " + $P{USUARIO_ID} + "    " + "Versão: " + $P{RELATORIO_VERSAO_NUM} + " de " + $P{RELATORIO_VERSAO_DATA}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="40" y="12" width="515" height="12" uuid="fdfd341e-7bf2-4eea-a045-bb693e463c62">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Desenvolvedor: " +  $P{DESENVOLVEDOR_NOME} + "    " + "Sistema: " + $P{SISTEMA_NOME}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>

@@ -30,6 +30,7 @@ Para conferir em qual entidade você está, olhe o primeiro botão do topo (abai
 | Tributos | `tributos` | 58 |
 | Gestão Fiscal Cloud (Fiscalização do ISS) | `tributos` | 125 |
 | Nota Fiscal Eletrônica (e-Nota) | `tributos` | 122 |
+| Procuradoria | `procuradoria` | 126 |
 
 Quando abrir outro sistema pela primeira vez (seletor de sistema no topo, ao lado da entidade), anote aqui o id que aparece na URL (`/sistemas/<id>/`).
 

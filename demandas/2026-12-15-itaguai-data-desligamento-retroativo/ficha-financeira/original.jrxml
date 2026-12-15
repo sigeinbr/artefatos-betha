@@ -1,0 +1,3493 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="qualquernome" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="015bfc75-a46e-447e-9772-b8d600d8979b">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<subDataset name="eventos" uuid="186ef769-f7cb-4fbc-805c-ee2bfed7e98a">
+		<queryString>
+			<![CDATA[]]>
+		</queryString>
+		<field name="eventoCodigo" class="java.lang.String"/>
+		<field name="eventoDescricao" class="java.lang.String"/>
+		<field name="eventoTipo" class="java.lang.String"/>
+		<field name="competencias" class="java.util.List"/>
+		<field name="janeiro" class="java.math.BigDecimal"/>
+		<field name="fevereiro" class="java.math.BigDecimal"/>
+		<field name="marco" class="java.math.BigDecimal"/>
+		<field name="abril" class="java.math.BigDecimal"/>
+		<field name="maio" class="java.math.BigDecimal"/>
+		<field name="junho" class="java.math.BigDecimal"/>
+		<field name="julho" class="java.math.BigDecimal"/>
+		<field name="agosto" class="java.math.BigDecimal"/>
+		<field name="setembro" class="java.math.BigDecimal"/>
+		<field name="outubro" class="java.math.BigDecimal"/>
+		<field name="novembro" class="java.math.BigDecimal"/>
+		<field name="dezembro" class="java.math.BigDecimal"/>
+		<field name="decimo" class="java.math.BigDecimal"/>
+		<field name="janeiroRef" class="java.math.BigDecimal"/>
+		<field name="fevereiroRef" class="java.math.BigDecimal"/>
+		<field name="marcoRef" class="java.math.BigDecimal"/>
+		<field name="abrilRef" class="java.math.BigDecimal"/>
+		<field name="maioRef" class="java.math.BigDecimal"/>
+		<field name="junhoRef" class="java.math.BigDecimal"/>
+		<field name="julhoRef" class="java.math.BigDecimal"/>
+		<field name="agostoRef" class="java.math.BigDecimal"/>
+		<field name="setembroRef" class="java.math.BigDecimal"/>
+		<field name="outubroRef" class="java.math.BigDecimal"/>
+		<field name="novembroRef" class="java.math.BigDecimal"/>
+		<field name="dezembroRef" class="java.math.BigDecimal"/>
+		<field name="decimoRef" class="java.math.BigDecimal"/>
+		<field name="janeiroAsterisco" class="java.lang.String"/>
+		<field name="fevereiroAsterisco" class="java.lang.String"/>
+		<field name="marcoAsterisco" class="java.lang.String"/>
+		<field name="abrilAsterisco" class="java.lang.String"/>
+		<field name="maioAsterisco" class="java.lang.String"/>
+		<field name="junhoAsterisco" class="java.lang.String"/>
+		<field name="julhoAsterisco" class="java.lang.String"/>
+		<field name="agostoAsterisco" class="java.lang.String"/>
+		<field name="setembroAsterisco" class="java.lang.String"/>
+		<field name="outubroAsterisco" class="java.lang.String"/>
+		<field name="novembroAsterisco" class="java.lang.String"/>
+		<field name="dezembroAsterisco" class="java.lang.String"/>
+		<variable name="totalValor" class="java.math.BigDecimal">
+			<variableExpression><![CDATA[($F{janeiro} == null ? BigDecimal.ZERO : $F{janeiro})
+	        .add($F{fevereiro} == null ? BigDecimal.ZERO : $F{fevereiro})
+	        .add($F{marco} == null ? BigDecimal.ZERO : $F{marco})
+	        .add($F{abril} == null ? BigDecimal.ZERO : $F{abril})
+	        .add($F{maio} == null ? BigDecimal.ZERO : $F{maio})
+	        .add($F{junho} == null ? BigDecimal.ZERO : $F{junho})
+	        .add($F{julho} == null ? BigDecimal.ZERO : $F{julho})
+	        .add($F{agosto} == null ? BigDecimal.ZERO : $F{agosto})
+	        .add($F{setembro} == null ? BigDecimal.ZERO : $F{setembro})
+	        .add($F{outubro} == null ? BigDecimal.ZERO : $F{outubro})
+	        .add($F{novembro} == null ? BigDecimal.ZERO : $F{novembro})
+	        .add($F{dezembro} == null ? BigDecimal.ZERO : $F{dezembro})]]></variableExpression>
+		</variable>
+		<variable name="totalValor_1" class="java.math.BigDecimal">
+			<variableExpression><![CDATA[($F{janeiro} == null ? BigDecimal.ZERO : $F{janeiro})
+	        .add($F{fevereiro} == null ? BigDecimal.ZERO : $F{fevereiro})
+	        .add($F{marco} == null ? BigDecimal.ZERO : $F{marco})
+	        .add($F{abril} == null ? BigDecimal.ZERO : $F{abril})
+	        .add($F{maio} == null ? BigDecimal.ZERO : $F{maio})
+	        .add($F{junho} == null ? BigDecimal.ZERO : $F{junho})
+	        .add($F{julho} == null ? BigDecimal.ZERO : $F{julho})
+	        .add($F{agosto} == null ? BigDecimal.ZERO : $F{agosto})
+	        .add($F{setembro} == null ? BigDecimal.ZERO : $F{setembro})
+	        .add($F{outubro} == null ? BigDecimal.ZERO : $F{outubro})
+	        .add($F{novembro} == null ? BigDecimal.ZERO : $F{novembro})
+	        .add($F{dezembro} == null ? BigDecimal.ZERO : $F{dezembro})
+	        .add($F{decimo} == null ? BigDecimal.ZERO : $F{decimo})]]></variableExpression>
+		</variable>
+	</subDataset>
+	<subDataset name="meses" uuid="c016db45-abf1-48e6-9d18-daaa1591ec2b">
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+		<queryString>
+			<![CDATA[]]>
+		</queryString>
+		<field name="mes" class="java.math.BigDecimal"/>
+		<field name="valor" class="java.math.BigDecimal"/>
+	</subDataset>
+	<subDataset name="totalizadores" uuid="ed1e1c24-652d-4618-9b6e-a2a7b337a978">
+		<queryString>
+			<![CDATA[]]>
+		</queryString>
+		<field name="Janeiro" class="java.math.BigDecimal"/>
+		<field name="Fevereiro" class="java.math.BigDecimal"/>
+		<field name="nome" class="java.lang.String"/>
+		<field name="Marco" class="java.math.BigDecimal"/>
+		<field name="Abril" class="java.math.BigDecimal"/>
+		<field name="Maio" class="java.math.BigDecimal"/>
+		<field name="Junho" class="java.math.BigDecimal"/>
+		<field name="Agosto" class="java.math.BigDecimal"/>
+		<field name="Julho" class="java.math.BigDecimal"/>
+		<field name="Setembro" class="java.math.BigDecimal"/>
+		<field name="Outubro" class="java.math.BigDecimal"/>
+		<field name="Novembro" class="java.math.BigDecimal"/>
+		<field name="Dezembro" class="java.math.BigDecimal"/>
+		<field name="JaneiroAsterisco" class="java.lang.String"/>
+		<field name="FevereiroAsterisco" class="java.lang.String"/>
+		<field name="MarcoAsterisco" class="java.lang.String"/>
+		<field name="AbrilAsterisco" class="java.lang.String"/>
+		<field name="MaioAsterisco" class="java.lang.String"/>
+		<field name="JunhoAsterisco" class="java.lang.String"/>
+		<field name="JulhoAsterisco" class="java.lang.String"/>
+		<field name="AgostoAsterisco" class="java.lang.String"/>
+		<field name="SetembroAsterisco" class="java.lang.String"/>
+		<field name="OutubroAsterisco" class="java.lang.String"/>
+		<field name="NovembroAsterisco" class="java.lang.String"/>
+		<field name="DezembroAsterisco" class="java.lang.String"/>
+		<variable name="TOTAL_MESES" class="java.math.BigDecimal">
+			<variableExpression><![CDATA[$F{Janeiro}.add($F{Fevereiro}.add($F{Marco}.add( $F{Abril}.add( $F{Maio}.add( $F{Junho}.add( $F{Julho}.add( $F{Agosto}.add( $F{Setembro}.add($F{Outubro}.add( $F{Novembro}.add( $F{Dezembro})))))))))))]]></variableExpression>
+		</variable>
+	</subDataset>
+	<subDataset name="totalEventos" uuid="fd6dab67-b69f-4e4a-8e66-5fcc57936017">
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+		<queryString>
+			<![CDATA[]]>
+		</queryString>
+		<field name="eventoCodigo" class="java.lang.String"/>
+		<field name="eventoDescricao" class="java.lang.String"/>
+		<field name="total" class="java.math.BigDecimal"/>
+		<field name="totalRef" class="java.math.BigDecimal"/>
+	</subDataset>
+	<parameter name="pDecimo" class="java.lang.String"/>
+	<parameter name="pAvancaPagina" class="java.lang.String"/>
+	<parameter name="anoFinal" class="java.lang.Long"/>
+	<parameter name="anoInicial" class="java.lang.Long"/>
+	<parameter name="somenteFolhasFechadas" class="java.lang.String"/>
+	<parameter name="listarDemitidos" class="java.lang.String"/>
+	<parameter name="mostraParametros" class="java.lang.String"/>
+	<parameter name="selecoesAvancadass_map" class="java.util.Map"/>
+	<parameter name="eventosDeReplicas" class="java.lang.String"/>
+	<parameter name="mostrarTotalEventos" class="java.lang.String"/>
+	<parameter name="matricula_map" class="java.util.Map"/>
+	<parameter name="somenteEventosComprovante" class="java.lang.String"/>
+	<parameter name="mostrarEventosInformativos" class="java.lang.String"/>
+	<parameter name="SUB_REPORT_JASPERS" class="java.util.Map"/>
+	<parameter name="SUB_REPORT_DATA_SOURCES" class="java.util.Map"/>
+	<parameter name="RELATORIO_TITULO" class="java.lang.String"/>
+	<parameter name="RELATORIO_PARAMETROS" class="java.lang.String"/>
+	<parameter name="RELATORIO_PROTOCOLO_EXECUCAO" class="java.lang.String"/>
+	<parameter name="RELATORIO_FORMATO_EXPORTACAO" class="java.lang.String"/>
+	<parameter name="RELATORIO_VERSAO_NUM" class="java.lang.String"/>
+	<parameter name="RELATORIO_VERSAO_DATA" class="java.lang.String"/>
+	<parameter name="ENTIDADE_NOME" class="java.lang.String"/>
+	<parameter name="ENTIDADE_BRASAO" class="java.awt.Image"/>
+	<parameter name="BTH_ENTIDADE" class="java.util.Map"/>
+	<parameter name="BTH_ENTIDADE_ESTADO" class="java.lang.String"/>
+	<parameter name="USUARIO_ID" class="java.lang.String"/>
+	<parameter name="USUARIO_NOME" class="java.lang.String"/>
+	<parameter name="USUARIO_EMAIL" class="java.lang.String"/>
+	<parameter name="SISTEMA_NOME" class="java.lang.String"/>
+	<parameter name="DESENVOLVEDOR_NOME" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="nomePessoa" class="java.lang.String"/>
+	<field name="anoBase" class="java.lang.String"/>
+	<field name="codigoMatricula" class="java.lang.String"/>
+	<field name="cargo" class="java.lang.String"/>
+	<field name="secretaria" class="java.lang.String"/>
+	<field name="dataAdmissao" class="java.lang.String"/>
+	<field name="exibeLegendaIrrf" class="java.lang.String"/>
+	<field name="eventos" class="java.util.List"/>
+	<field name="totalizadores" class="java.util.List"/>
+	<field name="cpf" class="java.lang.String"/>
+	<field name="pis" class="java.lang.String"/>
+	<field name="cargaHoraria" class="java.math.BigDecimal"/>
+	<field name="anoInicial" class="java.lang.String"/>
+	<field name="anoFinal" class="java.lang.String"/>
+	<field name="eventoTipo" class="java.lang.String"/>
+	<field name="totalEventos" class="java.util.List"/>
+	<sortField name="codigoMatricula"/>
+	<sortField name="anoBase"/>
+	<group name="quebra_matricula">
+		<groupExpression><![CDATA[$F{codigoMatricula}]]></groupExpression>
+		<groupHeader>
+			<band height="1">
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="1">
+				<break>
+					<reportElement x="0" y="0" width="100" height="1" uuid="7af5249f-2039-4a81-8e0d-01a125b29b91">
+						<printWhenExpression><![CDATA[$P{pAvancaPagina}.equals("SIM")]]></printWhenExpression>
+					</reportElement>
+				</break>
+			</band>
+		</groupFooter>
+	</group>
+	<group name="quebra_anoBase">
+		<groupExpression><![CDATA[$F{anoBase}]]></groupExpression>
+		<groupHeader>
+			<band height="1">
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<break>
+					<reportElement x="0" y="0" width="100" height="1" isRemoveLineWhenBlank="true" printWhenGroupChanges="quebra_matricula" uuid="bd5bcf28-cb5b-4a37-ba2a-0bb20c0d4cf4">
+						<printWhenExpression><![CDATA[$V{quebra_matricula_COUNT} > 0]]></printWhenExpression>
+					</reportElement>
+				</break>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="1"/>
+		</groupFooter>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<pageHeader>
+		<band height="70" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<textField>
+				<reportElement x="65" y="5" width="370" height="17" uuid="83672846-2118-42de-a483-c265bb9239db">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="14"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{BTH_ENTIDADE_ESTADO}.toUpperCase()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="65" y="23" width="370" height="15" uuid="4420721d-3044-4b47-a29b-3c7a1f457fee">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{ENTIDADE_NOME}.toUpperCase()]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="748" y="19" width="54" height="12" uuid="0ecafcf1-cc00-48d3-a86b-07b5ee25822e">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="752" y="5" width="22" height="12" uuid="e1d5e231-4272-4b1d-9b47-5823b6990910">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="719" y="19" width="22" height="12" uuid="254df0dd-24b3-4901-93f9-461a1185a173">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<text><![CDATA[Data:]]></text>
+			</staticText>
+			<textField evaluationTime="Report">
+				<reportElement x="780" y="5" width="22" height="12" uuid="ec80af02-303b-4d7c-a1a3-7e9fdf8af8d9">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="774" y="5" width="10" height="12" uuid="b47fe29d-d544-4388-8853-881a32ebf047">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<text><![CDATA[/]]></text>
+			</staticText>
+			<image>
+				<reportElement x="9" y="10" width="50" height="50" uuid="795c4ad9-5a8b-4f60-a7b9-3d728f8c3bc6"/>
+				<imageExpression><![CDATA[$P{ENTIDADE_BRASAO}]]></imageExpression>
+			</image>
+			<textField>
+				<reportElement x="65" y="39" width="370" height="13" uuid="daa14911-c2e7-4858-adc7-b31333550aa7">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{RELATORIO_TITULO}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="719" y="5" width="33" height="12" uuid="328661e4-121a-4eff-8dba-c8dd29dc760f">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<text><![CDATA[Página:]]></text>
+			</staticText>
+			<textField>
+				<reportElement positionType="Float" x="627" y="33" width="175" height="12" uuid="a688c924-8a7f-47e2-ad91-2d5e8a8f5023">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Período Folha: 01/" + $F{anoInicial} + " a 12/" + $F{anoFinal}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="130" splitType="Stretch">
+			<componentElement>
+				<reportElement positionType="Float" x="0" y="69" width="802" height="12" isRemoveLineWhenBlank="true" uuid="145621ff-2ea1-4c83-a93a-063e7149c2c3">
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "SIM" )]]></printWhenExpression>
+				</reportElement>
+				<jr:list xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" printOrder="Vertical">
+					<datasetRun subDataset="eventos" uuid="34440bb7-8d09-4301-8226-02c85236e29d">
+						<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{eventos})]]></dataSourceExpression>
+					</datasetRun>
+					<jr:listContents height="12" width="802">
+						<textField>
+							<reportElement x="0" y="0" width="90" height="12" uuid="7cd93bc4-a1f3-4f25-ab95-52b722997b7b">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="3" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{eventoCodigo} + " - " + $F{eventoDescricao}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="90" y="0" width="10" height="12" uuid="ebc69b17-c068-4c5a-b833-4c99b534e1c0">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box>
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Center" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{eventoTipo}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="100" y="0" width="26" height="12" uuid="40e6d23a-3af6-4bda-8c66-cb8822ef20d0">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[($F{janeiro} != null ? new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("pt", "BR"))).format($F{janeiro}) : "0,00") + ("S".equals($F{janeiroAsterisco}) ? "*" : "")]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="152" y="0" width="26" height="12" uuid="772d6f64-c5d1-4c3a-b18d-00ed383c9107">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[($F{fevereiro} != null ? new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("pt", "BR"))).format($F{fevereiro}) : "0,00") + ("S".equals($F{fevereiroAsterisco}) ? "*" : "")]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="256" y="0" width="26" height="12" uuid="7ad04ab8-4f4a-4c33-bbea-8774e67e5ee0">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[($F{abril} != null ? new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("pt", "BR"))).format($F{abril}) : "0,00") + ("S".equals($F{abrilAsterisco}) ? "*" : "")]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="204" y="0" width="26" height="12" uuid="3c9dedd6-887a-41c1-8246-5d09a2059b6d">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[($F{marco} != null ? new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("pt", "BR"))).format($F{marco}) : "0,00") + ("S".equals($F{marcoAsterisco}) ? "*" : "")]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="308" y="0" width="26" height="12" uuid="1feaba1c-ea2e-4146-a5ad-e5a2913c6643">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[($F{maio} != null ? new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("pt", "BR"))).format($F{maio}) : "0,00") + ("S".equals($F{maioAsterisco}) ? "*" : "")]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="464" y="0" width="26" height="12" uuid="10e04392-a93e-4933-9fe6-39cb2be5da73">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[($F{agosto} != null ? new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("pt", "BR"))).format($F{agosto}) : "0,00") + ("S".equals($F{agostoAsterisco}) ? "*" : "")]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="360" y="0" width="26" height="12" uuid="3b524d66-0f9f-4338-b049-202bae28647b">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[($F{junho} != null ? new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("pt", "BR"))).format($F{junho}) : "0,00") + ("S".equals($F{junhoAsterisco}) ? "*" : "")]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="412" y="0" width="26" height="12" uuid="7b6db4ae-faaf-4d1b-b863-b95b235f33e6">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[($F{julho} != null ? new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("pt", "BR"))).format($F{julho}) : "0,00") + ("S".equals($F{julhoAsterisco}) ? "*" : "")]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="620" y="0" width="26" height="12" uuid="7d438b8c-b0f1-4795-ae48-fd5d2cc7d755">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[($F{novembro} != null ? new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("pt", "BR"))).format($F{novembro}) : "0,00") + ("S".equals($F{novembroAsterisco}) ? "*" : "")]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="568" y="0" width="26" height="12" uuid="0fac167b-8388-4b39-9b0a-5abe267ac401">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[($F{outubro} != null ? new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("pt", "BR"))).format($F{outubro}) : "0,00") + ("S".equals($F{outubroAsterisco}) ? "*" : "")]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="516" y="0" width="26" height="12" uuid="24d01fdb-425c-4c31-ba8d-4d9806877397">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[($F{setembro} != null ? new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("pt", "BR"))).format($F{setembro}) : "0,00") + ("S".equals($F{setembroAsterisco}) ? "*" : "")]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="672" y="0" width="26" height="12" uuid="1273aee7-fac0-4c11-9d58-3b3aee0c3422">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[($F{dezembro} != null ? new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("pt", "BR"))).format($F{dezembro}) : "0,00") + ("S".equals($F{dezembroAsterisco}) ? "*" : "")]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="724" y="0" width="26" height="12" uuid="c66b6ffa-114d-4609-a54a-8d66489a62ec">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{decimo} != null ? new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("pt", "BR"))).format($F{decimo}) : "0,00"]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="126" y="0" width="26" height="12" uuid="23c266bd-ccf9-4e35-97de-b213db48b741">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{janeiroRef}.setScale(2, java.math.RoundingMode.HALF_UP)]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="178" y="0" width="26" height="12" uuid="6f9ea631-33ec-421e-a77d-d59f14cfa9f0">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{fevereiroRef}.setScale(2, java.math.RoundingMode.HALF_UP)]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="230" y="0" width="26" height="12" uuid="3f6d270f-b46e-4a40-8b4b-2fef1b05d051">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{marcoRef}.setScale(2, java.math.RoundingMode.HALF_UP)]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="282" y="0" width="26" height="12" uuid="d0a9d89a-ee1b-4275-957f-632fd39e3ae0">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{abrilRef}.setScale(2, java.math.RoundingMode.HALF_UP)]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="334" y="0" width="26" height="12" uuid="97eed49e-8ff3-4389-b93f-2aba8f2caff2">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{maioRef}.setScale(2, java.math.RoundingMode.HALF_UP)]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="386" y="0" width="26" height="12" uuid="1e1c8416-0b96-49b1-a673-aa652f532e27">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{junhoRef}.setScale(2, java.math.RoundingMode.HALF_UP)]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="438" y="0" width="26" height="12" uuid="f88040bd-dfc6-4230-b605-fc760bd8db7d">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{julhoRef}.setScale(2, java.math.RoundingMode.HALF_UP)]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="490" y="0" width="26" height="12" uuid="e6383167-82dd-47b7-9baf-94a44d7e6134">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{agostoRef}.setScale(2, java.math.RoundingMode.HALF_UP)]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="542" y="0" width="26" height="12" uuid="141733da-3bbc-4712-8da1-b703f62d1c5f">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{setembroRef}.setScale(2, java.math.RoundingMode.HALF_UP)]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="594" y="0" width="26" height="12" uuid="a3a8991c-2530-4abe-9f69-080c93b91d3a">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{outubroRef}.setScale(2, java.math.RoundingMode.HALF_UP)]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="646" y="0" width="26" height="12" uuid="bbcbfee6-0dce-4cab-b212-b6356fdaa391">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{novembroRef}.setScale(2, java.math.RoundingMode.HALF_UP)]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="750" y="0" width="26" height="12" uuid="440d4434-c6fc-4633-9717-b67b6fb37216">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{decimoRef}.setScale(2, java.math.RoundingMode.HALF_UP)]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="698" y="0" width="26" height="12" uuid="e3ec8016-f2a3-45c6-b764-30f7a7e37c9b">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{dezembroRef}.setScale(2, java.math.RoundingMode.HALF_UP)]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="776" y="0" width="26" height="12" uuid="34f18e7e-0a0c-44de-bacb-ed8b14d95f8c">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$V{totalValor_1}.setScale(2, java.math.RoundingMode.HALF_UP)]]></textFieldExpression>
+						</textField>
+					</jr:listContents>
+				</jr:list>
+			</componentElement>
+			<staticText>
+				<reportElement positionType="Float" x="0" y="45" width="100" height="24" isRemoveLineWhenBlank="true" uuid="980c5a0c-9153-49bb-8c22-33044bcbf4f1">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "SIM" )]]></printWhenExpression>
+				</reportElement>
+				<box rightPadding="3">
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Tipo]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="100" y="45" width="52" height="12" isRemoveLineWhenBlank="true" uuid="2ec914a9-6553-44d0-9d3f-4385b44c9d79">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "SIM" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Janeiro]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="152" y="45" width="52" height="12" isRemoveLineWhenBlank="true" uuid="8ea53499-da46-4090-a0ac-2fa1896e3f31">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "SIM" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Fevereiro]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="204" y="45" width="52" height="12" isRemoveLineWhenBlank="true" uuid="c00079f6-4420-4f03-b0c1-454e4bb83599">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "SIM" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Março]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="256" y="45" width="52" height="12" isRemoveLineWhenBlank="true" uuid="a57fd784-d37e-4c06-914d-0ad2a1bc5dff">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "SIM" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Abril]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="308" y="45" width="52" height="12" isRemoveLineWhenBlank="true" uuid="5231d650-1f93-4096-a009-0840a8db44ed">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "SIM" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Maio]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="360" y="45" width="52" height="12" isRemoveLineWhenBlank="true" uuid="45550ee4-ec8d-407f-8c43-1a92dded9935">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "SIM" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Junho]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="412" y="45" width="52" height="12" isRemoveLineWhenBlank="true" uuid="09f11712-c843-4135-9805-ffbb335c86aa">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "SIM" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Julho]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="464" y="45" width="52" height="12" isRemoveLineWhenBlank="true" uuid="137042ae-9712-4868-88cc-0e7b5f7ac65e">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "SIM" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Agosto]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="516" y="45" width="52" height="12" isRemoveLineWhenBlank="true" uuid="7ba34c08-0b60-44c2-b119-4aab119f25d0">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "SIM" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Setembro]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="568" y="45" width="52" height="12" isRemoveLineWhenBlank="true" uuid="4ddcadc2-dc02-4e59-acbe-75b867487a00">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "SIM" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Outubro]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="620" y="45" width="52" height="12" isRemoveLineWhenBlank="true" uuid="a9cd7343-49de-4105-9b79-c58b8b19e461">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "SIM" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Novembro]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="672" y="45" width="52" height="12" isRemoveLineWhenBlank="true" uuid="5c29f516-8356-4e14-9573-36e8c9cdffb6">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "SIM" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Dezembro]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="724" y="45" width="52" height="12" isRemoveLineWhenBlank="true" uuid="df938111-2d91-400e-a461-6aad2e6f1f7e">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "SIM" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[13º Salário]]></text>
+			</staticText>
+			<textField>
+				<reportElement positionType="Float" x="0" y="33" width="802" height="12" isRemoveLineWhenBlank="true" uuid="e0d2eebf-5d44-4e1b-abc7-66af270c8483">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "SIM" )]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Ano: " + $F{anoBase}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="750" y="57" width="26" height="12" isRemoveLineWhenBlank="true" uuid="26123db2-d883-4f16-8361-31f6c07e35b5">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "SIM" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Ref.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="724" y="57" width="26" height="12" isRemoveLineWhenBlank="true" uuid="39ca4877-63c5-4b16-8234-1db6f8e7f5bf">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "SIM" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Valor]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="698" y="57" width="26" height="12" isRemoveLineWhenBlank="true" uuid="6a65130e-6d79-4a5a-b57f-f2be7dea52f1">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "SIM" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Ref.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="672" y="57" width="26" height="12" isRemoveLineWhenBlank="true" uuid="4564b13d-55c8-43bb-8266-2edba7f12f8d">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "SIM" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Valor]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="620" y="57" width="26" height="12" isRemoveLineWhenBlank="true" uuid="1e5d65c5-c451-472e-9db6-24737d9f6792">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "SIM" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Valor]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="646" y="57" width="26" height="12" isRemoveLineWhenBlank="true" uuid="fec951db-26fd-49cb-8460-7dd3af5dae90">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "SIM" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Ref.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="568" y="57" width="26" height="12" isRemoveLineWhenBlank="true" uuid="80d8b792-ea92-44ff-9670-5096d50606e7">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "SIM" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Valor]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="594" y="57" width="26" height="12" isRemoveLineWhenBlank="true" uuid="b296327b-c63e-413f-89bc-4cb3fc7f7f1f">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "SIM" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Ref.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="100" y="57" width="26" height="12" isRemoveLineWhenBlank="true" uuid="fd8df52c-c6a0-48a9-8a82-7eb1009c2781">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "SIM" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Valor]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="126" y="57" width="26" height="12" isRemoveLineWhenBlank="true" uuid="42ad59c6-aa3f-45d6-9ba4-e9a9d9ae33be">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "SIM" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Ref.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="152" y="57" width="26" height="12" isRemoveLineWhenBlank="true" uuid="94019dbf-fba1-42bf-b91f-fd0ccebae8e2">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "SIM" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Valor]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="178" y="57" width="26" height="12" isRemoveLineWhenBlank="true" uuid="c65a6954-154b-490d-a75f-93de756a1503">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "SIM" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Ref.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="204" y="57" width="26" height="12" isRemoveLineWhenBlank="true" uuid="dfc2816b-66f0-42c3-bc77-e4fb03795e64">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "SIM" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Valor]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="230" y="57" width="26" height="12" isRemoveLineWhenBlank="true" uuid="a429e120-8425-429f-ab7c-6d500cb2c2af">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "SIM" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Ref.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="256" y="57" width="26" height="12" isRemoveLineWhenBlank="true" uuid="7c165887-2281-4ed1-bb75-57627d2a7a09">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "SIM" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Valor]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="282" y="57" width="26" height="12" isRemoveLineWhenBlank="true" uuid="5fb0b9e8-916c-4ba6-8996-181e3b9341f3">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "SIM" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Ref.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="334" y="57" width="26" height="12" isRemoveLineWhenBlank="true" uuid="984f769e-588d-40e2-bc03-c8f07cdf480d">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "SIM" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Ref.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="308" y="57" width="26" height="12" isRemoveLineWhenBlank="true" uuid="2971c954-7254-4770-9b6f-74331f98ab58">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "SIM" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Valor]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="386" y="57" width="26" height="12" isRemoveLineWhenBlank="true" uuid="01d1950e-4644-43b4-9bab-ab24c62e076c">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "SIM" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Ref.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="360" y="57" width="26" height="12" isRemoveLineWhenBlank="true" uuid="1e164fa2-3a35-431b-a9c7-a43d963c3a84">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "SIM" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Valor]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="438" y="57" width="26" height="12" isRemoveLineWhenBlank="true" uuid="244381be-c04d-4633-9d0d-0b3ee7c396f7">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "SIM" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Ref.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="412" y="57" width="26" height="12" isRemoveLineWhenBlank="true" uuid="03d0ba8a-b8ff-4b9c-b148-3f7712e0dd67">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "SIM" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Valor]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="490" y="57" width="26" height="12" isRemoveLineWhenBlank="true" uuid="232cdd96-78ae-462e-9b62-971c16fa7e50">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "SIM" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Ref.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="464" y="57" width="26" height="12" isRemoveLineWhenBlank="true" uuid="584a8be3-dc56-46af-b95b-6befc9887cab">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "SIM" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Valor]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="542" y="57" width="26" height="12" isRemoveLineWhenBlank="true" uuid="da2aa61c-1161-4aea-bf99-c934eba5026b">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "SIM" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Ref.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="516" y="57" width="26" height="12" isRemoveLineWhenBlank="true" uuid="a2c46c86-e281-4f32-8cdc-4595cf126b59">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "SIM" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Valor]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="-2" y="-2" width="45" height="12" isRemoveLineWhenBlank="true" uuid="31588f1f-44af-40c3-8702-f98b7a549780">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Matrícula]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="443" y="-2" width="187" height="12" isRemoveLineWhenBlank="true" uuid="9f1bff5c-3f10-4f80-9ce8-2511568bd7ec">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Organograma]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="443" y="10" width="187" height="13" isRemoveLineWhenBlank="true" uuid="1b20fa6c-3b0c-4d82-90c2-7a7d571b84c3">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box topPadding="2" leftPadding="0" rightPadding="1">
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Top">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{secretaria}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="283" y="10" width="160" height="13" isRemoveLineWhenBlank="true" uuid="4c681dce-55cc-4f5d-b6e4-a75931115ff6"/>
+				<box topPadding="2" leftPadding="0" rightPadding="1">
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Top">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cargo}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="758" y="10" width="42" height="13" isRemoveLineWhenBlank="true" uuid="839377a1-6881-413a-bdb4-1fb49eb225a3">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box topPadding="2" leftPadding="0" rightPadding="1">
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Top">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dataAdmissao}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="43" y="10" width="170" height="13" isRemoveLineWhenBlank="true" uuid="e02b4f5e-c597-4ff0-9b82-ee41fb26b405">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box topPadding="2" leftPadding="0" rightPadding="1">
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nomePessoa}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="43" y="-2" width="170" height="12" isRemoveLineWhenBlank="true" uuid="166f8624-7dc5-4cb6-95fe-cccf57db03cf">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Nome]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="758" y="-2" width="42" height="12" isRemoveLineWhenBlank="true" uuid="f47564c0-932b-4929-b0c7-9575f7180040">
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Admissão]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="213" y="10" width="70" height="13" isRemoveLineWhenBlank="true" uuid="b14d791d-9f3b-4551-933b-eca38fe9a3f1">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box topPadding="2" leftPadding="0" rightPadding="1">
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cpf}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="700" y="10" width="58" height="13" isRemoveLineWhenBlank="true" uuid="723d0621-0cd4-4d8a-82d6-1fcbde78b3a8"/>
+				<box topPadding="2" leftPadding="0" rightPadding="1">
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cargaHoraria}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="630" y="-2" width="70" height="12" isRemoveLineWhenBlank="true" uuid="508a744f-c720-4549-a7bf-e1bcc3c791d0">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box leftPadding="2">
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[PIS]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="213" y="-2" width="70" height="12" isRemoveLineWhenBlank="true" uuid="e1786f7c-e533-4460-860f-9cb4f70abf54">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[CPF]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="283" y="-2" width="160" height="12" isRemoveLineWhenBlank="true" uuid="be425f45-4cb6-4532-b477-86f87482542e">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Cargo]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="-2" y="10" width="45" height="13" isRemoveLineWhenBlank="true" uuid="2185c7aa-5fdc-4af2-bca5-5c9f2a1e75c1">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box topPadding="2" leftPadding="0" rightPadding="1">
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{codigoMatricula}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="700" y="-2" width="58" height="12" isRemoveLineWhenBlank="true" uuid="fe75734a-6c41-4659-9185-63f01622b3fd">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Carga Horária]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="630" y="10" width="70" height="13" isRemoveLineWhenBlank="true" uuid="34aee9fb-86a5-4eba-a662-acfd91780af3">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box topPadding="2" leftPadding="2" rightPadding="1">
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{pis}.isEmpty() ? (" ") : ($F{pis})]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="204" y="106" width="26" height="12" isRemoveLineWhenBlank="true" uuid="a1952dda-ca6b-45e7-a997-47910b951f44">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "NAO" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Ref.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="334" y="94" width="52" height="12" isRemoveLineWhenBlank="true" uuid="88fe23bb-79f7-4e37-9ee3-ba53d01a0ac4">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "NAO" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Maio]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="230" y="106" width="26" height="12" isRemoveLineWhenBlank="true" uuid="d71b6dc8-721f-4c9b-83d4-bb6dec73c079">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "NAO" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Valor]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="282" y="106" width="26" height="12" isRemoveLineWhenBlank="true" uuid="ae29f64d-04a8-4d3f-a1e4-9556327f3d7a">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "NAO" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Valor]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="360" y="106" width="26" height="12" isRemoveLineWhenBlank="true" uuid="cc83e44f-e505-44ee-9599-d186ad3d2aee">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "NAO" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Ref.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="698" y="106" width="26" height="12" isRemoveLineWhenBlank="true" uuid="04f2f7c9-5a71-4024-9371-c2ea0a70a77b">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "NAO" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Valor]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="308" y="106" width="26" height="12" isRemoveLineWhenBlank="true" uuid="535a115b-7644-43ff-892c-2845af847080">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "NAO" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Ref.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="516" y="106" width="26" height="12" isRemoveLineWhenBlank="true" uuid="b5789e8e-894c-4de2-b6b6-6ee384eb0e61">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "NAO" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Ref.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="542" y="106" width="26" height="12" isRemoveLineWhenBlank="true" uuid="42494f6e-bb86-402c-82b4-f5dc0ea313aa">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "NAO" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Valor]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="386" y="106" width="26" height="12" isRemoveLineWhenBlank="true" uuid="df2fefe7-7402-4dd2-94fa-a11ee43cf353">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "NAO" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Valor]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="412" y="106" width="26" height="12" isRemoveLineWhenBlank="true" uuid="b748fdce-fa14-4f46-b84c-e1cd757f990c">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "NAO" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Ref.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="126" y="94" width="52" height="12" isRemoveLineWhenBlank="true" uuid="6f17ad0f-c33f-4fba-b1ff-a6088b2b6f39">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "NAO" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Janeiro]]></text>
+			</staticText>
+			<textField>
+				<reportElement positionType="Float" x="0" y="82" width="802" height="12" isRemoveLineWhenBlank="true" uuid="70cab0f3-afee-487b-9951-8b5e38b8a92e">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "NAO" )]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Ano: " + $F{anoBase}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="Float" x="282" y="94" width="52" height="12" isRemoveLineWhenBlank="true" uuid="6f139401-a22a-40ff-ad8e-91cfd779fd80">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "NAO" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Abril]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="490" y="94" width="52" height="12" isRemoveLineWhenBlank="true" uuid="69f04318-106f-4deb-9467-c477f2c1cb7e">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "NAO" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Agosto]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="542" y="94" width="52" height="12" isRemoveLineWhenBlank="true" uuid="ae9933c3-946d-4802-b12a-4925b12d851f">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "NAO" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Setembro]]></text>
+			</staticText>
+			<componentElement>
+				<reportElement positionType="Float" x="0" y="118" width="802" height="12" isRemoveLineWhenBlank="true" uuid="10d68d6b-aa06-4145-8591-8a0093d21d84">
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "NAO" )]]></printWhenExpression>
+				</reportElement>
+				<jr:list xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" printOrder="Vertical">
+					<datasetRun subDataset="eventos" uuid="d6b3d901-c004-4a55-b70c-611f56a56c8c">
+						<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{eventos})]]></dataSourceExpression>
+					</datasetRun>
+					<jr:listContents height="12" width="802">
+						<textField>
+							<reportElement x="0" y="0" width="116" height="12" uuid="0ce60909-f525-463f-bfd8-e1adcde5733b">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="3" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{eventoCodigo} + " - " + $F{eventoDescricao}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="116" y="0" width="10" height="12" uuid="0c4dd031-1fe3-4aaa-b531-616b8491b70a">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box>
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Center" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{eventoTipo}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="126" y="0" width="26" height="12" uuid="244543e6-767a-48e4-a5d8-4af1677081c5">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[($F{janeiro} != null ? new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("pt", "BR"))).format($F{janeiro}) : "0,00") + ("S".equals($F{janeiroAsterisco}) ? "*" : "")]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="178" y="0" width="26" height="12" uuid="d8f797f8-7f9b-45e5-8d05-98610efd874d">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[($F{fevereiro} != null ? new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("pt", "BR"))).format($F{fevereiro}) : "0,00") + ("S".equals($F{fevereiroAsterisco}) ? "*" : "")]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="282" y="0" width="26" height="12" uuid="61ea754d-e79b-40e6-98ad-fcf99426bea5">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[($F{abril} != null ? new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("pt", "BR"))).format($F{abril}) : "0,00") + ("S".equals($F{abrilAsterisco}) ? "*" : "")]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="230" y="0" width="26" height="12" uuid="4bda4dda-6b57-4cb7-87cf-a4bf97bf17d6">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[($F{marco} != null ? new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("pt", "BR"))).format($F{marco}) : "0,00") + ("S".equals($F{marcoAsterisco}) ? "*" : "")]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="334" y="0" width="26" height="12" uuid="f435fed7-7e2b-43d9-bb09-da991d056615">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[($F{maio} != null ? new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("pt", "BR"))).format($F{maio}) : "0,00") + ("S".equals($F{maioAsterisco}) ? "*" : "")]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="490" y="0" width="26" height="12" uuid="929248ab-7075-406b-a7f4-c3dfafd468ce">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[($F{agosto} != null ? new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("pt", "BR"))).format($F{agosto}) : "0,00") + ("S".equals($F{agostoAsterisco}) ? "*" : "")]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="386" y="0" width="26" height="12" uuid="f7a25541-6405-43d9-a49a-d44c43454e52">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[($F{junho} != null ? new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("pt", "BR"))).format($F{junho}) : "0,00") + ("S".equals($F{junhoAsterisco}) ? "*" : "")]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="438" y="0" width="26" height="12" uuid="0aa21ec1-6675-4cc1-9cec-c6c462156549">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[($F{julho} != null ? new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("pt", "BR"))).format($F{julho}) : "0,00") + ("S".equals($F{julhoAsterisco}) ? "*" : "")]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="646" y="0" width="26" height="12" uuid="ef7c4179-2ebe-4453-af7f-a59ec1113627">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[($F{novembro} != null ? new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("pt", "BR"))).format($F{novembro}) : "0,00") + ("S".equals($F{novembroAsterisco}) ? "*" : "")]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="594" y="0" width="26" height="12" uuid="67174611-a84c-4ce2-9886-51c103f3a4da">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[($F{outubro} != null ? new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("pt", "BR"))).format($F{outubro}) : "0,00") + ("S".equals($F{outubroAsterisco}) ? "*" : "")]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="542" y="0" width="26" height="12" uuid="6e9fa4db-c61b-4ad7-bd74-be4b8d02de99">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[($F{setembro} != null ? new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("pt", "BR"))).format($F{setembro}) : "0,00") + ("S".equals($F{setembroAsterisco}) ? "*" : "")]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="698" y="0" width="26" height="12" uuid="a3b12a6f-6c64-4f93-aa0d-19086b00deb7">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[($F{dezembro} != null ? new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("pt", "BR"))).format($F{dezembro}) : "0,00") + ("S".equals($F{dezembroAsterisco}) ? "*" : "")]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="152" y="0" width="26" height="12" uuid="7bc420d7-8eae-4bf4-9bb3-f52287e35990">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{janeiroRef}.setScale(2, java.math.RoundingMode.HALF_UP)]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="204" y="0" width="26" height="12" uuid="731886a5-be50-4369-a52f-6d8f62b3fac6">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{fevereiroRef}.setScale(2, java.math.RoundingMode.HALF_UP)]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="256" y="0" width="26" height="12" uuid="87699bc4-66a8-4066-9442-360cf6821f58">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{marcoRef}.setScale(2, java.math.RoundingMode.HALF_UP)]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="308" y="0" width="26" height="12" uuid="5d4bfacc-ae2a-419c-82cc-ed80b7386966">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{abrilRef}.setScale(2, java.math.RoundingMode.HALF_UP)]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="360" y="0" width="26" height="12" uuid="19d13182-7218-4ff3-852e-04464dd0dff3">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{maioRef}.setScale(2, java.math.RoundingMode.HALF_UP)]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="412" y="0" width="26" height="12" uuid="91af2713-2ef9-4312-906c-3a9010c905e2">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{junhoRef}.setScale(2, java.math.RoundingMode.HALF_UP)]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="464" y="0" width="26" height="12" uuid="a813d59d-0020-47ed-a041-0a80f0dfd31d">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{julhoRef}.setScale(2, java.math.RoundingMode.HALF_UP)]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="516" y="0" width="26" height="12" uuid="923d2c3a-154b-4582-99d3-15265b3fc0b2">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{agostoRef}.setScale(2, java.math.RoundingMode.HALF_UP)]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="568" y="0" width="26" height="12" uuid="323ebd60-9a65-4230-89dc-068cfe15e70f">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{setembroRef}.setScale(2, java.math.RoundingMode.HALF_UP)]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="620" y="0" width="26" height="12" uuid="519b301a-62e5-4779-bc6a-ea33edacef28">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{outubroRef}.setScale(2, java.math.RoundingMode.HALF_UP)]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="672" y="0" width="26" height="12" uuid="da144b30-fe2b-4f4f-9b92-4b0514cdee2b">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{novembroRef}.setScale(2, java.math.RoundingMode.HALF_UP)]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="724" y="0" width="26" height="12" uuid="2c8863b3-a38c-4f1c-a998-e87fad2f3696">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{dezembroRef}.setScale(2, java.math.RoundingMode.HALF_UP)]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="750" y="0" width="52" height="12" uuid="0430ffa7-6158-4bbf-8601-610ed92ce5d7">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="5.5"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$V{totalValor}.setScale(2, java.math.RoundingMode.HALF_UP)]]></textFieldExpression>
+						</textField>
+					</jr:listContents>
+				</jr:list>
+			</componentElement>
+			<staticText>
+				<reportElement positionType="Float" x="594" y="106" width="26" height="12" isRemoveLineWhenBlank="true" uuid="a7b58f82-88b9-4d12-94d4-360387090509">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "NAO" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Valor]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="178" y="94" width="52" height="12" isRemoveLineWhenBlank="true" uuid="2306d384-6b38-430b-bb2d-7b30ec19ae96">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "NAO" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Fevereiro]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="0" y="94" width="126" height="24" isRemoveLineWhenBlank="true" uuid="2a90040a-32e2-4c29-88f8-ced5cd6a7d64">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "NAO" )]]></printWhenExpression>
+				</reportElement>
+				<box rightPadding="3">
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Tipo]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="152" y="106" width="26" height="12" isRemoveLineWhenBlank="true" uuid="b0e5b554-3ac3-4b99-98f6-88cee6d774ba">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "NAO" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Ref.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="464" y="106" width="26" height="12" isRemoveLineWhenBlank="true" uuid="9a56c008-5b1a-4842-b7c7-8ea17573bdd4">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "NAO" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Ref.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="178" y="106" width="26" height="12" isRemoveLineWhenBlank="true" uuid="8dbfe8b7-0123-4e70-ac9b-c0083b7f951b">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "NAO" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Valor]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="438" y="94" width="52" height="12" isRemoveLineWhenBlank="true" uuid="613c1870-1a6b-4c39-9060-1d82d3042514">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "NAO" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Julho]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="256" y="106" width="26" height="12" isRemoveLineWhenBlank="true" uuid="5ebfbdfe-9cd6-489a-aed7-7ebe4fe48c67">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "NAO" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Ref.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="438" y="106" width="26" height="12" isRemoveLineWhenBlank="true" uuid="97971678-d730-4431-a1d4-2091a849c815">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "NAO" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Valor]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="334" y="106" width="26" height="12" isRemoveLineWhenBlank="true" uuid="e1ca915b-541c-4222-b1e5-fc08e5b9e2f0">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "NAO" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Valor]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="490" y="106" width="26" height="12" isRemoveLineWhenBlank="true" uuid="c4b90a37-d412-4941-9170-c8a2fa5a2f22">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "NAO" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Valor]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="672" y="106" width="26" height="12" isRemoveLineWhenBlank="true" uuid="d37ecc72-109e-4f61-84f3-13e50b26dc9c">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "NAO" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Ref.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="594" y="94" width="52" height="12" isRemoveLineWhenBlank="true" uuid="13daf354-4928-4316-8de3-f049b6bb18cb">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "NAO" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Outubro]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="620" y="106" width="26" height="12" isRemoveLineWhenBlank="true" uuid="8a577a1b-1c72-4455-8221-ffcbe0158a52">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "NAO" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Ref.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="646" y="94" width="52" height="12" isRemoveLineWhenBlank="true" uuid="f05a0675-3f32-42e8-a2c0-4967714b5b25">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "NAO" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Novembro]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="126" y="106" width="26" height="12" isRemoveLineWhenBlank="true" uuid="59636cd5-223b-455a-bbdc-1b0112e54048">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "NAO" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Valor]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="698" y="94" width="52" height="12" isRemoveLineWhenBlank="true" uuid="a0ac954a-cd46-427a-98c6-a7b9e4edefde">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "NAO" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Dezembro]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="724" y="106" width="26" height="12" isRemoveLineWhenBlank="true" uuid="e3c367d2-9cee-49f0-b3f6-f6a2e645f1bf">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "NAO" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Ref.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="568" y="106" width="26" height="12" isRemoveLineWhenBlank="true" uuid="cf703b8c-df8a-477d-b67b-87261d733235">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "NAO" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Ref.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="230" y="94" width="52" height="12" isRemoveLineWhenBlank="true" uuid="2905dbd5-d992-4de3-abeb-5aa62043b336">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "NAO" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Março]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="386" y="94" width="52" height="12" isRemoveLineWhenBlank="true" uuid="ac8cc25d-9753-4ea9-bf13-b29942fbf9a5">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "NAO" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Junho]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="646" y="106" width="26" height="12" isRemoveLineWhenBlank="true" uuid="9baaaf8c-0c0c-4cf7-a69d-c27cc728c090">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "NAO" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Valor]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="776" y="45" width="26" height="24" isRemoveLineWhenBlank="true" uuid="e37bdd64-e761-4d71-95b5-0e353038a5b8">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[$P{pDecimo}.equals( "SIM" )]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Total]]></text>
+			</staticText>
+		</band>
+		<band height="44">
+			<printWhenExpression><![CDATA[false]]></printWhenExpression>
+			<componentElement>
+				<reportElement x="268" y="32" width="267" height="12" isRemoveLineWhenBlank="true" uuid="e0b33d2f-d759-4d2b-9526-f10f4066f3e4">
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+				</reportElement>
+				<jr:list xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" printOrder="Vertical">
+					<datasetRun subDataset="totalEventos" uuid="13a56b73-400b-49fd-99e6-afe086963032">
+						<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{totalEventos})]]></dataSourceExpression>
+					</datasetRun>
+					<jr:listContents height="12" width="267">
+						<textField>
+							<reportElement x="15" y="0" width="128" height="12" uuid="d01a5cd1-ab78-4c0e-9c80-9831f24d88dc">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="3" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="7"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{eventoDescricao}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="143" y="0" width="62" height="12" uuid="e181c4cd-a6aa-418a-b781-c9fac133a8e6">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box leftPadding="0" rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="7"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{total}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="205" y="0" width="62" height="12" uuid="0afe905c-c433-4917-9d4d-399358864f04">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="7"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{totalRef}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="0" y="0" width="15" height="12" uuid="ad95edca-1a92-4fe4-bbe0-5ade04aeca41">
+								<property name="com.jaspersoft.studio.unit.width" value="px"/>
+							</reportElement>
+							<box rightPadding="1">
+								<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<bottomPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+								<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="7"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{eventoCodigo}]]></textFieldExpression>
+						</textField>
+					</jr:listContents>
+				</jr:list>
+			</componentElement>
+			<staticText>
+				<reportElement x="268" y="8" width="267" height="12" isRemoveLineWhenBlank="true" uuid="ba19d06b-1442-4db3-917b-c71beb58685b">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<text><![CDATA[Total Eventos]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="411" y="20" width="62" height="12" isRemoveLineWhenBlank="true" uuid="66fef9a1-acb0-4f49-ae0d-21066811722f">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Valor]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="473" y="20" width="62" height="12" isRemoveLineWhenBlank="true" uuid="d0b17e21-7be4-49de-b068-6d45290ddf26">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Ref.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="268" y="20" width="143" height="12" isRemoveLineWhenBlank="true" uuid="d6cb6d32-5b94-44e2-b916-f6bec884e718">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Evento]]></text>
+			</staticText>
+		</band>
+		<band height="32" splitType="Prevent">
+			<printWhenExpression><![CDATA[$P{mostrarTotalEventos}.equals("SIM")]]></printWhenExpression>
+			<componentElement>
+				<reportElement key="" positionType="Float" x="29" y="20" width="741" height="12" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="1eb86351-dc58-45f0-b61d-492de9de306e">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<jr:list xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" printOrder="Vertical">
+					<datasetRun subDataset="totalizadores" uuid="59ee4e95-a115-4746-9ff5-cdb0eccc6608">
+						<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{totalizadores})]]></dataSourceExpression>
+					</datasetRun>
+					<jr:listContents height="12" width="741">
+						<textField>
+							<reportElement x="0" y="0" width="91" height="12" isRemoveLineWhenBlank="true" uuid="bbcb0971-5786-4974-abc7-7311f8c0d53b">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<printWhenExpression><![CDATA[$V{TOTAL_MESES}.compareTo( BigDecimal.ZERO ) > 0]]></printWhenExpression>
+							</reportElement>
+							<box leftPadding="3">
+								<pen lineWidth="1.0" lineStyle="Solid"/>
+								<topPen lineWidth="0.5"/>
+								<leftPen lineWidth="0.5"/>
+								<bottomPen lineWidth="0.5"/>
+								<rightPen lineWidth="0.5"/>
+							</box>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="Arial" size="7"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{nome}]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="91" y="0" width="50" height="12" isRemoveLineWhenBlank="true" uuid="48e68903-cf38-4c53-9025-81596d460709">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<printWhenExpression><![CDATA[$V{TOTAL_MESES}.compareTo( BigDecimal.ZERO ) > 0]]></printWhenExpression>
+							</reportElement>
+							<box rightPadding="3">
+								<pen lineWidth="1.0" lineStyle="Solid"/>
+								<topPen lineWidth="0.5"/>
+								<leftPen lineWidth="0.5"/>
+								<bottomPen lineWidth="0.5"/>
+								<rightPen lineWidth="0.5"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="7"/>
+							</textElement>
+							<textFieldExpression><![CDATA[($F{Janeiro} != null ? new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("pt", "BR"))).format($F{Janeiro}) : "0,00") + ("S".equals($F{JaneiroAsterisco}) ? "*" : "")]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="141" y="0" width="50" height="12" isRemoveLineWhenBlank="true" uuid="dd0185f1-6853-4263-981f-06df615faae8">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<printWhenExpression><![CDATA[$V{TOTAL_MESES}.compareTo( BigDecimal.ZERO ) > 0]]></printWhenExpression>
+							</reportElement>
+							<box rightPadding="3">
+								<pen lineWidth="1.0" lineStyle="Solid"/>
+								<topPen lineWidth="0.5"/>
+								<leftPen lineWidth="0.5"/>
+								<bottomPen lineWidth="0.5"/>
+								<rightPen lineWidth="0.5"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="7"/>
+							</textElement>
+							<textFieldExpression><![CDATA[($F{Fevereiro} != null ? new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("pt", "BR"))).format($F{Fevereiro}) : "0,00") + ("S".equals($F{FevereiroAsterisco}) ? "*" : "")]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="191" y="0" width="50" height="12" isRemoveLineWhenBlank="true" uuid="ba9c43ae-40e7-40dd-a33e-c692985a5fe4">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<printWhenExpression><![CDATA[$V{TOTAL_MESES}.compareTo( BigDecimal.ZERO ) > 0]]></printWhenExpression>
+							</reportElement>
+							<box rightPadding="3">
+								<pen lineWidth="1.0" lineStyle="Solid"/>
+								<topPen lineWidth="0.5"/>
+								<leftPen lineWidth="0.5"/>
+								<bottomPen lineWidth="0.5"/>
+								<rightPen lineWidth="0.5"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="7"/>
+							</textElement>
+							<textFieldExpression><![CDATA[($F{Marco} != null ? new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("pt", "BR"))).format($F{Marco}) : "0,00") + ("S".equals($F{MarcoAsterisco}) ? "*" : "")]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="241" y="0" width="50" height="12" isRemoveLineWhenBlank="true" uuid="77065b77-5bf7-424d-b8aa-e8dffd149e05">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<printWhenExpression><![CDATA[$V{TOTAL_MESES}.compareTo( BigDecimal.ZERO ) > 0]]></printWhenExpression>
+							</reportElement>
+							<box rightPadding="3">
+								<pen lineWidth="1.0" lineStyle="Solid"/>
+								<topPen lineWidth="0.5"/>
+								<leftPen lineWidth="0.5"/>
+								<bottomPen lineWidth="0.5"/>
+								<rightPen lineWidth="0.5"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="7"/>
+							</textElement>
+							<textFieldExpression><![CDATA[($F{Abril} != null ? new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("pt", "BR"))).format($F{Abril}) : "0,00") + ("S".equals($F{AbrilAsterisco}) ? "*" : "")]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="291" y="0" width="50" height="12" isRemoveLineWhenBlank="true" uuid="22ff3559-5358-40c9-8fb1-eaa559867b9d">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<printWhenExpression><![CDATA[$V{TOTAL_MESES}.compareTo( BigDecimal.ZERO ) > 0]]></printWhenExpression>
+							</reportElement>
+							<box rightPadding="3">
+								<pen lineWidth="1.0" lineStyle="Solid"/>
+								<topPen lineWidth="0.5"/>
+								<leftPen lineWidth="0.5"/>
+								<bottomPen lineWidth="0.5"/>
+								<rightPen lineWidth="0.5"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="7"/>
+							</textElement>
+							<textFieldExpression><![CDATA[($F{Maio} != null ? new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("pt", "BR"))).format($F{Maio}) : "0,00") + ("S".equals($F{MaioAsterisco}) ? "*" : "")]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="341" y="0" width="50" height="12" isRemoveLineWhenBlank="true" uuid="d2e06914-54fe-4cc4-a79d-8567a1b5d531">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<printWhenExpression><![CDATA[$V{TOTAL_MESES}.compareTo( BigDecimal.ZERO ) > 0]]></printWhenExpression>
+							</reportElement>
+							<box rightPadding="3">
+								<pen lineWidth="1.0" lineStyle="Solid"/>
+								<topPen lineWidth="0.5"/>
+								<leftPen lineWidth="0.5"/>
+								<bottomPen lineWidth="0.5"/>
+								<rightPen lineWidth="0.5"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="7"/>
+							</textElement>
+							<textFieldExpression><![CDATA[($F{Junho} != null ? new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("pt", "BR"))).format($F{Junho}) : "0,00") + ("S".equals($F{JunhoAsterisco}) ? "*" : "")]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="391" y="0" width="50" height="12" isRemoveLineWhenBlank="true" uuid="e164f024-a9ee-4783-a261-b556222136ed">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<printWhenExpression><![CDATA[$V{TOTAL_MESES}.compareTo( BigDecimal.ZERO ) > 0]]></printWhenExpression>
+							</reportElement>
+							<box rightPadding="3">
+								<pen lineWidth="1.0" lineStyle="Solid"/>
+								<topPen lineWidth="0.5"/>
+								<leftPen lineWidth="0.5"/>
+								<bottomPen lineWidth="0.5"/>
+								<rightPen lineWidth="0.5"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="7"/>
+							</textElement>
+							<textFieldExpression><![CDATA[($F{Julho} != null ? new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("pt", "BR"))).format($F{Julho}) : "0,00") + ("S".equals($F{JulhoAsterisco}) ? "*" : "")]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="441" y="0" width="50" height="12" isRemoveLineWhenBlank="true" uuid="98233078-ce00-467f-9a6d-0eabd3b3ebda">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<printWhenExpression><![CDATA[$V{TOTAL_MESES}.compareTo( BigDecimal.ZERO ) > 0]]></printWhenExpression>
+							</reportElement>
+							<box rightPadding="3">
+								<pen lineWidth="1.0" lineStyle="Solid"/>
+								<topPen lineWidth="0.5"/>
+								<leftPen lineWidth="0.5"/>
+								<bottomPen lineWidth="0.5"/>
+								<rightPen lineWidth="0.5"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="7"/>
+							</textElement>
+							<textFieldExpression><![CDATA[($F{Agosto} != null ? new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("pt", "BR"))).format($F{Agosto}) : "0,00") + ("S".equals($F{AgostoAsterisco}) ? "*" : "")]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="491" y="0" width="50" height="12" isRemoveLineWhenBlank="true" uuid="6385aac5-fe68-4c9a-9918-87d1566b1f65">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<printWhenExpression><![CDATA[$V{TOTAL_MESES}.compareTo( BigDecimal.ZERO ) > 0]]></printWhenExpression>
+							</reportElement>
+							<box rightPadding="3">
+								<pen lineWidth="1.0" lineStyle="Solid"/>
+								<topPen lineWidth="0.5"/>
+								<leftPen lineWidth="0.5"/>
+								<bottomPen lineWidth="0.5"/>
+								<rightPen lineWidth="0.5"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="7"/>
+							</textElement>
+							<textFieldExpression><![CDATA[($F{Setembro} != null ? new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("pt", "BR"))).format($F{Setembro}) : "0,00") + ("S".equals($F{SetembroAsterisco}) ? "*" : "")]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="541" y="0" width="50" height="12" isRemoveLineWhenBlank="true" uuid="3ec9c5dc-b856-461b-b94c-482ee30bcdcf">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<printWhenExpression><![CDATA[$V{TOTAL_MESES}.compareTo( BigDecimal.ZERO ) > 0]]></printWhenExpression>
+							</reportElement>
+							<box rightPadding="3">
+								<pen lineWidth="1.0" lineStyle="Solid"/>
+								<topPen lineWidth="0.5"/>
+								<leftPen lineWidth="0.5"/>
+								<bottomPen lineWidth="0.5"/>
+								<rightPen lineWidth="0.5"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="7"/>
+							</textElement>
+							<textFieldExpression><![CDATA[($F{Outubro} != null ? new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("pt", "BR"))).format($F{Outubro}) : "0,00") + ("S".equals($F{OutubroAsterisco}) ? "*" : "")]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="591" y="0" width="50" height="12" isRemoveLineWhenBlank="true" uuid="e52f389d-e235-4e47-8851-bf1f5bb301f3">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<printWhenExpression><![CDATA[$V{TOTAL_MESES}.compareTo( BigDecimal.ZERO ) > 0]]></printWhenExpression>
+							</reportElement>
+							<box rightPadding="3">
+								<pen lineWidth="1.0" lineStyle="Solid"/>
+								<topPen lineWidth="0.5"/>
+								<leftPen lineWidth="0.5"/>
+								<bottomPen lineWidth="0.5"/>
+								<rightPen lineWidth="0.5"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="7"/>
+							</textElement>
+							<textFieldExpression><![CDATA[($F{Novembro} != null ? new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("pt", "BR"))).format($F{Novembro}) : "0,00") + ("S".equals($F{NovembroAsterisco}) ? "*" : "")]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="641" y="0" width="50" height="12" isRemoveLineWhenBlank="true" uuid="dbcfffb4-7e0f-43d8-ae6d-e4e189e67583">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<printWhenExpression><![CDATA[$V{TOTAL_MESES}.compareTo( BigDecimal.ZERO ) > 0]]></printWhenExpression>
+							</reportElement>
+							<box rightPadding="3">
+								<pen lineWidth="1.0" lineStyle="Solid"/>
+								<topPen lineWidth="0.5"/>
+								<leftPen lineWidth="0.5"/>
+								<bottomPen lineWidth="0.5"/>
+								<rightPen lineWidth="0.5"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="7"/>
+							</textElement>
+							<textFieldExpression><![CDATA[($F{Dezembro} != null ? new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(new java.util.Locale("pt", "BR"))).format($F{Dezembro}) : "0,00") + ("S".equals($F{DezembroAsterisco}) ? "*" : "")]]></textFieldExpression>
+						</textField>
+						<textField>
+							<reportElement x="691" y="0" width="50" height="12" isRemoveLineWhenBlank="true" uuid="df4ff9be-b430-4d4b-838f-0aca8fcbfaf8">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+								<printWhenExpression><![CDATA[$V{TOTAL_MESES}.compareTo( BigDecimal.ZERO ) > 0]]></printWhenExpression>
+							</reportElement>
+							<box rightPadding="3">
+								<pen lineWidth="1.0" lineStyle="Solid"/>
+								<topPen lineWidth="0.5"/>
+								<leftPen lineWidth="0.5"/>
+								<bottomPen lineWidth="0.5"/>
+								<rightPen lineWidth="0.5"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="7"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$V{TOTAL_MESES}]]></textFieldExpression>
+						</textField>
+					</jr:listContents>
+				</jr:list>
+			</componentElement>
+			<staticText>
+				<reportElement positionType="Float" x="29" y="8" width="91" height="12" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="7518dd80-6879-4df7-9357-49314e1f6014">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Totais]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="120" y="8" width="50" height="12" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="6b426154-8ebb-423b-b33c-075cd5fda363">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Janeiro]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="170" y="8" width="50" height="12" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="3e478dec-841b-472d-a448-6e2c86b141e4">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Fevereiro]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="220" y="8" width="50" height="12" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="f72f3611-d543-4438-a335-775a05c5aa39">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Março]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="320" y="8" width="50" height="12" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="da40571c-6b40-4340-b7bf-c04d8a543fe0">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Maio]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="420" y="8" width="50" height="12" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="952c91b3-b503-4a43-b541-5659e123ce22">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Julho]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="370" y="8" width="50" height="12" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="f7655562-3083-48c1-bce7-2206bdd500df">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Junho]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="270" y="8" width="50" height="12" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="cd5afb2e-672e-432c-b49d-f611e3255845">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Abril]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="520" y="8" width="50" height="12" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="e29add1e-d4f8-49ef-89d2-beab52d57774">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Setembro]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="670" y="8" width="50" height="12" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="c6f02ffe-4060-491c-8e90-505ebd1f5f0e">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Dezembro]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="570" y="8" width="50" height="12" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="11778107-da2c-4788-aed6-8aa1846e7ec0">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Outubro]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="470" y="8" width="50" height="12" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="dc49018d-3368-4bc1-abca-1b0f9cfbc48b">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Agosto]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="620" y="8" width="50" height="12" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="f093cc95-5de0-4810-8a93-f140466854bb">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Novembro]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="720" y="8" width="50" height="12" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="84525bfb-9cec-4251-bbfc-81cc55788587">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Total]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="720" y="8" width="50" height="12" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="84525bfb-9cec-4251-bbfc-81cc55788587">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+					<topPen lineWidth="0.5"/>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[Total]]></text>
+			</staticText>
+		</band>
+		<band height="15" splitType="Stretch">
+			<printWhenExpression><![CDATA["SIM".equals($F{exibeLegendaIrrf})]]></printWhenExpression>
+			<staticText>
+				<reportElement positionType="Float" x="0" y="3" width="802" height="12" uuid="a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7" isBold="true" isItalic="true"/>
+				</textElement>
+				<text><![CDATA[* Retenção de IRRF apurada pelo Regime de Caixa]]></text>
+			</staticText>
+		</band>
+	</detail>
+	<lastPageFooter>
+		<band height="59">
+			<printWhenExpression><![CDATA[(!$P{RELATORIO_PARAMETROS}.isEmpty() &&  $P{mostraParametros}.equals("sim"))]]></printWhenExpression>
+			<textField>
+				<reportElement positionType="Float" x="704" y="50" width="98" height="9" uuid="70638518-e9b6-4169-84d8-53b3ca0a1323">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Usuário: " + $P{USUARIO_ID}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="57" y="10" width="745" height="39" uuid="c7546cba-b621-4d86-91c9-dfd0b0fd6c6d">
+					<printWhenExpression><![CDATA[(!$P{RELATORIO_PARAMETROS}.isEmpty() &&  $P{mostraParametros}.equals("sim"))]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Justified" verticalAlignment="Top">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{RELATORIO_PARAMETROS}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="4" y="10" width="50" height="12" uuid="b11914d7-4293-4fff-a8c6-0cf353af7f7e">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<printWhenExpression><![CDATA[(!$P{RELATORIO_PARAMETROS}.isEmpty() &&  $P{mostraParametros}.equals("sim"))]]></printWhenExpression>
+				</reportElement>
+				<textElement>
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<text><![CDATA[Parâmetros:]]></text>
+			</staticText>
+		</band>
+	</lastPageFooter>
+</jasperReport>

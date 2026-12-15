@@ -17,3 +17,5 @@ tags: [studio, copiar, ajuste, propriedades, classificador, select2]
 - Fonte e jrxml de uma execução: a notificação "executado com sucesso" só aparece em "Não lidas"; a lista de execuções não atualiza sozinha (recarregue a página).
 - Em Groovy, `def resultado = ...` dentro de um `each` cria variável nova e o valor se perde; atribua sem `def` à variável do closure externo. (Corrigido nos arquivos locais da `buscarDataRetroativa`; o publicado nas outras cópias já estava certo.)
 - Campos de texto do Studio às vezes não recebem `type` do Chrome; defina o valor por JS (setter nativo do `HTMLInputElement` + eventos `input` e `change`) e confira.
+- Parâmetro "Matrícula(s)" (multi-seleção) da Ficha Financeira: o filtro do select2 não reage ao texto digitado. Role a lista (`.select2-results` scrollTop) até aparecer a matrícula e selecione por JS.
+- Relatórios com cabeçalho sem espaço: procure folga entre as linhas do band (aqui 10 px sob Nome/CPF/Cargo) e use `printWhenExpression`.

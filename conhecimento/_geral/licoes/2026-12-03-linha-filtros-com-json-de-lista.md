@@ -19,3 +19,5 @@ $P{RELATORIO_PARAMETROS}.replaceAll("\\{\"valor\":[^,]*,\"descricao\":\"([^\"]*)
 Atenção ao gerar o jrxml por script: as barras precisam chegar **duplas** no arquivo (`\{`). Um heredoc com `python -` no Bash do Windows perdeu metade delas; gere o texto com `chr(92)` ou pela ferramenta de escrever arquivo e confira com `repr`.
 
 **Visto também em: 2026-12-10-porto-real-itbi-filtro-bairro.** Lista simples dinâmica sai como objeto, sem colchetes: `Bairro do imóvel: {"valor":"6141836","descricao":"12636 / ..."}`. A mesma expressão limpou (o primeiro `replaceAll` basta). No "[Tributos] Listagem de ITBI" da Betha, Imóvel, Vendedor e Comprador já saíam assim.
+
+**Visto também em: 2026-12-15-porto-real-levantamento-geral-divida.** Lista múltipla **estática** mostra os códigos entre aspas (`"COMPETENCIA","CREDITO"`), não as descrições. Troque no jrxml com `.replace("\"COMPETENCIA\"", "Competência")`, um por opção.

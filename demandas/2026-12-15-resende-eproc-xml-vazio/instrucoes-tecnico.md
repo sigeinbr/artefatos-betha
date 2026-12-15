@@ -12,5 +12,8 @@ O erro acontecia **depois** do envio ao EPROC. As execuções que falharam podem
 - Sucesso ou recusa: o script grava a movimentação como antes.
 - Resposta sem XML ou sem resultado: o script para sem gravar e mostra o que o EPROC respondeu (até 1000 caracteres; a resposta inteira fica no log).
 
+## Endereço do IPTU
+Nas CDAs de IPTU, o CEP, o logradouro e o bairro do imóvel agora vão preenchidos (antes iam como "null"). Imóvel sem bairro no cadastro vai com o bairro vazio: se o TJRJ recusar, complete o cadastro.
+
 ## Como desfazer
 Volte o código anterior (`script-original.groovy`). Uma petição já enviada só se desfaz no EPROC.

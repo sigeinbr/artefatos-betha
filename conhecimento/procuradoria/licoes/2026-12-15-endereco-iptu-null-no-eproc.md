@@ -1,0 +1,17 @@
+---
+data: '2026-12-15'
+sistema: procuradoria
+status: validada
+origem: 2026-12-15-resende-eproc-xml-vazio
+tags: [eproc, iptu, referentes, logradouros, bairros, mapa]
+---
+
+# Endereço do IPTU ia como "null" nas CDAs do EPROC
+
+**Erro/descoberta:** as tags `IPTU_CEP`, `IPTU_Logradouro` e `IPTU_Bairro` recebiam o texto "null", sem erro na execução.
+
+**Causa:** o script lia chaves que não existem no mapa (`dadosIptu.nomeLogradouro` em vez de `dadosIptu.IPTU_Logradouro`). No BFC, chave inexistente de mapa devolve nulo, e nulo concatenado vira "null". Além disso, o CEP era gravado em `.cep` e lido em `.cepLogradouro`, e a variável do endereço não era reiniciada: imóvel não encontrado reaproveitava o endereço anterior.
+
+**Correção / como usar:** ler as chaves certas, iniciar o mapa a cada chamada e passar cada valor por uma função que troca nulo por vazio e tira os caracteres que quebram o XML (`limpaTextoXml` em `demandas/2026-12-15-resende-eproc-xml-vazio/script.groovy`).
+
+**Fontes confirmadas (só leitura):** `Dados.procuradoria.v1.referentes` (`codigoReferente`, `tipoReferente` = 'I' para imóvel, `idLogradouro`, `idBairro`), `Dados.procuradoria.v2.logradouros` (`nome`, `cep`), `Dados.procuradoria.v1.bairros` e `v2.bairros` (`nome`, mesmos ids). `idBairro` = 0 significa imóvel sem bairro.

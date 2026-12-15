@@ -2,7 +2,7 @@
 demanda: 2026-12-15-resende-eproc-xml-vazio
 veredito: aprovado
 conferido_em: 2026-12-15
-entidade_contexto: CUSTOM INFORMATICA LTDA (teste em memória, sem dados do cliente)
+entidade_contexto: PREFEITURA MUNICIPAL DE RESENDE (endereço do IPTU, só leitura); leitura do retorno testada em memória na Custom
 ---
 
 # Conferência: leitura do retorno do EPROC (TJRJ)
@@ -14,8 +14,9 @@ O script envia petição ao TJRJ e grava na Procuradoria, por isso **não foi ex
 | # | Requisito | Onde é atendido | Atendido? |
 |---|---|---|---|
 | 1 | Não falhar com XML vazio | `extraiEnvelope` e `trataAdvertencia` | sim (em memória) |
-| 2 | Cópia na Custom | script 9394188, versão 2, compilado; código lido de volta igual ao `script.groovy`; parâmetro `idExecucaoFiscal` presente | sim |
-| 3 | Envio e gravações iguais | diff com `script-original.groovy`: só muda o trecho depois do `.executar()` e entram três funções no fim | sim |
+| 2 | Cópia na Custom | script 9394188, versão 3, compilado; código lido de volta igual ao `script.groovy`; parâmetro `idExecucaoFiscal` presente | sim |
+| 3 | Envio e gravações iguais | diff com `script-original.groovy`: mudam o trecho depois do `.executar()`, o endereço do IPTU e as funções auxiliares | sim |
+| 4 | Endereço do IPTU | `limpaTextoXml(dadosIptu.IPTU_*)`, `cepLogradouro` em `retornaNomeLogradouro` e `enderecoIPTU` iniciado vazio | sim (só leitura, em Resende) |
 
 ## Casos testados
 
@@ -30,12 +31,26 @@ O script envia petição ao TJRJ e grava na Procuradoria, por isso **não foi ex
 | resposta vazia | reconhecida como sem XML |
 | página HTML | reconhecida como sem XML |
 
+## Endereço do IPTU em Resende (30 imóveis, só contagens)
+
+| Medida | Resultado |
+|---|---|
+| CEP preenchido | 30 |
+| Logradouro preenchido | 30 |
+| Bairro preenchido | 14 |
+| Imóveis com `idBairro` = 0 (sem bairro no cadastro) | 16 |
+| Campos com "null" | 0 |
+| Imóvel não encontrado | campos vazios, sem reaproveitar o anterior |
+
+Consulta independente dos bairros (`teste-bairro-v1-v2.groovy`): as fontes v1 e v2 devolvem os mesmos 14 nomes.
+
 ## Execuções
 
-- `[AGENTE] Teste em memória - leitura do retorno EPROC` versão 2: https://scripts.plataforma.betha.cloud/#/entidades/ZGF0YWJhc2U6NyxlbnRpdHk6MTU=/sistemas/126/script/9394186 (termina em ERRO de propósito: `suspender` mostra o resultado)
-- `[AGENTE] Integração com Tribunal de Justiça - EPROC - TJRJ (ajuste)` versão 2: https://scripts.plataforma.betha.cloud/#/entidades/ZGF0YWJhc2U6NyxlbnRpdHk6MTU=/sistemas/126/script/9394188, não executado
+- `[AGENTE] Teste em memória - leitura do retorno EPROC` versão 2: https://scripts.plataforma.betha.cloud/#/entidades/ZGF0YWJhc2U6NyxlbnRpdHk6MTU=/sistemas/126/script/9394186 (termina em ERRO de propósito: `suspender` mostra o resultado). Versões 4 e 5 no contexto de Resende: `teste-endereco-iptu.groovy` e `teste-bairro-v1-v2.groovy`
+- `[AGENTE] Integração com Tribunal de Justiça - EPROC - TJRJ (ajuste)` versão 3: https://scripts.plataforma.betha.cloud/#/entidades/ZGF0YWJhc2U6NyxlbnRpdHk6MTU=/sistemas/126/script/9394188, não executado
 
 ## Observações para o técnico
 
+- Imóvel sem bairro no cadastro vai com a tag vazia. Não se sabe se o TJRJ recusa bairro vazio.
 - A resposta real do EPROC em Resende não foi vista. O mesmo erro podia nascer em dois pontos (retorno ou advertência); os dois foram corrigidos, mas não se sabe qual ocorreu.
 - As duas interrupções novas (resposta sem XML e resposta sem `<sucesso>`) foram conferidas pela condição, não executadas no script completo.

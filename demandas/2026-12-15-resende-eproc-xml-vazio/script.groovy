@@ -449,12 +449,12 @@ percorrer (dadosExecucoesFiscais) { execucaoFiscal ->
       dadosIptu = retornaDadosIptu(item.cod_refer);
       
       
-      dadosIPTU_CDA = "&lt;IPTU_Inscricao&gt;"+dadosIptu.IPTU_Inscricao + "&lt;/IPTU_Inscricao&gt;" + 
-        "&lt;IPTU_CEP&gt;"+dadosIptu.cepLogradouro + "&lt;/IPTU_CEP&gt;" +
-        "&lt;IPTU_Logradouro&gt;"+dadosIptu.nomeLogradouro + "&lt;/IPTU_Logradouro&gt;" +
-        "&lt;IPTU_NumLogradouro&gt;"+dadosIptu.IPTU_NumLogradouro + "&lt;/IPTU_NumLogradouro&gt;" +
-        "&lt;IPTU_Bairro&gt;"+dadosIptu.nomeBairro + "&lt;/IPTU_Bairro&gt;" +
-        "&lt;IPTU_Complemento&gt;"+dadosIptu.IPTU_Complemento + "&lt;/IPTU_Complemento&gt;" +
+      dadosIPTU_CDA = "&lt;IPTU_Inscricao&gt;"+limpaTextoXml(dadosIptu.IPTU_Inscricao) + "&lt;/IPTU_Inscricao&gt;" + 
+        "&lt;IPTU_CEP&gt;"+limpaTextoXml(dadosIptu.IPTU_CEP) + "&lt;/IPTU_CEP&gt;" +
+        "&lt;IPTU_Logradouro&gt;"+limpaTextoXml(dadosIptu.IPTU_Logradouro) + "&lt;/IPTU_Logradouro&gt;" +
+        "&lt;IPTU_NumLogradouro&gt;"+limpaTextoXml(dadosIptu.IPTU_NumLogradouro) + "&lt;/IPTU_NumLogradouro&gt;" +
+        "&lt;IPTU_Bairro&gt;"+limpaTextoXml(dadosIptu.IPTU_Bairro) + "&lt;/IPTU_Bairro&gt;" +
+        "&lt;IPTU_Complemento&gt;"+limpaTextoXml(dadosIptu.IPTU_Complemento) + "&lt;/IPTU_Complemento&gt;" +
         "&lt;IPTU_CodPais&gt;"+dadosIptu.IPTU_CodPais + "&lt;/IPTU_CodPais&gt;" +
         "&lt;IPTU_SiglaUF&gt;"+dadosIptu.IPTU_SiglaUF + "&lt;/IPTU_SiglaUF&gt;";
       
@@ -797,6 +797,8 @@ percorrer (dadosExecucoesFiscais) { execucaoFiscal ->
 def retornaDadosIptu(idImovel){
   fonteReferentes = Dados.procuradoria.v1.referentes;
   filtroReferentes = "codigoReferente = "+idImovel+" and tipoReferente = 'I'";
+  // [AJUSTE 2026-12-15] Começa vazio para não reaproveitar o endereço da CDA anterior
+  enderecoIPTU = [IPTU_CodPais:'1', IPTU_SiglaUF:'RJ'];
   dadosReferentes = fonteReferentes.buscar(criterio: filtroReferentes)
   percorrer (dadosReferentes) { itemReferentes ->
     
@@ -843,7 +845,7 @@ def retornaNomeLogradouro(idLogradouro){
 
     dadosCep_Logradouro.nomeLogradouro = itemLogradouro.nome;
     se(itemLogradouro.cep != null && itemLogradouro.cep.tamanho()>0){
-      dadosCep_Logradouro.cep = itemLogradouro.cep;       
+      dadosCep_Logradouro.cepLogradouro = itemLogradouro.cep;       
     }
     
     
@@ -887,6 +889,15 @@ def trataAdvertencia(textoRecebido){
     }
   }
   return descricaoAdv;
+}
+
+// [AJUSTE 2026-12-15] Texto do endereço do IPTU: nulo vira vazio e saem os caracteres que quebram o XML.
+def limpaTextoXml(valor){
+  textoLimpo = '';
+  se (valor != null) {
+    textoLimpo = "${valor}".toString().expressao(~/['"<>&]/).substituirPor("");
+  }
+  return textoLimpo.trim();
 }
 
 // [AJUSTE 2026-12-15] Limita o texto mostrado na mensagem de erro.

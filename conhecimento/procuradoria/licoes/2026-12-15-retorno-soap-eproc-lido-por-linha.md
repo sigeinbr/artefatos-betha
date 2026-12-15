@@ -16,4 +16,4 @@ tags: [eproc, soap, xml, integracao, script-grava]
 
 **Como testar sem enviar:** rodar o trecho de leitura com respostas fictícias e mostrar o resultado com `suspender` (`teste-leitura-retorno.groovy`). `indexOf`, `lastIndexOf`, `substring`, `trim` e `tentar/tratar` funcionaram no BFC.
 
-**Situação:** validado em memória; falta a confirmação com uma resposta real do EPROC.
+**Situação:** validado em memória e com um erro SOAP real (a mensagem do `faultstring` chegou ao técnico); falta a confirmação com uma resposta real do EPROC.

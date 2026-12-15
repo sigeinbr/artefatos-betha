@@ -21,7 +21,10 @@ tecnico: gabriel.maia
 | 2 | Cópia corrigida na Custom, em Procuradoria | entrega | com o mesmo parâmetro `idExecucaoFiscal` |
 | 3 | Manter o envio e as gravações como estavam | restrição | exceto o endereço do IPTU (requisito 4) |
 | 4 | Enviar CEP, logradouro e bairro do imóvel nas CDAs de IPTU | correção | iam como "null"; autorizado pelo técnico em 2026-12-15 |
+| 5 | Juntar a versão que roda em Resende (2026-12-14) com a cópia | correção | autorizado pelo técnico em 2026-12-15, depois do teste da versão 3 |
 
 ## Decisões sobre ambiguidades
 
-- O original lido foi o da Custom (script 9246231): mesma versão (5) e mesmas datas de criação e atualização do print de Resende. A base do cliente não foi aberta.
+- O original lido foi o da Custom (script 9246231): mesma versão (5) e mesmas datas de criação e atualização do print de Resende. A base do cliente não foi aberta. **Isso estava errado:** Resende rodava uma versão mais nova (2026-12-14), com endereço do EPROC, competência e foro próprios.
+- Senha do EPROC: fica em branco na cópia e no repositório; o técnico preenche em Resende.
+- Mantido da cópia: execução fiscal que já tem processo não é reenviada (a versão de 2026-12-14 reenviava).

@@ -3,7 +3,7 @@
 imprimir '- Mapeando Fontes de Dados'; 
 
 //Informações de Configuração da Integração com TJ
-fonteConfigExecucoesFiscais = Dados.procuradoria.v1.configExecucoesFiscais;
+// Não usada: ver o ajuste de 2026-12-15 em urlIntegracao
 
 //Informações do Cadastro do Processo
 fonteExecucoesFiscais = Dados.procuradoria.v1.execucoesFiscais; //(id,idPeticao,anoPeticao,idTribunal,idComarca,idVara,idExecutado,idAdvogado,idExequente,idProcurador,idArea,idAssunto,idClasse,valorCausa)//
@@ -17,7 +17,7 @@ fonteClasses = Dados.procuradoria.v1.classes; //(codigo)
 fontePessoas = Dados.procuradoria.v1.pessoas; //(TipoPessoa, Cpf ou CNPJ,Nome)
 fontePessoasEnderecos = Dados.procuradoria.v1.pessoasEnderecos; //(idBairro,CEP,Complemento,idLogradouro,idMunicipio,numero)
 fonteBairros = Dados.procuradoria.v1.bairros; //(nome)
-fonteLogradouros = Dados.procuradoria.v1.logradouros; //(nome)
+fonteLogradouros = Dados.procuradoria.v2.logradouros; //(nome)
 fonteMunicipios = Dados.procuradoria.v1.municipios; //(nome, uf)
 fonteEstados = Dados.procuradoria.v1.estados; //(idPaises)
 fontePais = Dados.procuradoria.v1.paises; //sigla
@@ -80,24 +80,15 @@ percorrer (movimentacaoInconsistencia) { tipoMovimentacao ->
 /*********************** Busca as Configurações de Integração com o TJ ***********************/
 /*********************** Busca a URL, Usuário e Senha ***********************/
 
-//Busca configuração da execução fiscal
-criterioConfig = Criterio.onde('url').naoEhNulo()
-.e('usuario').naoEhNulo()
-.e('senha').naoEhNulo();
+// [AJUSTE 2026-12-15] Endereço e usuário de produção do EPROC fixos, como na versão de 2026-12-14. A configuração
+// das Execuções Fiscais não é usada: com ela a resposta veio de um servidor que não parece ser o EPROC.
+urlIntegracao = 'https://eproc1g-ws.tjrj.jus.br/eproc/ws/controlador_ws.php?srv=intercomunicacao2.2';
+usuarioIntegracao = '29178233000160';
+// PREENCHER com a senha de produção do EPROC, entre aspas simples. Não imprimir a senha no log.
+senhaIntegracao = '';
 
-dadosConfigExecucoesFiscais = fonteConfigExecucoesFiscais.buscar(criterio: criterioConfig);
-
-se (dadosConfigExecucoesFiscais != nulo && dadosConfigExecucoesFiscais != ''){
-  percorrer (dadosConfigExecucoesFiscais) { configExecucaoFiscal ->
-    urlIntegracao = configExecucaoFiscal.url;
-    usuarioIntegracao = configExecucaoFiscal.usuario;
-    senhaIntegracao = configExecucaoFiscal.senha;
-    imprimir usuarioIntegracao;
-    imprimir senhaIntegracao
-    
-  }
-} senao {
-  suspender "As informações para integração com o Tribunal de Justiça estão incompletas, verifique a tela de Configurações das Execuções Fiscais. A integração com o Tribunal de Justiça foi abortada!";  
+se (senhaIntegracao == '') {
+  suspender 'Preencha a senha do EPROC na variável senhaIntegracao antes de executar. Nada foi enviado.';
 }
 
 data = Datas.hoje().formatar('yyyy-MM-dd');
@@ -118,17 +109,15 @@ percorrer (dadosExecucoesFiscais) { execucaoFiscal ->
   processoExistente = execucaoFiscal.processo;
   
   //Dados da competência
-  codigoCompetencia = 0;
-  dadosCompetencias = fonteCompetencias.buscar(criterio:"idVara = " + execucaoFiscal.idVara);
-  percorrer (dadosCompetencias) { competencia ->
-    codigoCompetencia = competencia.codigo;
-  }
+  // [AJUSTE 2026-12-15] Competência fixa, como na versão de 2026-12-14
+  codigoCompetencia = 11;
   
   //Dados da comarca
   foro = 0;
   dadosComarcas = fonteComarcas.buscar(criterio:"id = " + execucaoFiscal.idComarca);
   percorrer (dadosComarcas) { comarca ->
-    foro = "${comarca.codigo}";
+    // [AJUSTE 2026-12-15] O foro vem da descrição da comarca (texto depois do hífen), como na versão de 2026-12-14
+    foro = "${(comarca.descricao.split("-"))[1]}";
     se (foro.tamanho() == 2) {
       foro = foro = (Caracteres.repetir("0", 4 - foro.tamanho())) + foro;
       imprimir 'foro'+foro;  
@@ -236,7 +225,7 @@ percorrer (dadosExecucoesFiscais) { execucaoFiscal ->
     //Busca nome do logradouro do executado
     dadosExecutadoLogradouro = fonteLogradouros.buscar(criterio:"id = " + executadoEndereco.idLogradouro);
     percorrer (dadosExecutadoLogradouro) { logradouroEndExecutado ->
-      LogradouroExecutado = logradouroEndExecutado.nome;
+      LogradouroExecutado = (logradouroEndExecutado.tipoLogradouroDescricao?:"") + " " + logradouroEndExecutado.nome;
       LogradouroExecutado = LogradouroExecutado.expressao(~/['|{|}|[|]|<|>|#|(|)|"]/).substituirPor("");
     }
     
@@ -444,7 +433,7 @@ percorrer (dadosExecucoesFiscais) { execucaoFiscal ->
     
     // Verifica o Tipo de Receita e aplica o código de receita interno exigido pelo TJRJ.    
     
-    se (CreditoDivida.contains("IPTU")||CreditoDivida.contains("IMPOSTO PREDIAL E TERRITORIAL URBANO")||CreditoDivida.contains("PREDIAL TERRITORIAL")||CreditoDivida.contains("IMPOSTO PREDIAL")||CreditoDivida.contains("PREDIAL E TERRITORIAL")){
+    se ((CreditoDivida.contains("IPTU")||CreditoDivida.contains("IMPOSTO PREDIAL E TERRITORIAL URBANO")||CreditoDivida.contains("PREDIAL TERRITORIAL")||CreditoDivida.contains("IMPOSTO PREDIAL")||CreditoDivida.contains("PREDIAL E TERRITORIAL")) && item.tipo_refer != "P"){
       codCreditoTrib = 1;
       dadosIptu = retornaDadosIptu(item.cod_refer);
       

@@ -14,9 +14,10 @@ O script envia petição ao TJRJ e grava na Procuradoria, por isso **não foi ex
 | # | Requisito | Onde é atendido | Atendido? |
 |---|---|---|---|
 | 1 | Não falhar com XML vazio | `extraiEnvelope` e `trataAdvertencia` | sim (em memória) |
-| 2 | Cópia na Custom | script 9394188, versão 3, compilado; código lido de volta igual ao `script.groovy`; parâmetro `idExecucaoFiscal` presente | sim |
-| 3 | Envio e gravações iguais | diff com `script-original.groovy`: mudam o trecho depois do `.executar()`, o endereço do IPTU e as funções auxiliares | sim |
+| 2 | Cópia na Custom | script 9394188, versão 4, compilado; código lido de volta igual ao `script.groovy`; parâmetro `idExecucaoFiscal` presente | sim |
+| 3 | Envio e gravações iguais | diff com `script-original.groovy`: mudam o trecho depois do `.executar()`, o endereço do IPTU, as funções auxiliares e os pontos do requisito 5 | sim |
 | 4 | Endereço do IPTU | `limpaTextoXml(dadosIptu.IPTU_*)`, `cepLogradouro` em `retornaNomeLogradouro` e `enderecoIPTU` iniciado vazio | sim (só leitura, em Resende) |
+| 5 | Junção com a versão de 2026-12-14 | URL e usuário de produção do EPROC, competência 11, foro pela descrição da comarca, logradouro v2 com tipo, IPTU só quando `tipo_refer` não é "P" | sim (por diff; envio não testado) |
 
 ## Casos testados
 
@@ -47,10 +48,13 @@ Consulta independente dos bairros (`teste-bairro-v1-v2.groovy`): as fontes v1 e 
 ## Execuções
 
 - `[AGENTE] Teste em memória - leitura do retorno EPROC` versão 2: https://scripts.plataforma.betha.cloud/#/entidades/ZGF0YWJhc2U6NyxlbnRpdHk6MTU=/sistemas/126/script/9394186 (termina em ERRO de propósito: `suspender` mostra o resultado). Versões 4 e 5 no contexto de Resende: `teste-endereco-iptu.groovy` e `teste-bairro-v1-v2.groovy`
-- `[AGENTE] Integração com Tribunal de Justiça - EPROC - TJRJ (ajuste)` versão 3: https://scripts.plataforma.betha.cloud/#/entidades/ZGF0YWJhc2U6NyxlbnRpdHk6MTU=/sistemas/126/script/9394188, não executado
+- `[AGENTE] Integração com Tribunal de Justiça - EPROC - TJRJ (ajuste)` versão 4: https://scripts.plataforma.betha.cloud/#/entidades/ZGF0YWJhc2U6NyxlbnRpdHk6MTU=/sistemas/126/script/9394188, não executado pelo agente
 
 ## Observações para o técnico
 
-- Imóvel sem bairro no cadastro vai com a tag vazia. Não se sabe se o TJRJ recusa bairro vazio.
-- A resposta real do EPROC em Resende não foi vista. O mesmo erro podia nascer em dois pontos (retorno ou advertência); os dois foram corrigidos, mas não se sabe qual ocorreu.
-- As duas interrupções novas (resposta sem XML e resposta sem `<sucesso>`) foram conferidas pela condição, não executadas no script completo.
+- Teste do técnico com a versão 3: a resposta veio de um servidor que não parece ser o EPROC (erro SOAP de .NET). `extraiEnvelope` e a parada sem `<sucesso>` funcionaram com essa resposta real. Corrigido na versão 4.
+- Teste do técnico com a versão de 2026-12-14: o EPROC recusou por CEP, logradouro, bairro e código da localidade. Os três primeiros são atendidos pela cópia quando o cadastro está completo.
+- **Pendente:** nenhuma versão envia o código da localidade do IPTU. Faltam o nome da tag e a tabela de códigos do TJRJ; até lá, a recusa deve continuar.
+- Imóvel sem bairro no cadastro vai com a tag vazia, e o TJRJ recusa.
+- A resposta que causou o erro original não foi vista. O mesmo erro podia nascer em dois pontos (retorno ou advertência); os dois foram corrigidos, mas não se sabe qual ocorreu.
+- A interrupção por resposta sem XML foi conferida pela condição, não executada no script completo.

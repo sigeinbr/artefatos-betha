@@ -15,3 +15,5 @@ tags: [eproc, iptu, referentes, logradouros, bairros, mapa]
 **Correção / como usar:** ler as chaves certas, iniciar o mapa a cada chamada e passar cada valor por uma função que troca nulo por vazio e tira os caracteres que quebram o XML (`limpaTextoXml` em `demandas/2026-12-15-resende-eproc-xml-vazio/script.groovy`).
 
 **Fontes confirmadas (só leitura):** `Dados.procuradoria.v1.referentes` (`codigoReferente`, `tipoReferente` = 'I' para imóvel, `idLogradouro`, `idBairro`), `Dados.procuradoria.v2.logradouros` (`nome`, `cep`), `Dados.procuradoria.v1.bairros` e `v2.bairros` (`nome`, mesmos ids). `idBairro` = 0 significa imóvel sem bairro.
+
+**O TJRJ recusa vazio:** CEP (8 dígitos), logradouro e bairro (1 a 250 caracteres) são obrigatórios, e também o código da localidade (número maior que zero), cuja tag ainda não conhecemos. Trocar nulo por vazio evita o "null", mas não evita a recusa.

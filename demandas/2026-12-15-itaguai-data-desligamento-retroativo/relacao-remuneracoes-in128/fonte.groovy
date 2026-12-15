@@ -42,7 +42,7 @@ buscarDataRetroativa = { mat ->
       if (resultado == "") {
         def folhas = Dados.folha.v2.remuneracoes.busca(campos: "id", criterio: "calculoId = " + c.id + " and matricula.id = " + mat.id + " and tipoProcessamento = 'RESCISAO'") ?: []
         if (folhas.size() > 0) {
-          def resultado = c.dataDesligamentoRetroativo.format("dd/MM/yyyy")
+          resultado = c.dataDesligamentoRetroativo.format("dd/MM/yyyy")
         }
       }
     }

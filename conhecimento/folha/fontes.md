@@ -207,7 +207,7 @@ Encadeamento típico (`contracheque-rj`, linhas 133–316): `matriculas.busca` �
 - Na matrícula: `rescisao(data, motivoRescisao(id, classificacao, classificacaoSefip, classificacaoSaqueFgts))`.
 - Descrição do motivo: `folha.v2.motivosRescisao.busca(criterio: "id in (...)", campos: "id, descricao")` (`listagem-de-funcionarios-dinamica`, linha 140).
 - Na folha de rescisão: `parametrosCalculoRescisao(dataDesligamento, motivoRescisao, avisoPrevioIndenizado, tipoAvisoPrevio, reporVaga, ...)` (catálogo).
-- `folha.v2.calculoFolha.buscaCalculoRescisao(campos: "id, dataRescisao, dataDesligamentoRetroativo")` (`relatorio-de-rescisoes`, linha 159).
+- `folha.v2.calculoFolha.buscaCalculoRescisao(campos: "id, dataRescisao, dataDesligamentoRetroativo")` (`relatorio-de-rescisoes`, linha 159). **Confirmado** em `2026-12-15-itaguai-data-desligamento-retroativo`: só filtra por `id` e `motivoRescisao.*`, o `id` é o do cálculo (≠ id da folha/rescisão/matrícula) e a ligação com a folha é `remuneracoes` com filtro `calculoId` (`licoes/2026-12-15-data-desligamento-retroativo-esocial.md`).
 
 ### Dependentes, filiação e dados da pessoa
 

@@ -1,0 +1,1157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="TRCT" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" scriptletClass="ar.com.fdvs.dj.core.DJDefaultScriptlet" whenResourceMissingType="Key" uuid="529eaa27-6b95-4e25-925d-de4652bd5670">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<style name="Cores" isBold="false">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$F{tipoProvento}.equals( "TOTAL_BRUTO" )]]></conditionExpression>
+			<style mode="Transparent" forecolor="#000000" backcolor="#FFFFFF" hTextAlign="Left" vTextAlign="Middle" fontName="Arial" fontSize="8" isBold="true">
+				<box>
+					<topPen lineWidth="0.5"/>
+				</box>
+			</style>
+		</conditionalStyle>
+	</style>
+	<style name="BackGroundCinza">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$F{tipoProvento}.equals( "TOTAL_BRUTO" )]]></conditionExpression>
+			<style mode="Opaque" forecolor="#000000" backcolor="#C4C4C4" fontName="Arial" fontSize="8" isBold="true">
+				<box>
+					<topPen lineWidth="0.0"/>
+				</box>
+			</style>
+		</conditionalStyle>
+	</style>
+	<style name="Deducao">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$F{tipoDesconto}.equals( "TOTAL_DEDUCAO" ) || $F{tipoDesconto}.equals( "VALOR_LIQUIDO" )]]></conditionExpression>
+			<style mode="Transparent" forecolor="#000000" backcolor="#FFFFFF" hTextAlign="Left" vTextAlign="Middle" fontName="Arial" fontSize="8" isBold="true">
+				<box>
+					<topPen lineWidth="0.0"/>
+				</box>
+			</style>
+		</conditionalStyle>
+	</style>
+	<style name="BackgroundDeducao" pattern="">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$F{tipoDesconto}.equals( "TOTAL_DEDUCAO" ) || $F{tipoDesconto}.equals( "VALOR_LIQUIDO" )]]></conditionExpression>
+			<style mode="Opaque" forecolor="#000000" backcolor="#C4C4C4" fontName="Arial" fontSize="8" isBold="true">
+				<box>
+					<topPen lineWidth="0.5"/>
+				</box>
+			</style>
+		</conditionalStyle>
+	</style>
+	<subDataset name="Dataset1" uuid="c7665455-cae3-437a-a3bf-07bc2fa646d7">
+		<queryString>
+			<![CDATA[]]>
+		</queryString>
+		<field name="descricaoCampoContrato" class="java.lang.String"/>
+		<field name="tipoProvento" class="java.lang.String"/>
+		<field name="taxaContrato" class="java.math.BigDecimal"/>
+		<field name="valorTotalContrato" class="java.math.BigDecimal"/>
+	</subDataset>
+	<subDataset name="DataSetDeducao" uuid="bb880136-bd7e-4edb-b7b6-977c2696a15a">
+		<queryString>
+			<![CDATA[]]>
+		</queryString>
+		<field name="descricaoCampo" class="java.lang.String"/>
+		<field name="tipoDesconto" class="java.lang.String"/>
+		<field name="taxaDesconto" class="java.math.BigDecimal"/>
+		<field name="valorTotalDesconto" class="java.math.BigDecimal"/>
+	</subDataset>
+	<parameter name="matriculas_map" class="java.util.Map"/>
+	<parameter name="processamento" class="java.lang.String"/>
+	<parameter name="dataFinal" class="org.threeten.bp.LocalDate"/>
+	<parameter name="selecaoAvancadaMatricula_map" class="java.util.Map"/>
+	<parameter name="dataInicial" class="org.threeten.bp.LocalDate"/>
+	<parameter name="SUB_REPORT_JASPERS" class="java.util.Map"/>
+	<parameter name="SUB_REPORT_DATA_SOURCES" class="java.util.Map"/>
+	<parameter name="RELATORIO_TITULO" class="java.lang.String"/>
+	<parameter name="RELATORIO_PARAMETROS" class="java.lang.String"/>
+	<parameter name="RELATORIO_PROTOCOLO_EXECUCAO" class="java.lang.String"/>
+	<parameter name="RELATORIO_FORMATO_EXPORTACAO" class="java.lang.String"/>
+	<parameter name="RELATORIO_VERSAO_NUM" class="java.lang.String"/>
+	<parameter name="RELATORIO_VERSAO_DATA" class="java.lang.String"/>
+	<parameter name="ENTIDADE_NOME" class="java.lang.String"/>
+	<parameter name="ENTIDADE_BRASAO" class="java.awt.Image"/>
+	<parameter name="BTH_ENTIDADE" class="java.util.Map"/>
+	<parameter name="BTH_ENTIDADE_ESTADO" class="java.lang.String"/>
+	<parameter name="USUARIO_ID" class="java.lang.String"/>
+	<parameter name="USUARIO_NOME" class="java.lang.String"/>
+	<parameter name="USUARIO_EMAIL" class="java.lang.String"/>
+	<parameter name="SISTEMA_NOME" class="java.lang.String"/>
+	<parameter name="DESENVOLVEDOR_NOME" class="java.lang.String"/>
+	<field name="cnpjEntidade" class="java.lang.String"/>
+	<field name="nomeEntidade" class="java.lang.String"/>
+	<field name="enderecoEntidade" class="java.lang.String"/>
+	<field name="bairroEntidade" class="java.lang.String"/>
+	<field name="cidadeEntidade" class="java.lang.String"/>
+	<field name="ufEntidade" class="java.lang.String"/>
+	<field name="cepEntidade" class="java.lang.String"/>
+	<field name="cnaeEntidade" class="java.lang.String"/>
+	<field name="cnpjTomadorObra" class="java.lang.String"/>
+	<field name="pisPasepTrabalhador" class="java.lang.String"/>
+	<field name="nomeTrabalhador" class="java.lang.String"/>
+	<field name="enderecoTrabalhador" class="java.lang.String"/>
+	<field name="bairroTrabalhador" class="java.lang.String"/>
+	<field name="cidadeTrabalhador" class="java.lang.String"/>
+	<field name="siglaUfTrabalhador" class="java.lang.String"/>
+	<field name="cepTrabalhador" class="java.lang.String"/>
+	<field name="ctpsCompletaTrabalhador" class="java.lang.String"/>
+	<field name="cpfTrabalhador" class="java.lang.String"/>
+	<field name="dataNascimentoTrabalhador" class="java.lang.String"/>
+	<field name="nomePaiTrabalhador" class="java.lang.String"/>
+	<field name="nomeMaeTrabalhador" class="java.lang.String"/>
+	<field name="tipoContrato" class="java.lang.String"/>
+	<field name="causaAfastamentoContrato" class="java.lang.String"/>
+	<field name="remuneracaoMesAnteriorContrato" class="java.math.BigDecimal"/>
+	<field name="dataAdmissaoContrato" class="java.lang.String"/>
+	<field name="dataAvisoPrevisoContrato" class="java.lang.String"/>
+	<field name="dataAfastamentoContrato" class="java.lang.String"/>
+	<field name="codigoAfastamentoContrato" class="java.lang.String"/>
+	<field name="pensaoAlimenticiaTrctContrato" class="java.math.BigDecimal"/>
+	<field name="pensaoAlimenticiaFgtsContrato" class="java.math.BigDecimal"/>
+	<field name="categoriaTrabalhadorContrato" class="java.lang.String"/>
+	<field name="codigoSindicalContrato" class="java.lang.String"/>
+	<field name="cnpjNomeEntidadeSindicalContrato" class="java.lang.String"/>
+	<field name="camposRescisoriasList" class="java.util.List"/>
+	<field name="camposDeducaoList" class="java.util.List"/>
+	<field name="codigoMatricula" class="java.lang.String"/>
+	<variable name="pensaoAlimenticiaTrctContrato_SUM" class="java.math.BigDecimal" calculation="Sum">
+		<variableExpression><![CDATA[$F{pensaoAlimenticiaTrctContrato}]]></variableExpression>
+	</variable>
+	<detail>
+		<band height="396">
+			<rectangle>
+				<reportElement x="0" y="2" width="555" height="20" backcolor="#C4C4C4" uuid="2502e9b8-3c7b-4e48-a58a-6a3cc1d1ef9b">
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<textField>
+				<reportElement x="0" y="2" width="554" height="20" uuid="9fbd1d4f-741f-4d1b-bf36-b312f25cba30"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="13" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["RELATÓRIO DE VERBAS RESCISÓRIAS"]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="0" y="32" width="555" height="13" backcolor="#C4C4C4" uuid="adaabe85-17cd-4851-addf-14d784f22eac">
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<textField>
+				<reportElement x="0" y="32" width="555" height="13" uuid="12818346-1369-487a-b302-72b942f7f150"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["IDENTIFICAÇÃO DO EMPREGADOR"]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="0" y="45" width="120" height="23" uuid="1e5e9e56-5cb8-4135-a1e6-fb983803f88f"/>
+				<box leftPadding="12" bottomPadding="2">
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cnpjEntidade}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="120" y="45" width="435" height="23" uuid="0874d067-db9c-40f8-aece-cedb0da4880c"/>
+				<box leftPadding="12" bottomPadding="2">
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nomeEntidade}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="0" y="68" width="380" height="23" uuid="15947f21-1a86-4f23-8aec-6da5b5db52fd"/>
+				<box leftPadding="12" bottomPadding="2">
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{enderecoEntidade}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="380" y="68" width="175" height="23" uuid="4e26d9a5-b5e9-43cd-b7e4-1c8ae0789c63"/>
+				<box leftPadding="12" bottomPadding="2">
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{bairroEntidade}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="0" y="91" width="173" height="23" uuid="7528d063-c415-4976-93e7-764f98633dad"/>
+				<box leftPadding="12" bottomPadding="2">
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cidadeEntidade}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="173" y="91" width="61" height="23" uuid="8e6e572d-5e56-4869-9513-b8200e0dc2d1"/>
+				<box leftPadding="12" bottomPadding="2">
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ufEntidade}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="234" y="91" width="73" height="23" uuid="930a8b65-cf4b-45e4-8299-2c5478d31cc1"/>
+				<box leftPadding="12" bottomPadding="2">
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cepEntidade}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="307" y="91" width="73" height="23" uuid="6a20b6b7-0971-4bf1-a5a1-40513fd12735"/>
+				<box leftPadding="12" bottomPadding="2">
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cnaeEntidade}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="380" y="91" width="175" height="23" uuid="ed45a2eb-72fc-43d9-8891-c8754901ee07"/>
+				<box leftPadding="12" bottomPadding="2">
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cnpjTomadorObra}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="45" width="120" height="11" uuid="b7473498-17d6-4f33-b98d-ef648f914063"/>
+				<box topPadding="1" leftPadding="4"/>
+				<textElement>
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[01 CNPJ/CEI]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="120" y="45" width="435" height="11" uuid="51495fce-22ab-4a37-9767-9876aaaba6ea"/>
+				<box topPadding="1" leftPadding="4"/>
+				<textElement>
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[02 Razão Social/Nome]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="68" width="380" height="11" uuid="c926310d-3313-4cd6-83a0-82beaf460e11"/>
+				<box topPadding="1" leftPadding="4"/>
+				<textElement>
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[03 Endereço (logradouro, nº, andar, apartamento)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="380" y="68" width="120" height="11" uuid="27b86536-4b2e-4ffc-8fea-d18f96ea5b7c"/>
+				<box topPadding="1" leftPadding="4"/>
+				<textElement>
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[04 Bairro]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="91" width="173" height="10" uuid="1bfcda0f-7b0a-4526-9240-c98b0c1c2685"/>
+				<box leftPadding="4"/>
+				<textElement>
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[05 Município]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="173" y="91" width="61" height="10" uuid="54d31562-8be1-4a6b-a0c7-9834e55cbcfd"/>
+				<box leftPadding="4"/>
+				<textElement>
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[06 UF]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="234" y="91" width="73" height="10" uuid="f71af47c-7f19-41c7-bc9f-3a084871d0b6"/>
+				<box leftPadding="4"/>
+				<textElement>
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[07 CEP]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="307" y="91" width="73" height="10" uuid="3887f4c1-7910-4abf-b8c8-86bc7ed37ed8"/>
+				<box leftPadding="4"/>
+				<textElement>
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[08 CNAE]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="380" y="91" width="175" height="10" uuid="0cb1354d-9567-45a9-8fa1-f794d6e9ca3b"/>
+				<box leftPadding="4"/>
+				<textElement>
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[09 CNPJ/CEI Tomardor/Obra]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="0" y="114" width="555" height="13" backcolor="#C4C4C4" uuid="85dc541a-7f4b-4320-a0ea-607f3e72ce8f">
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<textField>
+				<reportElement x="0" y="114" width="555" height="13" uuid="85de3dc8-2101-4527-aee9-5605435fe313"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["IDENTIFICAÇÃO DO TRABALHADOR"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="127" width="120" height="23" uuid="23f1fac9-55be-4718-bafa-31498ad7f922"/>
+				<box leftPadding="12" bottomPadding="2">
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{pisPasepTrabalhador}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="120" y="127" width="259" height="23" uuid="fe941fcc-1cb4-4c50-a320-b3c705e0d8c2"/>
+				<box leftPadding="12" bottomPadding="2">
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nomeTrabalhador}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="150" width="379" height="23" uuid="eb68cbb8-bc81-47f7-90bd-6a82d2a863c1"/>
+				<box leftPadding="12" bottomPadding="2">
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{enderecoTrabalhador}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="378" y="150" width="177" height="23" uuid="248a3a9e-17e4-4ab4-8b88-1a8fa5be9957"/>
+				<box leftPadding="12" bottomPadding="2">
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{bairroTrabalhador}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="173" width="220" height="23" uuid="f6079dc6-e3ed-4243-b940-3f5c6dba8bc7"/>
+				<box leftPadding="12" bottomPadding="2">
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cidadeTrabalhador}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="220" y="173" width="30" height="23" uuid="124970c3-a460-4866-8bb2-16a6a71f28ba"/>
+				<box leftPadding="12" bottomPadding="2">
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{siglaUfTrabalhador}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="250" y="173" width="80" height="23" uuid="34d5aa4e-7cab-4038-adcb-2e2ba4d33ffd"/>
+				<box leftPadding="12" bottomPadding="2">
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cepTrabalhador}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="330" y="173" width="115" height="23" uuid="2b47fb77-d721-4456-a82b-ea16c03b866b"/>
+				<box leftPadding="12" bottomPadding="2">
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ctpsCompletaTrabalhador}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="445" y="173" width="110" height="23" uuid="60528d81-47f2-4722-8b0b-e69101993b2e"/>
+				<box leftPadding="12" bottomPadding="2">
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cpfTrabalhador}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="196" width="120" height="23" uuid="fd0e3784-bff2-4810-9e90-37e3c600deb9"/>
+				<box leftPadding="12" bottomPadding="2">
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dataNascimentoTrabalhador}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="120" y="196" width="210" height="23" uuid="2bb68e30-2986-46e8-b975-f9d0120bb148"/>
+				<box leftPadding="12" bottomPadding="2">
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nomeMaeTrabalhador}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="127" width="120" height="11" uuid="206a5c5f-cbc3-4423-b683-bdba3e38cd23"/>
+				<box topPadding="1" leftPadding="4"/>
+				<textElement>
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[10 PIS/PASEP]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="120" y="127" width="258" height="11" uuid="4083d881-fe2f-4dc6-8272-34cf9179a910"/>
+				<box topPadding="1" leftPadding="4"/>
+				<textElement>
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[11 Nome]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="150" width="360" height="11" uuid="5c1d76c4-961d-44bd-97c6-77b01e3be41b"/>
+				<box topPadding="1" leftPadding="4"/>
+				<textElement>
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[13 Endereço (logradouro, nº, andar, apartamento)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="380" y="150" width="175" height="11" uuid="16eaf991-64a7-43c2-acad-3ce519feebd5"/>
+				<box topPadding="1" leftPadding="4"/>
+				<textElement>
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[14 Bairro]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="173" width="220" height="11" uuid="faed287c-cce4-45c2-b51a-f7fea34f7d7a"/>
+				<box topPadding="1" leftPadding="4"/>
+				<textElement>
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[15 Município]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="220" y="173" width="30" height="11" uuid="fea0f004-5c2b-4924-953f-b4b7a6736872"/>
+				<box topPadding="1" leftPadding="4"/>
+				<textElement>
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[16 UF]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="250" y="173" width="80" height="11" uuid="4a7df708-d048-4a3c-b635-67e16741b273"/>
+				<box topPadding="1" leftPadding="4"/>
+				<textElement>
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[17 CEP]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="330" y="173" width="114" height="11" uuid="87580a54-f0d8-4768-a8b0-2e48b34bb5e3"/>
+				<box topPadding="1" leftPadding="4"/>
+				<textElement>
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[18 CTPS(nº, série, UF)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="445" y="173" width="110" height="11" uuid="09478e8e-f7d2-4ecb-a233-5ef34a27be2e"/>
+				<box topPadding="1" leftPadding="4"/>
+				<textElement>
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[19 CPF]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="196" width="120" height="11" uuid="fd496548-b665-43f5-987b-79167622f779"/>
+				<box topPadding="1" leftPadding="4"/>
+				<textElement>
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[20 Data de nascimento]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="120" y="196" width="199" height="11" uuid="9e055a87-ed19-4d7c-ad1d-ec9d1a5666ed"/>
+				<box topPadding="1" leftPadding="4"/>
+				<textElement>
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[21 Nome da Mãe]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="0" y="219" width="555" height="13" backcolor="#C4C4C4" uuid="61be79ac-c3a9-4c52-8ac5-a3cea955301a">
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<textField>
+				<reportElement x="0" y="219" width="555" height="13" uuid="b0b407f7-212c-49f1-a4f4-ae23e0d1d2e1"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["DADOS DO CONTRATO"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="232" width="555" height="23" uuid="03281b90-769e-469b-8ba1-71a61ef8253b"/>
+				<box leftPadding="12" bottomPadding="2">
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tipoContrato}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="255" width="555" height="23" uuid="481f0950-17dd-4f73-a3f6-620b220b8ac7"/>
+				<box leftPadding="12" bottomPadding="2">
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{causaAfastamentoContrato}]]></textFieldExpression>
+			</textField>
+			<textField pattern="###,000.00">
+				<reportElement x="0" y="278" width="130" height="23" uuid="77a394f5-df66-4c0f-8029-f32cc35a5f56"/>
+				<box leftPadding="12" bottomPadding="2">
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{remuneracaoMesAnteriorContrato}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="130" y="278" width="119" height="23" uuid="fe7ca8a8-423b-4b9b-a20e-34a09795ece0"/>
+				<box leftPadding="12" bottomPadding="2">
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dataAdmissaoContrato}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="249" y="278" width="91" height="23" uuid="81c279ed-8f0f-4a94-a240-4134c79d123b"/>
+				<box leftPadding="12" bottomPadding="2">
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dataAvisoPrevisoContrato}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="340" y="278" width="108" height="23" uuid="edb6fcf2-aff6-44fd-a0c1-261627bbd99c"/>
+				<box leftPadding="12" bottomPadding="2">
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dataAfastamentoContrato}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="448" y="278" width="107" height="23" uuid="799a2aef-f68b-4f49-81a3-d523407f7259"/>
+				<box leftPadding="12" bottomPadding="2">
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{codigoAfastamentoContrato}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.0000%">
+				<reportElement x="0" y="301" width="130" height="23" uuid="c4b82059-19bd-4c86-9181-6d11261f44ba"/>
+				<box leftPadding="12" bottomPadding="2">
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[TEXT($F{pensaoAlimenticiaTrctContrato},"#,##0.00") + " %"]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.0000%">
+				<reportElement x="130" y="301" width="119" height="23" uuid="6c7626bc-4285-44c0-8f4c-dea079de3ee5"/>
+				<box leftPadding="12" bottomPadding="2">
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[TEXT($F{pensaoAlimenticiaFgtsContrato},"#,##0.00")+ " %"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="249" y="311" width="306" height="13" uuid="18a7fa76-9534-4b5a-8526-6ce4d1b40b67"/>
+				<box topPadding="0" leftPadding="12" bottomPadding="2">
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{categoriaTrabalhadorContrato}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="324" width="130" height="34" uuid="460c3fdd-bf07-4855-a7c3-48b174da2ab0">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box leftPadding="12" bottomPadding="2">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{codigoSindicalContrato}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="130" y="335" width="425" height="23" uuid="497ef531-8d97-43c9-a7bd-7c8347950885">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box leftPadding="12" bottomPadding="2">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Bottom">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cnpjNomeEntidadeSindicalContrato}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="232" width="555" height="11" uuid="6d9750bf-3446-4d91-b414-794624a4fa1b"/>
+				<box topPadding="1" leftPadding="4"/>
+				<textElement>
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[23 Tipo de Contrato]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="255" width="555" height="11" uuid="5ec8eba1-6266-4cf3-a61e-3bb5a854e461"/>
+				<box topPadding="1" leftPadding="4"/>
+				<textElement>
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[24 Causa do Afastamento]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="278" width="130" height="11" uuid="12860c13-0468-4508-9285-3f1419dbbeb9"/>
+				<box topPadding="1" leftPadding="4"/>
+				<textElement>
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[25 Remuneração Mês Ant.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="130" y="278" width="118" height="11" uuid="6753940b-38f5-4e3f-9086-b76881c296d5"/>
+				<box topPadding="1" leftPadding="4"/>
+				<textElement>
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[26 Data de Admissão]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="249" y="278" width="90" height="11" uuid="7c34884c-d181-4d30-a607-84b22e1cfd24"/>
+				<box topPadding="1" leftPadding="4"/>
+				<textElement>
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[27 Data do Aviso Prévio]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="340" y="278" width="108" height="11" uuid="d24f463b-6806-4077-9cbf-325dd1ec6af5"/>
+				<box topPadding="1" leftPadding="4"/>
+				<textElement>
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[28 Data de Afastamento]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="448" y="278" width="107" height="11" uuid="41f417c0-fbfb-42db-a2f7-233d80984ac9"/>
+				<box topPadding="1" leftPadding="4"/>
+				<textElement>
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[29 Cód. Afastamento]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="301" width="130" height="11" uuid="0f3e15e7-58c9-4245-8d1e-1a01354fb39e"/>
+				<box topPadding="1" leftPadding="4"/>
+				<textElement>
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[30 Pensão Alim. (%) (TRCT)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="130" y="301" width="118" height="11" uuid="68176c91-62fc-4e83-bd12-5ba04b2cb683"/>
+				<box topPadding="1" leftPadding="4"/>
+				<textElement>
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[31 Pensão Alim. (%) (FGTS)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="249" y="301" width="306" height="11" uuid="cfcb8af1-41ec-4fe2-8403-796065a21d64"/>
+				<box topPadding="1" leftPadding="4">
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement>
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[32 Categoria do Trabalhador]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="130" y="324" width="425" height="11" uuid="939e8e08-5245-48a7-8b81-c8a5a9a8eec6">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box topPadding="1" leftPadding="4">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.5" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[34 CNPJ e Nome da Entidade Sindical Laboral]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="0" y="358" width="555" height="13" backcolor="#C4C4C4" uuid="7ab658f3-5e48-42ad-af1f-f32085784b25">
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+				</reportElement>
+				<graphicElement>
+					<pen lineWidth="0.5"/>
+				</graphicElement>
+			</rectangle>
+			<textField>
+				<reportElement x="0" y="357" width="555" height="13" forecolor="#000000" uuid="da22295a-2155-4f92-be7b-57b5bc187443">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["DISCRIMINAÇÃO DAS VERBAS RESCISÓRIAS"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="370" width="555" height="13" uuid="7e7fbd4a-13aa-4e3c-bb72-7d45dd61a6df"/>
+				<box>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["VERBAS RESCISÓRIAS"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="383" width="135" height="13" uuid="4e7a6b81-ba33-4835-94f6-2bfbe345aa11"/>
+				<box leftPadding="3">
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Rubrica"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="135" y="383" width="50" height="13" uuid="942cf4cb-fb16-48ed-8d58-118831db60c4"/>
+				<box leftPadding="3">
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Valor"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="320" y="383" width="50" height="13" uuid="1c641ad0-2455-4cf3-92db-72dadc10faad"/>
+				<box leftPadding="3">
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Valor"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="185" y="383" width="135" height="13" uuid="cce2c93b-4230-4f06-b39e-6139affd6360"/>
+				<box leftPadding="3">
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Rubrica"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="370" y="383" width="135" height="13" uuid="7384186f-26d9-4142-b14b-71671be91b00"/>
+				<box leftPadding="3">
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Rubrica"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="505" y="383" width="50" height="13" uuid="02b358e8-46d6-4d77-b3ff-41761e202a54"/>
+				<box leftPadding="3">
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Valor"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="324" width="130" height="11" uuid="c3a584fc-2f6f-4020-8099-bb186a53aedd"/>
+				<box topPadding="1" leftPadding="4">
+					<pen lineWidth="0.0"/>
+				</box>
+				<textElement>
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[33 Código Sindical]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="330" y="196" width="225" height="23" uuid="ea134966-c991-468a-afb7-7799abf9d271"/>
+				<box leftPadding="12" bottomPadding="2">
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nomePaiTrabalhador}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="330" y="196" width="199" height="11" uuid="dccb98e5-28c8-47f2-a0d3-e0333bf6f6dc"/>
+				<box topPadding="1" leftPadding="4"/>
+				<textElement>
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[22 Nome do Pai]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="380" y="127" width="175" height="23" uuid="9dfb6765-efed-499c-bbdc-10500a332446"/>
+				<box leftPadding="12" bottomPadding="2">
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Bottom">
+					<font fontName="Arial" size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{codigoMatricula}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="380" y="127" width="173" height="11" uuid="35c4c4a7-095c-4511-af91-6a3cfe5e23fe"/>
+				<box topPadding="1" leftPadding="4"/>
+				<textElement>
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<text><![CDATA[12 Matricula]]></text>
+			</staticText>
+		</band>
+		<band height="21">
+			<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.HorizontalRowLayout"/>
+			<componentElement>
+				<reportElement x="0" y="0" width="555" height="21" uuid="7bc644a9-8813-455a-938a-e41846bc9579">
+					<property name="net.sf.jasperreports.export.headertoolbar.table.name" value="ListRecisoria"/>
+				</reportElement>
+				<jr:list xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" printOrder="Horizontal" ignoreWidth="false">
+					<datasetRun subDataset="Dataset1" uuid="aa457ff7-42a5-4fc0-9bbe-b90e57ea9607">
+						<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{camposRescisoriasList})]]></dataSourceExpression>
+					</datasetRun>
+					<jr:listContents height="21" width="185">
+						<staticText>
+							<reportElement style="BackGroundCinza" x="0" y="0" width="135" height="21" uuid="558b89fa-d155-4479-b72c-e8aa4a74e4a6"/>
+							<box>
+								<topPen lineWidth="0.0"/>
+								<leftPen lineWidth="0.5"/>
+								<bottomPen lineWidth="0.5"/>
+								<rightPen lineWidth="0.5"/>
+							</box>
+							<text><![CDATA[]]></text>
+						</staticText>
+						<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+							<reportElement key="" style="Cores" mode="Transparent" x="0" y="0" width="135" height="19" isPrintWhenDetailOverflows="true" uuid="593f1a05-f306-419f-b6d6-57f59e7fb292"/>
+							<box topPadding="0" leftPadding="4">
+								<leftPen lineWidth="0.0"/>
+								<bottomPen lineWidth="0.0"/>
+								<rightPen lineWidth="0.0"/>
+							</box>
+							<textElement>
+								<font fontName="Arial" size="8"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{descricaoCampoContrato}]]></textFieldExpression>
+						</textField>
+						<staticText>
+							<reportElement x="135" y="0" width="50" height="21" uuid="753e0a2e-32d0-4fe0-8d30-8e1b7bad2bb6"/>
+							<box>
+								<topPen lineWidth="0.0"/>
+								<bottomPen lineWidth="0.5"/>
+								<rightPen lineWidth="0.5"/>
+							</box>
+							<text><![CDATA[]]></text>
+						</staticText>
+						<textField pattern="#,##0.00">
+							<reportElement x="135" y="0" width="50" height="21" uuid="286ed2fd-5c96-45d3-b2a6-8fe043ae6150">
+								<printWhenExpression><![CDATA[!$F{descricaoCampoContrato}.isEmpty()]]></printWhenExpression>
+							</reportElement>
+							<box rightPadding="2">
+								<leftPen lineWidth="0.0"/>
+								<bottomPen lineWidth="0.0"/>
+								<rightPen lineWidth="0.0"/>
+							</box>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="8"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{valorTotalContrato}]]></textFieldExpression>
+						</textField>
+					</jr:listContents>
+				</jr:list>
+			</componentElement>
+		</band>
+		<band height="26">
+			<textField>
+				<reportElement x="0" y="0" width="555" height="13" uuid="af65e921-f464-4ae9-bb30-f923b3cea660"/>
+				<box>
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["DEDUÇÕES"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="13" width="135" height="13" uuid="55fe5e42-f342-4fab-acf7-ef1ae2ed6a8d"/>
+				<box leftPadding="3">
+					<leftPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Desconto"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="135" y="13" width="50" height="13" uuid="37d3a5ab-4b35-4560-9171-bc8180a3f6da"/>
+				<box leftPadding="3">
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Valor"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="185" y="13" width="135" height="13" uuid="f09a223d-953d-4703-97fa-e373b02f269e"/>
+				<box leftPadding="3">
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Desconto"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="320" y="13" width="50" height="13" uuid="cc8b5e8e-bb9d-4b52-b4b5-86804e6f8a68"/>
+				<box leftPadding="3">
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Valor"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="370" y="13" width="135" height="13" uuid="2aafefbb-23dd-41fe-a8cc-c589fd3f3bae"/>
+				<box leftPadding="3">
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Desconto"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="505" y="13" width="50" height="13" uuid="b4d63c4f-d013-4945-b80e-80cf08648181"/>
+				<box leftPadding="3">
+					<bottomPen lineWidth="0.5"/>
+					<rightPen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Valor"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="21">
+			<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.HorizontalRowLayout"/>
+			<componentElement>
+				<reportElement key="" x="0" y="0" width="555" height="21" uuid="92893c4a-dcb8-4e49-a91f-e3cc63b1f2ab">
+					<property name="net.sf.jasperreports.export.headertoolbar.table.name" value="ListDeducao"/>
+				</reportElement>
+				<jr:list xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" printOrder="Horizontal" ignoreWidth="false">
+					<datasetRun subDataset="DataSetDeducao" uuid="d72f33e3-d402-483c-8516-fd2623f281b9">
+						<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{camposDeducaoList})]]></dataSourceExpression>
+					</datasetRun>
+					<jr:listContents height="21" width="185">
+						<staticText>
+							<reportElement style="BackgroundDeducao" x="0" y="0" width="135" height="21" uuid="757843fa-028a-41c1-ad94-f6d8505d255c"/>
+							<box>
+								<leftPen lineWidth="0.5"/>
+								<bottomPen lineWidth="0.5"/>
+								<rightPen lineWidth="0.5"/>
+							</box>
+							<text><![CDATA[]]></text>
+						</staticText>
+						<textField>
+							<reportElement style="Deducao" x="0" y="2" width="135" height="16" isRemoveLineWhenBlank="true" uuid="44a27e3c-e044-4a83-916f-793f47bc89c7"/>
+							<box leftPadding="4"/>
+							<textElement>
+								<font fontName="Arial" size="8"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{descricaoCampo}]]></textFieldExpression>
+						</textField>
+						<staticText>
+							<reportElement x="135" y="0" width="50" height="21" uuid="7aafaef8-7d49-4a78-8844-d56aa904df6b"/>
+							<box>
+								<bottomPen lineWidth="0.5"/>
+								<rightPen lineWidth="0.5"/>
+							</box>
+							<text><![CDATA[]]></text>
+						</staticText>
+						<textField pattern="#,##0.00">
+							<reportElement x="135" y="0" width="50" height="21" isRemoveLineWhenBlank="true" uuid="37541eb6-9403-4d51-8a20-7c5a21cbdf7f">
+								<printWhenExpression><![CDATA[!$F{descricaoCampo}.isEmpty()]]></printWhenExpression>
+							</reportElement>
+							<box rightPadding="2"/>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="Arial" size="8"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{valorTotalDesconto}]]></textFieldExpression>
+						</textField>
+					</jr:listContents>
+				</jr:list>
+			</componentElement>
+		</band>
+	</detail>
+</jasperReport>

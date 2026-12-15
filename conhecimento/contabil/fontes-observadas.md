@@ -619,19 +619,21 @@ Usado em 8 exemplo(s): anexo-05-receitas-realizadas-artigo-2o-inciso-xii, anexo-
 
 ## Dados.contabilidade.v1.balanceteMensalEmpenhos
 
-Usado em 9 exemplo(s): anexo-08-demonstrativo-da-despesa-por-funcoes-subfuncoes-e-programas-conforme-o-vinculo-com-os, anexo-09-demonstrativo-da-despesa-por-orgaos-e-funcoes, anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, anexo-17-demonstrativo-da-divida-flutuante, anexo-18-demonstracao-dos-fluxos-de-caixa-relatorio, balanco-da-execucao-orcamentaria-e-financeira ...
+Usado em 10 exemplo(s): anexo-08-demonstrativo-da-despesa-por-funcoes-subfuncoes-e-programas-conforme-o-vinculo-com-os, anexo-09-demonstrativo-da-despesa-por-orgaos-e-funcoes, anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, anexo-17-demonstrativo-da-divida-flutuante, anexo-18-demonstracao-dos-fluxos-de-caixa-relatorio, balanco-da-execucao-orcamentaria-e-financeira ...
 
 | Campo | Visto em |
 |---|---|
 | `despesa.funcao.descricao` | anexo-09-demonstrativo-da-despesa-por-orgaos-e-funcoes |
 | `despesa.funcao.numero` | anexo-09-demonstrativo-da-despesa-por-orgaos-e-funcoes |
 | `despesa.id` | anexo-08-demonstrativo-da-despesa-por-funcoes-subfuncoes-e-programas-conforme-o-vinculo-com-os, anexo-18-demonstracao-dos-fluxos-de-caixa-relatorio |
+| `despesa.natureza.numero` | indice-de-aplicacao-em-educacao-mde |
 | `despesa.organograma.descricao` | anexo-09-demonstrativo-da-despesa-por-orgaos-e-funcoes |
 | `despesa.organograma.nivel` | anexo-09-demonstrativo-da-despesa-por-orgaos-e-funcoes |
 | `despesa.organograma.numero` | anexo-09-demonstrativo-da-despesa-por-orgaos-e-funcoes |
 | `despesa.organograma.organogramaPai.descricao` | anexo-09-demonstrativo-da-despesa-por-orgaos-e-funcoes |
 | `despesa.organograma.organogramaPai.nivel` | anexo-09-demonstrativo-da-despesa-por-orgaos-e-funcoes |
 | `despesa.organograma.organogramaPai.numero` | anexo-09-demonstrativo-da-despesa-por-orgaos-e-funcoes |
+| `despesa.subfuncao.numero` | indice-de-aplicacao-em-educacao-mde |
 | `empenho.contratoRateio.id` | componente-rgf-anexo1-2026 |
 | `empenho.despesa.subfuncao` | anexo-13-balanco-financeiro |
 | `empenho.divida.credor.nome` | anexo-17-demonstrativo-da-divida-flutuante, balanco-da-execucao-orcamentaria-e-financeira |
@@ -640,22 +642,24 @@ Usado em 9 exemplo(s): anexo-08-demonstrativo-da-despesa-por-funcoes-subfuncoes-
 | `empenho.identificador` | anexo-17-demonstrativo-da-divida-flutuante, balanco-da-execucao-orcamentaria-e-financeira |
 | `empenho.natureza.descricao` | componente-rgf-anexo1-2026 |
 | `empenho.natureza.id` | anexo-18-demonstracao-dos-fluxos-de-caixa-relatorio |
-| `empenho.natureza.numero` | anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, componente-rgf-anexo1-2026 |
+| `empenho.natureza.numero` | anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, componente-rgf-anexo1-2026 (+1) |
 | `empenho.precatorio.credor.nome` | anexo-17-demonstrativo-da-divida-flutuante, balanco-da-execucao-orcamentaria-e-financeira |
 | `empenho.precatorio.numero` | anexo-17-demonstrativo-da-divida-flutuante, balanco-da-execucao-orcamentaria-e-financeira |
+| `empenho.recursoVinculo.recurso.id` | indice-de-aplicacao-em-educacao-mde |
+| `empenho.recursoVinculoDetalhamento.recurso.id` | indice-de-aplicacao-em-educacao-mde |
 | `entidade.id` | anexo-13-balanco-financeiro, componente-rgf-anexo1-2026 |
 | `entidade.nome` | componente-rgf-anexo1-2026 |
 | `exercicio.ano` | anexo-13-balanco-financeiro, componente-rgf-anexo1-2026 |
 | `id` | anexo-18-demonstracao-dos-fluxos-de-caixa-relatorio |
-| `mes` | anexo-09-demonstrativo-da-despesa-por-orgaos-e-funcoes, anexo-13-balanco-financeiro, componente-rgf-anexo1-2026 |
+| `mes` | anexo-09-demonstrativo-da-despesa-por-orgaos-e-funcoes, anexo-13-balanco-financeiro, componente-rgf-anexo1-2026, indice-de-aplicacao-em-educacao-mde |
 | `recursoValidoExercicio.descricao` | anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj |
-| `recursoValidoExercicio.id` | anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj |
+| `recursoValidoExercicio.id` | anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, indice-de-aplicacao-em-educacao-mde |
 | `recursoValidoExercicio.marcadores` | anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, componente-rgf-anexo1-2026 |
 | `recursoValidoExercicio.numero` | anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, componente-rgf-anexo1-2026 |
 | `recursoValidoExercicio.tipo` | anexo-08-demonstrativo-da-despesa-por-funcoes-subfuncoes-e-programas-conforme-o-vinculo-com-os, anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj |
-| `valorEmpenhado` | anexo-08-demonstrativo-da-despesa-por-funcoes-subfuncoes-e-programas-conforme-o-vinculo-com-os, anexo-09-demonstrativo-da-despesa-por-orgaos-e-funcoes, anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-relatorio (+4) |
-| `valorLiquidado` | anexo-08-demonstrativo-da-despesa-por-funcoes-subfuncoes-e-programas-conforme-o-vinculo-com-os, anexo-09-demonstrativo-da-despesa-por-orgaos-e-funcoes, anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-relatorio (+4) |
-| `valorPago` | anexo-08-demonstrativo-da-despesa-por-funcoes-subfuncoes-e-programas-conforme-o-vinculo-com-os, anexo-09-demonstrativo-da-despesa-por-orgaos-e-funcoes, anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-relatorio (+5) |
+| `valorEmpenhado` | anexo-08-demonstrativo-da-despesa-por-funcoes-subfuncoes-e-programas-conforme-o-vinculo-com-os, anexo-09-demonstrativo-da-despesa-por-orgaos-e-funcoes, anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-relatorio (+5) |
+| `valorLiquidado` | anexo-08-demonstrativo-da-despesa-por-funcoes-subfuncoes-e-programas-conforme-o-vinculo-com-os, anexo-09-demonstrativo-da-despesa-por-orgaos-e-funcoes, anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-relatorio (+5) |
+| `valorPago` | anexo-08-demonstrativo-da-despesa-por-funcoes-subfuncoes-e-programas-conforme-o-vinculo-com-os, anexo-09-demonstrativo-da-despesa-por-orgaos-e-funcoes, anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-relatorio (+6) |
 
 ## Dados.contabilidade.v1.balanceteMensalRecurso
 
@@ -1750,7 +1754,7 @@ Usado em 1 exemplo(s): consulta-movimentacao-de-recursos-para-exclusao
 
 ## Dados.contabilidade.v1.despesaConsorcioPrestacaoContas
 
-Usado em 2 exemplo(s): componente-rgf-anexo1-2026, relacao-de-prestacao-de-contas-de-consorcios
+Usado em 3 exemplo(s): componente-rgf-anexo1-2026, indice-de-aplicacao-em-educacao-mde, relacao-de-prestacao-de-contas-de-consorcios
 
 | Campo | Visto em |
 |---|---|
@@ -1763,27 +1767,29 @@ Usado em 2 exemplo(s): componente-rgf-anexo1-2026, relacao-de-prestacao-de-conta
 | `despesaConsorcio.contrato.id` | relacao-de-prestacao-de-contas-de-consorcios |
 | `despesaConsorcio.contrato.numeroContratacao` | relacao-de-prestacao-de-contas-de-consorcios |
 | `despesaConsorcio.credor.id` | relacao-de-prestacao-de-contas-de-consorcios |
-| `despesaConsorcio.credor.nome` | componente-rgf-anexo1-2026, relacao-de-prestacao-de-contas-de-consorcios |
+| `despesaConsorcio.credor.nome` | componente-rgf-anexo1-2026, indice-de-aplicacao-em-educacao-mde, relacao-de-prestacao-de-contas-de-consorcios |
 | `despesaConsorcio.funcao.numero` | relacao-de-prestacao-de-contas-de-consorcios |
 | `despesaConsorcio.natureza.configuracao.id` | relacao-de-prestacao-de-contas-de-consorcios |
 | `despesaConsorcio.natureza.descricao` | componente-rgf-anexo1-2026 |
 | `despesaConsorcio.natureza.marcadores` | componente-rgf-anexo1-2026 |
-| `despesaConsorcio.natureza.numero` | componente-rgf-anexo1-2026, relacao-de-prestacao-de-contas-de-consorcios |
-| `despesaConsorcio.numeroCadastro.numero` | componente-rgf-anexo1-2026 |
+| `despesaConsorcio.natureza.numero` | componente-rgf-anexo1-2026, indice-de-aplicacao-em-educacao-mde, relacao-de-prestacao-de-contas-de-consorcios |
+| `despesaConsorcio.numeroCadastro.numero` | componente-rgf-anexo1-2026, indice-de-aplicacao-em-educacao-mde |
 | `despesaConsorcio.recurso.configuracao.id` | relacao-de-prestacao-de-contas-de-consorcios |
 | `despesaConsorcio.recurso.descricao` | relacao-de-prestacao-de-contas-de-consorcios |
 | `despesaConsorcio.recurso.marcadores` | componente-rgf-anexo1-2026 |
-| `despesaConsorcio.recurso.numero` | componente-rgf-anexo1-2026, relacao-de-prestacao-de-contas-de-consorcios |
-| `despesaConsorcio.subfuncao.numero` | relacao-de-prestacao-de-contas-de-consorcios |
+| `despesaConsorcio.recurso.numero` | componente-rgf-anexo1-2026, indice-de-aplicacao-em-educacao-mde, relacao-de-prestacao-de-contas-de-consorcios |
+| `despesaConsorcio.recurso.superavitFinanceiro` | indice-de-aplicacao-em-educacao-mde |
+| `despesaConsorcio.subfuncao.numero` | indice-de-aplicacao-em-educacao-mde, relacao-de-prestacao-de-contas-de-consorcios |
 | `especificacao` | relacao-de-prestacao-de-contas-de-consorcios |
+| `id` | indice-de-aplicacao-em-educacao-mde |
 | `numeroCadastro.numero` | relacao-de-prestacao-de-contas-de-consorcios |
-| `valorEmpenhado` | componente-rgf-anexo1-2026, relacao-de-prestacao-de-contas-de-consorcios |
-| `valorLiquidado` | componente-rgf-anexo1-2026, relacao-de-prestacao-de-contas-de-consorcios |
-| `valorPago` | componente-rgf-anexo1-2026, relacao-de-prestacao-de-contas-de-consorcios |
+| `valorEmpenhado` | componente-rgf-anexo1-2026, indice-de-aplicacao-em-educacao-mde, relacao-de-prestacao-de-contas-de-consorcios |
+| `valorLiquidado` | componente-rgf-anexo1-2026, indice-de-aplicacao-em-educacao-mde, relacao-de-prestacao-de-contas-de-consorcios |
+| `valorPago` | componente-rgf-anexo1-2026, indice-de-aplicacao-em-educacao-mde, relacao-de-prestacao-de-contas-de-consorcios |
 
 ## Dados.contabilidade.v1.despesaOrcamentaria
 
-Usado em 10 exemplo(s): anexo-08-demonstrativo-da-despesa-por-funcoes-subfuncoes-e-programas-conforme-o-vinculo-com-os, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada-rj, balancete-da-despesa, componente-bth-contabil-utilitarios-auxiliar-cadastral, ficha-orcamentaria-modelo-especifico, ficha-orcamentaria-rj, nota-de-liquidacao-com-descontos ...
+Usado em 11 exemplo(s): anexo-08-demonstrativo-da-despesa-por-funcoes-subfuncoes-e-programas-conforme-o-vinculo-com-os, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada-rj, balancete-da-despesa, componente-bth-contabil-utilitarios-auxiliar-cadastral, ficha-orcamentaria-modelo-especifico, ficha-orcamentaria-rj, indice-de-aplicacao-em-educacao-mde ...
 
 | Campo | Visto em |
 |---|---|
@@ -1793,7 +1799,7 @@ Usado em 10 exemplo(s): anexo-08-demonstrativo-da-despesa-por-funcoes-subfuncoes
 | `entidade.nome` | componente-bth-contabil-utilitarios-auxiliar-cadastral |
 | `funcao.descricao` | anexo-08-demonstrativo-da-despesa-por-funcoes-subfuncoes-e-programas-conforme-o-vinculo-com-os, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada-rj, balancete-da-despesa (+4) |
 | `funcao.numero` | anexo-08-demonstrativo-da-despesa-por-funcoes-subfuncoes-e-programas-conforme-o-vinculo-com-os, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada-rj, balancete-da-despesa (+4) |
-| `id` | anexo-08-demonstrativo-da-despesa-por-funcoes-subfuncoes-e-programas-conforme-o-vinculo-com-os, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada-rj, balancete-da-despesa (+6) |
+| `id` | anexo-08-demonstrativo-da-despesa-por-funcoes-subfuncoes-e-programas-conforme-o-vinculo-com-os, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada-rj, balancete-da-despesa (+7) |
 | `loa.exercicio.ano` | componente-bth-contabil-utilitarios-auxiliar-cadastral |
 | `loa.ppa.quadrienio.fim` | nota-de-liquidacao-com-descontos, nota-de-liquidacao-com-descontos-ambiente |
 | `loa.ppa.quadrienio.inicio` | nota-de-liquidacao-com-descontos, nota-de-liquidacao-com-descontos-ambiente |
@@ -1801,7 +1807,7 @@ Usado em 10 exemplo(s): anexo-08-demonstrativo-da-despesa-por-funcoes-subfuncoes
 | `natureza.descricao` | anexo-11-comparativo-da-despesa-autorizada-com-a-realizada, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada-rj, balancete-da-despesa, ficha-orcamentaria-modelo-especifico (+1) |
 | `natureza.id` | anexo-11-comparativo-da-despesa-autorizada-com-a-realizada, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada-rj, balancete-da-despesa |
 | `natureza.nivel` | anexo-11-comparativo-da-despesa-autorizada-com-a-realizada, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada-rj, balancete-da-despesa |
-| `natureza.numero` | anexo-11-comparativo-da-despesa-autorizada-com-a-realizada, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada-rj, balancete-da-despesa, ficha-orcamentaria-modelo-especifico (+1) |
+| `natureza.numero` | anexo-11-comparativo-da-despesa-autorizada-com-a-realizada, anexo-11-comparativo-da-despesa-autorizada-com-a-realizada-rj, balancete-da-despesa, ficha-orcamentaria-modelo-especifico (+2) |
 | `numero` | balancete-da-despesa, componente-bth-contabil-utilitarios-auxiliar-cadastral, ficha-orcamentaria-modelo-especifico, ficha-orcamentaria-rj |
 | `organograma.descricao` | ficha-orcamentaria-modelo-especifico, ficha-orcamentaria-rj, nota-de-liquidacao-com-descontos, nota-de-liquidacao-com-descontos-ambiente |
 | `organograma.numero` | ficha-orcamentaria-modelo-especifico, ficha-orcamentaria-rj, nota-de-liquidacao-com-descontos, nota-de-liquidacao-com-descontos-ambiente |
@@ -3107,13 +3113,13 @@ Usado em 3 exemplo(s): balancete-da-despesa, nota-de-bloqueio, nota-de-bloqueio-
 
 ## Dados.contabilidade.v1.movimentacaoBalanceteMensalReceita
 
-Usado em 34 exemplo(s): anexo-01-demonstrativo-receita-e-despesa-segundo-as-categorias-economicas, anexo-01-tributos-arrecadados-artigo-2-inciso-i, anexo-02-receita-segundo-as-categorias-economicas, anexo-06-resultado-orcamentario-artigo-2o-inciso-xiv, anexo-10-comparativo-da-receita-orcada-com-arrecadada, anexo-12-balanco-orcamentario-relatorio, anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-2018 ...
+Usado em 35 exemplo(s): anexo-01-demonstrativo-receita-e-despesa-segundo-as-categorias-economicas, anexo-01-tributos-arrecadados-artigo-2-inciso-i, anexo-02-receita-segundo-as-categorias-economicas, anexo-06-resultado-orcamentario-artigo-2o-inciso-xiv, anexo-10-comparativo-da-receita-orcada-com-arrecadada, anexo-12-balanco-orcamentario-relatorio, anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-2018 ...
 
 | Campo | Visto em |
 |---|---|
 | `deducaoExercicio.deducaoReceita.descricao` | anexo-01-demonstrativo-receita-e-despesa-segundo-as-categorias-economicas, anexo-01-tributos-arrecadados-artigo-2-inciso-i, anexo-02-receita-segundo-as-categorias-economicas, anexo-10-comparativo-da-receita-orcada-com-arrecadada (+12) |
 | `deducaoExercicio.deducaoReceita.id` | anexo-01-demonstrativo-receita-e-despesa-segundo-as-categorias-economicas, balancete-da-receita, componente-rreo-anexo3-2026, prestacao-de-contas-siope-2019 (+8) |
-| `deducaoExercicio.deducaoReceita.tipo` | anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-2018, componente-rreo-anexo3-2026, prestacao-de-contas-siope-2021 (+6) |
+| `deducaoExercicio.deducaoReceita.tipo` | anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-2018, componente-rreo-anexo3-2026, indice-de-aplicacao-em-educacao-mde (+7) |
 | `deducaoExercicio.id` | anexo-01-demonstrativo-receita-e-despesa-segundo-as-categorias-economicas, balancete-da-receita, prestacao-de-contas-siope-2021, prestacao-de-contas-siope-2022 (+5) |
 | `deducaoExercicio.situacao` | demonstrativo-da-contribuicao-para-o-pasep, demonstrativo-da-contribuicao-para-o-pasep-rj |
 | `entidade.id` | anexo-01-demonstrativo-receita-e-despesa-segundo-as-categorias-economicas, anexo-01-tributos-arrecadados-artigo-2-inciso-i, anexo-02-receita-segundo-as-categorias-economicas, anexo-06-resultado-orcamentario-artigo-2o-inciso-xiv (+22) |
@@ -3179,7 +3185,7 @@ Usado em 34 exemplo(s): anexo-01-demonstrativo-receita-e-despesa-segundo-as-cate
 | `receita.natureza.marcadores` | anexo-18-demonstracao-dos-fluxos-de-caixa, balancete-da-receita |
 | `receita.natureza.naturezaReceitaPai.numero` | anexo-10-comparativo-da-receita-orcada-com-arrecadada, balancete-da-receita, demonstrativo-da-contribuicao-para-o-pasep, demonstrativo-da-contribuicao-para-o-pasep-rj |
 | `receita.natureza.nivel` | anexo-01-tributos-arrecadados-artigo-2-inciso-i, anexo-02-receita-segundo-as-categorias-economicas, anexo-06-resultado-orcamentario-artigo-2o-inciso-xiv, anexo-10-comparativo-da-receita-orcada-com-arrecadada (+12) |
-| `receita.natureza.numero` | anexo-01-demonstrativo-receita-e-despesa-segundo-as-categorias-economicas, anexo-01-tributos-arrecadados-artigo-2-inciso-i, anexo-02-receita-segundo-as-categorias-economicas, anexo-06-resultado-orcamentario-artigo-2o-inciso-xiv (+17) |
+| `receita.natureza.numero` | anexo-01-demonstrativo-receita-e-despesa-segundo-as-categorias-economicas, anexo-01-tributos-arrecadados-artigo-2-inciso-i, anexo-02-receita-segundo-as-categorias-economicas, anexo-06-resultado-orcamentario-artigo-2o-inciso-xiv (+18) |
 | `receita.natureza.tipo` | anexo-01-tributos-arrecadados-artigo-2-inciso-i, anexo-02-receita-segundo-as-categorias-economicas, anexo-06-resultado-orcamentario-artigo-2o-inciso-xiv, anexo-10-comparativo-da-receita-orcada-com-arrecadada (+7) |
 | `receita.numero` | anexo-10-comparativo-da-receita-orcada-com-arrecadada, anexo-18-demonstracao-dos-fluxos-de-caixa, balancete-da-receita, demonstrativo-da-contribuicao-para-o-pasep (+2) |
 | `receita.organograma.descricao` | balancete-da-receita |
@@ -3188,13 +3194,13 @@ Usado em 34 exemplo(s): anexo-01-demonstrativo-receita-e-despesa-segundo-as-cate
 | `recurso.descricao` | anexo-01-tributos-arrecadados-artigo-2-inciso-i, anexo-02-receita-segundo-as-categorias-economicas, anexo-10-comparativo-da-receita-orcada-com-arrecadada, anexo-12-balanco-orcamentario-relatorio (+17) |
 | `recurso.id` | comparativo-orcamentario-x-financeiro-modelo-ii, metas-de-arrecadacao-por-fonte-de-recurso, previsao-e-execucao-da-receita-e-da-despesa |
 | `recurso.marcadores` | anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, prestacao-de-contas-siope-2019, prestacao-de-contas-siope-2020 (+7) |
-| `recurso.numero` | anexo-01-tributos-arrecadados-artigo-2-inciso-i, anexo-02-receita-segundo-as-categorias-economicas, anexo-10-comparativo-da-receita-orcada-com-arrecadada, anexo-12-balanco-orcamentario-relatorio (+18) |
+| `recurso.numero` | anexo-01-tributos-arrecadados-artigo-2-inciso-i, anexo-02-receita-segundo-as-categorias-economicas, anexo-10-comparativo-da-receita-orcada-com-arrecadada, anexo-12-balanco-orcamentario-relatorio (+19) |
 | `recurso.recursoSuperavitFinanceiroAutomatico` | previsao-e-execucao-da-receita-e-da-despesa |
 | `recurso.superavitFinanceiro` | previsao-e-execucao-da-receita-e-da-despesa |
 | `recurso.tipo` | anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, comparativo-orcamentario-x-financeiro-modelo-ii, previsao-e-execucao-da-receita-e-da-despesa |
 | `valorAlteracao` | anexo-01-tributos-arrecadados-artigo-2-inciso-i, anexo-02-receita-segundo-as-categorias-economicas, anexo-06-resultado-orcamentario-artigo-2o-inciso-xiv, anexo-10-comparativo-da-receita-orcada-com-arrecadada (+18) |
 | `valorPrevisto` | anexo-01-tributos-arrecadados-artigo-2-inciso-i, anexo-02-receita-segundo-as-categorias-economicas, anexo-06-resultado-orcamentario-artigo-2o-inciso-xiv, anexo-10-comparativo-da-receita-orcada-com-arrecadada (+19) |
-| `valorRealizado` | anexo-01-demonstrativo-receita-e-despesa-segundo-as-categorias-economicas, anexo-01-tributos-arrecadados-artigo-2-inciso-i, anexo-02-receita-segundo-as-categorias-economicas, anexo-06-resultado-orcamentario-artigo-2o-inciso-xiv (+29) |
+| `valorRealizado` | anexo-01-demonstrativo-receita-e-despesa-segundo-as-categorias-economicas, anexo-01-tributos-arrecadados-artigo-2-inciso-i, anexo-02-receita-segundo-as-categorias-economicas, anexo-06-resultado-orcamentario-artigo-2o-inciso-xiv (+30) |
 
 ## Dados.contabilidade.v1.movimentacaoContabilDespesa
 
@@ -3283,7 +3289,7 @@ Usado em 7 exemplo(s): 5-gera-dados-movimentacao-despesa-natureza, dados-de-func
 
 ## Dados.contabilidade.v1.movimentacaoContabilEmpenho
 
-Usado em 64 exemplo(s): 2-inscricao-de-restos-a-pagar-do-exercicio-2022-parte-2-mg, 2-inscricao-de-restos-a-pagar-do-exercicio-2023-parte-2-mg, 2021-e-anos-anteriores-pcg-deliberacao-285-modelo-19-quadro-f-1-despesas-custeadas-com-royalties-por, 2022-e-anos-posteriores-pcg-deliberacao-285-modelo-19-quadro-f-1-despesas-custeadas-com-royalties, anexo-13-balanco-financeiro-2018, anexo-18-demonstracao-dos-fluxos-de-caixa, anexo-i-g-balanco-orcamentario-despesas-orcamentarias-sub-quadro-execucao-de-restos-a-pagar-por, anexo-i-g-balanco-orcamentario-despesas-orcamentarias-sub-quadro-execucao-de-restos-a-pagar-por-relatorio ...
+Usado em 65 exemplo(s): 2-inscricao-de-restos-a-pagar-do-exercicio-2022-parte-2-mg, 2-inscricao-de-restos-a-pagar-do-exercicio-2023-parte-2-mg, 2021-e-anos-anteriores-pcg-deliberacao-285-modelo-19-quadro-f-1-despesas-custeadas-com-royalties-por, 2022-e-anos-posteriores-pcg-deliberacao-285-modelo-19-quadro-f-1-despesas-custeadas-com-royalties, anexo-13-balanco-financeiro-2018, anexo-18-demonstracao-dos-fluxos-de-caixa, anexo-i-g-balanco-orcamentario-despesas-orcamentarias-sub-quadro-execucao-de-restos-a-pagar-por, anexo-i-g-balanco-orcamentario-despesas-orcamentarias-sub-quadro-execucao-de-restos-a-pagar-por-relatorio ...
 
 | Campo | Visto em |
 |---|---|
@@ -3293,6 +3299,7 @@ Usado em 64 exemplo(s): 2-inscricao-de-restos-a-pagar-do-exercicio-2022-parte-2-
 | `despesa.acao.numero` | 2-inscricao-de-restos-a-pagar-do-exercicio-2022-parte-2-mg, 2-inscricao-de-restos-a-pagar-do-exercicio-2023-parte-2-mg |
 | `despesa.funcao.descricao` | 2-inscricao-de-restos-a-pagar-do-exercicio-2022-parte-2-mg, 2-inscricao-de-restos-a-pagar-do-exercicio-2023-parte-2-mg, pcg-deliberacao-285-modelo-20-quadro-f-2-despesas-custeadas-com-royalties-por-funcao |
 | `despesa.funcao.numero` | 2-inscricao-de-restos-a-pagar-do-exercicio-2022-parte-2-mg, 2-inscricao-de-restos-a-pagar-do-exercicio-2023-parte-2-mg, pcg-deliberacao-285-modelo-20-quadro-f-2-despesas-custeadas-com-royalties-por-funcao |
+| `despesa.id` | indice-de-aplicacao-em-educacao-mde |
 | `despesa.natureza.descricao` | 2-inscricao-de-restos-a-pagar-do-exercicio-2022-parte-2-mg, 2-inscricao-de-restos-a-pagar-do-exercicio-2023-parte-2-mg, demonstrativo-da-contribuicao-para-o-pasep, demonstrativo-da-contribuicao-para-o-pasep-rj |
 | `despesa.natureza.numero` | 2-inscricao-de-restos-a-pagar-do-exercicio-2022-parte-2-mg, 2-inscricao-de-restos-a-pagar-do-exercicio-2023-parte-2-mg, demonstrativo-da-contribuicao-para-o-pasep, demonstrativo-da-contribuicao-para-o-pasep-rj |
 | `despesa.numero` | 2-inscricao-de-restos-a-pagar-do-exercicio-2022-parte-2-mg, 2-inscricao-de-restos-a-pagar-do-exercicio-2023-parte-2-mg |
@@ -3331,9 +3338,11 @@ Usado em 64 exemplo(s): 2-inscricao-de-restos-a-pagar-do-exercicio-2022-parte-2-
 | `empenho.recursoVinculo.recurso.camposAdicionais.padrao.recursos_tce` | 2021-e-anos-anteriores-pcg-deliberacao-285-modelo-19-quadro-f-1-despesas-custeadas-com-royalties-por, pcg-deliberacao-285-modelo-11-quadro-c-1-despesas-empenhadas-na-educacao, pcg-deliberacao-285-modelo-11-quadro-c-2-despesas-liquidadas-na-educacao, pcg-deliberacao-285-modelo-11-quadro-c-3-despesas-pagas-na-educacao (+5) |
 | `empenho.recursoVinculo.recurso.configuracao.id` | custom-pcg-deliberacao-285-modelo-10-demonstrativo-da-disponibilidade-de-caixa-e-dos-restos-a-pagar |
 | `empenho.recursoVinculo.recurso.descricao` | 2-inscricao-de-restos-a-pagar-do-exercicio-2022-parte-2-mg, 2-inscricao-de-restos-a-pagar-do-exercicio-2023-parte-2-mg, custom-pcg-deliberacao-285-modelo-10-demonstrativo-da-disponibilidade-de-caixa-e-dos-restos-a-pagar, lrf-restos-a-pagar-rj (+2) |
+| `empenho.recursoVinculo.recurso.id` | indice-de-aplicacao-em-educacao-mde |
 | `empenho.recursoVinculo.recurso.marcadores` | tcerj-deliberacao-248-08-inciso-v |
 | `empenho.recursoVinculo.recurso.numero` | 2-inscricao-de-restos-a-pagar-do-exercicio-2022-parte-2-mg, 2-inscricao-de-restos-a-pagar-do-exercicio-2023-parte-2-mg, 2022-e-anos-posteriores-pcg-deliberacao-285-modelo-19-quadro-f-1-despesas-custeadas-com-royalties, custom-pcg-deliberacao-285-modelo-10-demonstrativo-da-disponibilidade-de-caixa-e-dos-restos-a-pagar (+6) |
 | `empenho.recursoVinculo.recurso.tipo` | custom-pcg-deliberacao-285-modelo-10-demonstrativo-da-disponibilidade-de-caixa-e-dos-restos-a-pagar, tcerj-deliberacao-248-08-inciso-v |
+| `empenho.recursoVinculoDetalhamento.recurso.id` | indice-de-aplicacao-em-educacao-mde |
 | `empenho.tipo` | conferencia-de-empenhos-siope, historico-de-empenhos-modelo-resumido-rj, relacao-de-empenho-com-historico, relacao-de-empenhos (+3) |
 | `empenho.valor` | conferencia-de-empenhos-siope, relacao-de-empenho-com-historico, relacao-de-empenhos |
 | `entidade.id` | anexo-13-balanco-financeiro-2018, anexo-i-g-balanco-orcamentario-despesas-orcamentarias-sub-quadro-execucao-de-restos-a-pagar-por, anexo-i-g-balanco-orcamentario-despesas-orcamentarias-sub-quadro-execucao-de-restos-a-pagar-por-relatorio, anexo-i-g-balanco-orcamentario-despesas-orcamentarias-sub-quadro-execucao-de-restos-a-pagar-por-relatorio-2 (+12) |
@@ -3345,21 +3354,22 @@ Usado em 64 exemplo(s): 2-inscricao-de-restos-a-pagar-do-exercicio-2022-parte-2-
 | `recursoEmpenho.camposAdicionais.padrao.recursos_tce` | 2021-e-anos-anteriores-pcg-deliberacao-285-modelo-19-quadro-f-1-despesas-custeadas-com-royalties-por |
 | `recursoEmpenho.configuracao.id` | custom-pcg-deliberacao-285-modelo-10-demonstrativo-da-disponibilidade-de-caixa-e-dos-restos-a-pagar |
 | `recursoEmpenho.descricao` | custom-pcg-deliberacao-285-modelo-10-demonstrativo-da-disponibilidade-de-caixa-e-dos-restos-a-pagar |
+| `recursoEmpenho.id` | indice-de-aplicacao-em-educacao-mde |
 | `recursoEmpenho.numero` | 2022-e-anos-posteriores-pcg-deliberacao-285-modelo-19-quadro-f-1-despesas-custeadas-com-royalties, custom-pcg-deliberacao-285-modelo-10-demonstrativo-da-disponibilidade-de-caixa-e-dos-restos-a-pagar |
 | `recursoEmpenho.tipo` | custom-pcg-deliberacao-285-modelo-10-demonstrativo-da-disponibilidade-de-caixa-e-dos-restos-a-pagar |
 | `tipoRegistro` | anexo-13-balanco-financeiro-2018, anexo-18-demonstracao-dos-fluxos-de-caixa, anexo-i-g-balanco-orcamentario-despesas-orcamentarias-sub-quadro-execucao-de-restos-a-pagar-por, anexo-i-g-balanco-orcamentario-despesas-orcamentarias-sub-quadro-execucao-de-restos-a-pagar-por-relatorio (+36) |
 | `valorBaixadoAnulado` | 2021-e-anos-anteriores-pcg-deliberacao-285-modelo-19-quadro-f-1-despesas-custeadas-com-royalties-por, 2022-e-anos-posteriores-pcg-deliberacao-285-modelo-19-quadro-f-1-despesas-custeadas-com-royalties, custom-pcg-deliberacao-285-modelo-10-demonstrativo-da-disponibilidade-de-caixa-e-dos-restos-a-pagar, demonstrativo-da-contribuicao-para-o-pasep (+13) |
 | `valorBaixadoBruto` | 2021-e-anos-anteriores-pcg-deliberacao-285-modelo-19-quadro-f-1-despesas-custeadas-com-royalties-por, 2022-e-anos-posteriores-pcg-deliberacao-285-modelo-19-quadro-f-1-despesas-custeadas-com-royalties, custom-pcg-deliberacao-285-modelo-10-demonstrativo-da-disponibilidade-de-caixa-e-dos-restos-a-pagar, demonstrativo-da-contribuicao-para-o-pasep (+13) |
-| `valorCanceladoRestosPagarNaoProcessados` | 2-inscricao-de-restos-a-pagar-do-exercicio-2022-parte-2-mg, 2-inscricao-de-restos-a-pagar-do-exercicio-2023-parte-2-mg, custom-pcg-deliberacao-285-modelo-10-demonstrativo-da-disponibilidade-de-caixa-e-dos-restos-a-pagar, demonstrativo-da-contribuicao-para-o-pasep (+3) |
-| `valorCanceladoRestosPagarNaoProcessadosEmLiquidacao` | custom-pcg-deliberacao-285-modelo-10-demonstrativo-da-disponibilidade-de-caixa-e-dos-restos-a-pagar, demonstrativo-da-contribuicao-para-o-pasep, demonstrativo-da-contribuicao-para-o-pasep-rj, utilitario-conferencia-da-escrituracao-da-dfr-disponibilidade-por-fonte-de-recursos-balancete (+1) |
-| `valorCanceladoRestosPagarProcessados` | custom-pcg-deliberacao-285-modelo-10-demonstrativo-da-disponibilidade-de-caixa-e-dos-restos-a-pagar, demonstrativo-da-contribuicao-para-o-pasep, demonstrativo-da-contribuicao-para-o-pasep-rj, utilitario-conferencia-da-escrituracao-da-dfr-disponibilidade-por-fonte-de-recursos-balancete (+1) |
+| `valorCanceladoRestosPagarNaoProcessados` | 2-inscricao-de-restos-a-pagar-do-exercicio-2022-parte-2-mg, 2-inscricao-de-restos-a-pagar-do-exercicio-2023-parte-2-mg, custom-pcg-deliberacao-285-modelo-10-demonstrativo-da-disponibilidade-de-caixa-e-dos-restos-a-pagar, demonstrativo-da-contribuicao-para-o-pasep (+4) |
+| `valorCanceladoRestosPagarNaoProcessadosEmLiquidacao` | custom-pcg-deliberacao-285-modelo-10-demonstrativo-da-disponibilidade-de-caixa-e-dos-restos-a-pagar, demonstrativo-da-contribuicao-para-o-pasep, demonstrativo-da-contribuicao-para-o-pasep-rj, indice-de-aplicacao-em-educacao-mde (+2) |
+| `valorCanceladoRestosPagarProcessados` | custom-pcg-deliberacao-285-modelo-10-demonstrativo-da-disponibilidade-de-caixa-e-dos-restos-a-pagar, demonstrativo-da-contribuicao-para-o-pasep, demonstrativo-da-contribuicao-para-o-pasep-rj, indice-de-aplicacao-em-educacao-mde (+2) |
 | `valorEmLiquidadoAnulado` | custom-pcg-deliberacao-285-modelo-10-demonstrativo-da-disponibilidade-de-caixa-e-dos-restos-a-pagar, demonstrativo-da-contribuicao-para-o-pasep, demonstrativo-da-contribuicao-para-o-pasep-rj, utilitario-conferencia-da-escrituracao-da-dfr-disponibilidade-por-fonte-de-recursos-balancete (+1) |
 | `valorEmLiquidadoBruto` | custom-pcg-deliberacao-285-modelo-10-demonstrativo-da-disponibilidade-de-caixa-e-dos-restos-a-pagar, demonstrativo-da-contribuicao-para-o-pasep, demonstrativo-da-contribuicao-para-o-pasep-rj, utilitario-conferencia-da-escrituracao-da-dfr-disponibilidade-por-fonte-de-recursos-balancete (+1) |
 | `valorEmpenhadoAnulado` | 2021-e-anos-anteriores-pcg-deliberacao-285-modelo-19-quadro-f-1-despesas-custeadas-com-royalties-por, 2022-e-anos-posteriores-pcg-deliberacao-285-modelo-19-quadro-f-1-despesas-custeadas-com-royalties, custom-pcg-deliberacao-285-modelo-10-demonstrativo-da-disponibilidade-de-caixa-e-dos-restos-a-pagar, demonstrativo-da-contribuicao-para-o-pasep (+14) |
 | `valorEmpenhadoBruto` | 2021-e-anos-anteriores-pcg-deliberacao-285-modelo-19-quadro-f-1-despesas-custeadas-com-royalties-por, 2022-e-anos-posteriores-pcg-deliberacao-285-modelo-19-quadro-f-1-despesas-custeadas-com-royalties, custom-pcg-deliberacao-285-modelo-10-demonstrativo-da-disponibilidade-de-caixa-e-dos-restos-a-pagar, demonstrativo-da-contribuicao-para-o-pasep (+14) |
-| `valorInscritoRestosPagarNaoProcessados` | 2-inscricao-de-restos-a-pagar-do-exercicio-2022-parte-2-mg, 2-inscricao-de-restos-a-pagar-do-exercicio-2023-parte-2-mg, custom-pcg-deliberacao-285-modelo-10-demonstrativo-da-disponibilidade-de-caixa-e-dos-restos-a-pagar, demonstrativo-da-contribuicao-para-o-pasep (+6) |
-| `valorInscritoRestosPagarNaoProcessadosEmLiquidacao` | 2-inscricao-de-restos-a-pagar-do-exercicio-2022-parte-2-mg, 2-inscricao-de-restos-a-pagar-do-exercicio-2023-parte-2-mg, custom-pcg-deliberacao-285-modelo-10-demonstrativo-da-disponibilidade-de-caixa-e-dos-restos-a-pagar, demonstrativo-da-contribuicao-para-o-pasep (+4) |
-| `valorInscritoRestosPagarProcessados` | 2-inscricao-de-restos-a-pagar-do-exercicio-2022-parte-2-mg, 2-inscricao-de-restos-a-pagar-do-exercicio-2023-parte-2-mg, custom-pcg-deliberacao-285-modelo-10-demonstrativo-da-disponibilidade-de-caixa-e-dos-restos-a-pagar, demonstrativo-da-contribuicao-para-o-pasep (+6) |
+| `valorInscritoRestosPagarNaoProcessados` | 2-inscricao-de-restos-a-pagar-do-exercicio-2022-parte-2-mg, 2-inscricao-de-restos-a-pagar-do-exercicio-2023-parte-2-mg, custom-pcg-deliberacao-285-modelo-10-demonstrativo-da-disponibilidade-de-caixa-e-dos-restos-a-pagar, demonstrativo-da-contribuicao-para-o-pasep (+7) |
+| `valorInscritoRestosPagarNaoProcessadosEmLiquidacao` | 2-inscricao-de-restos-a-pagar-do-exercicio-2022-parte-2-mg, 2-inscricao-de-restos-a-pagar-do-exercicio-2023-parte-2-mg, custom-pcg-deliberacao-285-modelo-10-demonstrativo-da-disponibilidade-de-caixa-e-dos-restos-a-pagar, demonstrativo-da-contribuicao-para-o-pasep (+5) |
+| `valorInscritoRestosPagarProcessados` | 2-inscricao-de-restos-a-pagar-do-exercicio-2022-parte-2-mg, 2-inscricao-de-restos-a-pagar-do-exercicio-2023-parte-2-mg, custom-pcg-deliberacao-285-modelo-10-demonstrativo-da-disponibilidade-de-caixa-e-dos-restos-a-pagar, demonstrativo-da-contribuicao-para-o-pasep (+7) |
 | `valorLiquidadoAnulado` | 2021-e-anos-anteriores-pcg-deliberacao-285-modelo-19-quadro-f-1-despesas-custeadas-com-royalties-por, 2022-e-anos-posteriores-pcg-deliberacao-285-modelo-19-quadro-f-1-despesas-custeadas-com-royalties, custom-pcg-deliberacao-285-modelo-10-demonstrativo-da-disponibilidade-de-caixa-e-dos-restos-a-pagar, demonstrativo-da-contribuicao-para-o-pasep (+12) |
 | `valorLiquidadoBruto` | 2021-e-anos-anteriores-pcg-deliberacao-285-modelo-19-quadro-f-1-despesas-custeadas-com-royalties-por, 2022-e-anos-posteriores-pcg-deliberacao-285-modelo-19-quadro-f-1-despesas-custeadas-com-royalties, custom-pcg-deliberacao-285-modelo-10-demonstrativo-da-disponibilidade-de-caixa-e-dos-restos-a-pagar, demonstrativo-da-contribuicao-para-o-pasep (+12) |
 | `valorPagoAnuladoRestosPagarNaoProcessados` | anexo-18-demonstracao-dos-fluxos-de-caixa, custom-pcg-deliberacao-285-modelo-10-demonstrativo-da-disponibilidade-de-caixa-e-dos-restos-a-pagar, demonstrativo-da-contribuicao-para-o-pasep, demonstrativo-da-contribuicao-para-o-pasep-rj (+5) |
@@ -5387,7 +5397,7 @@ Usado em 1 exemplo(s): reescrituracao-de-saldos-iniciais-via-api
 
 ## Dados.contabilidade.v1.saldosDisponibilidadeRecursos
 
-Usado em 24 exemplo(s): anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, anexo-17-demonstrativo-da-divida-flutuante, balancete-bancario, balancete-dos-recursos, balancete-extraorcamentario-resumo, balancete-extraorcamentario-rj ...
+Usado em 25 exemplo(s): anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, anexo-17-demonstrativo-da-divida-flutuante, balancete-bancario, balancete-dos-recursos, balancete-extraorcamentario-resumo, balancete-extraorcamentario-rj ...
 
 | Campo | Visto em |
 |---|---|
@@ -5397,10 +5407,10 @@ Usado em 24 exemplo(s): anexo-13-balanco-financeiro, anexo-13-balanco-financeiro
 | `contaBancariaEntidade.conta.digito` | v-2-vdc-rj3-saldo-bancario-fisico-versus-saldo-bancario-contabil-detalhado, vdc-rj3-saldo-bancario-fisico-versus-saldo-bancario-contabil-detalhado, vdc-rj9-saldo-bancario-fisico-por-recurso-versus-saldo-bancario-contabil-por-recurso |
 | `contaBancariaEntidade.conta.numero` | v-2-vdc-rj3-saldo-bancario-fisico-versus-saldo-bancario-contabil-detalhado, vdc-rj3-saldo-bancario-fisico-versus-saldo-bancario-contabil-detalhado, vdc-rj9-saldo-bancario-fisico-por-recurso-versus-saldo-bancario-contabil-por-recurso |
 | `contaBancariaEntidade.descricao` | v-2-vdc-rj3-saldo-bancario-fisico-versus-saldo-bancario-contabil-detalhado, vdc-g10-saldo-bancario-fisico-versus-saldo-bancario-contabil, vdc-g13-saldo-extraorcamentario-de-obrigacoes-fisico-versus-contabil, vdc-g14-saldo-extraorcamentario-de-pagamentos-antecipados-fisico-versus-contabil (+2) |
-| `contaBancariaEntidade.id` | balancete-bancario, balanco-da-execucao-orcamentaria-e-financeira, boletim-da-movimentacao-geral, consulta-guilhermy (+4) |
-| `dinheiro` | balanco-da-execucao-orcamentaria-e-financeira, vdc-g10-saldo-bancario-fisico-versus-saldo-bancario-contabil, vdc-g13-saldo-extraorcamentario-de-obrigacoes-fisico-versus-contabil, vdc-g14-saldo-extraorcamentario-de-pagamentos-antecipados-fisico-versus-contabil |
+| `contaBancariaEntidade.id` | balancete-bancario, balanco-da-execucao-orcamentaria-e-financeira, boletim-da-movimentacao-geral, consulta-guilhermy (+5) |
+| `dinheiro` | balanco-da-execucao-orcamentaria-e-financeira, indice-de-aplicacao-em-educacao-mde, vdc-g10-saldo-bancario-fisico-versus-saldo-bancario-contabil, vdc-g13-saldo-extraorcamentario-de-obrigacoes-fisico-versus-contabil (+1) |
 | `enquadramento` | anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, anexo-17-demonstrativo-da-divida-flutuante (+11) |
-| `entidade.id` | anexo-13-balanco-financeiro, anexo-17-demonstrativo-da-divida-flutuante, balancete-dos-recursos, balancete-extraorcamentario-resumo (+10) |
+| `entidade.id` | anexo-13-balanco-financeiro, anexo-17-demonstrativo-da-divida-flutuante, balancete-dos-recursos, balancete-extraorcamentario-resumo (+11) |
 | `entidade.nome` | balancete-extraorcamentario-resumo, balancete-extraorcamentario-rj, custom-pcg-deliberacao-285-modelo-10-demonstrativo-da-disponibilidade-de-caixa-e-dos-restos-a-pagar, quadro-comparativo-de-ingressos-e-dispendios (+6) |
 | `id` | vdc-g10-saldo-bancario-fisico-versus-saldo-bancario-contabil, vdc-g13-saldo-extraorcamentario-de-obrigacoes-fisico-versus-contabil, vdc-g14-saldo-extraorcamentario-de-pagamentos-antecipados-fisico-versus-contabil |
 | `receitaExtraExercicio.id` | anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, balanco-da-execucao-orcamentaria-e-financeira, custom-pcg-deliberacao-285-modelo-10-demonstrativo-da-disponibilidade-de-caixa-e-dos-restos-a-pagar |
@@ -5408,7 +5418,7 @@ Usado em 24 exemplo(s): anexo-13-balanco-financeiro, anexo-13-balanco-financeiro
 | `receitaExtraExercicio.receitaExtra.id` | anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, balanco-da-execucao-orcamentaria-e-financeira, extrato-extraorcamentario |
 | `receitaExtraExercicio.receitaExtra.tipo` | anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, balanco-da-execucao-orcamentaria-e-financeira, vdc-g14-saldo-extraorcamentario-de-pagamentos-antecipados-fisico-versus-contabil |
 | `recurso.descricao` | anexo-13-balanco-financeiro, balancete-dos-recursos, balancete-extraorcamentario-resumo, balancete-extraorcamentario-rj (+8) |
-| `recurso.id` | anexo-13-balanco-financeiro, balancete-dos-recursos, balanco-da-execucao-orcamentaria-e-financeira, boletim-da-movimentacao-geral (+6) |
+| `recurso.id` | anexo-13-balanco-financeiro, balancete-dos-recursos, balanco-da-execucao-orcamentaria-e-financeira, boletim-da-movimentacao-geral (+7) |
 | `recurso.numero` | anexo-13-balanco-financeiro, balancete-dos-recursos, balancete-extraorcamentario-resumo, balancete-extraorcamentario-rj (+14) |
 | `recurso.superavitFinanceiro` | anexo-13-balanco-financeiro, balancete-dos-recursos, balanco-da-execucao-orcamentaria-e-financeira, vdc-g9-integridade-dfr-saldo-fisico-versus-saldo-contabil-financeiro-e-controle |
 | `recurso.tipo` | custom-pcg-deliberacao-285-modelo-10-demonstrativo-da-disponibilidade-de-caixa-e-dos-restos-a-pagar, v-2-vdc-rj3-saldo-bancario-fisico-versus-saldo-bancario-contabil-detalhado, vdc-rj10-saldo-de-retencao-fisico-por-recurso-versus-saldo-de-retencao-contabil-por-recurso, vdc-rj3-saldo-bancario-fisico-versus-saldo-bancario-contabil-detalhado (+1) |
@@ -5417,8 +5427,8 @@ Usado em 24 exemplo(s): anexo-13-balanco-financeiro, anexo-13-balanco-financeiro
 | `retencaoExercicio.retencao.id` | anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, balanco-da-execucao-orcamentaria-e-financeira, extrato-extraorcamentario |
 | `retencaoExercicio.retencao.pagamentoAntecipado` | anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, balanco-da-execucao-orcamentaria-e-financeira, vdc-g14-saldo-extraorcamentario-de-pagamentos-antecipados-fisico-versus-contabil |
 | `retencaoExercicio.retencao.tipo` | anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, balanco-da-execucao-orcamentaria-e-financeira |
-| `saldoAnterior` | anexo-13-balanco-financeiro, anexo-17-demonstrativo-da-divida-flutuante, balancete-bancario, balancete-dos-recursos (+17) |
-| `saldoAtual` | anexo-13-balanco-financeiro, anexo-17-demonstrativo-da-divida-flutuante, balancete-bancario, balancete-dos-recursos (+16) |
+| `saldoAnterior` | anexo-13-balanco-financeiro, anexo-17-demonstrativo-da-divida-flutuante, balancete-bancario, balancete-dos-recursos (+18) |
+| `saldoAtual` | anexo-13-balanco-financeiro, anexo-17-demonstrativo-da-divida-flutuante, balancete-bancario, balancete-dos-recursos (+17) |
 | `saldoEntrada` | anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, anexo-17-demonstrativo-da-divida-flutuante (+18) |
 | `saldoSaida` | anexo-13-balanco-financeiro, anexo-13-balanco-financeiro-relatorio, anexo-13-balanco-financeiro-rj, anexo-17-demonstrativo-da-divida-flutuante (+18) |
 | `tipoAplicacaoExercicio.tipoAplicacao.descricao` | v-2-vdc-rj3-saldo-bancario-fisico-versus-saldo-bancario-contabil-detalhado, vdc-rj3-saldo-bancario-fisico-versus-saldo-bancario-contabil-detalhado, vdc-rj9-saldo-bancario-fisico-por-recurso-versus-saldo-bancario-contabil-por-recurso |
@@ -5479,6 +5489,17 @@ Usado em 1 exemplo(s): relacao-de-comprovantes-do-efd-reinf
 | `servicoVinculo.valorServico15Anos` | relacao-de-comprovantes-do-efd-reinf |
 | `servicoVinculo.valorServico20Anos` | relacao-de-comprovantes-do-efd-reinf |
 | `servicoVinculo.valorServico25Anos` | relacao-de-comprovantes-do-efd-reinf |
+
+## Dados.contabilidade.v1.siconfiRREOAnexoIII
+
+Usado em 1 exemplo(s): indice-de-aplicacao-em-educacao-mde
+
+| Campo | Visto em |
+|---|---|
+| `cod_conta` | indice-de-aplicacao-em-educacao-mde |
+| `coluna` | indice-de-aplicacao-em-educacao-mde |
+| `periodo` | indice-de-aplicacao-em-educacao-mde |
+| `valor` | indice-de-aplicacao-em-educacao-mde |
 
 ## Dados.contabilidade.v1.subempenhos
 

@@ -19,8 +19,8 @@ tecnico: gabriel.maia
 |---|---|---|---|
 | 1 | Não falhar com "Unexpected EOF in prolog" ao ler o retorno | correção | leitura do retorno e da advertência |
 | 2 | Cópia corrigida na Custom, em Procuradoria | entrega | com o mesmo parâmetro `idExecucaoFiscal` |
-| 3 | Manter o envio e as gravações como estavam | restrição | exceto o endereço do IPTU (requisito 4) |
-| 4 | Enviar CEP, logradouro e bairro do imóvel nas CDAs de IPTU | correção | iam como "null"; autorizado pelo técnico em 2026-12-15 |
+| 3 | Manter o envio e as gravações como estavam | restrição | |
+| 4 | ~~Enviar CEP, logradouro e bairro do imóvel nas CDAs de IPTU~~ | cancelado | autorizado e depois desfeito a pedido do técnico em 2026-12-15: os três campos continuam indo como "null" |
 | 5 | Juntar a versão que roda em Resende (2026-12-14) com a cópia | correção | autorizado pelo técnico em 2026-12-15, depois do teste da versão 3 |
 
 ## Decisões sobre ambiguidades

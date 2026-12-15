@@ -13,9 +13,9 @@ O erro acontecia **depois** do envio ao EPROC. As execuções que falharam podem
 - Resposta sem XML ou sem resultado: o script para sem gravar e mostra o que o EPROC respondeu (até 1000 caracteres; a resposta inteira fica no log).
 
 ## Endereço do IPTU
-Nas CDAs de IPTU, o CEP, o logradouro e o bairro do imóvel agora vão preenchidos (antes iam como "null"). O TJRJ recusa bairro vazio: complete o cadastro do imóvel antes de enviar.
+A seu pedido, a correção foi desfeita: nas CDAs de IPTU, o CEP, o logradouro e o bairro do imóvel vão com o texto "null", como no script original. O TJRJ já recusou esses campos quando foram vazios e exige CEP com 8 dígitos. Se a petição for aceita, "null" ficará nos dados do processo.
 
-**Pendente:** o TJRJ também pede o código da localidade, que o script ainda não envia. Faltam o nome da tag e o código, no manual do EPROC/TJRJ. Até lá, a CDA de IPTU deve ser recusada.
+O TJRJ também pediu o código da localidade, que o script não envia. Faltam o nome da tag e o código, no manual do EPROC/TJRJ.
 
 ## Como desfazer
 Volte o código que estava em Resende (a versão de 2026-12-14; guarde uma cópia antes de colar). O `script-original.groovy` é mais antigo e não serve. Uma petição já enviada só se desfaz no EPROC.

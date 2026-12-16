@@ -60,3 +60,8 @@ Mesmo um relatório só com crosstab no `<summary>` precisa de `<detail><band he
 
 No BFC, um `retornar` dentro de `se (...) { }` não encerra a função em volta: a execução continua depois do `se`. Escreva funções com um único `retornar`, no fim, e o resultado numa variável. `retornar [chave: valor]` não compila (guarde o mapa numa variável antes), e `se { } else if` também não (use `if { } else if` ou `se { } senao { }`).
 Lição: `conhecimento/_geral/licoes/2026-12-10-retornar-dentro-de-se-nao-sai-da-funcao.md`.
+
+## `continuar()` dentro de `.each` aborta o laço externo
+
+`continuar()` é do `percorrer`. Dentro de um `.each{}` nativo ele encerra o laço em volta, e os itens seguintes somem do resultado (sintoma: filtro que funciona só dependendo da ordem da lista). Em `.each` use `continue`; na dúvida use `percorrer`.
+Lição: `conhecimento/_geral/licoes/2026-12-16-continuar-so-dentro-de-percorrer.md`.

@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="IndiceEducacao" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" whenResourceMissingType="Key">
+	<parameter name="RELATORIO_TITULO" class="java.lang.String"/>
+	<parameter name="RELATORIO_PARAMETROS" class="java.lang.String"/>
+	<parameter name="RELATORIO_PROTOCOLO_EXECUCAO" class="java.lang.String"/>
+	<parameter name="RELATORIO_VERSAO_NUM" class="java.lang.String"/>
+	<parameter name="RELATORIO_VERSAO_DATA" class="java.lang.String"/>
+	<parameter name="ENTIDADE_NOME" class="java.lang.String"/>
+	<parameter name="ENTIDADE_BRASAO" class="java.awt.Image"/>
+	<parameter name="BTH_ENTIDADE_ESTADO" class="java.lang.String"/>
+	<parameter name="USUARIO_ID" class="java.lang.String"/>
+	<parameter name="SISTEMA_NOME" class="java.lang.String"/>
+	<parameter name="DESENVOLVEDOR_NOME" class="java.lang.String"/>
+	<field name="periodo" class="java.lang.String"/>
+	<field name="bimestre" class="java.lang.String"/>
+	<field name="regra" class="java.lang.String"/>
+	<field name="situacao" class="java.lang.String"/>
+	<field name="receitaImpostos" class="java.math.BigDecimal"/>
+	<field name="empenhado" class="java.math.BigDecimal"/>
+	<field name="liquidado" class="java.math.BigDecimal"/>
+	<field name="pago" class="java.math.BigDecimal"/>
+	<field name="percentual" class="java.math.BigDecimal"/>
+	<field name="despesaConsiderada" class="java.math.BigDecimal"/>
+	<field name="destinadoFundeb" class="java.math.BigDecimal"/>
+	<field name="fundebNaoAplicado" class="java.math.BigDecimal"/>
+	<field name="superavitNaoAplicado" class="java.math.BigDecimal"/>
+	<field name="restosSemDisponibilidade" class="java.math.BigDecimal"/>
+	<field name="restosCancelados" class="java.math.BigDecimal"/>
+	<field name="totalAplicado" class="java.math.BigDecimal"/>
+	<field name="minimoExigido" class="java.math.BigDecimal"/>
+	<field name="diferenca" class="java.math.BigDecimal"/>
+	<pageHeader>
+		<band height="76" splitType="Stretch">
+			<image>
+				<reportElement x="4" y="5" width="50" height="50"/>
+				<imageExpression><![CDATA[$P{ENTIDADE_BRASAO}]]></imageExpression>
+			</image>
+			<textField>
+				<reportElement x="60" y="0" width="370" height="17"/>
+				<textElement><font fontName="Arial" size="14"/></textElement>
+				<textFieldExpression><![CDATA[$P{BTH_ENTIDADE_ESTADO}.toUpperCase()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="60" y="22" width="370" height="15"/>
+				<textElement><font fontName="Arial" size="12"/></textElement>
+				<textFieldExpression><![CDATA[$P{ENTIDADE_NOME}.toUpperCase()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="60" y="43" width="370" height="15"/>
+				<textElement><font fontName="Arial" size="10" isBold="true"/></textElement>
+				<textFieldExpression><![CDATA[$P{RELATORIO_TITULO}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="472" y="0" width="33" height="12"/>
+				<textElement><font fontName="Arial" size="9"/></textElement>
+				<text><![CDATA[Página:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="505" y="0" width="22" height="12"/>
+				<textElement textAlignment="Right"><font fontName="Arial" size="9"/></textElement>
+				<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="527" y="0" width="10" height="12"/>
+				<textElement textAlignment="Center"><font fontName="Arial" size="9"/></textElement>
+				<text><![CDATA[/]]></text>
+			</staticText>
+			<textField evaluationTime="Report">
+				<reportElement x="533" y="0" width="22" height="12"/>
+				<textElement textAlignment="Right"><font fontName="Arial" size="9"/></textElement>
+				<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="472" y="14" width="22" height="12"/>
+				<textElement><font fontName="Arial" size="9"/></textElement>
+				<text><![CDATA[Data:]]></text>
+			</staticText>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="494" y="14" width="61" height="12"/>
+				<textElement textAlignment="Right"><font fontName="Arial" size="9"/></textElement>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="60" y="64" width="50" height="12">
+					<printWhenExpression><![CDATA[!$P{RELATORIO_PARAMETROS}.isEmpty()]]></printWhenExpression>
+				</reportElement>
+				<textElement><font fontName="Arial" size="9"/></textElement>
+				<text><![CDATA[Filtros:]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="113" y="64" width="442" height="12"/>
+				<textElement><font fontName="Arial" size="9"/></textElement>
+				<textFieldExpression><![CDATA[$P{RELATORIO_PARAMETROS}.replaceAll("\\{\"valor\":[^,]*,\"descricao\":\"([^\"]*)\"\\}", "$1").replaceAll("\\[([^\\[\\]]*)\\]", "$1")]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="319" splitType="Prevent">
+<textField><reportElement x="0" y="4" width="555" height="14"/><textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="Arial" size="9" isBold="true"/></textElement><textFieldExpression><![CDATA["Período apurado: " + $F{periodo} + "  (" + $F{bimestre} + ")"]]></textFieldExpression></textField>
+<textField><reportElement x="0" y="18" width="555" height="14"/><textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="Arial" size="9" isBold="false"/></textElement><textFieldExpression><![CDATA["Regra aplicada: " + $F{regra}]]></textFieldExpression></textField>
+<staticText><reportElement x="0" y="40" width="111" height="20" mode="Opaque" backcolor="#E6E6E6"/><box padding="3"><pen lineWidth="0.5" lineColor="#999999"/></box><textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="9" isBold="true"/></textElement><text><![CDATA[Receita de impostos]]></text></staticText>
+<textField pattern="#,##0.00;-#,##0.00"><reportElement x="0" y="60" width="111" height="24"/><box padding="3"><pen lineWidth="0.5" lineColor="#999999"/></box><textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="10" isBold="false"/></textElement><textFieldExpression><![CDATA[$F{receitaImpostos}]]></textFieldExpression></textField>
+<staticText><reportElement x="111" y="40" width="111" height="20" mode="Opaque" backcolor="#E6E6E6"/><box padding="3"><pen lineWidth="0.5" lineColor="#999999"/></box><textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="9" isBold="true"/></textElement><text><![CDATA[Empenhado]]></text></staticText>
+<textField pattern="#,##0.00;-#,##0.00"><reportElement x="111" y="60" width="111" height="24"/><box padding="3"><pen lineWidth="0.5" lineColor="#999999"/></box><textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="10" isBold="false"/></textElement><textFieldExpression><![CDATA[$F{empenhado}]]></textFieldExpression></textField>
+<staticText><reportElement x="222" y="40" width="111" height="20" mode="Opaque" backcolor="#E6E6E6"/><box padding="3"><pen lineWidth="0.5" lineColor="#999999"/></box><textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="9" isBold="true"/></textElement><text><![CDATA[Liquidado]]></text></staticText>
+<textField pattern="#,##0.00;-#,##0.00"><reportElement x="222" y="60" width="111" height="24"/><box padding="3"><pen lineWidth="0.5" lineColor="#999999"/></box><textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="10" isBold="false"/></textElement><textFieldExpression><![CDATA[$F{liquidado}]]></textFieldExpression></textField>
+<staticText><reportElement x="333" y="40" width="111" height="20" mode="Opaque" backcolor="#E6E6E6"/><box padding="3"><pen lineWidth="0.5" lineColor="#999999"/></box><textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="9" isBold="true"/></textElement><text><![CDATA[Pago]]></text></staticText>
+<textField pattern="#,##0.00;-#,##0.00"><reportElement x="333" y="60" width="111" height="24"/><box padding="3"><pen lineWidth="0.5" lineColor="#999999"/></box><textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="10" isBold="false"/></textElement><textFieldExpression><![CDATA[$F{pago}]]></textFieldExpression></textField>
+<staticText><reportElement x="444" y="40" width="111" height="20" mode="Opaque" backcolor="#E6E6E6"/><box padding="3"><pen lineWidth="0.5" lineColor="#999999"/></box><textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="9" isBold="true"/></textElement><text><![CDATA[Índice (%)]]></text></staticText>
+<textField pattern="#,##0.00;-#,##0.00"><reportElement x="444" y="60" width="111" height="24"/><box padding="3"><pen lineWidth="0.5" lineColor="#999999"/></box><textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="11" isBold="true"/></textElement><textFieldExpression><![CDATA[$F{percentual}]]></textFieldExpression></textField>
+<staticText><reportElement x="0" y="98" width="555" height="18" mode="Opaque" backcolor="#E6E6E6"/><box padding="3"><pen lineWidth="0.5" lineColor="#999999"/></box><textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="Arial" size="9" isBold="true"/></textElement><text><![CDATA[Memória do cálculo do índice]]></text></staticText>
+<staticText><reportElement x="0" y="116" width="390" height="17"/><box padding="3"><pen lineWidth="0.5" lineColor="#999999"/></box><textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="Arial" size="9" isBold="false"/></textElement><text><![CDATA[Despesa com MDE considerada pela regra do período]]></text></staticText>
+<staticText><reportElement x="390" y="116" width="45" height="17"/><box padding="3"><pen lineWidth="0.5" lineColor="#999999"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="Arial" size="9" isBold="false"/></textElement><text><![CDATA[L22]]></text></staticText>
+<textField pattern="#,##0.00;-#,##0.00"><reportElement x="435" y="116" width="120" height="17"/><box padding="3"><pen lineWidth="0.5" lineColor="#999999"/></box><textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="9" isBold="false"/></textElement><textFieldExpression><![CDATA[$F{despesaConsiderada}]]></textFieldExpression></textField>
+<staticText><reportElement x="0" y="133" width="390" height="17"/><box padding="3"><pen lineWidth="0.5" lineColor="#999999"/></box><textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="Arial" size="9" isBold="false"/></textElement><text><![CDATA[(+) Valor destinado ao FUNDEB (20% das transferências)]]></text></staticText>
+<staticText><reportElement x="390" y="133" width="45" height="17"/><box padding="3"><pen lineWidth="0.5" lineColor="#999999"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="Arial" size="9" isBold="false"/></textElement><text><![CDATA[L23]]></text></staticText>
+<textField pattern="#,##0.00;-#,##0.00"><reportElement x="435" y="133" width="120" height="17"/><box padding="3"><pen lineWidth="0.5" lineColor="#999999"/></box><textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="9" isBold="false"/></textElement><textFieldExpression><![CDATA[$F{destinadoFundeb}]]></textFieldExpression></textField>
+<staticText><reportElement x="0" y="150" width="390" height="17"/><box padding="3"><pen lineWidth="0.5" lineColor="#999999"/></box><textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="Arial" size="9" isBold="false"/></textElement><text><![CDATA[(-) Receitas do FUNDEB não utilizadas acima de 10%]]></text></staticText>
+<staticText><reportElement x="390" y="150" width="45" height="17"/><box padding="3"><pen lineWidth="0.5" lineColor="#999999"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="Arial" size="9" isBold="false"/></textElement><text><![CDATA[L24]]></text></staticText>
+<textField pattern="#,##0.00;-#,##0.00"><reportElement x="435" y="150" width="120" height="17"/><box padding="3"><pen lineWidth="0.5" lineColor="#999999"/></box><textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="9" isBold="false"/></textElement><textFieldExpression><![CDATA[$F{fundebNaoAplicado}]]></textFieldExpression></textField>
+<staticText><reportElement x="0" y="167" width="390" height="17"/><box padding="3"><pen lineWidth="0.5" lineColor="#999999"/></box><textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="Arial" size="9" isBold="false"/></textElement><text><![CDATA[(-) Superávit do FUNDEB do ano anterior não aplicado até o 1º quadrimestre]]></text></staticText>
+<staticText><reportElement x="390" y="167" width="45" height="17"/><box padding="3"><pen lineWidth="0.5" lineColor="#999999"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="Arial" size="9" isBold="false"/></textElement><text><![CDATA[L25]]></text></staticText>
+<textField pattern="#,##0.00;-#,##0.00"><reportElement x="435" y="167" width="120" height="17"/><box padding="3"><pen lineWidth="0.5" lineColor="#999999"/></box><textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="9" isBold="false"/></textElement><textFieldExpression><![CDATA[$F{superavitNaoAplicado}]]></textFieldExpression></textField>
+<staticText><reportElement x="0" y="184" width="390" height="17"/><box padding="3"><pen lineWidth="0.5" lineColor="#999999"/></box><textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="Arial" size="9" isBold="false"/></textElement><text><![CDATA[(-) Restos a pagar não processados sem disponibilidade financeira]]></text></staticText>
+<staticText><reportElement x="390" y="184" width="45" height="17"/><box padding="3"><pen lineWidth="0.5" lineColor="#999999"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="Arial" size="9" isBold="false"/></textElement><text><![CDATA[L26]]></text></staticText>
+<textField pattern="#,##0.00;-#,##0.00"><reportElement x="435" y="184" width="120" height="17"/><box padding="3"><pen lineWidth="0.5" lineColor="#999999"/></box><textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="9" isBold="false"/></textElement><textFieldExpression><![CDATA[$F{restosSemDisponibilidade}]]></textFieldExpression></textField>
+<staticText><reportElement x="0" y="201" width="390" height="17"/><box padding="3"><pen lineWidth="0.5" lineColor="#999999"/></box><textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="Arial" size="9" isBold="false"/></textElement><text><![CDATA[(-) Cancelamento de restos a pagar inscritos com disponibilidade]]></text></staticText>
+<staticText><reportElement x="390" y="201" width="45" height="17"/><box padding="3"><pen lineWidth="0.5" lineColor="#999999"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="Arial" size="9" isBold="false"/></textElement><text><![CDATA[L27]]></text></staticText>
+<textField pattern="#,##0.00;-#,##0.00"><reportElement x="435" y="201" width="120" height="17"/><box padding="3"><pen lineWidth="0.5" lineColor="#999999"/></box><textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="9" isBold="false"/></textElement><textFieldExpression><![CDATA[$F{restosCancelados}]]></textFieldExpression></textField>
+<staticText><reportElement x="0" y="218" width="390" height="17"/><box padding="3"><pen lineWidth="0.5" lineColor="#999999"/></box><textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="Arial" size="9" isBold="true"/></textElement><text><![CDATA[(=) Total aplicado em educação]]></text></staticText>
+<staticText><reportElement x="390" y="218" width="45" height="17"/><box padding="3"><pen lineWidth="0.5" lineColor="#999999"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="Arial" size="9" isBold="false"/></textElement><text><![CDATA[L28]]></text></staticText>
+<textField pattern="#,##0.00;-#,##0.00"><reportElement x="435" y="218" width="120" height="17"/><box padding="3"><pen lineWidth="0.5" lineColor="#999999"/></box><textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="9" isBold="true"/></textElement><textFieldExpression><![CDATA[$F{totalAplicado}]]></textFieldExpression></textField>
+<staticText><reportElement x="0" y="235" width="390" height="17"/><box padding="3"><pen lineWidth="0.5" lineColor="#999999"/></box><textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="Arial" size="9" isBold="false"/></textElement><text><![CDATA[Mínimo exigido (25% da receita de impostos)]]></text></staticText>
+<staticText><reportElement x="390" y="235" width="45" height="17"/><box padding="3"><pen lineWidth="0.5" lineColor="#999999"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="Arial" size="9" isBold="false"/></textElement><text><![CDATA[L29]]></text></staticText>
+<textField pattern="#,##0.00;-#,##0.00"><reportElement x="435" y="235" width="120" height="17"/><box padding="3"><pen lineWidth="0.5" lineColor="#999999"/></box><textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="9" isBold="false"/></textElement><textFieldExpression><![CDATA[$F{minimoExigido}]]></textFieldExpression></textField>
+<staticText><reportElement x="0" y="252" width="390" height="17"/><box padding="3"><pen lineWidth="0.5" lineColor="#999999"/></box><textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="Arial" size="9" isBold="true"/></textElement><text><![CDATA[Diferença (total aplicado - mínimo exigido)]]></text></staticText>
+<staticText><reportElement x="390" y="252" width="45" height="17"/><box padding="3"><pen lineWidth="0.5" lineColor="#999999"/></box><textElement textAlignment="Center" verticalAlignment="Middle"><font fontName="Arial" size="9" isBold="false"/></textElement><text><![CDATA[]]></text></staticText>
+<textField pattern="#,##0.00;-#,##0.00"><reportElement x="435" y="252" width="120" height="17"/><box padding="3"><pen lineWidth="0.5" lineColor="#999999"/></box><textElement textAlignment="Right" verticalAlignment="Middle"><font fontName="Arial" size="9" isBold="true"/></textElement><textFieldExpression><![CDATA[$F{diferenca}]]></textFieldExpression></textField>
+<textField><reportElement x="0" y="275" width="555" height="16"/><textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="Arial" size="10" isBold="true"/></textElement><textFieldExpression><![CDATA[$F{situacao}]]></textFieldExpression></textField>
+<staticText><reportElement x="0" y="293" width="555" height="24"/><textElement textAlignment="Left" verticalAlignment="Middle"><font fontName="Arial" size="8" isBold="false"/></textElement><text><![CDATA[L22 a L29 são as linhas do Anexo 08 do RREO (regras de 2026). As colunas Empenhado, Liquidado e Pago são da linha 20 do anexo. A apuração é mensal: considera todo o mês da data final.]]></text></staticText>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="24">
+			<textField>
+				<reportElement x="40" y="0" width="515" height="12"/>
+				<textElement textAlignment="Right"><font fontName="Arial" size="9"/></textElement>
+				<textFieldExpression><![CDATA["Protocolo: " + $P{RELATORIO_PROTOCOLO_EXECUCAO} + "    Usuário: " + $P{USUARIO_ID} + "    Versão: " + $P{RELATORIO_VERSAO_NUM} + " de " + $P{RELATORIO_VERSAO_DATA}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="40" y="12" width="515" height="12"/>
+				<textElement textAlignment="Right"><font fontName="Arial" size="9"/></textElement>
+				<textFieldExpression><![CDATA["Desenvolvedor: " + $P{DESENVOLVEDOR_NOME} + "    Sistema: " + $P{SISTEMA_NOME}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>

@@ -7,8 +7,8 @@ arquivo = parametros.arquivo.valor
 ignorarCabecalho = parametros.ignorarCabecalho.selecionado.valor.toString() == 'true' // true = 1a linha e cabecalho
 delimitador = parametros.delimitador.valor // padrao ';'
 EXECUTAR = parametros.EXECUTAR.selecionado.valor.toString() == 'true' // false = simulacao
-pular = (parametros.pular.valor ?: 0) as int // quantos ids pular do inicio (para rodar em partes)
-quantidade = (parametros.quantidade.valor ?: 0) as int // quantos ids processar (0 = todos)
+pular = (parametros.pular.valor ?: 0).toString().toInteger() // quantos ids pular do inicio (para rodar em partes)
+quantidade = (parametros.quantidade.valor ?: 0).toString().toInteger() // quantos ids processar (0 = todos)
 
 urlBase = "https://pessoal.betha.cloud/service-layer/v1/api/"
 token = Variavel.TOKEN_FOLHA

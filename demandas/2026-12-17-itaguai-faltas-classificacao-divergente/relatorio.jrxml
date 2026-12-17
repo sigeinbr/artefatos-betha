@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="FaltasUnidadeDivergente" pageWidth="842" pageHeight="595" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" whenResourceMissingType="Key">
+	<parameter name="RELATORIO_TITULO" class="java.lang.String"/>
+	<parameter name="RELATORIO_PARAMETROS" class="java.lang.String"/>
+	<parameter name="RELATORIO_PROTOCOLO_EXECUCAO" class="java.lang.String"/>
+	<parameter name="RELATORIO_VERSAO_NUM" class="java.lang.String"/>
+	<parameter name="RELATORIO_VERSAO_DATA" class="java.lang.String"/>
+	<parameter name="ENTIDADE_NOME" class="java.lang.String"/>
+	<parameter name="ENTIDADE_BRASAO" class="java.awt.Image"/>
+	<parameter name="BTH_ENTIDADE_ESTADO" class="java.lang.String"/>
+	<parameter name="USUARIO_ID" class="java.lang.String"/>
+	<parameter name="SISTEMA_NOME" class="java.lang.String"/>
+	<parameter name="DESENVOLVEDOR_NOME" class="java.lang.String"/>
+	<parameter name="p_dataInicial" class="org.threeten.bp.LocalDate"/>
+	<parameter name="p_dataFinal" class="org.threeten.bp.LocalDate"/>
+	<parameter name="p_somenteDivergentes_map" class="java.util.Map"/>
+	<parameter name="p_somenteAbonadas_map" class="java.util.Map"/>
+	<parameter name="selecaoAvancada_map" class="java.util.Map"/>
+	<field name="matricula_id" class="java.lang.Long"/>
+	<field name="matricula_numero" class="java.lang.String"/>
+	<field name="pessoa_nome" class="java.lang.String"/>
+	<field name="matricula_situacao" class="java.lang.String"/>
+	<field name="afastamento_id" class="java.lang.Long"/>
+	<field name="tipoAfastamento_descricao" class="java.lang.String"/>
+	<field name="tipoAfastamento_classificacao" class="java.lang.String"/>
+	<field name="decorrente" class="java.lang.String"/>
+	<field name="inicioAfastamento" class="java.util.Date"/>
+	<field name="fimAfastamento" class="java.util.Date"/>
+	<field name="quantidade" class="java.math.BigDecimal"/>
+	<field name="unidade" class="java.lang.String"/>
+	<field name="quantidadeDias" class="java.math.BigDecimal"/>
+	<field name="unidadeEsperada" class="java.lang.String"/>
+	<field name="situacaoLancamento" class="java.lang.String"/>
+	<field name="abonado" class="java.lang.String"/>
+	<field name="competenciaAbono" class="java.lang.String"/>
+	<field name="quantidadeAbono" class="java.math.BigDecimal"/>
+	<field name="descontar" class="java.lang.String"/>
+	<field name="competenciaDesconto" class="java.lang.String"/>
+	<sortField name="pessoa_nome"/>
+	<sortField name="inicioAfastamento"/>
+	<variable name="totalDivergentes" class="java.lang.Integer" calculation="Sum"><variableExpression><![CDATA["DIVERGENTE".equals($F{situacaoLancamento}) ? 1 : 0]]></variableExpression></variable>
+	<pageHeader>
+		<band height="76" splitType="Stretch">
+			<image>
+				<reportElement x="4" y="5" width="50" height="50"/>
+				<imageExpression><![CDATA[$P{ENTIDADE_BRASAO}]]></imageExpression>
+			</image>
+			<textField>
+				<reportElement x="60" y="0" width="600" height="17"/>
+				<textElement><font fontName="Arial" size="14"/></textElement>
+				<textFieldExpression><![CDATA[$P{BTH_ENTIDADE_ESTADO}.toUpperCase()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="60" y="22" width="600" height="15"/>
+				<textElement><font fontName="Arial" size="12"/></textElement>
+				<textFieldExpression><![CDATA[$P{ENTIDADE_NOME}.toUpperCase()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="60" y="43" width="600" height="15"/>
+				<textElement><font fontName="Arial" size="10" isBold="true"/></textElement>
+				<textFieldExpression><![CDATA[$P{RELATORIO_TITULO}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="719" y="0" width="33" height="12"/>
+				<textElement><font fontName="Arial" size="9"/></textElement>
+				<text><![CDATA[Página:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="752" y="0" width="22" height="12"/>
+				<textElement textAlignment="Right"><font fontName="Arial" size="9"/></textElement>
+				<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="774" y="0" width="10" height="12"/>
+				<textElement textAlignment="Center"><font fontName="Arial" size="9"/></textElement>
+				<text><![CDATA[/]]></text>
+			</staticText>
+			<textField evaluationTime="Report">
+				<reportElement x="780" y="0" width="22" height="12"/>
+				<textElement textAlignment="Right"><font fontName="Arial" size="9"/></textElement>
+				<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="719" y="14" width="22" height="12"/>
+				<textElement><font fontName="Arial" size="9"/></textElement>
+				<text><![CDATA[Data:]]></text>
+			</staticText>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="741" y="14" width="61" height="12"/>
+				<textElement textAlignment="Right"><font fontName="Arial" size="9"/></textElement>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="60" y="64" width="50" height="12">
+					<printWhenExpression><![CDATA[!$P{RELATORIO_PARAMETROS}.isEmpty()]]></printWhenExpression>
+				</reportElement>
+				<textElement><font fontName="Arial" size="9"/></textElement>
+				<text><![CDATA[Filtros:]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="113" y="64" width="689" height="12"/>
+				<textElement><font fontName="Arial" size="9"/></textElement>
+				<textFieldExpression><![CDATA[$P{RELATORIO_PARAMETROS}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="26">
+			<staticText><reportElement x="0" y="0" width="40" height="26"/><box leftPadding="2" rightPadding="2"><bottomPen lineWidth="0.5"/></box><textElement textAlignment="Right" verticalAlignment="Bottom"><font fontName="Arial" size="8" isBold="true"/></textElement><text><![CDATA[Mat. ID]]></text></staticText>
+			<staticText><reportElement x="40" y="0" width="50" height="26"/><box leftPadding="2" rightPadding="2"><bottomPen lineWidth="0.5"/></box><textElement textAlignment="Left" verticalAlignment="Bottom"><font fontName="Arial" size="8" isBold="true"/></textElement><text><![CDATA[Matrícula]]></text></staticText>
+			<staticText><reportElement x="90" y="0" width="136" height="26"/><box leftPadding="2" rightPadding="2"><bottomPen lineWidth="0.5"/></box><textElement textAlignment="Left" verticalAlignment="Bottom"><font fontName="Arial" size="8" isBold="true"/></textElement><text><![CDATA[Nome]]></text></staticText>
+			<staticText><reportElement x="226" y="0" width="98" height="26"/><box leftPadding="2" rightPadding="2"><bottomPen lineWidth="0.5"/></box><textElement textAlignment="Left" verticalAlignment="Bottom"><font fontName="Arial" size="8" isBold="true"/></textElement><text><![CDATA[Tipo do afastamento]]></text></staticText>
+			<staticText><reportElement x="324" y="0" width="48" height="26"/><box leftPadding="2" rightPadding="2"><bottomPen lineWidth="0.5"/></box><textElement textAlignment="Left" verticalAlignment="Bottom"><font fontName="Arial" size="8" isBold="true"/></textElement><text><![CDATA[Início]]></text></staticText>
+			<staticText><reportElement x="372" y="0" width="48" height="26"/><box leftPadding="2" rightPadding="2"><bottomPen lineWidth="0.5"/></box><textElement textAlignment="Left" verticalAlignment="Bottom"><font fontName="Arial" size="8" isBold="true"/></textElement><text><![CDATA[Fim]]></text></staticText>
+			<staticText><reportElement x="420" y="0" width="34" height="26"/><box leftPadding="2" rightPadding="2"><bottomPen lineWidth="0.5"/></box><textElement textAlignment="Right" verticalAlignment="Bottom"><font fontName="Arial" size="8" isBold="true"/></textElement><text><![CDATA[Qtd.]]></text></staticText>
+			<staticText><reportElement x="454" y="0" width="44" height="26"/><box leftPadding="2" rightPadding="2"><bottomPen lineWidth="0.5"/></box><textElement textAlignment="Left" verticalAlignment="Bottom"><font fontName="Arial" size="8" isBold="true"/></textElement><text><![CDATA[Unid. lançada]]></text></staticText>
+			<staticText><reportElement x="498" y="0" width="34" height="26"/><box leftPadding="2" rightPadding="2"><bottomPen lineWidth="0.5"/></box><textElement textAlignment="Right" verticalAlignment="Bottom"><font fontName="Arial" size="8" isBold="true"/></textElement><text><![CDATA[Qtd. dias]]></text></staticText>
+			<staticText><reportElement x="532" y="0" width="58" height="26"/><box leftPadding="2" rightPadding="2"><bottomPen lineWidth="0.5"/></box><textElement textAlignment="Left" verticalAlignment="Bottom"><font fontName="Arial" size="8" isBold="true"/></textElement><text><![CDATA[Situação]]></text></staticText>
+			<staticText><reportElement x="590" y="0" width="42" height="26"/><box leftPadding="2" rightPadding="2"><bottomPen lineWidth="0.5"/></box><textElement textAlignment="Left" verticalAlignment="Bottom"><font fontName="Arial" size="8" isBold="true"/></textElement><text><![CDATA[Abonado]]></text></staticText>
+			<staticText><reportElement x="632" y="0" width="46" height="26"/><box leftPadding="2" rightPadding="2"><bottomPen lineWidth="0.5"/></box><textElement textAlignment="Left" verticalAlignment="Bottom"><font fontName="Arial" size="8" isBold="true"/></textElement><text><![CDATA[Comp. abono]]></text></staticText>
+			<staticText><reportElement x="678" y="0" width="34" height="26"/><box leftPadding="2" rightPadding="2"><bottomPen lineWidth="0.5"/></box><textElement textAlignment="Right" verticalAlignment="Bottom"><font fontName="Arial" size="8" isBold="true"/></textElement><text><![CDATA[Qtd. abono]]></text></staticText>
+			<staticText><reportElement x="712" y="0" width="44" height="26"/><box leftPadding="2" rightPadding="2"><bottomPen lineWidth="0.5"/></box><textElement textAlignment="Left" verticalAlignment="Bottom"><font fontName="Arial" size="8" isBold="true"/></textElement><text><![CDATA[Desconta]]></text></staticText>
+			<staticText><reportElement x="756" y="0" width="46" height="26"/><box leftPadding="2" rightPadding="2"><bottomPen lineWidth="0.5"/></box><textElement textAlignment="Left" verticalAlignment="Bottom"><font fontName="Arial" size="8" isBold="true"/></textElement><text><![CDATA[Comp. desc.]]></text></staticText>
+</band>
+	</columnHeader>
+	<detail>
+		<band height="15" splitType="Prevent">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true" pattern="#0"><reportElement x="0" y="0" width="40" height="14" stretchType="RelativeToTallestObject"/><box leftPadding="2" rightPadding="2"/><textElement textAlignment="Right"><font fontName="Arial" size="8"/></textElement><textFieldExpression><![CDATA[$F{matricula_id}]]></textFieldExpression></textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true"><reportElement x="40" y="0" width="50" height="14" stretchType="RelativeToTallestObject"/><box leftPadding="2" rightPadding="2"/><textElement textAlignment="Left"><font fontName="Arial" size="8"/></textElement><textFieldExpression><![CDATA[$F{matricula_numero}]]></textFieldExpression></textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true"><reportElement x="90" y="0" width="136" height="14" stretchType="RelativeToTallestObject"/><box leftPadding="2" rightPadding="2"/><textElement textAlignment="Left"><font fontName="Arial" size="8"/></textElement><textFieldExpression><![CDATA[$F{pessoa_nome}]]></textFieldExpression></textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true"><reportElement x="226" y="0" width="98" height="14" stretchType="RelativeToTallestObject"/><box leftPadding="2" rightPadding="2"/><textElement textAlignment="Left"><font fontName="Arial" size="8"/></textElement><textFieldExpression><![CDATA[$F{tipoAfastamento_descricao}]]></textFieldExpression></textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true" pattern="dd/MM/yyyy"><reportElement x="324" y="0" width="48" height="14" stretchType="RelativeToTallestObject"/><box leftPadding="2" rightPadding="2"/><textElement textAlignment="Left"><font fontName="Arial" size="8"/></textElement><textFieldExpression><![CDATA[$F{inicioAfastamento}]]></textFieldExpression></textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true" pattern="dd/MM/yyyy"><reportElement x="372" y="0" width="48" height="14" stretchType="RelativeToTallestObject"/><box leftPadding="2" rightPadding="2"/><textElement textAlignment="Left"><font fontName="Arial" size="8"/></textElement><textFieldExpression><![CDATA[$F{fimAfastamento}]]></textFieldExpression></textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true" pattern="#,##0.00"><reportElement x="420" y="0" width="34" height="14" stretchType="RelativeToTallestObject"/><box leftPadding="2" rightPadding="2"/><textElement textAlignment="Right"><font fontName="Arial" size="8"/></textElement><textFieldExpression><![CDATA[$F{quantidade}]]></textFieldExpression></textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true"><reportElement x="454" y="0" width="44" height="14" stretchType="RelativeToTallestObject"/><box leftPadding="2" rightPadding="2"/><textElement textAlignment="Left"><font fontName="Arial" size="8"/></textElement><textFieldExpression><![CDATA[$F{unidade}]]></textFieldExpression></textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true" pattern="#,##0.00"><reportElement x="498" y="0" width="34" height="14" stretchType="RelativeToTallestObject"/><box leftPadding="2" rightPadding="2"/><textElement textAlignment="Right"><font fontName="Arial" size="8"/></textElement><textFieldExpression><![CDATA[$F{quantidadeDias}]]></textFieldExpression></textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true"><reportElement x="532" y="0" width="58" height="14" forecolor="#CC0000" stretchType="RelativeToTallestObject"><printWhenExpression><![CDATA["DIVERGENTE".equals($F{situacaoLancamento})]]></printWhenExpression></reportElement><box leftPadding="2" rightPadding="2"/><textElement textAlignment="Left"><font fontName="Arial" size="8" isBold="true"/></textElement><textFieldExpression><![CDATA[$F{situacaoLancamento}]]></textFieldExpression></textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true"><reportElement x="532" y="0" width="58" height="14" stretchType="RelativeToTallestObject"><printWhenExpression><![CDATA[!"DIVERGENTE".equals($F{situacaoLancamento})]]></printWhenExpression></reportElement><box leftPadding="2" rightPadding="2"/><textElement textAlignment="Left"><font fontName="Arial" size="8"/></textElement><textFieldExpression><![CDATA[$F{situacaoLancamento}]]></textFieldExpression></textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true"><reportElement x="590" y="0" width="42" height="14" stretchType="RelativeToTallestObject"/><box leftPadding="2" rightPadding="2"/><textElement textAlignment="Left"><font fontName="Arial" size="8"/></textElement><textFieldExpression><![CDATA[$F{abonado}]]></textFieldExpression></textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true"><reportElement x="632" y="0" width="46" height="14" stretchType="RelativeToTallestObject"/><box leftPadding="2" rightPadding="2"/><textElement textAlignment="Left"><font fontName="Arial" size="8"/></textElement><textFieldExpression><![CDATA[$F{competenciaAbono}]]></textFieldExpression></textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true" pattern="#,##0.00"><reportElement x="678" y="0" width="34" height="14" stretchType="RelativeToTallestObject"/><box leftPadding="2" rightPadding="2"/><textElement textAlignment="Right"><font fontName="Arial" size="8"/></textElement><textFieldExpression><![CDATA[$F{quantidadeAbono}]]></textFieldExpression></textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true"><reportElement x="712" y="0" width="44" height="14" stretchType="RelativeToTallestObject"/><box leftPadding="2" rightPadding="2"/><textElement textAlignment="Left"><font fontName="Arial" size="8"/></textElement><textFieldExpression><![CDATA[$F{descontar}]]></textFieldExpression></textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true"><reportElement x="756" y="0" width="46" height="14" stretchType="RelativeToTallestObject"/><box leftPadding="2" rightPadding="2"/><textElement textAlignment="Left"><font fontName="Arial" size="8"/></textElement><textFieldExpression><![CDATA[$F{competenciaDesconto}]]></textFieldExpression></textField>
+</band>
+	</detail>
+	<pageFooter>
+		<band height="24">
+			<textField>
+				<reportElement x="287" y="0" width="515" height="12"/>
+				<textElement textAlignment="Right"><font fontName="Arial" size="9"/></textElement>
+				<textFieldExpression><![CDATA["Protocolo: " + $P{RELATORIO_PROTOCOLO_EXECUCAO} + "    Usuário: " + $P{USUARIO_ID} + "    Versão: " + $P{RELATORIO_VERSAO_NUM} + " de " + $P{RELATORIO_VERSAO_DATA}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="287" y="12" width="515" height="12"/>
+				<textElement textAlignment="Right"><font fontName="Arial" size="9"/></textElement>
+				<textFieldExpression><![CDATA["Desenvolvedor: " + $P{DESENVOLVEDOR_NOME} + "    Sistema: " + $P{SISTEMA_NOME}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="25">
+			<textField>
+				<reportElement x="0" y="0" width="400" height="25"/>
+				<box leftPadding="2"/>
+				<textElement><font fontName="Arial" size="10" isBold="true"/></textElement>
+				<textFieldExpression><![CDATA["Total de lançamentos: " + $V{REPORT_COUNT} + "    Divergentes: " + $V{totalDivergentes}]]></textFieldExpression>
+			</textField>
+			</band>
+	</summary>
+</jasperReport>

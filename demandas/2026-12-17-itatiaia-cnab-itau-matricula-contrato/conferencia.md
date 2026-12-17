@@ -1,6 +1,6 @@
 ---
 demanda: 2026-12-17-itatiaia-cnab-itau-matricula-contrato
-veredito: pendente
+veredito: aprovado
 conferido_em: 2026-12-17
 entidade_contexto: INSTITUTO DE PREV. SERV. PUB. DE ITATIAIA
 ---
@@ -11,8 +11,8 @@ entidade_contexto: INSTITUTO DE PREV. SERV. PUB. DE ITATIAIA
 
 | # | Requisito | Onde é atendido | Atendido? |
 |---|---|---|---|
-| 1 | matrículas da mesma pessoa e conta em um crédito só, valores somados | `matriculaId` e `proximaMatricula` passaram a ser a chave `pessoa|agência|conta|dígito`; o laço que somava os processamentos de uma matrícula agora soma também as matrículas da pessoa | publicado (v6), **falta testar** |
-| 2 | "SEU NÚMERO" sem símbolos | `numerosGrupoTexto` guarda só o número da primeira matrícula do grupo, sem contrato | publicado (v6), **falta testar** |
+| 1 | matrículas da mesma pessoa e conta em um crédito só, valores somados | `matriculaId` e `proximaMatricula` passaram a ser a chave `pessoa|agência|conta|dígito`; o laço que somava os processamentos de uma matrícula agora soma também as matrículas da pessoa | sim (testado pelo técnico) |
+| 2 | "SEU NÚMERO" sem símbolos | `numerosGrupoTexto` guarda só o número da primeira matrícula do grupo, sem contrato | sim (testado pelo técnico) |
 | 3 | ConsigFacil com matrícula e contrato | parâmetro "Formato da Matrícula" já existente | sem mudança |
 
 ## O que foi verificado
@@ -20,6 +20,7 @@ entidade_contexto: INSTITUTO DE PREV. SERV. PUB. DE ITATIAIA
 - `classificar.py` do código final: `so_leitura`.
 - Studio: v6 publicada em Itatiaia, "Script compilado com sucesso."
 - As ordenações ganharam `pessoa.id` depois do nome, para duas pessoas de mesmo nome não se intercalarem.
+- Testado pelo técnico em 2026-12-17 com a v6: "está ok" (registro único e "SEU NÚMERO" sem símbolos).
 - Não executado pelo agente: o resultado é o arquivo bancário real. Esperado: matrícula 100594 e 100594/1 (810,50 + 810,50) em **um** registro de 1.621,00, com "SEU NÚMERO" = `100594`.
 - Limite conhecido: o tipo de lote (conta corrente, poupança, TED) é decidido pelo valor de cada folha; somando acima de 5.000,00 o lote pode ser escolhido pela primeira folha.
 

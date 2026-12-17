@@ -205,6 +205,7 @@ matricula = nulo
 entidade = nulo
 tipoAnterior = 'inicio'
 matriculasId = []
+numerosGrupoTexto = ''
 loteTipoConta = 0
 sequencialMatGrupo = 0
 sequencialMatGrupo2 = 0 
@@ -289,6 +290,7 @@ if(folhasBancoAtual.size() > 0){
   /* Faz a ordenação pelo nome para quem tem o banco 341*/
    folhasBancoAtualSorted = folhasBancoAtual.sort{a, b ->
     a.matricula.pessoa.nome <=> b.matricula.pessoa.nome ?:
+    a.matricula.pessoa.id <=> b.matricula.pessoa.id ?:
     a.matricula.codigoMatricula.numero <=> b.matricula.codigoMatricula.numero ?:
     a.tipoProcessamento <=> b.tipoProcessamento
   }
@@ -305,6 +307,7 @@ if (folhasOutrosBancos.size() > 0) {
 **/
   folhasOutrosBancosSorted = folhasOutrosBancos.sort{a, b ->
     a.matricula.pessoa.nome <=> b.matricula.pessoa.nome ?:
+    a.matricula.pessoa.id <=> b.matricula.pessoa.id ?:
     a.matricula.codigoMatricula.numero <=> b.matricula.codigoMatricula.numero ?:
     a.tipoProcessamento <=> b.tipoProcessamento
   }
@@ -333,7 +336,7 @@ folhas.eachWithIndex{folha, i ->
     proximaFolha = folhas[i+1]
     proximoTipo = proximaFolha.matricula.contaBancariaPagamento.tipo
     proximoProcessamento = proximaFolha.tipoProcessamento
-    proximaMatricula = proximaFolha.matricula.id
+    proximaMatricula = "${proximaFolha.matricula.pessoa.id}|${proximaFolha.matricula.contaBancariaPagamento.agencia.numero}|${proximaFolha.matricula.contaBancariaPagamento.numero}|${proximaFolha.matricula.contaBancariaPagamento.digito}" //ticket 71031: mesma pessoa e conta = um pagamento so
     proximoNumeroBancoMatricula = proximaFolha.matricula.contaBancariaPagamento.agencia.banco.numeroBanco
   } senao {
     proximoTipo = 'fim'
@@ -343,7 +346,7 @@ folhas.eachWithIndex{folha, i ->
   }
   pessoaNome = removerCaracteresEspeciais(folha.matricula.pessoa.nome)
   cpf = folha.matricula.pessoa.cpf
-  matriculaId = folha.matricula.id
+  matriculaId = "${folha.matricula.pessoa.id}|${folha.matricula.contaBancariaPagamento.agencia.numero}|${folha.matricula.contaBancariaPagamento.numero}|${folha.matricula.contaBancariaPagamento.digito}" //ticket 71031: soma as matriculas da mesma pessoa e conta
   matriculaNumero = folha.matricula.codigoMatricula.numero
   imprimir(matriculaNumero)
   matriculaContrato = folha.matricula.codigoMatricula.contrato
@@ -476,6 +479,13 @@ folhas.eachWithIndex{folha, i ->
     numeroContrato = "$matriculaNumero/$matriculaContrato" //ticket 71031: diferencia matricula e contrato (ex.: 100594/1)
   }
   
+  se(!("+" + numerosGrupoTexto + "+").contains("+" + numeroContrato + "+")){
+    se(numerosGrupoTexto == ''){
+      numerosGrupoTexto = numeroContrato
+    } senao {
+      numerosGrupoTexto = numerosGrupoTexto + "+" + numeroContrato
+    }
+  }
   totalLiquidoTipoProc = totalLiquidoTipoProc + totalLiquido
   
   se (matriculaId != proximaMatricula) {
@@ -511,7 +521,7 @@ folhas.eachWithIndex{folha, i ->
     arquivo.escrever(preencherZerosEsquerda("$numeroBancoMatricula", 3).take(3)) //BANCO FAVORECIDO
     arquivo.escrever(preencherZerosEsquerda("$numeroAgencia", 5).take(5) +' '+ preencherZerosEsquerda("$numeroConta", 12).take(12)+ ' ' +"$digitoConta") //AGÊNCIA CONTA
     arquivo.escrever(preencherComEspacos("$pessoaNome", 30).take(30)) //NOME DO FAVORECIDO
-    arquivo.escrever(preencherComEspacos("$numeroContrato",20).take(20)) //SEU NÚMERO
+    arquivo.escrever(preencherComEspacos("$numerosGrupoTexto",20).take(20)) //SEU NÚMERO
     arquivo.escrever(preencherZerosEsquerda(dataLancamento.formatar('ddMMyyyy'), 8).take(8)) //DATA DE PAGTO
     arquivo.escrever('REA') //MOEDA – TIPO
     arquivo.escrever('00000000') //CÓDIGO ISPB
@@ -562,6 +572,7 @@ folhas.eachWithIndex{folha, i ->
     //finalizado registro B
     
     totalLiquidoTipoProc = 0
+    numerosGrupoTexto = ''
   }
   
   //se (matriculaId != proximaMatricula) {

@@ -22,7 +22,17 @@ A cliente enviou o arquivo de crédito em banco e o banco só registrou um de do
 | 1 | Matrícula e matrícula/contrato devem sair diferentes no campo "SEU NÚMERO" do detalhe (segmento A) | ajuste no script | antes só `codigoMatricula.numero`; o contrato estava comentado na linha 474 |
 | 2 | ConsigFacil: matrícula com contrato | a confirmar | o exemplo da Custom tem o parâmetro `formatoMatricula` (`MATRICULA_BARRA_CONTRATO`); não foi lido o script IPREVI |
 
+## Segunda rodada (2026-12-17)
+
+O teste da v3 não resolveu: a cliente tem 2 matrículas de 810,50 cada, mesmo CPF, e o banco continua tratando como pagamento repetido. O técnico pediu para somar os valores das matrículas da mesma pessoa em um só crédito (1.621,00).
+
+| # | Requisito | Tipo | Observação |
+|---|---|---|---|
+| 3 | Um crédito só por pessoa e conta, com o valor das matrículas somado | ajuste no script | chave = pessoa + agência + conta + dígito |
+
 ## Decisões sobre ambiguidades
+
+- O técnico colou um modelo novo do Itaú (layout 080/040, TED no lugar de DOC) e depois explicou que o layout muda de cliente para cliente, por isso os scripts são replicados por entidade. Decisão: **manter o layout 050/031 do IPREVI** e mudar só o agrupamento. O modelo novo não foi aplicado.
 
 - O script que a cliente executa (id 9303866, entidade de Itatiaia) tem código idêntico (sha256) ao exemplo `exemplos/folha/arquivo-de-credito-em-banco-itau-cnab-240-versao-080`.
 - O `[AGENTE]` é compartilhado com o usuário da cliente: a v3 publicada já vale para ela.

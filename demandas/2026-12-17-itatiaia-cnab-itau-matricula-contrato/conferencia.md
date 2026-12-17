@@ -19,6 +19,15 @@ entidade_contexto: INSTITUTO DE PREV. SERV. PUB. DE ITATIAIA
 - Studio: v3 publicada em Itatiaia, "Script compilado com sucesso."
 - Não foi executado: o resultado é o arquivo bancário real. O técnico deve gerar com a competência 11/2026 e a matrícula 100594 (aposentada e pensionista) e conferir que saem `100594` e `100594/1` nos dois registros.
 
+## Segunda rodada: soma por pessoa e conta (v5)
+
+- `matriculaId` e `proximaMatricula` passaram a ser a chave `pessoa|agência|conta|dígito`. O laço que já somava os processamentos de uma matrícula agora soma também as matrículas da mesma pessoa e conta, e escreve um Segmento A só.
+- As ordenações ganharam `pessoa.id` depois do nome, para duas pessoas de mesmo nome não se intercalarem.
+- "SEU NÚMERO" junta as matrículas com `+` (ex.: `100594+100594/1`), sem repetir, dentro das 20 posições.
+- Studio: v5 publicada, "Script compilado com sucesso". `classificar.py`: `so_leitura`. Não executado pelo agente.
+- Esperado no teste: matrícula 100594 e 100594/1, 810,50 + 810,50, saem em **um** registro de 1.621,00.
+- Limite conhecido: o tipo de lote (conta corrente, poupança, TED) é decidido pelo valor de cada folha. Se as matrículas somadas cruzarem os 5.000,00, o lote pode ser escolhido pela primeira folha.
+
 ## Totais
 
 Não se aplica: o valor e a quantidade de registros não mudam, só o texto do campo "SEU NÚMERO".

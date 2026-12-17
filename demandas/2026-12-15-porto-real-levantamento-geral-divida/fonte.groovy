@@ -5,7 +5,7 @@ esquema = [
   titulo: Esquema.caracter,
   nivelBloco: Esquema.inteiro,   // 0 = detalhe, 1 = total da competência, 2 = total geral
   montante: Esquema.caracter,
-  nivelMontante: Esquema.inteiro, // 0 = montante, 1 = abertura (normal/indevido/outros)
+  nivelMontante: Esquema.inteiro, // 0 = montante, 1 = abertura (normal/indevido) ou valor fora do total
   principal: Esquema.numero,
   correcao: Esquema.numero,
   juros: Esquema.numero,
@@ -30,11 +30,11 @@ montantes = [
   [id: "PAGO", nome: "Total pago em dívidas (sem parcelamento)", nivel: 0],
   [id: "PAGO_NORMAL", nome: "Pagamento normal", nivel: 1],
   [id: "PAGO_INDEVIDO", nome: "Pagamento indevido", nivel: 1],
-  [id: "PAGO_OUTROS", nome: "Outros (parcela já paga, cancelada etc.)", nivel: 1],
+  [id: "PAGO_OUTROS", nome: "Fora do total de dívidas (parcela já paga etc.)", nivel: 1],
   [id: "PARC", nome: "Total de dívida pago em parcelamento", nivel: 0],
   [id: "PARC_NORMAL", nome: "Pagamento normal", nivel: 1],
   [id: "PARC_INDEVIDO", nome: "Pagamento indevido", nivel: 1],
-  [id: "PARC_OUTROS", nome: "Outros (parcela já paga, cancelada etc.)", nivel: 1],
+  [id: "PARC_OUTROS", nome: "Fora do total do parcelamento (parcela já paga etc.)", nivel: 1],
   [id: "PRESCRITA", nome: "Total de dívida prescrita", nivel: 0],
   [id: "CANCELADA", nome: "Total de dívida cancelada", nivel: 0],
   [id: "ESTORNO", nome: "Total de inscrições estornadas", nivel: 0]
@@ -82,10 +82,12 @@ lerDividas("ESTORNO", "dataEstorno", "", false)
 camposPagamento = "id, pagamento(dataPagamento, tipoPagamento), creditoTributario(id, descricao), valorPagoLancado, valorPagoCorrecao, valorPagoCorrecaoParcelada, valorPagoJuros, valorPagoJurosParcelado, valorPagoMulta, valorPagoMultaParcelada"
 [["PAGO", "DIVIDA_ATIVA"], ["PARC", "PARCELAMENTO"]].each { g ->
   // O tipo é lido da linha, e não filtrado: além de NORMAL e INDEVIDO existem PAGOS (parcela já paga), CANCELADA etc.
+  // Esses outros tipos não entram no total: saem numa linha própria, "Fora do total"
   percorrer (FT.pagamentos.detalhes.busca(campos: camposPagamento, criterio: "dataPagamento >= ${di} and dataPagamento <= ${df} and tipoGuia = '${g[1]}' and divida.id > 0 and dataHoraEstorno is null")) { p ->
     tipo = "${p.pagamento.tipoPagamento?.valor}".toString()
-    abertura = (tipo == "NORMAL" || tipo == "INDEVIDO") ? tipo : "OUTROS"
-    lancar([g[0], "${g[0]}_${abertura}".toString()], p.pagamento.dataPagamento, p.creditoTributario, [
+    noTotal = (tipo == "NORMAL" || tipo == "INDEVIDO")
+    ids = noTotal ? [g[0], "${g[0]}_${tipo}".toString()] : ["${g[0]}_OUTROS".toString()]
+    lancar(ids, p.pagamento.dataPagamento, p.creditoTributario, [
       p.valorPagoLancado ?: 0,
       (p.valorPagoCorrecao ?: 0) + (p.valorPagoCorrecaoParcelada ?: 0),
       (p.valorPagoJuros ?: 0) + (p.valorPagoJurosParcelado ?: 0),

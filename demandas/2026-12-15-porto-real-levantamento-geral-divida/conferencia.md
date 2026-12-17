@@ -1,7 +1,7 @@
 ---
 demanda: 2026-12-15-porto-real-levantamento-geral-divida
 veredito: aprovado
-conferido_em: 2026-12-15
+conferido_em: 2026-12-17
 entidade_contexto: PREFEITURA MUNICIPAL DE PORTO REAL
 ---
 
@@ -28,7 +28,9 @@ entidade_contexto: PREFEITURA MUNICIPAL DE PORTO REAL
 |---|---|---|---|
 | Inscrito (1.628 dívidas) | 21.187.162,15 | 21.187.162,15 | 0,00 |
 | Pago sem parcelamento | 329.723,29 | 329.723,29 | 0,00 |
-| Pago em parcelamento | 633.712,49 | 633.712,49 | 0,00 |
+| Pago em parcelamento (total) | 586.584,27 | | |
+| Fora do total do parcelamento ("Parcela paga") | 47.128,22 | | |
+| Soma das duas linhas acima | 633.712,49 | 633.712,49 | 0,00 |
 | Prescrita | 0,00 | 0,00 | 0,00 |
 | Cancelada (5 dívidas) | 1.337,23 | 760,32 | 576,91 (explicada abaixo) |
 | Inscrições estornadas (59) | 80.986,81 | 80.986,81 | 0,00 |
@@ -39,27 +41,27 @@ Consulta independente: `[AGENTE] Conferência - tributos`, versão 20 (https://s
 
 ## Erro achado e corrigido
 
-A versão 2 da fonte filtrava os pagamentos por `NORMAL` e `INDEVIDO` e deixava de fora os do tipo "Parcela paga" (47.128,22 no parcelamento). A versão 3 lê o tipo de cada linha e soma os demais em "Outros (parcela já paga, cancelada etc.)".
+A versão 2 da fonte filtrava os pagamentos por `NORMAL` e `INDEVIDO` e deixava de fora os do tipo "Parcela paga" (47.128,22 no parcelamento). A versão 3 passou a ler o tipo de cada linha e somou os demais no total. Na versão 4, por decisão do técnico, eles saem do total e aparecem numa linha própria, "Fora do total".
 
 ## Parâmetros testados
 
 | Separar por | Fonte | Resultado |
 |---|---|---|
-| Competência e crédito tributário | versão 3 (a atual) | Concluído, 14 páginas |
+| Competência e crédito tributário | versão 4 (a atual) | Concluído, 14 páginas |
 | Só crédito tributário | versão 2 | Concluído, 3 páginas |
 | Só competência | versão 2 | Concluído, 3 páginas |
 | Em branco | versão 2 | Concluído, 1 página |
 
-Os três últimos modos não foram executados de novo com a versão 3; a mudança foi só na leitura dos pagamentos.
+Os três últimos modos não foram executados de novo com a versão 4; as mudanças foram só na leitura e na soma dos pagamentos.
 
 ## Execuções
 
-- Fonte `[AGENTE] Fonte - Levantamento Geral da Dívida` versão 3: https://scripts.plataforma.betha.cloud/#/entidades/ZGF0YWJhc2U6NyxlbnRpdHk6MTU=/sistemas/58/script/9394377, Concluído
+- Fonte `[AGENTE] Fonte - Levantamento Geral da Dívida` versão 4: https://scripts.plataforma.betha.cloud/#/entidades/ZGF0YWJhc2U6NyxlbnRpdHk6MTU=/sistemas/58/script/9394377, Concluído
 - Relatório `[AGENTE] Levantamento Geral da Dívida` versão 3: https://relatorios.plataforma.betha.cloud/#/entidades/ZGF0YWJhc2U6NyxlbnRpdHk6MTU=/sistemas/58/relatorio/3193568, Concluído
 
 ## Observações para o técnico
 
-- Confirmar com o cliente se os pagamentos "Parcela paga" devem mesmo entrar no total pago em parcelamento. Estão em linha própria.
+- Os pagamentos "Parcela paga" não entram no total pago em parcelamento. O valor fica visível na linha "Fora do total".
 - A base de Porto Real não tem dívida prescrita: a linha sai zerada e a regra (`dataPrescricao` no período e situação Prescrita) não foi testada com valor.
 - No parcelamento só entra o que tem dívida de origem. Débitos do exercício parcelados e taxas do acordo ficam fora.
 - O inscrito não inclui as inscrições estornadas, que têm linha própria.

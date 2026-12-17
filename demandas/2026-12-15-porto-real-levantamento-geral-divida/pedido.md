@@ -35,4 +35,4 @@ tecnico: gabriel.medeiros
 - Quais valores? → principal e acréscimos: nos pagos, principal, correção, juros e multa separados, mais o total. Inscrito, prescrito e cancelado: valor registrado na dívida, sem recalcular acréscimos.
 - O que entra em "cancelada"? → cancelamentos e estornos de inscrição, em linhas separadas.
 - Pagamento marcado como "Indevido" entra? → sim, separado do pagamento normal, com os dois valores no relatório.
-- Outros tipos de pagamento (achado na conferência: "Parcela paga")? → decisão do agente, a confirmar com o técnico: entram no total, numa terceira abertura, "Outros (parcela já paga, cancelada etc.)".
+- Outros tipos de pagamento (achado na conferência: "Parcela paga")? → decisão do técnico em 2026-12-17: não entram no total. Aparecem à parte, na linha "Fora do total do parcelamento (parcela já paga etc.)".

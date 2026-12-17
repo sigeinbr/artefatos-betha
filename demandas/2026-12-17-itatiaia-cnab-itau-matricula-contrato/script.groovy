@@ -474,17 +474,10 @@ folhas.eachWithIndex{folha, i ->
   }
   
   compensacao = totalLiquido > 5000 ? "018" : "700"
-  numeroContrato = "$matriculaNumero"
-  se(matriculaContrato != null && "$matriculaContrato" != "0"){
-    numeroContrato = "$matriculaNumero/$matriculaContrato" //ticket 71031: diferencia matricula e contrato (ex.: 100594/1)
-  }
+  numeroContrato = matriculaNumero
   
-  se(!("+" + numerosGrupoTexto + "+").contains("+" + numeroContrato + "+")){
-    se(numerosGrupoTexto == ''){
-      numerosGrupoTexto = numeroContrato
-    } senao {
-      numerosGrupoTexto = numerosGrupoTexto + "+" + numeroContrato
-    }
+  se(numerosGrupoTexto == ''){
+    numerosGrupoTexto = "$numeroContrato" //ticket 71031: SEU NUMERO leva so a primeira matricula do grupo (o banco nao aceita / nem +)
   }
   totalLiquidoTipoProc = totalLiquidoTipoProc + totalLiquido
   

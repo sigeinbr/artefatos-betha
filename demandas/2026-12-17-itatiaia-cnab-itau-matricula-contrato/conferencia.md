@@ -23,8 +23,8 @@ entidade_contexto: INSTITUTO DE PREV. SERV. PUB. DE ITATIAIA
 
 - `matriculaId` e `proximaMatricula` passaram a ser a chave `pessoa|agência|conta|dígito`. O laço que já somava os processamentos de uma matrícula agora soma também as matrículas da mesma pessoa e conta, e escreve um Segmento A só.
 - As ordenações ganharam `pessoa.id` depois do nome, para duas pessoas de mesmo nome não se intercalarem.
-- "SEU NÚMERO" junta as matrículas com `+` (ex.: `100594+100594/1`), sem repetir, dentro das 20 posições.
-- Studio: v5 publicada, "Script compilado com sucesso". `classificar.py`: `so_leitura`. Não executado pelo agente.
+- "SEU NÚMERO" (v6): leva só o número da primeira matrícula do grupo, sem contrato, sem `/` e sem `+`, porque o banco não aceita símbolos nesse campo. A v3 e a v5 chegaram a gravar `100594/1` e `100594+100594/1`; isso foi corrigido na v6.
+- Studio: v6 publicada (a v5 foi a soma por pessoa), "Script compilado com sucesso". `classificar.py`: `so_leitura`. Não executado pelo agente.
 - Esperado no teste: matrícula 100594 e 100594/1, 810,50 + 810,50, saem em **um** registro de 1.621,00.
 - Limite conhecido: o tipo de lote (conta corrente, poupança, TED) é decidido pelo valor de cada folha. Se as matrículas somadas cruzarem os 5.000,00, o lote pode ser escolhido pela primeira folha.
 

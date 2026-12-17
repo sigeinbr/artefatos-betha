@@ -25,5 +25,6 @@ A cliente enviou o arquivo de crédito em banco e o banco só registrou um de do
 ## Decisões sobre ambiguidades
 
 - O script que a cliente executa (id 9303866, entidade de Itatiaia) tem código idêntico (sha256) ao exemplo `exemplos/folha/arquivo-de-credito-em-banco-itau-cnab-240-versao-080`.
+- O `[AGENTE]` é compartilhado com o usuário da cliente: a v3 publicada já vale para ela.
 - O técnico mandou **editar o mesmo script em Itatiaia**, que é o `[AGENTE] Arquivo de Crédito em Banco- Itaú - CNAB 240 IPREVI (ajuste)` (id 9303866), e não o "... IPREVI - backup", que é só a cópia de segurança.
 - Contrato 0 ou nulo continua saindo só com a matrícula. Contrato diferente de 0 sai como `matricula/contrato` (cabe nas 20 posições do campo).

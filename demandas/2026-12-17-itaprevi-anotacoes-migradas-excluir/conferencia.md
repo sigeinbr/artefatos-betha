@@ -23,7 +23,7 @@ O script grava dados (DELETE). Conferido só o que dá: a consulta rodou em SELE
 6141 migradas com id = 4529 a excluir + 1611 `ano_ref` Histórico + 1 sem anotação ligada. 1614 em erro, sem id. Os 3 SQLs do técnico (matrícula 51510901, `fun_cod` 1500093) retornaram 7 linhas cada, todas migradas.
 
 ## Execução real e correção
-O técnico executou em 2026-12-17: 10 lotes foram enviados e o Studio interrompeu por limite de 10 min de `esperar`. Versão 3 do script: pula ids que não existem mais e para antes do limite. Não executada pelo agente.
+O técnico executou em 2026-12-17: 10 lotes foram enviados e o Studio interrompeu por limite de 10 min de `esperar`. Versão 4 do script: pula ids que não existem mais, envia todos os lotes de uma vez e consulta o status de todos a cada 5 s, parando antes do limite. Não executada pelo agente.
 
 ## Limites
 Script compilado e publicado, mas não executado (grava dados). `LinkedHashSet` e `Set` não são permitidos no sandbox do Studio (erro "Recurso indisponível"): o script usa mapas. A planilha de ids não vai para o repositório.

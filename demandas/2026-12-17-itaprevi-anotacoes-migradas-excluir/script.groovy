@@ -15,7 +15,7 @@ token = Variavel.TOKEN_FOLHA
 
 LOTE_MAXIMO = 300
 // O Studio interrompe o script se o total de sleep/esperar passar de 10 min (ScriptInterruptException) e o arquivo de retorno se perde.
-// Por isso o script para de enviar lotes ao chegar em ORCAMENTO_ESPERA segundos esperados; o que sobrar fica como NAO_PROCESSADO: rode de novo (quem ja foi excluido e pulado).
+// Por isso a espera por lotes (fase 2) para ao chegar em ORCAMENTO_ESPERA segundos; lote ainda em execucao fica como PROCESSANDO: rode de novo (quem ja foi excluido e pulado).
 ORCAMENTO_ESPERA = 480
 esperado = 0
 
@@ -33,45 +33,28 @@ registrarRetorno = { id, situacao, mensagem, lote ->
   arquivoRetorno.escrever("${lote ?: ''}")
 }
 
-// O DELETE e um LOTE: a resposta vem 200 mesmo com erro. Espera o lote sair de EXECUTANDO (endpoint de lote e unico).
-aguardarLote = { loteId ->
-  tentativas = 0
-  loteJson = nulo
-  while (tentativas < 20 && esperado < ORCAMENTO_ESPERA) {
-    sleep(3000)
-    esperado = esperado + 3
-    tentativas = tentativas + 1
-    r = Http.servico(urlBase + "pessoa/lotes/${loteId}").chaveIntegracao(token).GET()
-    se (r.sucesso()) {
-      loteJson = r.json()
-      se (loteJson.situacao != "EXECUTANDO") {
-        return loteJson
-      }
-    }
-  }
-  return loteJson
-}
-
-excluirLote = { ids ->
+// O DELETE e um LOTE: a resposta vem 200 mesmo com erro e o servidor executa depois. Estrategia: ENVIAR todos os lotes de uma vez
+// (o envio e rapido) e depois consultar o status de todos juntos, de 5 em 5 s (endpoint de lote e unico).
+enviarLote = { ids ->
   corpoLote = []
   percorrer(ids) { id -> corpoLote << [idIntegracao: "$id", idGerado: id, conteudo: [id: id]] }
-  imprimir "Excluindo ${ids.size()} movimentacao(oes) pessoal(is)"
+  imprimir "Enviando lote com ${ids.size()} movimentacao(oes) pessoal(is)"
   resposta = Http.servico(urlBase + "movimentacao-pessoal").chaveIntegracao(token).DELETE(JSON.escrever(corpoLote), Http.JSON)
   resposta.imprimir()
   se (!resposta.sucesso()) {
     percorrer(ids) { id -> registrarRetorno(id, 'ERRO', resposta.conteudo(), '') }
-    return
+    return nulo
   }
-  loteId = resposta.json()?.id
-  se (loteId == nulo) {
+  loteIdEnviado = resposta.json()?.id
+  se (loteIdEnviado == nulo) {
     percorrer(ids) { id -> registrarRetorno(id, 'ERRO', "Sem lote na resposta: ${resposta.conteudo()}", '') }
-    return
+    return nulo
   }
-  loteResultado = aguardarLote(loteId)
-  se (loteResultado == nulo || loteResultado.situacao == "EXECUTANDO") {
-    percorrer(ids) { id -> registrarRetorno(id, 'PROCESSANDO', 'Lote ainda em EXECUTANDO apos aguardar - confira depois', loteId) }
-    return
-  }
+  return [id: loteIdEnviado, ids: ids]
+}
+
+// Registra o resultado de um lote que terminou (EXECUTADO ou ERRO), item por item.
+registrarLote = { loteId, ids, loteResultado ->
   tratados = [:]
   percorrer(loteResultado.retorno ?: []) { item ->
     tratados["${item.idIntegracao}"] = true
@@ -142,8 +125,10 @@ se (!EXECUTAR) {
   imprimir "EXECUTAR=false - simulacao, nada sera excluido"
 }
 
+// Fase 1: para cada lote de 300, pula quem nao existe mais e ENVIA o resto sem esperar o servidor executar.
+enviados = []
 inicio = 0
-while (inicio < lista.size() && esperado < ORCAMENTO_ESPERA) {
+while (inicio < lista.size()) {
   fim = Math.min(inicio + LOTE_MAXIMO, lista.size())
   fatia = lista.subList(inicio, fim)
   existentes = existentesDoLote(fatia)
@@ -155,20 +140,45 @@ while (inicio < lista.size() && esperado < ORCAMENTO_ESPERA) {
       registrarRetorno(id, 'JA_EXCLUIDO', 'Nao existe mais no cloud (pulado)', '')
     }
   }
-  imprimir "Lote ${inicio}-${fim}: ${pendentes.size()} existem, ${fatia.size() - pendentes.size()} ja excluidos | esperado ${esperado}s"
+  imprimir "Lote ${inicio}-${fim}: ${pendentes.size()} existem, ${fatia.size() - pendentes.size()} ja excluidos"
   se (!EXECUTAR) {
     percorrer(pendentes) { id -> registrarRetorno(id, 'SIMULACAO', 'Seria excluido (EXECUTAR=false)', '') }
   } senao {
     se (pendentes.size() > 0) {
-      excluirLote(pendentes)
+      enviado = enviarLote(pendentes)
+      se (enviado != nulo) {
+        enviados << enviado
+      }
     }
   }
   inicio = fim
 }
 
-se (inicio < lista.size()) {
-  imprimir "Orcamento de espera esgotado: ${lista.size() - inicio} ids nao processados. Rode de novo com os mesmos parametros."
-  percorrer(lista.subList(inicio, lista.size())) { id -> registrarRetorno(id, 'NAO_PROCESSADO', 'Orcamento de tempo esgotado; rode de novo', '') }
+// Fase 2: espera 5 s e consulta todos os lotes enviados, repetindo ate terminarem ou acabar o orcamento de espera.
+abertos = enviados
+imprimir "Lotes enviados: ${enviados.size()}"
+while (abertos.size() > 0 && esperado < ORCAMENTO_ESPERA) {
+  sleep(5000)
+  esperado = esperado + 5
+  restantes = []
+  percorrer(abertos) { lote ->
+    r = Http.servico(urlBase + "pessoa/lotes/${lote.id}").chaveIntegracao(token).GET()
+    se (r.sucesso()) {
+      loteJson = r.json()
+      se (loteJson.situacao == "EXECUTADO" || loteJson.situacao == "ERRO") {
+        registrarLote(lote.id, lote.ids, loteJson)
+      } senao {
+        restantes << lote
+      }
+    } senao {
+      restantes << lote
+    }
+  }
+  abertos = restantes
+  imprimir "Lotes ainda em execucao: ${abertos.size()} | esperado ${esperado}s"
+}
+percorrer(abertos) { lote ->
+  percorrer(lote.ids) { id -> registrarRetorno(id, 'PROCESSANDO', "Lote ${lote.id} ainda em execucao no servidor; rode de novo (quem ja foi excluido e pulado)", lote.id) }
 }
 
 Resultado.arquivo(arquivoRetorno)

@@ -11,8 +11,8 @@
 1. Abra o script 9395047, EXECUTAR, ligue "Executar no contexto de outra entidade" e escolha o Instituto de Previdência de Itaguaí (ITAPREVI). Anexe o CSV.
 2. **Pode rodar de novo quantas vezes quiser:** antes de cada lote o script consulta `Dados.pessoal.v2.movimentacao` (`id in (...)`) e **pula quem não existe mais** (`JA_EXCLUIDO`); só envia ao DELETE quem ainda existe.
 3. Rode primeiro com `EXECUTAR = Não`: o log mostra por lote "N existem, M já excluídos". Se vier 0 existentes em todos os lotes antes de qualquer exclusão, o `id` da fonte não bate com o id gerado: pare e avise.
-4. Rode com `EXECUTAR = Sim`. O script **para sozinho depois de ~8 min de espera** (o Studio mata o script em 10 min de `esperar` e o arquivo de retorno se perde). O que sobrar vem como `NAO_PROCESSADO`: rode de novo com os mesmos parâmetros, até não sobrar `SIMULACAO`/`NAO_PROCESSADO`.
-5. Guarde o `retorno_exclusao_movimentacao.csv` (`EXCLUIDO`, `JA_EXCLUIDO`, `ERRO`, `PROCESSANDO`, `SEM_RETORNO`, `NAO_PROCESSADO`).
+4. Rode com `EXECUTAR = Sim`. O script **envia todos os lotes de uma vez** (o envio é rápido; a demora é a execução no servidor) e depois espera 5 s e consulta o status de todos os lotes juntos, repetindo até terminarem. Se passar de ~8 min de espera (o Studio mata o script em 10 min de `esperar`), ele grava o retorno com os itens ainda sem resposta como `PROCESSANDO` e o **id do lote** na coluna Lote: você pode consultar o lote à mão (`.../pessoa/lotes/<id>`) ou rodar de novo com os mesmos parâmetros (quem já foi excluído é pulado).
+5. Guarde o `retorno_exclusao_movimentacao.csv` (`EXCLUIDO`, `JA_EXCLUIDO`, `ERRO`, `PROCESSANDO`, `SEM_RETORNO`, .
 
 ## Pontos a conferir
 - **Só os ids da migração:** a planilha tem apenas ids da tabela de migração (`cloud_movimentacao_pessoal`) ligados a uma anotação da base legada. O script não busca por critério no cloud, então o que foi lançado direto no cloud não é tocado.

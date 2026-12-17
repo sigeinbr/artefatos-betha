@@ -53,6 +53,32 @@ enviarLote = { ids ->
   return [id: loteIdEnviado, ids: ids]
 }
 
+// A consulta de lote de movimentacao-pessoal NAO e pessoa/lotes (da 404): o migrador le esse recurso em matriculas/lotes/{id}.
+// Tenta os enderecos conhecidos e fixa o primeiro que responder com sucesso.
+URLS_LOTE = ["matriculas/lotes/", "pessoa/lotes/", "movimentacao-pessoal/lotes/"]
+urlLoteOk = nulo
+falhaConsultaImpressa = false
+consultarLote = { loteId ->
+  se (urlLoteOk != nulo) {
+    return Http.servico(urlBase + urlLoteOk + "${loteId}").chaveIntegracao(token).GET()
+  }
+  ultima = nulo
+  percorrer(URLS_LOTE) { candidato ->
+    se (urlLoteOk == nulo) {
+      ultima = Http.servico(urlBase + candidato + "${loteId}").chaveIntegracao(token).GET()
+      se (ultima.sucesso()) {
+        urlLoteOk = candidato
+        imprimir "Consulta de lote em: ${candidato}"
+      }
+    }
+  }
+  se (urlLoteOk == nulo && !falhaConsultaImpressa) {
+    falhaConsultaImpressa = true
+    imprimir "Nenhum endereco de consulta de lote respondeu para ${loteId}: ${ultima?.conteudo()}"
+  }
+  return ultima
+}
+
 // Registra o resultado de um lote que terminou (EXECUTADO ou ERRO), item por item.
 registrarLote = { loteId, ids, loteResultado ->
   tratados = [:]
@@ -162,8 +188,8 @@ while (abertos.size() > 0 && esperado < ORCAMENTO_ESPERA) {
   esperado = esperado + 5
   restantes = []
   percorrer(abertos) { lote ->
-    r = Http.servico(urlBase + "pessoa/lotes/${lote.id}").chaveIntegracao(token).GET()
-    se (r.sucesso()) {
+    r = consultarLote(lote.id)
+    se (r != nulo && r.sucesso()) {
       loteJson = r.json()
       se (loteJson.situacao == "EXECUTADO" || loteJson.situacao == "ERRO") {
         registrarLote(lote.id, lote.ids, loteJson)

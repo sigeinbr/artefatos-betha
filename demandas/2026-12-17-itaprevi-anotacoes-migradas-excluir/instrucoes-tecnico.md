@@ -22,3 +22,6 @@
 
 ## Depois
 Revise, renomeie (tire o `[AGENTE]`) e flexibilize se for usar em outro cliente. Essa parte é sua.
+
+## Consulta manual de um lote
+O lote de movimentação pessoal se consulta em `https://pessoal.betha.cloud/service-layer/v1/api/matriculas/lotes/<idDoLote>` (o mesmo endereço que o migrador usa para o grupo de cadastros). Em `pessoa/lotes/<id>` o lote **não existe** (404). O id de cada lote está na coluna Lote do retorno e no log ("Enviando lote ...").

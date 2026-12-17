@@ -18,6 +18,7 @@ entidade_contexto: PREFEITURA MUNICIPAL DE ITAGUAI
 | 5 | Mostrar quem está com a classificação errada | coluna Situação (OK / DIVERGENTE, em vermelho) e "Unid. lançada" | sim |
 | 6 | Somente divergentes Sim/Não | `p_somenteDivergentes` | sim |
 | 6b | Somente abonadas Sim/Não | `p_somenteAbonadas`; com Sim, o período trouxe 4 páginas e todas as linhas com Abonado = Sim | sim |
+| 6c | Selecionar matrículas | parâmetro `matriculas` mapeado na fonte; execução com 2 matrículas concluiu e saiu em branco (sem faltas no período). **Filtro ainda não comprovado com matrícula que tenha faltas.** | parcial |
 | 7 | Abonado sim/não, quando (competência) e quantidade | colunas Abonado, Comp. abono, Qtd. abono | sim (não há campo de data do abono) |
 | 8 | Competência de desconto | colunas Desconta e Comp. desc. | sim |
 | 9 | `matricula.id` | coluna Mat. ID | sim |
@@ -40,3 +41,7 @@ Período 01/01/2026 a 16/12/2026, "Somente divergentes = Não": 3.602 lançament
 ## Observações para o técnico
 
 - Lembrete: renomeie (tire o `[AGENTE]`) e flexibilize para o cliente. O agente não faz essa parte.
+
+
+## Ocorrência de processo
+O filtro de matrículas foi publicado (fonte v6, relatório v6) quando os dois artefatos já estavam sem o prefixo `[AGENTE]` (renomeados pelo técnico). A regra permite só visualizar, baixar e copiar nesses casos. Registrado para revisão.

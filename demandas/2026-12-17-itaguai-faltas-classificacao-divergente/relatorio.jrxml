@@ -16,6 +16,7 @@
 	<parameter name="p_somenteDivergentes_map" class="java.util.Map"/>
 	<parameter name="p_somenteAbonadas_map" class="java.util.Map"/>
 	<parameter name="selecaoAvancada_map" class="java.util.Map"/>
+	<parameter name="matriculas_map" class="java.util.Map"/>
 	<field name="matricula_id" class="java.lang.Long"/>
 	<field name="matricula_numero" class="java.lang.String"/>
 	<field name="pessoa_nome" class="java.lang.String"/>

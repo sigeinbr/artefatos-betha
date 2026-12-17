@@ -37,8 +37,15 @@ se (parametros.selecaoAvancada?.selecionados?.size() > 0) {
   filtroSelecaoAvancada = "id in (${selecaoId})"
 }
 
+// Matrículas (matricula.id; vazio = todas)
+filtroMatriculas = ''
+se (parametros.matriculas?.selecionados?.size() > 0) {
+  matriculaIds = ("" + parametros.matriculas.selecionados).substituir("[", "").substituir("]", "")
+  filtroMatriculas = " and matricula.id in (${matriculaIds})"
+}
+
 // Critério fixo do pedido: decorrente FALTAS e classificação FALTA, início no período
-criterio = "decorrente = 'FALTAS' and tipoAfastamento.classificacao = 'FALTA' and inicioAfastamento >= ${p_dataInicial} and inicioAfastamento <= ${p_dataFinal}"
+criterio = "decorrente = 'FALTAS' and tipoAfastamento.classificacao = 'FALTA' and inicioAfastamento >= ${p_dataInicial} and inicioAfastamento <= ${p_dataFinal}" + filtroMatriculas
 
 campos = "id, inicioAfastamento, fimAfastamento, quantidade, unidade, quantidadeDias, decorrente, competenciaAbono, quantidadeAbono, abonar, competenciaDesconto, descontar, tipoAfastamento(id, descricao, classificacao), matricula(id, situacao, codigoMatricula(numero, contrato), pessoa(id, nome))"
 dados = fonteAfastamentos.busca(criterio: criterio, campos: campos, parametros: [selecaoAvancada: filtroSelecaoAvancada])
@@ -90,3 +97,4 @@ retornar fonte
 // 2026-12-17 v3
 // 2026-12-17 v4
 // 2026-12-17 v5
+// 2026-12-17 v6

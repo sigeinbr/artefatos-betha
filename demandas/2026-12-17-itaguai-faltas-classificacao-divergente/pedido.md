@@ -27,6 +27,7 @@ Urgente.
 | 5 | Indicar divergência entre o tipo e a unidade do lançamento | coluna "Situação" | OK / DIVERGENTE |
 | 6 | Somente divergentes (Sim/Não) | parâmetro `p_somenteDivergentes` | pedido do técnico; padrão Não |
 | 6b | Somente abonadas (Sim/Não) | parâmetro `p_somenteAbonadas` | pedido do técnico no meio da demanda; padrão Não |
+| 6c | Selecionar matrículas (matricula.id) | parâmetro `matriculas` (lista múltipla de matrículas, número / nome) | pedido do técnico; vazio = todas |
 | 7 | Abonado (sim/não), competência do abono, quantidade abonada | colunas | `abonar`, `competenciaAbono`, `quantidadeAbono` |
 | 8 | Competência de desconto e se desconta | colunas | `competenciaDesconto`, `descontar` |
 | 9 | matricula.id, matrícula, nome | colunas | |

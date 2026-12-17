@@ -190,7 +190,7 @@ Encadeamento típico (`contracheque-rj`, linhas 133–316): `matriculas.busca` �
 
 ### Afastamentos
 
-- `pessoal.v2.afastamentos`: `inicioAfastamento`, `fimAfastamento`, `quantidade`, `unidade`, `decorrente`, `tipoAfastamento(id, descricao, classificacao)`, `matricula(id, situacao, codigoMatricula(...), pessoa(id, nome))` (`relacao-de-afastamentos`, linha 71).
+- `pessoal.v2.afastamentos`: `inicioAfastamento`, `fimAfastamento`, `quantidade`, `quantidadeDias`, `unidade`, `decorrente`, `abonar`, `competenciaAbono`, `quantidadeAbono`, `descontar`, `competenciaDesconto` (visto em `2026-12-17-itaguai-faltas-classificacao-divergente`; ver a lição `2026-12-17-faltas-unidade-x-tipo-afastamento`), `tipoAfastamento(id, descricao, classificacao)`, `matricula(id, situacao, codigoMatricula(...), pessoa(id, nome))` (`relacao-de-afastamentos`, linha 71).
 - Datas **sem aspas** no critério. Afastamento que toca o período: `(fimAfastamento >= ${dataIni} or fimAfastamento is null) and inicioAfastamento <= ${dataFim}`; que começa no período: `inicioAfastamento >= X and inicioAfastamento <= Y` (`relacao-de-afastamentos`, linhas 41–50). `fimAfastamento is null` = afastamento em aberto.
 - `tipoAfastamento.classificacao` vista: `LICENCA_MATERNIDADE`, `PRORROGACAO_DA_LICENCA_MATERNIDADE`, `ABORTO_NAO_CRIMINOSO`, `ADOCAO_GUARDA_JUDICIAL_DE_CRIANCA` (`relatorio-de-encargos-inss-fgts`, linha 314), `AUXILIO_DOENCA_EMPREGADOR`, `ACIDENTE_DE_TRABALHO_PREVIDENCIA` (`declaracao-de-tempo-de-contribuicao-rj`, linha 125), `LICENCA_COM_VENCIMENTOS` (`resolucao-de-ferias-premio-rj`) e **`DEMITIDO`**: a demissão aparece também como afastamento (`declaracao-de-tempo-de-contribuicao-rj`, linha 238).
 - `decorrente`: `ACIDENTE_DOENCA`, `RESCISAO` (enum visto em critérios).

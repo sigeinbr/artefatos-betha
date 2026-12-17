@@ -1,6 +1,6 @@
 // Exclui em lote movimentacoes pessoais (Service Layer /movimentacao-pessoal) a partir de uma planilha CSV com a coluna "id".
 // Ticket de origem: Movidesk 71535 (ITAPREVI). A planilha vem de consulta-ids.sql (m_idGerado das movimentacoes migradas a mais).
-// So exclui os ids da planilha (movimentacoes que a migracao criou, ligadas a anotacao da base legada). NAO busca nada no cloud:
+// So exclui os ids da planilha (movimentacoes que a migracao criou, ligadas a anotacao da base legada). So consulta no cloud se cada id da planilha ainda existe (pula os ja excluidos); nao busca por criterio:
 // registros lancados direto no cloud, fora da migracao, nunca entram.
 // EXECUTAR = false (padrao) so simula: le a planilha e lista o que seria excluido. true exclui de fato.
 arquivo = parametros.arquivo.valor
@@ -14,6 +14,10 @@ urlBase = "https://pessoal.betha.cloud/service-layer/v1/api/"
 token = Variavel.TOKEN_FOLHA
 
 LOTE_MAXIMO = 300
+// O Studio interrompe o script se o total de sleep/esperar passar de 10 min (ScriptInterruptException) e o arquivo de retorno se perde.
+// Por isso o script para de enviar lotes ao chegar em ORCAMENTO_ESPERA segundos esperados; o que sobrar fica como NAO_PROCESSADO: rode de novo (quem ja foi excluido e pulado).
+ORCAMENTO_ESPERA = 480
+esperado = 0
 
 arquivoRetorno = Arquivo.novo("retorno_exclusao_movimentacao.csv", 'csv', [delimitador: ';'])
 arquivoRetorno.escrever('Id')
@@ -33,8 +37,9 @@ registrarRetorno = { id, situacao, mensagem, lote ->
 aguardarLote = { loteId ->
   tentativas = 0
   loteJson = nulo
-  while (tentativas < 20) {
+  while (tentativas < 20 && esperado < ORCAMENTO_ESPERA) {
     sleep(3000)
+    esperado = esperado + 3
     tentativas = tentativas + 1
     r = Http.servico(urlBase + "pessoa/lotes/${loteId}").chaveIntegracao(token).GET()
     se (r.sucesso()) {
@@ -125,16 +130,45 @@ se (quantidade > 0 && lista.size() > quantidade) {
 }
 imprimir "A processar nesta execucao: ${lista.size()} (pular=$pular, quantidade=$quantidade)"
 
+// Quais dos ids ainda existem no cloud (Dados.pessoal.v2.movimentacao). Chave em texto para nao depender de Integer x Long.
+existentesDoLote = { ids ->
+  achados = Dados.pessoal.v2.movimentacao.busca(campos: "id", criterio: "id in (${ids.join(',')})") ?: []
+  mapa = [:]
+  percorrer(achados) { m -> mapa["${m.id}"] = true }
+  return mapa
+}
+
 se (!EXECUTAR) {
   imprimir "EXECUTAR=false - simulacao, nada sera excluido"
-  percorrer(lista) { id -> registrarRetorno(id, 'SIMULACAO', 'Seria excluido (EXECUTAR=false)', '') }
-} senao {
-  inicio = 0
-  while (inicio < lista.size()) {
-    fim = Math.min(inicio + LOTE_MAXIMO, lista.size())
-    excluirLote(lista.subList(inicio, fim))
-    inicio = fim
+}
+
+inicio = 0
+while (inicio < lista.size() && esperado < ORCAMENTO_ESPERA) {
+  fim = Math.min(inicio + LOTE_MAXIMO, lista.size())
+  fatia = lista.subList(inicio, fim)
+  existentes = existentesDoLote(fatia)
+  pendentes = []
+  percorrer(fatia) { id ->
+    se (existentes.containsKey("$id")) {
+      pendentes << id
+    } senao {
+      registrarRetorno(id, 'JA_EXCLUIDO', 'Nao existe mais no cloud (pulado)', '')
+    }
   }
+  imprimir "Lote ${inicio}-${fim}: ${pendentes.size()} existem, ${fatia.size() - pendentes.size()} ja excluidos | esperado ${esperado}s"
+  se (!EXECUTAR) {
+    percorrer(pendentes) { id -> registrarRetorno(id, 'SIMULACAO', 'Seria excluido (EXECUTAR=false)', '') }
+  } senao {
+    se (pendentes.size() > 0) {
+      excluirLote(pendentes)
+    }
+  }
+  inicio = fim
+}
+
+se (inicio < lista.size()) {
+  imprimir "Orcamento de espera esgotado: ${lista.size() - inicio} ids nao processados. Rode de novo com os mesmos parametros."
+  percorrer(lista.subList(inicio, lista.size())) { id -> registrarRetorno(id, 'NAO_PROCESSADO', 'Orcamento de tempo esgotado; rode de novo', '') }
 }
 
 Resultado.arquivo(arquivoRetorno)

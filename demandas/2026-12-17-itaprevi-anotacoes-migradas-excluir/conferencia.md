@@ -7,7 +7,7 @@ entidade_contexto: Instituto de Previdência de Itaguaí
 
 # Conferência: excluir movimentações migradas a mais
 
-O script grava dados (DELETE). Conferido só o que dá: a consulta rodou em SELECT na base de migração; o script **não foi executado** no Studio.
+O script grava dados (DELETE). Conferido só o que dá: a consulta rodou em SELECT na base de migração; o script foi criado e publicado na Custom como `[AGENTE]` (script 9395047, versão 1, compila) e **não foi executado**.
 
 ## Requisitos × entrega
 
@@ -23,4 +23,4 @@ O script grava dados (DELETE). Conferido só o que dá: a consulta rodou em SELE
 6141 migradas com id = 4529 a excluir + 1611 `ano_ref` Histórico + 1 sem anotação ligada. 1614 em erro, sem id. Os 3 SQLs do técnico (matrícula 51510901, `fun_cod` 1500093) retornaram 7 linhas cada, todas migradas.
 
 ## Limites
-Script não testado no Studio nem executado. A planilha de ids não vai para o repositório.
+Script compilado e publicado, mas não executado (grava dados). `LinkedHashSet` e `Set` não são permitidos no sandbox do Studio (erro "Recurso indisponível"): o script usa mapas. A planilha de ids não vai para o repositório.

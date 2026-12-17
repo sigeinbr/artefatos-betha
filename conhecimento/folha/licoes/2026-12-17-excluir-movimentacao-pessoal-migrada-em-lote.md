@@ -16,4 +16,4 @@ tags: [migracao, movimentacao-pessoal, anotacao, delete, service-layer]
 
 **Para o futuro:** corrigir o `POST` para filtrar só o que deve migrar, senão reenvia o que foi apagado. As linhas com `m_situacao = 'E'` não têm id e não precisam de DELETE.
 
-**Não validado:** o script ainda não foi executado no Studio.
+**Studio:** o script foi publicado como `[AGENTE]` (9395047) e compila, mas não foi executado. Armadilhas vistas: `[] as LinkedHashSet` dá "Recurso indisponível" ao publicar (use mapa `[:]` para tirar repetidos); parâmetro de lista estática chega como texto, então compare `valor.toString() == 'true'` (o texto `'false'` é verdadeiro em Groovy e `EXECUTAR` excluiria sem querer); ao salvar e adicionar um parâmetro de lista estática, as opções do anterior ficam presas na grade (confira o Padrão).

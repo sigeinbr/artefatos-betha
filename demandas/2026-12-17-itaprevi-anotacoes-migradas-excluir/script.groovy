@@ -4,9 +4,9 @@
 // registros lancados direto no cloud, fora da migracao, nunca entram.
 // EXECUTAR = false (padrao) so simula: le a planilha e lista o que seria excluido. true exclui de fato.
 arquivo = parametros.arquivo.valor
-ignorarCabecalho = parametros.ignorarCabecalho.selecionado.valor // true = 1a linha e cabecalho
+ignorarCabecalho = parametros.ignorarCabecalho.selecionado.valor.toString() == 'true' // true = 1a linha e cabecalho
 delimitador = parametros.delimitador.valor // padrao ';'
-EXECUTAR = parametros.EXECUTAR.selecionado.valor // false = simulacao
+EXECUTAR = parametros.EXECUTAR.selecionado.valor.toString() == 'true' // false = simulacao
 pular = (parametros.pular.valor ?: 0) as int // quantos ids pular do inicio (para rodar em partes)
 quantidade = (parametros.quantidade.valor ?: 0) as int // quantos ids processar (0 = todos)
 
@@ -67,9 +67,9 @@ excluirLote = { ids ->
     percorrer(ids) { id -> registrarRetorno(id, 'PROCESSANDO', 'Lote ainda em EXECUTANDO apos aguardar - confira depois', loteId) }
     return
   }
-  tratados = [] as Set
+  tratados = [:]
   percorrer(loteResultado.retorno ?: []) { item ->
-    tratados << item.idIntegracao
+    tratados["${item.idIntegracao}"] = true
     se (item.situacao == "ERRO") {
       registrarRetorno(item.idGerado ?: item.idIntegracao, 'ERRO', item.mensagem, loteId)
     } senao {
@@ -77,7 +77,7 @@ excluirLote = { ids ->
     }
   }
   percorrer(ids) { id ->
-    se (!tratados.contains("$id")) {
+    se (!tratados.containsKey("$id")) {
       registrarRetorno(id, loteResultado.situacao == 'ERRO' ? 'ERRO' : 'SEM_RETORNO', "Lote $loteId ${loteResultado.situacao}, item sem retorno", loteId)
     }
   }
@@ -94,7 +94,8 @@ se (ignorarCabecalho) {
   }
 }
 
-ids = [] as LinkedHashSet // LinkedHashSet tira repetidos e mantem a ordem
+ids = []
+vistos = [:] // mapa para tirar ids repetidos mantendo a ordem
 invalidos = 0
 while (leitor.contemProximaLinha()) {
   linhaTexto = leitor.lerLinha()
@@ -107,9 +108,13 @@ while (leitor.contemProximaLinha()) {
     invalidos = invalidos + 1
     continuar()
   }
-  ids << Long.parseLong(texto)
+  idNumero = Long.parseLong(texto)
+  se (!vistos.containsKey(idNumero)) {
+    vistos[idNumero] = true
+    ids << idNumero
+  }
 }
-lista = ids.toList()
+lista = ids
 imprimir "Ids lidos (sem repetidos): ${lista.size()} | linhas sem id valido: $invalidos"
 
 se (pular > 0) {

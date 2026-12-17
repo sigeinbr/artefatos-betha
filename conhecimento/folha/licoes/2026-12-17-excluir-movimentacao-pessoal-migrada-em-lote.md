@@ -1,0 +1,19 @@
+---
+data: '2026-12-17'
+sistema: folha
+status: nao_validada
+origem: 2026-12-17-itaprevi-anotacoes-migradas-excluir
+tags: [migracao, movimentacao-pessoal, anotacao, delete, service-layer]
+---
+
+# Migração de anotações foi além do Histórico: como achar e excluir em lote
+
+**Sintoma (ticket 71535, ITAPREVI):** o cliente diz que os registros de Anotações não batem. A migração (`POST_movimentacao_pessoal`) levou toda anotação com ato, quando só `ano_ref = 'Histórico'` devia ir.
+
+**Como achar:** `cloud_movimentacao_pessoal` (`m_idGerado` = id no cloud) liga a `cloud_ato` por `ato = m_idGerado`, e `cloud_ato.chave` é `FPG_ANOTACAO_PROCESSO.ano_cod`. Filtre `UPPER(TRIM(ano_ref)) NOT LIKE 'HIST%'`. Cuidado: `ano_ref` pode vir vazio com o tipo (`FPG_ANOTACAO_TIPO.ant_ds`) Histórico; o `POST` classifica pelo tipo (tipoMovimentacaoPessoal 72442), não pelo `ano_ref`.
+
+**Como excluir:** `DELETE https://pessoal.betha.cloud/service-layer/v1/api/movimentacao-pessoal`, corpo `[{idIntegracao, idGerado, conteudo:{id}}]`, lotes de 300, espera do lote em `.../pessoa/lotes/{id}`. Modelo em `demandas/2026-12-17-itaprevi-anotacoes-migradas-excluir/script.groovy` (lê CSV de ids). O `job_migrador_folha.py` não gera DELETE.
+
+**Para o futuro:** corrigir o `POST` para filtrar só o que deve migrar, senão reenvia o que foi apagado. As linhas com `m_situacao = 'E'` não têm id e não precisam de DELETE.
+
+**Não validado:** o script ainda não foi executado no Studio.

@@ -74,7 +74,7 @@ Contagem com um script Python (`python -I`) que tira comentários e soma o acess
 
 | Uso | Como aparece | Visto em |
 |---|---|---|
-| Filtros | `id = X`, `codigo = N` / `codigo in (...)`, `quadra in (...)`, `lote in (...)`, `complemento in (...)`, `bairro.id in (...)`, `responsavel.id`, `corresponsavel.id` | `tributos-listagem-de-imoveis` (linhas 80–121), `listagem-de-contribuintes-planilhada` |
+| Filtros | `id = X`, `codigo = N` / `codigo in (...)`, `quadra in (...)`, `lote in (...)`, `complemento in (...)`, `bairro.id in (...)`, `responsavel.id`, `corresponsavel.id`; `logradouro.id = X` | `tributos-listagem-de-imoveis` (linhas 80–121), `listagem-de-contribuintes-planilhada`; `logradouro.id` e `enderecoFormatado` (campo) usados com sucesso em `2026-12-18-porto-real-itbi-rj-filtro-logradouro` |
 | Campos | `inscricaoImobiliariaFormatada`, `quadra`, `lote`, `loteamento(id, nome)`, `condominio(id, nome)`, `bloco`, `apartamento`, `matricula`, `tipoImovel`, `situacao`, `responsavel(id, nome, cpfCnpj)`, `corresponsavel(id, nome, cpfCnpj)`, `logradouro(codigo, nome, tipoLogradouroDescricao)`, `bairro.nome`, `distrito.nome`, `localidade.municipio(nome, uf)`, `numero`, `cep`, `face.abreviatura`, `secao` | `tributos-carne-febraban` (linhas 188–197), `tributos-relacao-de-imoveis-por-loteamento`, `guia-receita-diversa-rj` |
 | Movimentação | `imoveis.movimentacoes.busca(criterio: "...", ordenacao: "dhMovimentacao desc", campos: "idImovel, dhMovimentacao", parametros: [limit: 1])` | `tributos-listagem-de-imoveis`, linha 262 |
 | Histórico de alteração | campos `anterior`, `atual`, `campo`, `dhAlteracao`, `usuario` | `tributos-historico-dos-imoveis`, `historico-de-alteracao-no-imovel` (código idêntico) |

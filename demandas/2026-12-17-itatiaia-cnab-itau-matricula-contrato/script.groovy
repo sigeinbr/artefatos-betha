@@ -206,6 +206,7 @@ entidade = nulo
 tipoAnterior = 'inicio'
 matriculasId = []
 numerosGrupoTexto = ''
+tiposGrupoTexto = ''
 loteTipoConta = 0
 sequencialMatGrupo = 0
 sequencialMatGrupo2 = 0 
@@ -273,7 +274,7 @@ folhasBancoAtual = []
 /**
 * Busca todas as folhas com contas bancárias conforme o filtro passado, após a busca separa entre folhas e outros bancos
 **/
-dadosFolha.busca(campos:"competencia, tipoProcessamento, subTipoProcessamento, valorLiquido, matricula.id, matricula.codigoMatricula.numero, matricula.codigoMatricula.contrato, matricula.pessoa.nome, matricula.pessoa.id, matricula.pessoa.cpf, matricula.situacao, matricula.rendimentoMensal, matricula.organograma.id, matricula.grupoFuncional.id, matricula.contaBancariaPagamento.numero, matricula.contaBancariaPagamento.tipo, matricula.contaBancariaPagamento.agencia.banco.numeroBanco, matricula.contaBancariaPagamento.agencia.numero, matricula.contaBancariaPagamento.agencia.digito, matricula.contaBancariaPagamento.digito", ordenacao: 'matricula.contaBancariaPagamento.tipo, matricula.pessoa.nome, matricula.codigoMatricula.numero, tipoProcessamento', parametros:[selecaoAvancada: criterioSelecaoAvancada], criterio: criterioFolha).each{item ->
+dadosFolha.busca(campos:"competencia, tipoProcessamento, subTipoProcessamento, valorLiquido, matricula.tipo, matricula.id, matricula.codigoMatricula.numero, matricula.codigoMatricula.contrato, matricula.pessoa.nome, matricula.pessoa.id, matricula.pessoa.cpf, matricula.situacao, matricula.rendimentoMensal, matricula.organograma.id, matricula.grupoFuncional.id, matricula.contaBancariaPagamento.numero, matricula.contaBancariaPagamento.tipo, matricula.contaBancariaPagamento.agencia.banco.numeroBanco, matricula.contaBancariaPagamento.agencia.numero, matricula.contaBancariaPagamento.agencia.digito, matricula.contaBancariaPagamento.digito", ordenacao: 'matricula.contaBancariaPagamento.tipo, matricula.pessoa.nome, matricula.codigoMatricula.numero, tipoProcessamento', parametros:[selecaoAvancada: criterioSelecaoAvancada], criterio: criterioFolha).each{item ->
   if (item.matricula.contaBancariaPagamento.agencia.banco.numeroBanco == '341') {
     folhasBancoAtual << item
     imprimir(item.matricula.pessoa.nome)
@@ -346,6 +347,10 @@ folhas.eachWithIndex{folha, i ->
   }
   pessoaNome = removerCaracteresEspeciais(folha.matricula.pessoa.nome)
   cpf = folha.matricula.pessoa.cpf
+  matriculaTipo = ''
+  se(folha.matricula.tipo != nulo){
+    matriculaTipo = "${folha.matricula.tipo}".replace('_', ' ') //ticket 71031: tipo (aposentado/pensionista) vai na FINALIDADE DETALHE
+  }
   matriculaId = "${folha.matricula.pessoa.id}|${folha.matricula.contaBancariaPagamento.agencia.numero}|${folha.matricula.contaBancariaPagamento.numero}|${folha.matricula.contaBancariaPagamento.digito}" //ticket 71031: soma as matriculas da mesma pessoa e conta
   matriculaNumero = folha.matricula.codigoMatricula.numero
   imprimir(matriculaNumero)
@@ -476,6 +481,13 @@ folhas.eachWithIndex{folha, i ->
   compensacao = totalLiquido > 5000 ? "018" : "700"
   numeroContrato = matriculaNumero
   
+  se(!tiposGrupoTexto.contains(matriculaTipo)){
+    se(tiposGrupoTexto == ''){
+      tiposGrupoTexto = matriculaTipo
+    } senao {
+      tiposGrupoTexto = tiposGrupoTexto + ' ' + matriculaTipo
+    }
+  }
   se(numerosGrupoTexto == ''){
     numerosGrupoTexto = "$numeroContrato" //ticket 71031: SEU NUMERO leva so a primeira matricula do grupo (o banco nao aceita / nem +)
   }
@@ -527,7 +539,7 @@ folhas.eachWithIndex{folha, i ->
     arquivo.escrever(preencherZerosEsquerda("0", 8).take(8)) //DATA EFETIVA
     //arquivo.escrever(preencherZerosEsquerda("$totalLiquidoTipoProc", 13).take(15)) //VALOR EFETIVO
     arquivo.escrever(preencherZerosEsquerda("0", 13).take(15)) //VALOR EFETIVO
-    arquivo.escrever(preencherComEspacos("", 18)) //FINALIDADE DETALHE
+    arquivo.escrever(preencherComEspacos("$tiposGrupoTexto", 18).take(18)) //FINALIDADE DETALHE (tipo da matricula)
     arquivo.escrever(preencherComEspacos("", 2)) //BRANCOS
     arquivo.escrever('000000') // N DO DOCUMENTO
     arquivo.escrever(preencherZerosEsquerda("$cpf",14).take(14)) //N DE INSCRIÇÃO
@@ -566,6 +578,7 @@ folhas.eachWithIndex{folha, i ->
     
     totalLiquidoTipoProc = 0
     numerosGrupoTexto = ''
+    tiposGrupoTexto = ''
   }
   
   //se (matriculaId != proximaMatricula) {

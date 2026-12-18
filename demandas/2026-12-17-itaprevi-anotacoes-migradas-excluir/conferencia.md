@@ -27,3 +27,10 @@ O técnico executou em 2026-12-17: 10 lotes foram enviados e o Studio interrompe
 
 ## Limites
 Script compilado e publicado, mas não executado (grava dados). `LinkedHashSet` e `Set` não são permitidos no sandbox do Studio (erro "Recurso indisponível"): o script usa mapas. A planilha de ids não vai para o repositório.
+
+## Segunda conferência: ato ligado à movimentação (2026-12-18, só SELECT na base de migração)
+- `GET_ato` traz para `cloud_ato` os atos que já existem no cloud (chave = número oficial); `POST_ato` só cria o ato se `cloud_ato.chave = ano_cod` ainda não existe. Quando o `ano_cod` do ITAPREV coincide com o número oficial de um ato do cadastro único (prefeitura), a movimentação aponta para o ato errado.
+- Anotações com ato em `cloud_ato`: 4714. Ementa do ato diferente da anotação: 837 (mais 144 com ementa nula no ato).
+- Movimentações migradas hoje no cloud (ato + matrícula + data): 2840. Histórico: 1611, sendo 1371 com ato certo, **238 com ato errado** e 2 com ato sem ementa. Não Histórico ainda no cloud: 1229 (nenhum com ato divergente).
+- Chaves duplicadas em `cloud_movimentacao_pessoal`: 2 chaves (4 linhas), nenhuma da migração (sem `chaveMigracao`): movimentações nativas do cloud sem ato (`chave` = `-matrícula-data`) com tipos ALTERACAO_CARGO_COMISSIONADO e ALTERACAO_SALARIAIS na mesma data.
+- Lista das 238 (id da movimentação, ano_cod, ato): arquivo fora do repositório, mesmo formato do CSV do script (coluna `id`).
